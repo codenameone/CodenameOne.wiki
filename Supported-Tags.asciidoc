@@ -1,6 +1,6 @@
 = Supported Tags
 
-* [[Images]] `<img>`
-* [[Carousels]] `<carousel>`
-* [[Paragraphs]] `<p>`
-* [[Videos]] `<video>`
+* Images `<img>`
+* Carousels `<carousel>`
+* Paragraphs `<p>`
+* Videos `<video>`
