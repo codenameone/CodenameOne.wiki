@@ -1,6 +1,0 @@
-= Supported Tags
-
-* Images `<img>`
-* Carousels `<carousel>`
-* Paragraphs `<p>`
-* Videos `<video>`
