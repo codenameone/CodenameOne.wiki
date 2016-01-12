@@ -1,0 +1,107 @@
+Codename One tries to make the lives of software developers easier by integrating several forms of built-in monetization solutions such as ad network support, in-app-purchase etc.
+The Codename One integration is only applicable when developing the application, the actual integration is a matter of runtime relationship with the service provider.footnote:[To Clarify: all payment and financial transactions go through the monetization provider and not through Codename One. E.g. Ad network revenue is the property of the developer and Codename One doesn’t take any cut from the developers!] .
+
+=== Ad Networks 
+
+==== vserv
+
+The vserv ad network provides a unique proposition where ads are displayed in full screen before during and sometimes after application execution. The biggest feature within vserv is its ability to seamlessly integrate with an existing application and provide value to the developers without changing a single line of application code.
+
+image::/img/developer-guide/vserve.png[VServe Setup]
+
+Codename One provides deep integration with this unique ad network the the IDE plugin where developers can input their vserv Zone Id (login to link:http://www.vserv.com/[vserv] to acquire a zone Id). Setting the zone ID to an empty string disables vserv ads, zone ID 6216 is useful for debugging purposes.
+
+The transition ad timeout indicates the amount of time to wait before pushing an ad between transitions in milliseconds. You can set it to a very large number to disable that functionality.
+
+The other properties are entirely optional and allow vserv to better target its ads to different application needs.
+
+==== Inneractive 
+
+To integrate link:http://console.inner-active.com/iamp/publisher/register?ref_id=affiliate_CodenameOne[Inneractive] banner ad's please register first using http://console.inner-active.com/iamp/publisher/register?ref_id=affiliate_CodenameOne.
+
+Once registered you will be able to create an application id with which you will be able to associate ads with your account.
+
+To initiate the inneractive ads you will need to enter the following line in your application init(Object) or start() method:
+
+[source,java]
+----
+AdsService.setAdsProvider(InnerActive.class);
+----
+
+From here on you can just use the standard Codename One Ads Component and place it as you wish within the UI or drag it into place within the GUI builder. The Ads Component has multiple properties you can set to indicate your activity but the most important one is the `setAppID()` attribute (appId in the GUI builder) with which you can determine the application that will receive the payouts for the ads.
+
+==== Google Play Ads
+
+The most effective network is the simplest banner ad support. To enable mobile ads just link:https://apps.admob.com/?pli=1#monetize/adunit:create[create an ad unit] in Admob's website, you should end up with the key similar to this: 
+
+`ca-app-pub-8610616152754010/3413603324`
+
+To enable this for Android just define the `android.googleAdUnitId=ca-app-pub-8610616152754010/3413603324` in the build arguments and for iOS use the same as in `ios.googleAdUnitId`. The rest is seamless, the right ad will be created for you at the bottom of the screen and the form should automatically shrink to fit the ad. This shrinking is implemented differently between iOS and Android due to some constraints but the result should be similar and this should work reasonably well with device rotation as well.
+
+image::/img/developer-guide/google-play-ads.png[Google play ads]
+
+=== In App Purchase 
+
+Codename One’s in app purchase API’s try to generalize 3 different concepts for purchase:
+
+1.	Google's in app purchase
+2.	Apple's in app purchase
+3.	Mobile payments for physical goods
+
+While all 3 approaches end up with the developer getting paid, all 3 take a different approach to the same idea. 
+Google and Apple work with “products” which you can define and buy through their respective stores. You need 
+to define the product in the development environment and then send the user to purchase said product.
+
+Once the product is purchased you receive an event that the purchase was completed and you can act 
+appropriately. On the other hand mobile payments are just a transfer of a sum of money.
+
+Both Google’s and Apple’s stores prohibit the sale of physical goods via the stores, so a mobile payment 
+system needs to be used for those cases.
+This is where the similarity ends between the Google & Apple approach. Google expects developers to build 
+their own storefront and provides developers with an API to extract the data in order to construct said storefront. 
+Apple expects the developers to open its storefront to perform everything. 
+
+We tried to encode all 3 approaches into the purchase API which means you would need to handle all 3 cases when working. Unfortunately these things are very hard to simulate and can only be properly tested on the device.
+
+So to organize the above we have:
+
+1.	**Managed payments **- payments are handled by the platform. We essentially buy an item not transfer money (in app purchase).
+2.	**Manual payments** - we transfer money, there are no items involved.
+
+[source,java]
+----
+final Purchase p = Purchase.getInAppPurchase();
+
+if(p != null) {
+    if(p.isManualPaymentSupported()) {
+        purchaseDemo.addComponent(new Label("Manual Payment Mode"));
+        final TextField tf = new TextField("100");
+        tf.setHint("Send us money, thanks");
+        Button sendMoney = new Button("Send Us Money");
+        sendMoney.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent evt) {
+                p.pay(Double.parseDouble(tf.getText()), "USD");
+            }
+        });
+        purchaseDemo.addComponent(tf);
+        purchaseDemo.addComponent(sendMoney);
+    } 
+    if(p.isManagedPaymentSupported()) {
+        purchaseDemo.addComponent(new Label("Managed Payment Mode"));
+        for(int iter = 0 ; iter < ITEM_NAMES.length ; iter++) {
+            Button buy = new Button(ITEM_NAMES[iter]);
+            final String id = ITEM_IDS[iter];
+            buy.addActionListener(new ActionListener() {
+                public void actionPerformed(ActionEvent evt) {
+                    p.purchase(id);
+                }
+            });
+            purchaseDemo.addComponent(buy);
+        }
+    } 
+} else {
+    purchaseDemo.addComponent(new Label("Payment unsupported on this device"));
+}
+----
+
+The item names in the demo code above should be hard coded and added to the appropriate stores inventory. Which is a very platform specific process for iTunes and Google play. Once this is done you should be able to issue a purchase request either in the real or the sandbox store.
