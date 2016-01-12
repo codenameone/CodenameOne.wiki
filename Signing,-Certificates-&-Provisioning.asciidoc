@@ -1,0 +1,160 @@
+
+While Codename One can simplify allot of the grunt work in creating cross platform mobile applications, signing is not something that can be significantly simplified since it represents the developers individual identity in the markets. In this section we attempt to explain how to acquire certificates for the various platforms and how to set them up.
+
+The good news is that this is usually a "one time issue" and once its done the work becomes easier (except for the case of iOS where a provisioning profile should be maintained).
+
+== iOS Signing Wizard
+
+Codename One features a wizard to generate certificates/provisioning for iOS without requiring a Mac or
+deep understanding of the signing process for iOS. There is still support for manually generating the P12/provisioning
+files when necessary but for most intents and purposes using the wizard will simplify this error prone process significantly.
+
+To generate your certificates and profiles, open project's properties and click on "iOS" in the left menu.  
+This will show the "iOS Signing" panel that includes fields to select your certificates and mobile provisioning profiles.  
+
+image::img/developer-guide/ios-cert-wizard-1-signing.png[Netbeans iOS Signing properties panel]
+
+If you already have valid certificates and profiles, you can just enter their locations here.  If you don't, then you 
+can use the new wizard by clicking the "Generate" button in the lower part of the form.
+
+=== Logging into the Wizard
+
+After clicking "Generate" you'll be shown a login form.  Log into this form using your *iTunes Connect* user ID and 
+password.  **NOT YOUR CODENAME ONE LOGIN**.
+
+image::img/developer-guide/ios-cert-wizard-2-login.png[Wizard login form] +
+
+=== Selecting Devices
+
+Once you are logged in you will be shown a list of all of the devices that you currently have registered on your 
+Apple developer account.
+
+image::img/developer-guide/ios-cert-wizard-3-devices.png[Devices form]
+
+Select the ones that you want to include in your provisioning profile and click next.  
+
+image::img/developer-guide/ios-cert-wizard-4-devices-selected.png[After selecting devices]
+
+If you don't have any devices registered yet, you can click the "Add New Device" button, which will prompt you 
+to enter the UDID for your device.
+
+===  Decisions & Edge Cases
+
+After you click "Next" on the device form, the wizard checks to see if you already have a valid certificate.  If your 
+project already has a valid certificate and it matches the one that is currently active in your apple developer 
+account, then it will just use the same certificate.  If the certificate doesn't match the currently-active one, or you 
+haven't provided a certificate, you will be prompted to overwrite the old certificate with a new one.
+
+image::img/developer-guide/ios-cert-wizard-4.1-overwrite-cert.png[Prompt to overwrite existing certificate]
+
+image::img/developer-guide/ios-cert-wizard-4.2-overwrite-cert.png[Prompt to overwrite other certificate]
+
+The same "decisions" need to be made twice:  Once for the development certificate, and once for the Apptore certificate.
+
+=== App IDs and Provisioning Profiles
+
+The next form in the wizard asks for your app's bundle ID.  This should have been prefilled, but you can change 
+the app ID to a wildcard ID if you prefer.
+
+image::img/developer-guide/ios-cert-wizard-5-bundle-id.png[Enter the app bundle ID]
+
+=== Installing Files Locally
+
+Once the wizard is finished generating your provisioning profiles, you should click "Install Locally", which will 
+open a file dialog for you to navigate to a folder in which to store the generated files.
+
+image::img/developer-guide/ios-cert-wizard-6-install-now.png[Install files locally]
+
+image::img/developer-guide/ios-cert-wizard-7-select-directory.png[Select directory to save files in]
+
+image::img/developer-guide/ios-cert-wizard-8-complete.png[All done]
+
+=== Building Your App
+
+After selecting your local install location, and closing the wizard, you should see the fields of the "iOS Signing" 
+properties panel filled in correctly.  You should now be able to send iOS debug or Appstore builds without the usual hassles.
+
+image::img/developer-guide/ios-cert-wizard-9-signing-panel.png[Filled in signing panel after wizard complete]
+
+== Advanced iOS Signing
+
+iOS signing has two distinct modes: App Store signing which is only valid for distribution via iTunes (you won't be able to run the resulting application without submitting it to Apple) and development mode signing.
+
+You have two major files to keep track of:
+
+1. *Certificate* - your signature
+2. *Provisioning Profile* - details about the application and who is allowed to execute it
+
+You need two versions of each file (4 total files) one pair is for development and the other pair is for uploading to the itunes App Store.
+
+IMPORTANT: You need to use a Mac in order to create a certificate file for iOS, methods to achieve this without a Mac produce an invalid certificate that fails on the server and leaves hard to remove residue.
+
+The first step you need to accomplish is signing up as a developer to link:http://developer.apple.com/[Apple's iOS development program], even for testing on a device this is required! This step requires that you pay Apple 99 USD on a yearly basis.
+
+The Apple website will guide you through the process of applying for a certificate at the end of this process you should have a distribution and development certificate pair. After that point you can login to the link:https://developer.apple.com/ios/manage/overview/index.action[iOS provisioning portal] where there are plenty of videos and tutorials to guide you through the process. Within the iOS provisioning portal you need to create an application ID and register your development devices.
+
+You then create a provisioning profile which comes in two flavors: distribution (for building the release version of your application) and development. The development provisioning profile needs to contain the devices on which you want to test.
+
+You can then configure the 4 files in the IDE and start sending builds to the Codename One cloud.
+
+
+==== iOS Code Signing Fail Checklist
+
+Below is a list of common things people get wrong when singing and a set of suggestions for things to check. Notice that some of these signing failures will sometimes manifest themselves during build and sometimes will manifest during the install of the application.
+
+1.	*You must use a Mac to generate the P12 certificates*. There is no way around it! Tutorials that show otherwise will not work! 
++
+We would like to automate it in the future (in a similar way to our Android signing tool), but for now you can use MacInCloud, which has a free version. 
+Notice that this is something you need to do once a year (generate P12), you will also need a Mac to upload your final app to the store though.
+2.	When exporting the P12 certificate *make sure that you selected BOTH the public and the private keys* as illustrated here. If you only see one entry (no private key) then you created the CSR (singing request) on a different machine than the one where you imported the resulting CER file.
++
+image::img/developer-guide/p12-export.png[P12 Export]
+3.	Make sure the package matches between the main preferences screen in the IDE and the iOS settings screen.
++
+image::img/developer-guide/package-id-app-id.png[Package ID matching App ID]
+4.	Make sure the prefix for the app id in the iOS section of the preferences matches the one you have from Apple
++
+image::img/developer-guide/app-prefix.png[App prefix]
+5.	Make sure your provisioning profile's app id matches your package name or is a * provisioning profile. Both are sampled in the pictures below, notice that you would need an actual package name for push/in-app-purchase support as well as for app store distribution.
++
+image::img/developer-guide/provisioning-profile-details.png[Provisioning Profile]
++
+image::img/developer-guide/provisioning-profile-with-app-id.png[Provisioning Profile with app id]
+6.	Make sure the certificate and provisioning profile are from the same source (if you work with multiple accounts), notice that provisioning profiles and certificates expire so you will need to regenerate provisioning when your certificate expires or is revoked.
+7.	If you declare push in the provisioning profile then ios.includePush (in the build arguments) MUST be set to true, otherwise it MUST be set to false (see pictures below).
++
+image::img/developer-guide/include-push-build-hint.png[Include push build hint]
+
+=== Android
+
+Its really easy to sign Android applications if you have the JDK installed. Find the keytool executable (it should be under the JDK's bin directory) and execute the following command:
+
+----
+keytool -genkey -keystore Keystore.ks -alias [alias_name] -keyalg RSA -keysize 2048 -validity 15000 -dname "CN=[full name], OU=[ou], O=[comp], L=[City], S=[State], C=[Country Code]" -storepass [password] -keypass [password]
+----
+
+The elements in the brackets should be filled up based on this:
+
+----
+Alias: [alias_name] (just use your name/company name without spaces)
+Full name: [full name]
+Organizational Unit: [ou]
+Company: [comp]
+City: [City]
+State: [State]
+CountryCode: [Country Code]
+Password: [password] (we expect both passwords to be identical)
+----
+
+Executing the command will produce a Keystore.ks file in that directory which you need to keep since if you lose it you will no longer be able to upgrade your applications! Fill in the appropriate details in the project properties or in the CodenameOne section in the Netbeans preferences dialog.
+
+For more details see http://developer.android.com/guide/publishing/app-signing.html
+
+=== RIM/BlackBerry
+
+You can now get signing keys for free from Blackberry by going here. Once you obtain the certificates you need to install them on your machine (you will need the Blackberry development environment for this). You will have two files: sigtool.db and sigtool.csk on your machine (within the JDE directory hierarchy). We need them and their associated password to perform the signed build for Blackberry application.
+
+=== J2ME
+
+Currently signing J2ME applications isn't supported. You can use tools such as the Sprint WTK to sign the resulting jad/jar produced by Codename One.
+ 
