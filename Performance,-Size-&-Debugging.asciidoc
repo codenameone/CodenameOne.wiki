@@ -1,0 +1,113 @@
+title=Performance, Size & Debugging
+type=manual
+tags=docs
+status=published
+date=2015-04-15
+previousPage=misc-features
+nextPage=advanced-topics
+~~~~~~
+
+=== Reducing Resource File Size
+
+It’s easy to lose track of size/performance when you are working within the comforts of a visual tool like the Codename One Designer. When optimizing resource files you need to keep in mind one thing: it's all about image sizes.
+
+TIP: Images will take up 95-99% of the resource file size; everything else pales in comparison.
+
+Like every optimization the first rule is to reduce the size of the biggest images which will provide your biggest improvements, for this purpose I introduced the ability to see image sizes in KB (see the menu option Images -> Image Sizes (KB).
+
+This produces a list of images sorted by size with the amount of KB each takes. Often the top entries will be multi-images, which include HD resolution values that can be pretty large. These very high-resolution images take up a significant amount of space! Just going to the multi-images, selecting the unnecessary resolutions & deleting these HUGE images (note you can see the size in KB at the top right side in the image viewer) saves a HUGE amount of space.
+
+Next you should probably use the "Delete Unused Images" menu option (it’s also under the Images menu). This tool allows detecting and deleting images that aren’t used within the theme/GUI.
+
+If you have a very large image that is opaque you might want to consider converting it to JPEG and replacing the built in PNG’s. Notice that JPEG's work on all supported devices and are typically smaller. 
+
+You can use the excellent OptiPng tool to optimize image files right from the Codename One designer. To use this feature you need to install OptiPng then select "Images -> Launch OptiPng" from the menu. Once you do that the tool will automatically optimize all your PNG's.
+
+When faced with size issues make sure to check the size of your res file, if your JAR file is large open it with a tool such as 7-zip and sort elements by size. Start reviewing which element justifies the size overhead. 
+
+=== Improving Performance
+
+There are quite a few things you can do as a developer in order to improve the performance and memory footprint of a Codename One application. This sometimes depends on specific device behaviors but some of the tips here are true for all devices. 
+
+The simulator contains some tools to measure performance overhead of a specific component and also detect EDT blocking logic. Other than that follow these guidelines to create more performance code:
+
+* Avoid round rect borders - they have a huge overhead on all platforms. Use image borders instead (counter intuitively they are MUCH faster).
+* Bitmap fonts are pretty slow on many platforms, we recommend avoiding them. Methods such as stringWidth, can also be very slow on some platforms. This means that reflowing the UI (preferred size calls string width) can become very expensive.
+* Read carefully the Image section and make sure to make conscious choices regarding the image types you choose.
+* Some older devices (symbian mostly) perform very badly with translucent images.
+* Use larger images when tiling or building image borders, using a 1 pixel (or event a few pixels) wide or high image and tiling it repeatedly can be very expensive.
+
+=== Performance Monitor
+
+The performance monitor tool is accessible via the menu option in the simulator and it pops up a dialog showing some information that can help you in debugging slow performing UI’s. 
+
+You will be able to see the amount of time and amount of paint operations that occur for every component as well as printouts about every image allocation and RAM statistics for said allocations.
+
+=== Network Speed
+
+image::img/developer-guide/network-speed.png[Network speed]
+
+This feature is actually more useful for general debugging however it is sometimes useful to simulate a slow/disconnected network to see how this affects performance. For this purpose the Codename One simulator allows you to slow down networking or even fake a disconnected network to see how your application handles such cases.
+
+=== Debugging Codename One Sources
+
+One of the biggest advantages in Codename One over pretty much any other mobile solution is that its realistically open source. Realistically means that even an average developer can dig into 90% of the Codename One source code change it and contribute to it!
+
+However, sadly most developers don't even try and most of those who do focus only on the aspect of building for devices rather than the advantage of much easier debugging. By incorporating the Codename One sources you can instantly see the effect of changes we made in SVN without waiting for a plugin update. You can, debug into Codename One code which can help you pinpoint issues in your own code and also in resolving issues in Codename One!
+
+Start by link:https://github.com/codenameone/CodenameOne/[checking out the Codename One sources from SVN], use the following URL {uri-source-repo} which should allow for anonymous readonly checkout of the latest sources!
+
+Now that you have the sources open the CodenameOne project that is in the root and the JavaSEPort that is in the Ports directory using NetBeans. Notice that these projects might be marked in red and you will probably need to right click on them and select Resolve Reference Problems. You will probably need to fix the JDK settings, and the libraries to point at the correct local paths. 
+
+Once you do that you can build both projects without a problem. Notice that you will probably get a minor compilation error due to a build.xml line in the Codename One project, don't fret. Just edit that line and comment it out.
+
+Select any Codename One project in NetBeans, right click and click properties.
+
+Now select "Libraries" from the tree to your right select all the jars within the compile tab. Click remove.
+
+Click the Add Project button and select the project for Codename One in the SVN.
+
+image::img/developer-guide/libraries-dialog.png[Libraries dialog]
+
+Now select the Run tab and remove the JavaSE.jar file from there by selecting it and pressing remove. 
+
+image::img/developer-guide/libraries-run-tab.png[Libraries run tab]
+
+Add the JavaSEPort project using the Add Project button and then use the Move Up button to make sure it is at the top most position since it needs to override everything else at runtime.
+
+You are now good to go, now you can just place breakpoints within Codename One source code, edit it and test it. You can step into it with  the debugger which can save you a lot of time when tracking a problem.
+
+=== Device Testing Framework/Unit Testing
+
+Codename One includes a built in testing framework and test recorder tool as part of the simulator. This allows developers to build both functional and unit test execution on top of Codename One. It even enables sending tests for execution on the device (pro-only feature).  
+
+To get started with the testing framework, launch the application and open the test recorder in the simulator menu. Once you press record a test will be generate for you as you use the application. 
+
+You can build tests using the Codename One testing package to manipulate the Codename One UI programmatically and perform various assertions.
+
+=== EDT Error Handler and sendLog
+
+Handling errors or exceptions in a deployed product is pretty difficult, most users would just throw away your app and some would give it a negative rating without providing you with the opportunity to actually fix the bug that might have happened.
+
+image::img/developer-guide/error-dialog.png[Error dialog]
+
+Google improved on this a bit by allowing users to submit stack traces for failures on Android devices but this requires the users approval for sending personal data which you might not need if you only want to receive the stack trace and maybe some basic application state (without violating user privacy).
+
+For quite some time Codename One had a very powerful feature that allows you to both catch and report such errors, the error reporting feature uses the Codename One cloud which is exclusive for pro/enterprise users. Normally in Codename One we catch all exceptions on the EDT (which is where most exceptions occur) and just display an error to the user as you can see in the picture. Unfortunately this isn't very helpful to us as developers who really want to see the stack; furthermore we might prefer the user doesn't see an error message at all!
+
+Codename One allows us to grab all exceptions that occur on the EDT and handle them using the method addEdtErrorHandler in the Display class. Adding this to the Log's ability to report errors directly to us and we can get a very powerful tool that will send us an email with information when a crash occurs!
+
+[source,java]
+----
+Display.getInstance().addEdtErrorHandler(new ActionListener() {
+    public void actionPerformed(ActionEvent evt) {
+        evt.consume();
+        Log.p("Exception in AppName version " + Display.getInstance().getProperty("AppVersion", "Unknown"));
+        Log.p("OS " + Display.getInstance().getPlatformName());
+        Log.p("Error " + evt.getSource());
+        Log.p("Current Form " + Display.getInstance().getCurrent().getName());
+        Log.e((Throwable)evt.getSource());
+        Log.sendLog();
+    }
+});
+----
