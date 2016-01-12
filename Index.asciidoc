@@ -66,7 +66,7 @@ a Codename One version is for the stability it implies thru the code freeze.
 
 === History
 
-image::/img/developer-guide/lwuit-screenshot.png[LWUIT App Screenshot,float="right"]
+image::img/developer-guide/lwuit-screenshot.png[LWUIT App Screenshot,float="right"]
 
 Codename One was started by Chen Fishbein & Shai Almog who authored the Open Source LWUIT  project at Sun Microsystems starting at 2007. The LWUIT project aimed at solving the fragmentation within J2ME/Blackberry devices by targeting a higher standard of user interface than the common baseline at the time. LWUIT received critical acclaim and traction within multiple industries but was limited by the declining feature phone market.
 In 2012 the Codename One project has taken many of the basic concepts developed within the LWUIT project and adapted them to the smartphone world which is experiencing similar issues to the device fragmentation of the old J2ME phones. 
@@ -92,11 +92,11 @@ These instructions assume you have downloaded NetBeans 7.x, installed and launch
 
 Select the Tools->Plugins menu option & select the Available Plugins Tab then Check The CodenameOne Plugin
  
-image::/img/developer-guide/nb-plugin-install-wizard.png[Netbeans Plugin Install Wizard]
+image::img/developer-guide/nb-plugin-install-wizard.png[Netbeans Plugin Install Wizard]
 
 After that click the #install# button below. Follow the Wizard instructions to install the plugin
  
-image::/img/developer-guide/nb-plugin-install-wizard-2.png[Netbeans Plugin Install Wizard step 2]
+image::img/developer-guide/nb-plugin-install-wizard-2.png[Netbeans Plugin Install Wizard step 2]
 
 You will be informed that the plugin is unsigned which is indeed true, you just continue anyway.
 		
@@ -104,17 +104,17 @@ You will be informed that the plugin is unsigned which is indeed true, you just 
 
 Startup Eclipse and click `Help`->`Install New Software`. You should get this dialog 
 
-image::/img/developer-guide/eclipse-install-new-software.png[Eclipse Install New Software]
+image::img/developer-guide/eclipse-install-new-software.png[Eclipse Install New Software]
  
 Click the #Add# button on the right side & fill out the entries
  
-image::/img/developer-guide/eclipse-add-repository.png[Eclipse Add Repository Dialog] 
+image::img/developer-guide/eclipse-add-repository.png[Eclipse Add Repository Dialog] 
  
 Enter #Codename One# for the name and `https://codenameone.com/files/eclipse/site.xml` for the location.
 
 Select the entries & follow the wizard to install
  
-image::/img/developer-guide/eclipse-install-wizard-1.png[Eclipse Install Wizard select entries]
+image::img/developer-guide/eclipse-install-wizard-1.png[Eclipse Install Wizard select entries]
 
 ==== Installing Codename One In IntelliJ IDEA
 
@@ -128,58 +128,58 @@ Use the search functionality in the plugin center to find and install the Codena
 
 Start by creating a new project in the IDE and selecting the Codename One project.
 
-image::/img/developer-guide/nb-new-project.png[New Project]
+image::img/developer-guide/nb-new-project.png[New Project]
 
-image::/img/developer-guide/nb-new-project-dialog.png[New Project Dialog]
+image::img/developer-guide/nb-new-project-dialog.png[New Project Dialog]
   
 
 IMPORTANT: Use a proper package name for the project!
 
-image::/img/developer-guide/nb-proper-package-name.png[Netbeans Setting the Package Name]
+image::img/developer-guide/nb-proper-package-name.png[Netbeans Setting the Package Name]
  
 It is important to use proper package names for the project since platforms such as iOS & Android rely on these names for future updates. They are thus painful to change! The convention is the common Java convention of reverse domain names (e.g. com.codenameone for the owner of codenameone.com etc.).
 
 By default a GUI builder project is created, we will maintain this default for the purpose of this hello world.
 
-image::/img/developer-guide/nb-default-project-structure.png[Default project structure]
+image::img/developer-guide/nb-default-project-structure.png[Default project structure]
  
 Since this is a GUI builder project you can open the Codename One Designer with the content of the theme.res file by double clicking the file. 
 
 TIP: If you choose to rename this file in the future it is important to update the resource file name in the project properties settings.
 
-image::/img/developer-guide/gui-builder-hello.png[GUI Builder Hello World]
+image::img/developer-guide/gui-builder-hello.png[GUI Builder Hello World]
 
 Within the Codename One Designer we can see several categories the most interesting of which are theme & GUI. We will start by opening the theme section and clicking the entry there.
 The default Codename One theme, derives from the platform native theme. We can easily change the "base theme" in the preview to see how the theme will act in different devices by clicking the native theme option in the application menu as such.
 
-image::/img/developer-guide/gb-native-themes.png[Native Themes Menu]
+image::img/developer-guide/gb-native-themes.png[Native Themes Menu]
 
 To edit the UI for the application we need to select the GUI section and click “GUI 1” within that section. We are then faced with a drag and drop interface to manipulate the GUI of the application we saw within the theme preview. All changes made here are reflected instantly to the theme preview.
 
-image::/img/developer-guide/bg-bind-events.png[Binding Events]
+image::img/developer-guide/bg-bind-events.png[Binding Events]
  
 The GUI builder allows us to bind events, we will drag a new button into the GUI and use this functionality to select the button from the GUI and then add an action event to a button listener to a button..
 
-image::/img/developer-guide/gb-action-listener-generated.png[ActionListener generated]
+image::img/developer-guide/gb-action-listener-generated.png[ActionListener generated]
 
 Clicking the "action event" button creates a new method within the IDE which we can can use to bind functionality to the button. Within the code we show a dialog by adding the code:  `Dialog.show("Hello", "Hi There", "OK", null);`
 
-image::/img/developer-guide/dlg-show.png[Show Dialog]
+image::img/developer-guide/dlg-show.png[Show Dialog]
 
 If we inspect the Codename One project to some degree we will notice that it is pretty close to a standard Java project hence it can be modified/used in very similar ways. You can use the debugger and most refactoring functionality as usual. 
 
 WARNING: You should not change the classpath settings for the project since library support is a more complex issue than just modifying the classpath!
 Furthermore, if you change package/class names for some of the core classes you will need to update the project settings accordingly.
 
-image::/img/developer-guide/update-project-settings.png[Update project settings]
+image::img/developer-guide/update-project-settings.png[Update project settings]
 
 In order to get a native application for the devices you need to send a build to the build server. Before you get started you will probably need to read the <<signing, signing section>> of this guide in order to produce an actual working application. Right click the project and select the device type for which you wish to build. If you haven’t registered in the build server just visit http://www.codenameone.com/ and signup for free to get an account there!
 
-image::/img/developer-guide/send-build-menu.png[Send Build to Build Server] 
+image::img/developer-guide/send-build-menu.png[Send Build to Build Server] 
 
 Within the build server at http://www.codenameone.com/ you can follow the status of your current build.
  
-image::/img/developer-guide/build_server_qr.png[Build Server QR Code]
+image::img/developer-guide/build_server_qr.png[Build Server QR Code]
 
 In the build server we can follow the progress of the build and the results for the current build. We can email a link to the deployment files, download them or use a QR reader to install them to the phone. The Codename One LIVE! application allows following the status and installing applications directly from the build server.
 
@@ -189,13 +189,13 @@ Some developers prefer writing all their code and avoiding the GUI builder like 
 
 Start by creating a new project in the IDE and selecting the Codename One project.
 
-image::/img/developer-guide/nb-new-project.png[New Project]
+image::img/developer-guide/nb-new-project.png[New Project]
 
-image::/img/developer-guide/nb-new-project-dialog.png[New Project Dialog]
+image::img/developer-guide/nb-new-project-dialog.png[New Project Dialog]
 
 IMPORTANT: Use a proper package name for the project!
 
-image::/img/developer-guide/nb-proper-package-name.png[Netbeans Setting the Package Name]
+image::img/developer-guide/nb-proper-package-name.png[Netbeans Setting the Package Name]
  
 It is important to use proper package names for the project since platforms such as iOS & Android rely on these names for future updates. They are thus painful to change! The convention is the common Java convention of reverse domain names (e.g. com.codenameone for the owner of codenameone.com etc.).
 
