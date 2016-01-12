@@ -54,11 +54,10 @@ I did the same for the SplashTitle/SplashSubtitle but there I also set the align
 
 ==== The Splash Screen
 
-The first step is creating the splash animation as you can see in the screenshots in <<game-figure-2,figure 2>>.
+The first step is creating the splash animation as you can see in the screenshots below.
 
-[[game-figure-2]]
-.Animation stages for the splash screen opening animation
-image::img/developer-guide/gaming-fig2.png[Figure 2]
+
+image::img/developer-guide/gaming-fig2.png[Animation stages for the splash screen opening animation]
  
 The animation in the splash screen and most of the following animations are achieved using the simple tool of layout animations. In Codename One components are automatically arranged into position using layout managers, however this isn’t implicit unless the device is rotated. A layout animation relies on this fact, it allows you to place components in a position (whether by using a layout manager or by using `setX`/`setY`) then invoke the layout animation code so they will slide into their “proper” position based on the layout manager rules. 
 
