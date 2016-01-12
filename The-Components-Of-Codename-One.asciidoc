@@ -1399,7 +1399,8 @@ extensible so that you can add your own chart types if required.  The following 
 sampling of the types of charts that can be created.
 
 image:img/developer-guide/line_chart.png[title="Line Charts"] 
-image:img/developer-guide/line_chart_cubic_multi.png[title="Cubic Line Charts"] image::images/bar_chart.png[title="Bar Charts"]
+image:img/developer-guide/line_chart_cubic_multi.png[title="Cubic Line Charts"] 
+image:img/developer-guide/bar_chart.png[title="Bar Charts"]
 image:img/developer-guide/bar_chart_stacked.png[title="Stacked Bar Charts"]
 image:img/developer-guide/range_bar_chart.png[title="Range Bar Charts"]
 image:img/developer-guide/pie_chart.png[title="Pie Charts"]
