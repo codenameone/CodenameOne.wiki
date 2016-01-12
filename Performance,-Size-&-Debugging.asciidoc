@@ -1,12 +1,3 @@
-title=Performance, Size & Debugging
-type=manual
-tags=docs
-status=published
-date=2015-04-15
-previousPage=misc-features
-nextPage=advanced-topics
-~~~~~~
-
 === Reducing Resource File Size
 
 It’s easy to lose track of size/performance when you are working within the comforts of a visual tool like the Codename One Designer. When optimizing resource files you need to keep in mind one thing: it's all about image sizes.
