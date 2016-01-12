@@ -7,7 +7,7 @@ The Codename One integration is only applicable when developing the application,
 
 The vserv ad network provides a unique proposition where ads are displayed in full screen before during and sometimes after application execution. The biggest feature within vserv is its ability to seamlessly integrate with an existing application and provide value to the developers without changing a single line of application code.
 
-image::/img/developer-guide/vserve.png[VServe Setup]
+image::img/developer-guide/vserve.png[VServe Setup]
 
 Codename One provides deep integration with this unique ad network the the IDE plugin where developers can input their vserv Zone Id (login to link:http://www.vserv.com/[vserv] to acquire a zone Id). Setting the zone ID to an empty string disables vserv ads, zone ID 6216 is useful for debugging purposes.
 
@@ -38,7 +38,7 @@ The most effective network is the simplest banner ad support. To enable mobile a
 
 To enable this for Android just define the `android.googleAdUnitId=ca-app-pub-8610616152754010/3413603324` in the build arguments and for iOS use the same as in `ios.googleAdUnitId`. The rest is seamless, the right ad will be created for you at the bottom of the screen and the form should automatically shrink to fit the ad. This shrinking is implemented differently between iOS and Android due to some constraints but the result should be similar and this should work reasonably well with device rotation as well.
 
-image::/img/developer-guide/google-play-ads.png[Google play ads]
+image::img/developer-guide/google-play-ads.png[Google play ads]
 
 === In App Purchase 
 
