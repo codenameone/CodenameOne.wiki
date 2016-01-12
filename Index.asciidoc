@@ -18,7 +18,7 @@ Codename One is a unification of several different pieces:
 - Build Servers - The build servers accept native device builds sent by the plugin and convert the binaries (JAR's not sources) to native applications as explained below.
 - Cloud Servers - The cloud servers provide features such as push notification, storage, cloud logging etc.
 
-image::/img/developer-guide/cn1-toolchain.png[Codename One tool-chain]
+image::raw/master/Docs/img/developer-guide/cn1-toolchain.png[Codename One tool-chain]
 
 ==== Why Build Servers?
 
