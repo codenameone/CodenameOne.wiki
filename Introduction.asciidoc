@@ -1,9 +1,6 @@
-Codename One is a set of tools for mobile application development that derive a great deal of its architecture 
-from Java. It stands both as the name of the startup that created the set of tools and as a prefix to the distinct tools that make up the Codename One product. 
+Codename One is a set of tools for mobile application development that derive a great deal of its architecture from Java. It stands both as the name of the startup that created the set of tools and as a prefix to the distinct tools that make up the Codename One product. 
 
-The goal of the Codename One project is to take the complex and fragmented task of mobile device programming 
-and unify it under a single set of tools, APIs and services to create a more manageable approach to mobile 
-application development without sacrificing development power/control. Effectively: realizing the goal of Write Once Run Anywhere (WORA) on mobile devices.
+The goal of the Codename One project is to take the complex and fragmented task of mobile device programming and unify it under a single set of tools, APIs and services to create a more manageable approach to mobile application development without sacrificing development power/control. Effectively: realizing the goal of Write Once Run Anywhere (WORA) on mobile devices.
 
 === How Does Codename One Work?
 
@@ -14,54 +11,33 @@ Codename One unifies several technologies and concepts into a single tool facade
     * IDE integration - preferences, completion, the ability to send a native build
     * Simulator - native device simulator that runs locally and allows debugging the application
     * Designer/GUI Builder - high level tools
-- Build Servers - The build servers accept native device builds sent by the plugin and convert the binaries (JAR's not sources) to native applications as explained below.
+- Build Servers - The build servers accept native device builds sent by the plugin and convert the binaries (JAR's, not sources) to native applications as explained below.
 - Cloud Servers - The cloud servers provide features such as push notification, storage, cloud logging etc.
 
 image::img/developer-guide/cn1-toolchain.png[Codename One tool-chain]
 
 ==== Why Build Servers?
 
-The build servers allow building native iOS Apps without a Mac and native Windows Phone apps without a Windows 
-machine. They remove the need to install/update complex toolchains and simplify the process of building a native
-app to a right click.  Since building native iOS applications requires a Mac OS X machine with a recent version of
-xcode Codename One maintains such machines in the cloud and when developers send an iOS build such a Mac
-will be used to generate a completely native app! 
+The build servers allow building native iOS Apps without a Mac and native Windows Phone apps without a Windows machine. They remove the need to install/update complex toolchains and simplify the process of building a native app to a right click.  Since building native iOS applications requires a Mac OS X machine with a recent version of xcode Codename One maintains such machines in the cloud and when developers send an iOS build such a Mac will be used to generate a completely native app! 
 
 The same is true for most other platforms. For the Android, J2ME & Blackberry the standard Java code is executed as is. 
-Java 5 syntax is translated  seamlessly to the JDK 1.3 cldc subset on J2ME/Blackberry to provide those language capabilities and API's across 
-all devices. This is done using a server based bytecode processor based on retroweaver and a great deal of of 
-custom code.
+Java 5 syntax is translated  seamlessly to the JDK 1.3 cldc subset on J2ME/Blackberry to provide those language capabilities and API's across all devices. This is done using a server based bytecode processor based on retroweaver and a great deal of custom code.
 
-On iOS Codename One is using a VM that translates Java to C code and boasts a non-blocking GC 
-as well as 64 bit support. This VM is open source in the Codename One git repository. In the past Codename One 
-used XMLVM to generate native code in a very similar way but the XMLVM solution was too generic for the 
-needs of Codename One.
+On iOS, Codename One is using a VM that translates Java to C code and boasts a non-blocking GC as well as 64 bit support. This VM is open source in the Codename One git repository. In the past Codename One used XMLVM to generate native code in a very similar way but the XMLVM solution was too generic for the needs of Codename One.
 
-On Windows Phone a C# translator is used currently it too relies on XMLVM.  Notice that the XMLVM backend 
-that translates to C# is very different from the one that translates to iOS.
+On Windows Phone, a C# translator is used currently it too relies on XMLVM.  Notice that the XMLVM backend that translates to C# is very different from the one that translates to iOS.
 
-What makes Codename One stand out is the approach it takes to UI where it uses a "lightweight architecture" 
-to allow the UI to work seamlessly across all platforms and be developed almost entirely in Java. It is augmented 
-by the ability to embed "heavyweight" widgets into place among the "lightweights". You can learn more about 
-this in this blog post.
+What makes Codename One stand out is the approach it takes to UI where it uses a "lightweight architecture" to allow the UI to work seamlessly across all platforms and be developed almost entirely in Java. It is augmented by the ability to embed "heavyweight" widgets into place among the "lightweights".
 
-A lightweight component is written entirely in Java, this allows developers to preview the application accurately 
-in the simulators & GUI builder.
+A lightweight component is written entirely in Java, this allows developers to preview the application accurately in the simulators & GUI builder.
 
-Codename One achieves fast performance by drawing using the native gaming API's of most platforms e.g. 
-OpenGL ES on iOS.
+Codename One achieves fast performance by drawing using the native gaming API's of most platforms e.g. OpenGL ES on iOS.
 
 ==== Versions In Codename One
 
-One of the confusing things about Codename One is the versions. Since Codename One is a SaaS product
-versioning isn't as simple as a 2.x or 3.x moniker but we do make releases with such numbers that contribute
-to the general confusion.
+One of the confusing things about Codename One is the versions. Since Codename One is a SaaS product versioning isn't as simple as a 2.x or 3.x moniker but we do make releases with such numbers that contribute to the general confusion.
 
-When a version of Codename One is released the version number refers to the libraries at the time of the release
-which are then frozen and are made available to developers who use the Versioned Builds feature. The plugin
-which includes the designer as well as all development that is unrelated to versioned builds continues immediately
-after release and updates dynamically with updates to the build servers. The secondary utility of having a "release" of
-a Codename One version is for the stability it implies thru the code freeze.
+When a version of Codename One is released the version number refers to the libraries at the time of the release which are then frozen and are made available to developers who use the Versioned Builds feature. The plugin, which includes the designer as well as all development that is unrelated to versioned builds continues immediately after release and updates dynamically with updates to the build servers. The secondary utility of having a "release" of a Codename One version is for the stability it implies thru the code freeze.
 
 === History
 
@@ -148,7 +124,7 @@ TIP: If you choose to rename this file in the future it is important to update t
 
 image::img/developer-guide/gui-builder-hello.png[GUI Builder Hello World]
 
-Within the Codename One Designer we can see several categories the most interesting of which are theme & GUI. We will start by opening the theme section and clicking the entry there.
+Within the Codename One Designer we can see several categories, the most interesting of which are theme & GUI. We will start by opening the theme section and clicking the entry there.
 The default Codename One theme, derives from the platform native theme. We can easily change the "base theme" in the preview to see how the theme will act in different devices by clicking the native theme option in the application menu as such.
 
 image::img/developer-guide/gb-native-themes.png[Native Themes Menu]
@@ -157,15 +133,15 @@ To edit the UI for the application we need to select the GUI section and click â
 
 image::img/developer-guide/bg-bind-events.png[Binding Events]
  
-The GUI builder allows us to bind events, we will drag a new button into the GUI and use this functionality to select the button from the GUI and then add an action event to a button listener to a button..
+The GUI builder allows us to bind events, we will drag a new button into the GUI and use this functionality to select the button from the GUI and then add an action event to a button listener to a button.
 
 image::img/developer-guide/gb-action-listener-generated.png[ActionListener generated]
 
-Clicking the "action event" button creates a new method within the IDE which we can can use to bind functionality to the button. Within the code we show a dialog by adding the code:  `Dialog.show("Hello", "Hi There", "OK", null);`
+Clicking the "action event" button creates a new method within the IDE, which we can can use to bind functionality to the button. Within the code we show a dialog by adding the code:  `Dialog.show("Hello", "Hi There", "OK", null);`
 
 image::img/developer-guide/dlg-show.png[Show Dialog]
 
-If we inspect the Codename One project to some degree we will notice that it is pretty close to a standard Java project hence it can be modified/used in very similar ways. You can use the debugger and most refactoring functionality as usual. 
+If we inspect the Codename One project to some degree we will notice that it is pretty close to a standard Java project, hence it can be modified/used in very similar ways. You can use the debugger and most refactoring functionality as usual. 
 
 WARNING: You should not change the classpath settings for the project since library support is a more complex issue than just modifying the classpath!
 Furthermore, if you change package/class names for some of the core classes you will need to update the project settings accordingly.
