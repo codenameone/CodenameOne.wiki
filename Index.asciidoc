@@ -1,20 +1,19 @@
 Codename One is a set of tools for mobile application development that derive a great deal of its architecture 
-from Java. It stands both as the name of the startup that created the set of tools and as a prefix to the distinct 
-tools that make up the Codename One product. 
+from Java. It stands both as the name of the startup that created the set of tools and as a prefix to the distinct tools that make up the Codename One product. 
 
 The goal of the Codename One project is to take the complex and fragmented task of mobile device programming 
 and unify it under a single set of tools, APIs and services to create a more manageable approach to mobile 
-application development without sacrificing development power/control. 
+application development without sacrificing development power/control. Effectively: realizing the goal of Write Once Run Anywhere (WORA) on mobile devices.
 
 === How Does Codename One Work?
 
-Codename One is a unification of several different pieces:
+Codename One unifies several technologies and concepts into a single tool facade:
 
-- API - The API allows us to abstract the differences between the various devices. 
-- Plugin - The plugin is the only piece of software installed on client machines, it includes the following features:
-    * IDE integration - provides preferences, completion and the ability to send a native build
-    * Simulator - A native device simulator that runs locally and allows debugging the application
-    * Designer - visual design tool/GUI builder, theme creator etc.
+- API - abstracts the differences between the various devices. 
+- Plugin - the only piece of software installed on client machines, it includes the following features:
+    * IDE integration - preferences, completion, the ability to send a native build
+    * Simulator - native device simulator that runs locally and allows debugging the application
+    * Designer/GUI Builder - high level tools
 - Build Servers - The build servers accept native device builds sent by the plugin and convert the binaries (JAR's not sources) to native applications as explained below.
 - Cloud Servers - The cloud servers provide features such as push notification, storage, cloud logging etc.
 
