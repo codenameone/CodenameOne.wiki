@@ -84,7 +84,7 @@ This would produce 3 buttons, one next to the other horizontally.
 
 There are two major types of layout managers: Constraint based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a Component sometimes explicitly and sometimes implicitly. Codename One ships with 3 such layouts link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout], link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/TableLayout.html[TableLayout] & link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout]. 
 
-A constraint layout _MUST_ accept a value when adding the component to indicate its position. e.g.:
+A constraint layout _CAN_ accept a value when adding the component to indicate its position. Notice that some layout manager require such a value (e.g. `BorderLayout`) whereas other constraint based layout managers will fallback to a sensible default (e.g. `TableLayout`). e.g.:
 
 [source,java]
 ----
