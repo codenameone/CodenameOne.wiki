@@ -13,7 +13,7 @@ Codename One themes have some built-in defaults, e.g. borders for buttons and pa
 ////
 Should it be "a unique name given to a UI style" instead? A UIID is not unique to a component (as in a Component instance), but unique to a style and used by several components.
 ////
-UIID’s (User Interface IDentifier) are effectively a unique name given to a UI component that allows associating a set of theme definitions with a specific component. The class name of the component is commonly the same as the UIID, but they are separate entities for a few important reasons.
+UIID’s (User Interface IDentifier) are "effectively" a unique qualifier given to UI components that allows associating a set of theme definitions with a specific set of components. The class name of the component is commonly the same by default as the UIID, but they are in essence separate entities.
 
 One of the biggest advantages with UIID’s is the ability to change the UIID of a component. E.g. to create a multiline label, one can use something like:
 
@@ -57,7 +57,7 @@ In general, 2 types of background are supported: _Image_ or _Gradient_. You can 
 
 In the case of gradients, you need to define all the gradient variables mentioned within the screen to define the source/destination colors, and in the case of a radial, the properties relevant to that.
 
-When using an image background there are basically three options: _Scaled_, _Tiled_, or _Aligned_.
+When using an image background there are basically three options: _Scaled_, _Tiled_ or _Aligned_.
 
 An image can be scaled across the background of the component; this can create a decent effect in some cases but often causes some distortion. You can use scale to fit/fill, both of which create a more compelling scale effect that preserves aspect ratio.
 
