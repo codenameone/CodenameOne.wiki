@@ -24,12 +24,12 @@ your code is processing nothing else can happen in Codename One... If your code 
 no painting or event processing will occur during that time, so a call to `Thread.sleep()` will actually stop everything!
 
 The solution is pretty simple, if you need to perform something that requires intensive CPU you can spawn a 
-thread, Codename One’s networking code automatically spawns a separate thread (see that `NetworkManager` 
+thread, Codename One’s networking code automatically spawns a separate thread (see that https://www.codenameone.com/javadoc/com/codename1/io/NetworkManager.html[NetworkManager] 
 chapter for more). However, we now run into a problem... Codename One assumes all modifications to the UI 
 are performed on the EDT but we just spawned a separate thread. How do we force our modifications back into 
 the EDT?
 
-Codename One includes 3 methods in the Display class to help in these situations: `isEDT()`, `callSerially(Runnable`) & 
+Codename One includes 3 methods in the https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class to help in these situations: `isEDT()`, `callSerially(Runnable`) & 
 `callSeriallyAndWait(Runnable)`.
 
 `isEDT()` is useful for generic code that needs to test whether the current code is executing on the EDT.  
@@ -206,7 +206,7 @@ while `invokeAndBlock` is running, this is because `invokeAndBlock()` keeps call
 NOTICE: This comes at a slight performance penalty and that nesting `invokeAndBlocks` (or over using them) isn't 
 recommended. However, they are very convenient when working with multiple threads/UI.
 
-Even if you never call `invokeAndBlock` directly you are probably using it indirectly in API's such as `Dialog` that
+Even if you never call `invokeAndBlock` directly you are probably using it indirectly in API's such as https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html[Dialog] that
 show a dialog while blocking the current thread e.g.:
 
 [source,java]

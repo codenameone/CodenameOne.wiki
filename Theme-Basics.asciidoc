@@ -1,12 +1,12 @@
 This chapter covers the creation of a simple hello world style theme and how it can be customized visually. It uses the Codename One Designer tool to demonstrate basic concepts in theme creation such as 9-piece borders, selectors and style types.
 
-Codename One themes are effectively a set of UIID's mapped to a Style object. We can create a new theme by adding it in the Designer tool and customizing the UIID values.
+Codename One themes are effectively a set of UIID's mapped to a https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] object. We can create a new theme by adding it in the Designer tool and customizing the UIID values.
 
 image::img/developer-guide/new-theme-dialog.png[New Theme Dialog]
 
-We can add a component style to a component such as Button; typically UIID's are named with the same name as the Component class. You can modify the UIID of a component by invoking `setUIID(String)` on an arbitrary component or changing the UIID property in the GUI builder.
+We can add a component style to a component such as Button; typically UIID's are named with the same name as the https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] class. You can modify the UIID of a component by invoking `setUIID(String)` on an arbitrary component or changing the UIID property in the GUI builder.
  
-image::img/developer-guide/add-style-dialog.png[Add Style Dialog]
+image::img/developer-guide/add-style-dialog.png[Add https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] Dialog]
  
 Styles can have one of 4 states:
 
@@ -23,7 +23,7 @@ When editing the style of a component, you can customize multiple things, such a
 
 image::img/developer-guide/custom-theme-bg.png[Custom theme background]
 
-Borders are a remarkably powerful tool for customizing the appearance of a Component. The most powerful approach is the 9-piece image border, which is easiest to use when using the Image Border Wizard.
+Borders are a remarkably powerful tool for customizing the appearance of a Component. The most powerful approach is the 9-piece image border, which is easiest to use when using the https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Border.html[Border] Wizard.
  
 image::img/developer-guide/border-wizard.png[Border wizard]
 

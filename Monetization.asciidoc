@@ -28,7 +28,7 @@ To initiate the inneractive ads you will need to enter the following line in you
 AdsService.setAdsProvider(InnerActive.class);
 ----
 
-From here on you can just use the standard Codename One Ads Component and place it as you wish within the UI or drag it into place within the GUI builder. The Ads Component has multiple properties you can set to indicate your activity but the most important one is the `setAppID()` attribute (appId in the GUI builder) with which you can determine the application that will receive the payouts for the ads.
+From here on you can just use the standard Codename One https://www.codenameone.com/javadoc/com/codename1/components/Ads.html[Ads] https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] and place it as you wish within the UI or drag it into place within the GUI builder. The https://www.codenameone.com/javadoc/com/codename1/components/Ads.html[Ads] https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] has multiple properties you can set to indicate your activity but the most important one is the `setAppID()` attribute (appId in the GUI builder) with which you can determine the application that will receive the payouts for the ads.
 
 ==== Google Play Ads
 

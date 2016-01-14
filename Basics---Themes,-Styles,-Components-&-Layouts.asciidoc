@@ -43,7 +43,7 @@ Codename One allows you to override a resource for a specific platform
  
 image::img/developer-guide/override-resource.png[Override resources for specific platform]
 
-A common case we run into when adapting for platform specific looks is that a specific resource should be different to match the platform conventions. The Override feature allows us to define resources that are specific to a given platform combination. Override resources take precedence over embedded resources thus allowing us to change the look or even behavior (when overriding a GUI builder element) for a specific platform/OS.
+A common case we run into when adapting for platform specific looks is that a specific resource should be different to match the platform conventions. The https://www.codenameone.com/javadoc/java/lang/Override.html[Override] feature allows us to define resources that are specific to a given platform combination. https://www.codenameone.com/javadoc/java/lang/Override.html[Override] resources take precedence over embedded resources thus allowing us to change the look or even behavior (when overriding a GUI builder element) for a specific platform/OS.
 
 To override select the platform where overriding is applicable
  
@@ -61,14 +61,14 @@ Selecting the btn:[...] button easily does this. We can easily do the same in th
 
 image::img/developer-guide/component-hierarchy.png[Component Hierarchy]
 
-The component class is the basis of all UI widgets in Codename One, to arrange multiple components together we use the Container class which itself “IS A” Component subclass. 
-The Container is a Component that contains Components effectively allowing us to nest Containers infinitely to build any type of visual hierarchy we want by nesting Containers.
+The component class is the basis of all UI widgets in Codename One, to arrange multiple components together we use the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class which itself “IS A” https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] subclass. 
+The https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] is a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] that contains Components effectively allowing us to nest Containers infinitely to build any type of visual hierarchy we want by nesting Containers.
 
 image::img/developer-guide/component-uml.png[Component UML]
 
 === Layout Managers
 
-Layout managers are installed on the Container class and effectively position the Components within the given container. The link:{uri-javdocs-ui}/layouts/Layout.html[Layout class] is abstract and allows users to create their own layout managers, however Codename One ships with multiple layout managers allowing for the creation of many layout types.
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] managers are installed on the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class and effectively position the Components within the given container. The link:{uri-javdocs-ui}/layouts/Layout.html[https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] class] is abstract and allows users to create their own layout managers, however Codename One ships with multiple layout managers allowing for the creation of many layout types.
 
 The layout managers are designed to allow developers to build user interfaces that seamlessly adapt to all resolutions and thus they don’t state the component size/position but rather the intended layout behavior.  To install a layout manager one does something like this:
 
@@ -82,9 +82,9 @@ c.addComponent(new Button("3"));
 
 This would produce 3 buttons, one next to the other horizontally.
 
-There are two major types of layout managers: Constraint based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a Component sometimes explicitly and sometimes implicitly. Codename One ships with 3 such layouts link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout], link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/TableLayout.html[TableLayout] & link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout]. 
+There are two major types of layout managers: https://www.codenameone.com/javadoc/com/codename1/ui/validation/Constraint.html[Constraint] based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] sometimes explicitly and sometimes implicitly. Codename One ships with 3 such layouts link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout], link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/TableLayout.html[TableLayout] & link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout]. 
 
-A constraint layout _CAN_ accept a value when adding the component to indicate its position. Notice that some layout manager require such a value (e.g. `BorderLayout`) whereas other constraint based layout managers will fallback to a sensible default (e.g. `TableLayout`). e.g.:
+A constraint layout _CAN_ accept a value when adding the component to indicate its position. Notice that some layout manager require such a value (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout]) whereas other constraint based layout managers will fallback to a sensible default (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.html[TableLayout]). e.g.:
 
 [source,java]
 ----
@@ -103,7 +103,7 @@ image::img/developer-guide/flow-layout.png[Flow Layout]
 link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[Flow layout] can be 
 used to just let the components “flow” horizontally and break a line when reaching the end of the component. 
 It is the default layout manager for Codename One, but because it is so flexible it could be problematic since it 
-can cause the preferred size of the Container to provide false information, triggering endless layout reflows (see below). 
+can cause the preferred size of the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] to provide false information, triggering endless layout reflows (see below). 
 
 Flow layout can be aligned to the left (by default), to the center, or to the right. Components within the flow layout get their natural preferred size by default and are not stretched in any axis.
 
@@ -175,7 +175,7 @@ image::img/developer-guide/table-layout.png[Table Layout]
  
 The table layout will automatically size components to the largest preferred size in the row/column until running out of space, if the table is not horizontally scrollable this will happen when the edge of the parent container is reached (close to the edge of the screen) and further components will be "crammed together". Notice that all cells in the table layout are always sized to fit the entire cell. To align or margin cells, a developer can use the methods of the component/Style appropriately.
 
-A developer can provide hints to the table layout to enable spanning and more detailed column/row sizes using the constraint argument to the addComponent method. The constraint argument is an instance of `TableLayout.Constraint` that must not be reused for more than one cell, since it will trigger an exception.
+A developer can provide hints to the table layout to enable spanning and more detailed column/row sizes using the constraint argument to the addComponent method. The constraint argument is an instance of https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.Constraint.html[TableLayout.Constraint] that must not be reused for more than one cell, since it will trigger an exception.
 
 A constraint can specify the absolute row/column where the entry should fit as well as spanning between cell boundaries. Notice that in the picture the "First" cell is spanned vertically while the "Spanning" cell is spanned horizontally. This is immensely useful in creating elaborate UI's.
 
@@ -238,8 +238,8 @@ recalculate the size a component “wants” when something changes (by default 
 
 The preferred size is decided by the component based on many constraints such as the font size, border sizes, 
 padding etc. When a layout places the component, it will size it based on its preferred size or ignore its preferred 
-size either entirely or partially. E.g. FlowLayout always gives components their exact preferred size, yet 
-`BorderLayout` resizes the center component by default (and the other components on one of their axis).
+size either entirely or partially. E.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] always gives components their exact preferred size, yet 
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] resizes the center component by default (and the other components on one of their axis).
 
 You can define a group of components to have the same preferred width or height by using the `setSameWidth`
 & `setSameHeight` methods:
@@ -388,11 +388,11 @@ f.show();
 
 ==== Porting a Swing/AWT Layout Manager
 
-The `GridBagLayout` was ported to Codename One relatively easily considering the complexity of that specific layout manager. These are some tips you should take into account when porting a Swing/AWT layout manager:
+The https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout] was ported to Codename One relatively easily considering the complexity of that specific layout manager. These are some tips you should take into account when porting a Swing/AWT layout manager:
 
 1.	Codename One doesn't have Insets, we added some support for them in order to port GridBag but components in Codename One have a Margin they need to consider instead of the insets (the padding is in the preferred size).
 2.	AWT layout managers also synchronize a lot on the AWT thread. This is no longer necessary since Codename One is single threaded, like Swing.
 3.	Components are positioned relatively to container so the layout code can start at 0, 0 (otherwise it will be slightly offset).
 
-Other than those things it’s mostly just fixing method signatures and import statements, which are slightly different. Pretty trivial stuff and GridBagLayout from project Harmony is now working on Codename One.
+Other than those things it’s mostly just fixing method signatures and import statements, which are slightly different. Pretty trivial stuff and https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout] from project Harmony is now working on Codename One.
 

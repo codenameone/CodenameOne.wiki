@@ -4,7 +4,7 @@ Codename One themes are pluggable CSS like elements that allow developers to det
 
 By default, Codename One themes derive the native operating system themes, although this behavior is entirely optional. 
 
-A theme initializes the `Style` objects, which are then used by the components to render themselves or by the `LookAndFeel`/`DefaultLookAndFeel` classes to create the appearance of the application.
+A theme initializes the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] objects, which are then used by the components to render themselves or by the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel]/https://www.codenameone.com/javadoc/com/codename1/ui/plaf/DefaultLookAndFeel.html[DefaultLookAndFeel] classes to create the appearance of the application.
 
 Codename One themes have some built-in defaults, e.g. borders for buttons and padding/margin/opacity for various components. These are a set of “common sense” defaults that can be overridden within the theme.
 
@@ -25,7 +25,7 @@ UIID can be customized via the GUI builder and allows for powerful selection of 
 
 === Style Inheritance
 
-There are multiple defaults defined for elements within Codename One, e.g. a Container defaults to zero padding/margin and full transparency. 
+There are multiple defaults defined for elements within Codename One, e.g. a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] defaults to zero padding/margin and full transparency. 
 
 By default, every style inherits from these common cross platform defaults. Other than that, a theme may derive from the platform native theme providing further defaults. 
 
@@ -37,7 +37,7 @@ By unchecking the derive flag, we can override the appearance of a specific entr
 
 image::img/developer-guide/override-style-derive.png[Uncheck the derive flag]
 
-The Derive entry within the style allows a specific style to derive and extend another style, e.g. a Button selected style can derive from a Button unselected style, thus removing the need to redefine style behavior for every state. This is very useful when defining commonalities among entries in a theme.
+The Derive entry within the style allows a specific style to derive and extend another style, e.g. a https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] selected style can derive from a https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] unselected style, thus removing the need to redefine style behavior for every state. This is very useful when defining commonalities among entries in a theme.
 
 === Colors & Transparency
 
@@ -127,7 +127,7 @@ Padding is especially important when a border is defined and we need to space th
 The Codename One Designer has a tab for creating constants which can be used to add global values of various 
 types and behavior hints to Codename One and its components. Constants are always strings, they have some 
 conventions where a constant ending with Bool is treated as a boolean (true/false) value and a constant ending 
-with Int or Image (for image the string name of the image is stored, but the image instance will be returned).
+with Int or https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] (for image the string name of the image is stored, but the image instance will be returned).
 
 NOTICE: The combo box in the designer for adding a theme constant is editable, you can just type in any value you 
 want!
@@ -148,7 +148,7 @@ Codename One, we will try to keep this list up to date.
 |Enables tensile drag even when there is no scrolling in the container (only for scrollable containers)
 
 |backGestureThresholdInt
-|The threshold for the back gesture in the SwipeBackSupport class, defaults to 5
+|The threshold for the back gesture in the https://www.codenameone.com/javadoc/com/codename1/ui/util/SwipeBackSupport.html[SwipeBackSupport] class, defaults to 5
 
 |backUsesTitleBool
 |Indicates to the GUI builder that the back command should use the title of the previous form and not just the word "Back"
@@ -197,7 +197,7 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Default transition for dialog
 
 |dialogTransitionInImage	
-|Default transition Image for dialog, causes a Timeline transition effect
+|Default transition https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] for dialog, causes a https://www.codenameone.com/javadoc/com/codename1/ui/animations/Timeline.html[Timeline] transition effect
 
 |dialogTransitionOut	
 |Default transition for dialog
@@ -209,7 +209,7 @@ SoftKey, Touch, Bar, Title, Right, Native
 |The emblem painted on the side of the multibutton, by default this is an arrow on some platforms
 
 |dialogTransitionOutImage	
-|Default transition Image for dialog, causes a Timeline transition effect
+|Default transition https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] for dialog, causes a https://www.codenameone.com/javadoc/com/codename1/ui/animations/Timeline.html[Timeline] transition effect
 
 |disabledColor	
 |Color to use when disabling entries by default
@@ -248,25 +248,25 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Amount of pixels to fade out at the edge
 
 |firstCharRTLBool	
-|Indicates to the GenericListCellRenderer that it should determine RTL status based on the first character in the sentence
+|Indicates to the https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] that it should determine RTL status based on the first character in the sentence
 
 |noTextModeBool
 |Indicates that the on/off switch in iOS shouldn't draw text on top of the switch, which is the case for iOS 7+ but not for prior versions
 
 |fixedSelectionInt	
-|Number corresponding to the fixed selection constants in List
+|Number corresponding to the fixed selection constants in https://www.codenameone.com/javadoc/java/util/List.html[List]
 
 |formTransitionIn	
 |Default transition for form
 
 |formTransitionInImage	
-|Default transition Image for form, causes a Timeline transition effect
+|Default transition https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] for form, causes a https://www.codenameone.com/javadoc/com/codename1/ui/animations/Timeline.html[Timeline] transition effect
 
 |formTransitionOut          	
 |Default transition for form
 
 |formTransitionOutImage	
-|Default transition Image for form, causes a Timeline transition effect
+|Default transition https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] for form, causes a https://www.codenameone.com/javadoc/com/codename1/ui/animations/Timeline.html[Timeline] transition effect
 
 |hideBackCommandBool
 |Hides the back command from the side menu when possible
@@ -293,10 +293,10 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Indicates whether a list should handle long press events, defaults to true
 
 |mapTileLoadingImage
-|An image to preview while loading the `MapComponent` tile
+|An image to preview while loading the https://www.codenameone.com/javadoc/com/codename1/maps/MapComponent.html[MapComponent] tile
 
 |mapTileLoadingText
-|The text of the tiles in the `MapComponent` during loading, defaults to "Loading..."
+|The text of the tiles in the https://www.codenameone.com/javadoc/com/codename1/maps/MapComponent.html[MapComponent] during loading, defaults to "Loading..."
 
 |mapZoomButtonsBool
 |Indicates whether buttons should be drawn on the map component
@@ -317,7 +317,7 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Allows positioning and sizing the menu
 
 |menuImage
-|The three dot menu image used in Android and the Toolbar to show additional command entries
+|The three dot menu image used in Android and the https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] to show additional command entries
 
 |menuPrefSizeBool	
 |Allows positioning and sizing the menu
@@ -422,7 +422,7 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Same as sideMenuPressImage only for the right side, optional and defaults to sideMenuPressImage
 
 |showBackCommandOnTitleBool
-|Used by the Toolbar API to indicate whether the back button should appear on the title
+|Used by the https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] API to indicate whether the back button should appear on the title
 
 |shrinkPopupTitleBool
 |Indicates the title of the popup should be set to 0 if it's missing
@@ -506,7 +506,7 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Default unselected image for tabs (if TabEnableAutoImageBool=true)
 
 |tabPlacementInt	
-|The placement of the tabs in the Tabs component: TOP = 0, LEFT = 1, BOTTOM = 2, RIGHT = 3
+|The placement of the tabs in the https://www.codenameone.com/javadoc/com/codename1/ui/Tabs.html[Tabs] component: TOP = 0, LEFT = 1, BOTTOM = 2, RIGHT = 3
 
 |tabsFillRowsBool	
 |Indicates if the tabs should fill the row using flow layout
@@ -551,13 +551,13 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Indicates the default speed for transitions
 
 |treeFolderImage
-|Picture of a folder for the Tree class
+|Picture of a folder for the https://www.codenameone.com/javadoc/com/codename1/ui/tree/Tree.html[Tree] class
 
 |treeFolderOpenImage
-|Picture of a folder expanded for the Tree class
+|Picture of a folder expanded for the https://www.codenameone.com/javadoc/com/codename1/ui/tree/Tree.html[Tree] class
 
 |treeNodeImage
-|Picture of a file node for the Tree class
+|Picture of a file node for the https://www.codenameone.com/javadoc/com/codename1/ui/tree/Tree.html[Tree] class
 
 |tensileDragBool	
 |Indicates that tensile drag should be enabled/disabled. This is usually set by platform themes
@@ -569,14 +569,14 @@ The solution for this is to either manually reset undesired values before replac
 
 === How Does A Theme Work
 
-Codename One themes are effectively a simple hashtable containing key/value pairs. Such a hashtable is passed on to the `setThemeProps()` method of the `UIManager` (or one of its equivalents e.g. `addThemeProps()`) to install a theme.
-When a Codename One component is rendered or laid out, style related data is requested, in which case the `UIManager` generates a Style object based on the theme hashtable values.
+Codename One themes are effectively a simple hashtable containing key/value pairs. Such a hashtable is passed on to the `setThemeProps()` method of the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager] (or one of its equivalents e.g. `addThemeProps()`) to install a theme.
+When a Codename One component is rendered or laid out, style related data is requested, in which case the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager] generates a https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] object based on the theme hashtable values.
 
 A theme hashtable key is comprised of:
 
 `[UIID.][type#]attribute`
 
-The _UIID_, corresponds to the component’s UIID e.g. `Button`, `CheckBox` etc. It is optional and may be omitted to address the global default style.
+The _UIID_, corresponds to the component’s UIID e.g. https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button], https://www.codenameone.com/javadoc/com/codename1/ui/CheckBox.html[CheckBox] etc. It is optional and may be omitted to address the global default style.
 
 The type is omitted for the default unselected type, and may be one of _sel_ (selected type), _dis_ (disabled type) or _press_ (pressed type). The attribute should be one of:
 
@@ -584,15 +584,15 @@ The type is omitted for the default unselected type, and may be one of _sel_ (se
 *	`bgColor` - represents the background color for the component, if applicable, in a web hex string format RRGGBB e.g. ff0000 for red.
 *	`fgColor` - represents the foreground color, if applicable. 
 *	border - an instance of the border class, used to display the border for the component.
-*	`bgImage` - an Image object used in the background of a component.
-*	transparency - a String containing a number between 0-255 representing the alpha value for the background. This only applies to the bgColor.
-*	`margin` - the margin of the component as a String containing 4 comma separated numbers for top,bottom,left,right.
+*	`bgImage` - an https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] object used in the background of a component.
+*	transparency - a https://www.codenameone.com/javadoc/java/lang/String.html[String] containing a number between 0-255 representing the alpha value for the background. This only applies to the bgColor.
+*	`margin` - the margin of the component as a https://www.codenameone.com/javadoc/java/lang/String.html[String] containing 4 comma separated numbers for top,bottom,left,right.
 *	`padding` - the padding of the component, it has an identical format to the margin attribute.
-*	`font` - A Font object instance.
-*	`alignment` - an Integer object containing the LEFT/RIGHT/CENTER constant values defined in Component.
-*	`textDecoration` - an Integer value containing one of the TEXT_DECORATION_* constant values defined in Style.
-*	`backgroundType` - a Byte object containing one of the constants for the background type defined in Style under BACKGROUND_*.
-*	`backgroundGradient` - contains an Object array containing 2 integers for the colors of the gradient. If the gradient is radial it contains 3 floating points defining the x, y & size of the gradient.
+*	`font` - A https://www.codenameone.com/javadoc/com/codename1/ui/Font.html[Font] object instance.
+*	`alignment` - an https://www.codenameone.com/javadoc/java/lang/Integer.html[Integer] object containing the LEFT/RIGHT/CENTER constant values defined in Component.
+*	`textDecoration` - an https://www.codenameone.com/javadoc/java/lang/Integer.html[Integer] value containing one of the TEXT_DECORATION_* constant values defined in Style.
+*	`backgroundType` - a https://www.codenameone.com/javadoc/java/lang/Byte.html[Byte] object containing one of the constants for the background type defined in https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] under BACKGROUND_*.
+*	`backgroundGradient` - contains an https://www.codenameone.com/javadoc/java/lang/Object.html[Object] array containing 2 integers for the colors of the gradient. If the gradient is radial it contains 3 floating points defining the x, y & size of the gradient.
 
 So to set the foreground color of a selected button to red, a theme will define a property like:
 

@@ -6,7 +6,7 @@ To understand the flow of animations in Codename One we can start by discussing 
 
 This is helpful since the callback will always occur on the event dispatch thread.
 
-Every component in Codename One contains an `animate()` method that returns a boolean value, you can also implement the Animation interface in an arbitrary component to implement your own animation. In order to receive animation events you need to register yourself within the parent form, it is the responsibility of the parent for to call `animate()`.
+Every component in Codename One contains an `animate()` method that returns a boolean value, you can also implement the https://www.codenameone.com/javadoc/com/codename1/ui/animations/Animation.html[Animation] interface in an arbitrary component to implement your own animation. In order to receive animation events you need to register yourself within the parent form, it is the responsibility of the parent for to call `animate()`.
 
 If the `animate` method returns true then the animation will be painted. It is important to deregister animations when they aren’t needed to conserve battery life. However, if you derive from a component, which has its own animation logic you might damage its animation behavior by deregistering it, so tread gently with the low level API’s.
 
@@ -34,7 +34,7 @@ Developers can implement their own custom transition and install it to component
 class, although most commonly the built in CommonTransition class is used for almost everything. 
 
 You can define transitions for forms/dialogs/menus globally either via the theme constant or via the 
-`LookAndFeel` class. Alternatively you can install a transition on top-level components via setter methods. 
+https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel] class. Alternatively you can install a transition on top-level components via setter methods. 
 
 To apply a transition to a component we can just use the `Container.replace` method as such:
 
@@ -48,7 +48,7 @@ c.replaceAndWait(ta, replace, CommonTransitions.createSlide(CommonTransitions.SL
 
 ==== Flip And Morph Transitions
 
-Codename One supports a `FlipTransition` that allows flipping the component or form in place in a pseudo 3D
+Codename One supports a https://www.codenameone.com/javadoc/com/codename1/ui/animations/FlipTransition.html[FlipTransition] that allows flipping the component or form in place in a pseudo 3D
 approach e.g.:
 
 image::img/developer-guide/flip.png[Flip Transition]
@@ -56,11 +56,11 @@ image::img/developer-guide/flip.png[Flip Transition]
 image::img/developer-guide/mighty-morphing-components-1.png[Morph Transition, float:right]
 
 Android's material design has a morphing effect where an element from the previous form (activity) animates to 
-into a different component on a new activity. Codename One has a morph effect in the Container class but it 
+into a different component on a new activity. Codename One has a morph effect in the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class but it 
 doesn't work as a transition between forms and doesn't allow for multiple separate components to transition at 
 once.
 
-To support this behavior we have the MorphTransition class that provides this same effect coupled with a fade to
+To support this behavior we have the https://www.codenameone.com/javadoc/com/codename1/ui/animations/MorphTransition.html[MorphTransition] class that provides this same effect coupled with a fade to
 the rest of the UI. 
 
 Since the transition is created before the form exists we can't reference explicit components within the form 
@@ -239,7 +239,7 @@ iOS7 allows swiping back one form to the previous form, Codenmae One has an API 
 SwipeBackSupport.bindBack(Form currentForm, LazyValue<Form> destination);
 ----
 
-That one command will enable swiping back from `currentForm`. `LazyValue` allows us to pass a value lazily:
+That one command will enable swiping back from `currentForm`. https://www.codenameone.com/javadoc/com/codename1/util/LazyValue.html[LazyValue] allows us to pass a value lazily:
 
 [source,java]
 ----

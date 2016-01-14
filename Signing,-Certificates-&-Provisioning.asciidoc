@@ -19,7 +19,7 @@ can use the new wizard by clicking the "Generate" button in the lower part of th
 
 === Logging into the Wizard
 
-After clicking "Generate" you'll be shown a login form.  Log into this form using your *iTunes Connect* user ID and 
+After clicking "Generate" you'll be shown a login form.  https://www.codenameone.com/javadoc/com/codename1/io/Log.html[Log] into this form using your *iTunes Connect* user ID and 
 password.  **NOT YOUR CODENAME ONE LOGIN**.
 
 image::img/developer-guide/ios-cert-wizard-2-login.png[Wizard login form] +

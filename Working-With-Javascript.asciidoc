@@ -93,7 +93,7 @@ You'll notice that it has many of the same files as the .war distribution.  It i
 [[javascript-proxy-settings]]
 === Setting up a Proxy for Network Requests
 
-The Codename One API includes a network layer (the NetworkManager and ConnectionRequest classes) that allows you to make HTTP requests to arbitrary destinations.  When an application is running inside a browser as a Javascript app, it is constrained by the same origin policy.  You can only make network requests to the same host that served the app originally.
+The Codename One API includes a network layer (the https://www.codenameone.com/javadoc/com/codename1/io/NetworkManager.html[NetworkManager] and https://www.codenameone.com/javadoc/com/codename1/io/ConnectionRequest.html[ConnectionRequest] classes) that allows you to make HTTP requests to arbitrary destinations.  When an application is running inside a browser as a Javascript app, it is constrained by the same origin policy.  You can only make network requests to the same host that served the app originally.
 
 E.g. If your application is hosted at http://example.com/myapp/index.html, then your app will be able to perform network requests to retrieve other resources under the *example.com* domain, but it won't be able to retrieve resources from *example2.com*, *foo.net*, etc..
 
@@ -180,7 +180,7 @@ Codename One allows you to interact directly with Javascript using native interf
 
 ==== Libraries vs Resources
 
-A *resource* is a file whose contents can be loaded by your application at runtime using `Display.getInstance().getResourceAsStream()`.  In a typical Java environment, resources would be stored on the application's classpath (usually inside a Jar file).  On iOS, resources are packaged inside the application bundle.  In the Javascript port, resources are stored inside the `APP_ROOT/assets` directory.  Historically, javascript files have always been treated as resources in Codename One, and many apps include HTML and Javascript files for use inside the `BrowserComponent`.  
+A *resource* is a file whose contents can be loaded by your application at runtime using `Display.getInstance().getResourceAsStream()`.  In a typical Java environment, resources would be stored on the application's classpath (usually inside a Jar file).  On iOS, resources are packaged inside the application bundle.  In the Javascript port, resources are stored inside the `APP_ROOT/assets` directory.  Historically, javascript files have always been treated as resources in Codename One, and many apps include HTML and Javascript files for use inside the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent].  
 
 With the Javascript port, it isn't quite so clear whether a Javascript file is meant to be a resource or a library that the application itself uses.  Most of the time you probably want Javascript files to be used as libraries, but you might also have Javascript files in your app that are meant to be loaded at runtime and displayed inside a Web View - these would be considered resources.
 
@@ -409,7 +409,7 @@ For example: "MacIntel", "Win32", "FreeBSD i386", "WebTV OS"
 
 Since a web application could potentially be run on any platform, it isn't feasible to bundle all possible themes into the application (at least it wouldn't be efficient for most use cases).  By default we have bundled the iOS7 theme for javascript applications.  This means that the app will look like iOS7 on all devices: desktop, iOS, Android, WinPhone, etc...
 
-You can override this behaviour dynamically by setting the `javascript.native.theme` Display property to a theme that you have included in your app.  All of the native themes are available on GitHub, so you can easily copy these into your application.  The best place to add the theme is in your `native/javascript` directory - so that they won't be included for other platforms.
+You can override this behaviour dynamically by setting the `javascript.native.theme` https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] property to a theme that you have included in your app.  All of the native themes are available on GitHub, so you can easily copy these into your application.  The best place to add the theme is in your `native/javascript` directory - so that they won't be included for other platforms.
 
 ==== Example:  Using Android Theme on Android
 

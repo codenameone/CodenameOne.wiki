@@ -318,7 +318,7 @@ In theory you don't need to generate any code, you can load any resource file th
 Resources r = Resources.open("/myFile.res");
 ----
 
-Then you can just create a UI using the UIBuilder API:
+Then you can just create a UI using the https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder] API:
 
 [source,java]
 ----
@@ -326,7 +326,7 @@ UIBuilder u = new UIBuilder();
 Container c = u.createContainer(r, "uiNameInResource");
 ----
 
-(Notice that since Form & Dialog both derive from Container you can just downcast to the appropriate type).
+(Notice that since https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] & https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html[Dialog] both derive from https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] you can just downcast to the appropriate type).
 
 This would work for any resource file and can work completely dynamically! E.g. you can download a resource file on the fly and just show the UI that is within the resource file... That is what link:http://www.codenameone.com/codename-one-live.html[Codename One LIVE!] is doing internally.
 
@@ -336,14 +336,14 @@ While the option of creating a Resource file manually is powerful, its not nearl
 
 To facilitate IDE integration we decided on using a single `Statemachine` class, similar to the common controller pattern. We considered multiple classes for every form/dialog/container and eventually decided this would make code generation more cumbersome.
 
-The designer effectively generates one class `StatemachineBase` which is a subclass of `UIBuilder` (you can change the name/package of the class in the Codename One properties file at the root of the project). StatemachineBase is generated every time the resource file is saved assuming that the resource file is within the src directory of a Codename One project. Since the state machine base class is always generated, all changes made into it will be overwritten without prompting the user.
+The designer effectively generates one class `StatemachineBase` which is a subclass of https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder] (you can change the name/package of the class in the Codename One properties file at the root of the project). StatemachineBase is generated every time the resource file is saved assuming that the resource file is within the src directory of a Codename One project. Since the state machine base class is always generated, all changes made into it will be overwritten without prompting the user.
 
-User code is placed within the `Statemachine` class, which is a subclass of the Statemachine Base class. Hence it is a subclass of `UIBuilder`!
+https://www.codenameone.com/javadoc/com/codename1/facebook/User.html[User] code is placed within the `Statemachine` class, which is a subclass of the Statemachine Base class. Hence it is a subclass of https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder]!
 
 When the resource file is saved the designer generates 2 major types of methods into `StatemachineBase`:
 
 1. Finders - `findX(Container c)`. Finders are shortcut methods that allow us to find a component instance within the container hierarch. Effectively this is a shortcut syntax for `UIBuilder.findByName()`, its still useful since the method is type safe. Hence if a resource component name is changed the find() method will fail in subsequent compilations.
-2. Callback events - these are various callback methods with common names e.g.: `onCreateFormX()`, `beforeFormX()` etc. These will be invoked when a particular event/behavior occurs.
+2. https://www.codenameone.com/javadoc/com/codename1/util/Callback.html[Callback] events - these are various callback methods with common names e.g.: `onCreateFormX()`, `beforeFormX()` etc. These will be invoked when a particular event/behavior occurs.
 
 Within the GUI builder, the event buttons would be enabled and the GUI builder provides a quick and dirty way to just override these methods. To prevent a future case in which the underlying resource file will be changed (e.g formX could be renamed to formY) a super method is invoked e.g. super.`onCreateFormX()`;
 
@@ -390,7 +390,7 @@ Implementing Custom Components There are two basic approaches for custom compone
 1.	Override a specific type - e.g. make all Form's derive a common base class. 
 2.	Replace a deployed instance.
 
-The first uses a feature of UIBuilder which allows overriding component types, specifically override createComponentInstance to return an instance of your desired component e.g.:
+The first uses a feature of https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder] which allows overriding component types, specifically override createComponentInstance to return an instance of your desired component e.g.:
 
 [source,java]
 ----
@@ -480,7 +480,7 @@ are requested by the `com.codename1.push` package
 
 Low level calls into the Codename One system, including support for making platform native API calls. Notice that when we say "native" we do not mean C/C++ always but rather the platforms "native" environment. So in the case of J2ME the Java code will be invoked with full access to the J2ME API's, in case of iOS an Objective-C message would be sent and so forth.
 
-Native interfaces are designed to only allow primitive types, Strings, arrays (single dimension only!) of primitives and PeerComponent values. Any other type of parameter/return type is prohibited. However, once in the native layer the native code can act freely and query the Java layer for additional information.
+Native interfaces are designed to only allow primitive types, Strings, arrays (single dimension only!) of primitives and https://www.codenameone.com/javadoc/com/codename1/ui/PeerComponent.html[PeerComponent] values. Any other type of parameter/return type is prohibited. However, once in the native layer the native code can act freely and query the Java layer for additional information.
 
 Furthermore, native methods should avoid features such as overloading, varargs (or any Java 5+ feature for that matter) to allow portability for languages that do not support such features (e.g. C).
 
@@ -488,7 +488,7 @@ IMPORTANT: Do not rely on pass by reference/value behavior since they vary betwe
 
 Implementing a native layer effectively means:
 
-1.	Creating an interface that extends `NativeInterface` and only defines methods with the arguments/return values declared in the previous paragraph.
+1.	Creating an interface that extends https://www.codenameone.com/javadoc/com/codename1/system/NativeInterface.html[NativeInterface] and only defines methods with the arguments/return values declared in the previous paragraph.
 2.	Creating the proper native implementation hierarchy based on the call conventions for every platform within the native directory
 
 E.g. to create a simple hello world interface do something like:
@@ -515,7 +515,7 @@ Notice that for this to work you must implement the native code on all supported
 
 To implement the native code use the following convention. For Java based platforms (Android, RIM, J2ME):
 
-Just create a Java class that resides in the same package as the `NativeInterface` you created and bares the same name with Impl appended e.g.: `MyNativeImpl`. So for these platforms the code would look something like this:
+Just create a Java class that resides in the same package as the https://www.codenameone.com/javadoc/com/codename1/system/NativeInterface.html[NativeInterface] you created and bares the same name with Impl appended e.g.: `MyNativeImpl`. So for these platforms the code would look something like this:
 
 [source,java]
 ----
@@ -579,7 +579,7 @@ The naming conventions for the methods themselves are modeled after XMLVM's nami
 Where `<method-name>` is the name of the method in Java, and the `<param-X-type>`s are a string representing the parameter type.  The general rule for these strings are:
 
 1. Primitive types are mapped to their type name.  (E.g. `int` to "int", `double` to "double", etc...).
-2. Reference types are mapped to their fully-qualified class name with '.' replaced with underscores.  E.g. `java.lang.String` would be "java_lang_String".
+2. https://www.codenameone.com/javadoc/java/lang/ref/Reference.html[Reference] types are mapped to their fully-qualified class name with '.' replaced with underscores.  E.g. `java.lang.String` would be "java_lang_String".
 3. Array parameters are marked by their scalar type name followed by an underscore and "1ARRAY".  E.g. `int[]` would be "int_1ARRAY" and `String[]` would be "java_lang_String_1ARRAY".
 
 **Some examples:**
@@ -638,7 +638,7 @@ o.add__int_1ARRAY = function(param1, callback) {
 
 ==== Native GUI Components
 
-`PeerComponent` return values are automatically translated to the platform native peer as an expected return value. E.g. for a native method such as this: 
+https://www.codenameone.com/javadoc/com/codename1/ui/PeerComponent.html[PeerComponent] return values are automatically translated to the platform native peer as an expected return value. E.g. for a native method such as this: 
 
 [source,java]
 ----
@@ -666,7 +666,7 @@ The iphone would need to return a pointer to a view e.g.:
 - (UIView*)createPeer; J2ME doesn't support native peers hence any method that returns a native peer would always return null.
 ----
 
-Javascript would expect a DOM Element (e.g. a `<div>` tag to be returned.).  E.g. 
+Javascript would expect a DOM https://www.codenameone.com/javadoc/com/codename1/xml/Element.html[Element] (e.g. a `<div>` tag to be returned.).  E.g. 
 
 [source,javascript]
 ----
@@ -707,8 +707,8 @@ The native util class includes quite a few other features such as:
 * `addLifecycleListener`/`removeLifecycleListener` - These essentially provide you with a callback to lifecycle events: 
     `onCreate` etc. which can be pretty useful for some cases.
 
-* `registerViewRenderer` - `PeerComponent`'s are usually shown on top of the UI since they are rendered within 
-    their own thread outside of the EDT cycle. So when we need to show a Dialog on top of the peer we grab a 
+* `registerViewRenderer` - https://www.codenameone.com/javadoc/com/codename1/ui/PeerComponent.html[PeerComponent]'s are usually shown on top of the UI since they are rendered within 
+    their own thread outside of the EDT cycle. So when we need to show a https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html[Dialog] on top of the peer we grab a 
     screenshot of the peer, hide it and then show the dialog with the image as the background (the same applies for 
     transitions). Unfortunately some components (specifically the MapView) might not render properly and require 
     custom code to implement the transferal to a native Bitmap, this API allows you to do just that. Esoteric but if 
@@ -1079,7 +1079,7 @@ In the drop target you can override the following methods:
 * `drop` - the logic for dropping/moving the component must be implemented here!
 
 
-TIP: Notice that `Container` class has a simple sample drop implementation you can use to get started.
+TIP: Notice that https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class has a simple sample drop implementation you can use to get started.
 
 === Physics - The Motion Class
 
@@ -1128,7 +1128,7 @@ This allows us to build a JavaScript version of the app automatically as part of
 === Android Lollipop ActionBar Customization
 
 When running on Android Lollipop (5.0 or newer) the native action bar will use the Lollipop design. This isn't applicable
-if you use the `Toolbar` or `SideMenuBar` this won't be used. 
+if you use the https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] or https://www.codenameone.com/javadoc/com/codename1/ui/SideMenuBar.html[SideMenuBar] this won't be used. 
 
 To customize the colors of the native `ActionBar` on Lollipop define a colors.xml file in the native/android directory 
 of your project. It should look like this: 
@@ -1317,7 +1317,7 @@ We'll start by creating our own package (`com.codename1.freshdesk`) and our own 
 
 In a first glance at the http://developer.freshdesk.com/mobihelp/android/api/reference/com/freshdesk/mobihelp/Mobihelp.html[com.freshdesk.mobihelp.Mobihelp API] we see that many of the methods take a parameter of type http://developer.android.com/reference/android/content/Context.html[`android.content.Context`].  This class is part of the core Android SDK, and will not be accessible to any pure Codename One APIs.  Therefore, our public API cannot include any such references.  Luckily, we'll be able to access a suitable context in the native layer, so we'll just omit this parameter from our public API, and inject them in our native implementation.
 
-Hence, the method signature `public static final void setUserFullName (Context context, String name)` will simply become `public static final void setUserFullName (String name)` in our public API.
+Hence, the method signature `public static final void setUserFullName (Context context, https://www.codenameone.com/javadoc/java/lang/String.html[String] name)` will simply become `public static final void setUserFullName (String name)` in our public API.
 
 ====== Non-Primitive Parameters
 
@@ -1327,13 +1327,13 @@ Although our public API isn't constrained by the same rules as our Native Interf
 public static final void showSolutions (Context activityContext, ArrayList<String> tags)
 ----
 
-We've already decided to just omit the `Context` parameter in our API, so that's a non-issue.  But what about the `ArrayList<String>` tags parameter?  Passing this to our public API is no problem, but when we implement the public API, how will we pass this `ArrayList` to our native interface, since native interfaces don't allow us to arrays of strings as parameters?
+We've already decided to just omit the `Context` parameter in our API, so that's a non-issue.  But what about the `ArrayList<String>` tags parameter?  Passing this to our public API is no problem, but when we implement the public API, how will we pass this https://www.codenameone.com/javadoc/java/util/ArrayList.html[ArrayList] to our native interface, since native interfaces don't allow us to arrays of strings as parameters?
 
 I generally use one of three strategies in such cases:
 
-. Encode the parameter as either a single String (e.g. using JSON or some other easily parseable format) or a byte[] array (in some known format that can easily be parsed in native code).
+. Encode the parameter as either a single https://www.codenameone.com/javadoc/java/lang/String.html[String] (e.g. using JSON or some other easily parseable format) or a byte[] array (in some known format that can easily be parsed in native code).
 . Store the parameter on the Codename One side and pass some ID or token that can be used on the native side to retrieve the value.
-. If the data structure can be expressed as a finite number of primitive values, then simply design the native interface method to take the individual values as parameters instead of a single object.  E.g. If there is a `User` class with properties `name` and `phoneNumber`, the native interface can just have `name` and `phoneNumber parameters rather than a single `user` parameter.
+. If the data structure can be expressed as a finite number of primitive values, then simply design the native interface method to take the individual values as parameters instead of a single object.  E.g. If there is a https://www.codenameone.com/javadoc/com/codename1/facebook/User.html[User] class with properties `name` and `phoneNumber`, the native interface can just have `name` and `phoneNumber parameters rather than a single `user` parameter.
 
 In this case, because an array of strings is such a simple data structure, I decided to use a variation on strategy number 1:  Merge the array into a single string with a delimiter.
 
@@ -1756,7 +1756,7 @@ We'll initialize this `peer` inside the `init()` method of the `Mobihelp` class.
 *Things to Notice*:
 
 1. The `initAndroid()` and `initIOS()` methods include a check to see if they are running on the correct platform.  Ultimately they both call `init()`.
-2. The `init()` method, uses the `NativeLookup` class to instantiate our native interface.
+2. The `init()` method, uses the https://www.codenameone.com/javadoc/com/codename1/system/NativeLookup.html[NativeLookup] class to instantiate our native interface.
 
 ===== Implementing the Glue Between Public API and Native Interface
 
@@ -1771,7 +1771,7 @@ public final static void setUserFullName(String name) {
 
 For some other methods, the public API needs to break apart the parameters into a form that the native interface can accept.  E.g. the `init()` method, shown above, takes a `MobihelpConfig` object as a parameter, but it passed the properties of the `config` object individually into the native interface.
 
-Another example, is the `showSupport(ArrayList<String> tags)` method.  The corresponding native interface method that is wraps is `showSupport(String tags, String separator)` - i.e it needs to merge all tags into a single delimited string, and pass then to the native interface along with the delimiter used.  The implementation is:
+Another example, is the `showSupport(ArrayList<String> tags)` method.  The corresponding native interface method that is wraps is `showSupport(String tags, https://www.codenameone.com/javadoc/java/lang/String.html[String] separator)` - i.e it needs to merge all tags into a single delimited string, and pass then to the native interface along with the delimiter used.  The implementation is:
 
 [source,java]
 ----

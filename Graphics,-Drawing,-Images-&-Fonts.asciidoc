@@ -2,15 +2,15 @@ NOTICE: Drawing is considered a low level API that might introduce some platform
 
 === Basics - Where & How Do I Draw Manually?
 
-link:http://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[The Graphics class] is responsible 
+link:http://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[The https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] class] is responsible 
 for drawing basics, shapes, images and text, it is never instantiated by the developer and is always passed on by the 
 Codename One API. 
 
 You can gain access to a link:http://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] 
 object by doing one of the following:
 
-* *Derive Component or a subclass of link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component]* - 
-within Component there are several methods that allow developers to modify the drawing behavior, notice that Form 
+* *Derive https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] or a subclass of link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component]* - 
+within https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] there are several methods that allow developers to modify the drawing behavior, notice that https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] 
 is a subclass of component and thus features all of these methods. These can be overridden to change the way the 
 component is drawn:
 ** `paint(Graphics)` - invoked to draw the component, this can be overridden to draw the component from scratch.
@@ -20,18 +20,18 @@ component is drawn:
 ** `paintScrollbars(Graphics)`,`paintScrollbarX(Graphics)`,`paintScrollbarY(Graphics)` allows overriding the behavior of scrollbar painting.
 * *Implement the painter interface*, this interface can be used as a `GlassPane` or a background painter.
 +
-The painter interface is a simple interface that includes 1 paint method, this is a useful way to allow developers to perform custom painting without subclassing `Component`. Painters can be chained together to create elaborate paint behavior by using the `PainterChain` class.
+The painter interface is a simple interface that includes 1 paint method, this is a useful way to allow developers to perform custom painting without subclassing https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component]. Painters can be chained together to create elaborate paint behavior by using the https://www.codenameone.com/javadoc/com/codename1/ui/painter/PainterChain.html[PainterChain] class.
 +
 ** *Glass pane* - a glass pane allows developers to paint on top of the form painting. This allows an overlay effect on top of a form.
 +
 For a novice it might seem that a glass pane is similar to overriding the Form’s paint method and drawing after `super.paint(g)` completed. This isn’t the case. 
-When a component repaints (by invoking the `repaint()` method) only that component is drawn and `Form`’s `paint()` method wouldn’t be invoked. However, the glass pane painter is invoked for such cases and would work exactly as expected.
+When a component repaints (by invoking the `repaint()` method) only that component is drawn and https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form]’s `paint()` method wouldn’t be invoked. However, the glass pane painter is invoked for such cases and would work exactly as expected.
 +
-`Container` has a glass pane method called `paintGlass(Graphics)`, which can be overridden to provide a similar effect on a Container level. This is especially useful for complex containers such as Table which draws its lines using such a methodology.
+https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] has a glass pane method called `paintGlass(Graphics)`, which can be overridden to provide a similar effect on a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] level. This is especially useful for complex containers such as https://www.codenameone.com/javadoc/com/codename1/ui/table/Table.html[Table] which draws its lines using such a methodology.
 +
 ** *Background painter* - the background painter is installed via the style, by default Codename installs a custom background painter of its own. Installing a custom painter allows a developer to completely define how the background of the component is drawn.
 
-A paint method can be implemented by deriving a `Form` as such:
+A paint method can be implemented by deriving a https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] as such:
 
 [source,java]
 ----
@@ -53,7 +53,7 @@ public MyForm {
 === Images
 
 Codename One has quite a few image types: loaded, RGB (builtin), RGB (Codename One), Mutable, 
-`EncodedImage`,SVG, Multi-Image & Timeline. There are also `FileEncodedImage`, `FileEncodedImageAsync`, 
+https://www.codenameone.com/javadoc/com/codename1/ui/EncodedImage.html[EncodedImage],SVG, Multi-Image & Timeline. There are also https://www.codenameone.com/javadoc/com/codename1/components/FileEncodedImage.html[FileEncodedImage], https://www.codenameone.com/javadoc/com/codename1/components/FileEncodedImageAsync.html[FileEncodedImageAsync], 
 `StorageEncodedImage`/Async that will be covered in the IO section.
 
 Here are the pros/cons and logic behind every image type and how it’s created:
@@ -70,7 +70,7 @@ The image is encoded based on device logic and should be reasonably efficient.
     `Image.createImage(int[], int, int)` and receives ARGB data forming the image. It is usually (although not always) 
     a high color image. Its more efficient than the Codename One RGB image but can't be modified, at least not 
     on the pixel level.
-* *RGBImage (Codename One)* - constructed via the `RGBImage` constructors this image is effectively an 
+* *RGBImage (Codename One)* - constructed via the https://www.codenameone.com/javadoc/com/codename1/ui/RGBImage.html[RGBImage] constructors this image is effectively an 
     ARGB array that can be drawn by Codename One. On many platforms this is quite inefficient but for some 
     pixel level manipulations there is just no other way.
 * *EncodedImage* - created via the encoded image static methods, the encoded image is effectively a loaded 
@@ -88,7 +88,7 @@ loading an image from the filesystem (read more about it in the IO section).
     adding SVG's via the Codename One Designer fallback images are produced for devices that do not support 
     SVG. The fallback images are effectively multi-images.
 * *Multi-Image* - The multi-image is seamless to developers it is strictly a design time feature, during runtime 
-    an EncodedImage is returned whenever a multi-image is used. In the Codename One Designer one can add 
+    an https://www.codenameone.com/javadoc/com/codename1/ui/EncodedImage.html[EncodedImage] is returned whenever a multi-image is used. In the Codename One Designer one can add 
     several images based on the DPI of the device (one of several predefined ranges). When loading the resource 
     file irrelevant images are skipped thus saving the additional memory.
 +
@@ -97,11 +97,11 @@ things such as 9-image borders etc. since adapting them to every resolution or t
 +
 9-image borders use multi-images by default internally to keep their appearance more refined on the different DPI’s.
 * *FontImage* - font image's allow using an icon font as if it was an image. You can specify the character, color and
-size and then treat the `FontImage` as if its a regular image. The huge benefits are that the font image can adapt
+size and then treat the https://www.codenameone.com/javadoc/com/codename1/ui/FontImage.html[FontImage] as if its a regular image. The huge benefits are that the font image can adapt
 to platform conventions in terms of color and easily scale to adapt to DPI.
 * *Timeline* - Timeline's allow rudimentary animation and enable GIF importing using the Codename One Designer. 
     Effectively a timeline is a set of images that can be moved rotated, scaled & blended to provide interesting 
-    animation effects. It can be created manually using the Timeline class.
+    animation effects. It can be created manually using the https://www.codenameone.com/javadoc/com/codename1/ui/animations/Timeline.html[Timeline] class.
 
 All image types are mostly seamless to use and will just work with `drawImage` and various image related image 
 API's for the most part with caveats on performance etc. For animation images the code must invoke images 
@@ -109,7 +109,7 @@ API's for the most part with caveats on performance etc. For animation images th
 as an icon! You only need to do it if you invoke `drawImage` in code rather than use a builtin component).
 
 All images might also be animated in theory e.g. my link:http://codenameone.blogspot.com/2010/05/animated-gifs-everywhere.html[gif implementation] 
-returned animated gifs from the standard Loaded Image methods and this worked pretty seamlessly (since 
+returned animated gifs from the standard Loaded https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] methods and this worked pretty seamlessly (since 
 Icons's and backgrounds just work). To find out if an image is animated you need to use the `isAnimation()` 
 method, currently SVG images are animated in MIDP but most of our ports don't support GIF animations by 
 default (although it should be easy to add to some of them).
@@ -122,9 +122,9 @@ image is created. Keeping all these things in mind when optimizing a specific UI
 
 ==== Understanding Encoded Images & Image Locking
 
-To understand locking we first need to understand `EncodedImage`. `EncodedImage` stores the data of the 
+To understand locking we first need to understand https://www.codenameone.com/javadoc/com/codename1/ui/EncodedImage.html[EncodedImage]. https://www.codenameone.com/javadoc/com/codename1/ui/EncodedImage.html[EncodedImage] stores the data of the 
 image in RAM (png or JPEG data), which is normally pretty small, unlike the full-decoded image, which can 
-take up to width X height X 4. When a user tries to draw an encoded image we check a `WeakReference` cache 
+take up to width X height X 4. When a user tries to draw an encoded image we check a https://www.codenameone.com/javadoc/java/lang/ref/WeakReference.html[WeakReference] cache 
 and if the image is cached then we show it otherwise we load the image, cache it then draw.
 
 Naturally loading the image is more expensive so we want the images that are on the current form to remain in 
@@ -139,7 +139,7 @@ that indicate that an unlocked image was drawn you might have a problem.
 
 ==== Image Masking
 
-Image masking allows us to manipulate images by changing the opacity of an image according to a mask image.
+https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] masking allows us to manipulate images by changing the opacity of an image according to a mask image.
 The mask image can be hardcoded or generated dynamically, it is then converted to a Mask object that can be 
 applied to any image. Notice that the masking process is computationally intensive, it should be done once
 and cached/saved.
@@ -163,9 +163,9 @@ capturedImage = capturedImage.applyMask(mask);
 
 ==== URLImage
 
-URLImage is an image created with a URL, it implicitly downloads and adapts the image in the given URL while 
+https://www.codenameone.com/javadoc/com/codename1/ui/URLImage.html[URLImage] is an image created with a URL, it implicitly downloads and adapts the image in the given URL while 
 caching it locally. The typical adapt process scales the image or crops it to fit into the same size which is a 
-hard restriction because of the way URLImage is implemented.
+hard restriction because of the way https://www.codenameone.com/javadoc/com/codename1/ui/URLImage.html[URLImage] is implemented.
 
 The simple use case is pretty trivial:
 
@@ -174,14 +174,14 @@ The simple use case is pretty trivial:
 Image i = URLImage.createToStorage(placeholder, "fileNameInStorage", "http://xxx/myurl.jpg", URLImage.RESIZE_SCALE);
 ----
 
-Alternatively you can use the similar `URLImage.createToFileSystem` method instead of the Storage version.
+Alternatively you can use the similar `URLImage.createToFileSystem` method instead of the https://www.codenameone.com/javadoc/com/codename1/io/Storage.html[Storage] version.
 
 This image can now be used anywhere a regular image will appear, it will initially show the placeholder image 
 and then seamlessly replace it with the file after it was downloaded and stored. Notice that if you make changes
 to the image itself (e.g. the `scaled` method) it will generate a new image which won't be able to fetch the actual 
 image.
 
-NOTICE: Since ImageIO is used to perform the operations of the adapter interface its required that ImageIO will work. 
+NOTICE: Since https://www.codenameone.com/javadoc/com/codename1/ui/util/ImageIO.html[ImageIO] is used to perform the operations of the adapter interface its required that https://www.codenameone.com/javadoc/com/codename1/ui/util/ImageIO.html[ImageIO] will work. 
 It is currently working in JavaSE, Android, iOS & Windows Phone. It doesn't work on J2ME/Blackberry devices so if you 
 pass an adapter instance on those platforms it will probably fail to perform its task.
 
@@ -190,7 +190,7 @@ There is also  an option to fail if the sizes don't match. Notice that the image
 image, this means you will have very little overhead in downloading images that are the wrong size although you 
 will get some artifacts.
 
-The last argument is really quite powerful, its an interface called `URLImage.ImageAdapter` and you can implement 
+The last argument is really quite powerful, its an interface called https://www.codenameone.com/javadoc/com/codename1/ui/URLImage.ImageAdapter.html[URLImage.ImageAdapter] and you can implement 
 it to adapt the downloaded image in any way you like. E.g. you can use an image mask to automatically create a 
 rounded version of the downloaded image or to scale based on aspect ratio. We will probably add some tools to 
 implement such functionality based on user demand.
@@ -212,8 +212,8 @@ explicitly invoke the fetch() method which will asynchronously fetch the image f
 ==== URLImage In Lists
 
 The biggest problem with image download service is with lists. We decided to attack this issue at the core by 
-integrating `URLImage` support directly into `GenericListCellRenderer` which means it will work with `MultiList`, 
-`List` & `ContainerList`. To use this support just define the name of the component (name not UIID) to end with 
+integrating https://www.codenameone.com/javadoc/com/codename1/ui/URLImage.html[URLImage] support directly into https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] which means it will work with https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList], 
+https://www.codenameone.com/javadoc/java/util/List.html[List] & https://www.codenameone.com/javadoc/com/codename1/ui/list/ContainerList.html[ContainerList]. To use this support just define the name of the component (name not UIID) to end with 
 `_URLImage` and give it an icon to use as the placeholder. This is easy to do in the multilist by changing the 
 name of icon to `icon_URLImage` then using this in the data:
 
@@ -244,7 +244,7 @@ next paragraph.
 
 Overriding the paint method of a form worked initially, when you enter a form this behaves just as you would 
 expect. However, when modifying an element within the form only that element gets repainted not the entire 
-form! So if I had a form with a Button and text drawn on top using the Form's paint method it would get erased 
+form! So if I had a form with a https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] and text drawn on top using the Form's paint method it would get erased 
 whenever the button got focus.
 
 That's good for the forms paint method, calling the forms paint method would be REALLY expensive for every 
@@ -384,8 +384,8 @@ public class DrawingCanvas extends Component {
 
 Conceptually this is very basic component.  We will be overriding the 
 link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html#paintBackground(com.codename1.ui.Graphics)[`paintBackground()`] 
-method to draw the path.  We keep a reference to a link:http://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[`GeneralPath`] 
-object (which is the concrete implementation of the `Shape` interface in Codename One) to store each successive 
+method to draw the path.  We keep a reference to a link:http://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath]] 
+object (which is the concrete implementation of the https://www.codenameone.com/javadoc/com/codename1/ui/geom/Shape.html[Shape] interface in Codename One) to store each successive 
 point in the drawing.  We also parametrize the stroke width and color.
 
 The implementation of the `paintBackground()` method (shown above) should be fairly straight forward.  It creates 
@@ -429,7 +429,7 @@ image::img/developer-guide/:lineto-example.png[]
 Our previous implementation of addPoint() used lines for each segment of the drawing.  Let's make an adjustment 
 to allow for smoother edges by using quadratic curves instead of lines.
 
-Codename One's GeneralPath class includes two methods for drawing curves:
+Codename One's https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath] class includes two methods for drawing curves:
 
 1. link:http://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html#quadTo(float,%20float,%20float,%20float)[`quadTo()`] : 
         Appends a quadratic bezier curve.  It takes 2 points: a control point, and an end point. 
@@ -475,7 +475,7 @@ image::img/developer-guide/quadto-example.png[]
 ==== Detecting Platform Support
 
 The `DrawingCanvas` example is a bit naive in that it assumes that the device supports the shape API.  If I were 
-to run this code on a device that doesn't support the Shape API, it would just draw a blank canvas where I 
+to run this code on a device that doesn't support the https://www.codenameone.com/javadoc/com/codename1/ui/geom/Shape.html[Shape] API, it would just draw a blank canvas where I 
 expected my shape to be drawn.  You can fall back gracefully if you make use of the 
 link:http://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html#isShapeSupported()[`Graphics.isShapeSupported()`] method.  E.g.
 
@@ -498,7 +498,7 @@ protected void paintBackground(Graphics g) {
 
 === Transforms
 
-The `Graphics` class has included limited support for 2D transformations for some time now including scaling, rotation, and translation:
+The https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] class has included limited support for 2D transformations for some time now including scaling, rotation, and translation:
 
 * `scale(x,y)` : Scales drawing operations by a factor in each direction.
 * `translate(x,y)` : Translates drawing operations by an offset in each direction.
@@ -537,7 +537,7 @@ and their respective levels of support.
 |===
 
 
-You can check if a particular `Graphics` context supports rotation and scaling using the `isAffineSupported()` method.
+You can check if a particular https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] context supports rotation and scaling using the `isAffineSupported()` method.
 
 e.g.
 
@@ -558,7 +558,7 @@ public void paint(Graphics g){
 In the following sections, I will implement an analog clock component.  This will demonstrate three key concepts 
 in Codename One's graphics:
 
-1. Using the `GeneralPath` class for drawing arbitrary shapes.
+1. Using the https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath] class for drawing arbitrary shapes.
 2. Using `Graphics.translate()` to translate our drawing position by an offset.
 3. Using `Graphics.rotate()` to rotate our drawing position.
 
@@ -571,7 +571,7 @@ sometimes even larger tick marks for each quarter hour.
 
 ==== The AnalogClock Component
 
-Our clock will extend the `Component` class, and override the `paintBackground()` method to draw the clock as follows:
+Our clock will extend the https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] class, and override the `paintBackground()` method to draw the clock as follows:
 
 [source,java]
 ----
@@ -623,7 +623,7 @@ Stroke tickStroke = new Stroke(2f, Stroke.CAP_BUTT, Stroke.JOIN_ROUND, 1f);
 
 ==== Drawing the Tick Marks
 
-For the tick marks, we will use a single `GeneralPath` object, making use of the `moveTo()` and `lineTo()` methods 
+For the tick marks, we will use a single https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath] object, making use of the `moveTo()` and `lineTo()` methods 
 to draw each individual tick.
 
 [source,java]
@@ -747,7 +747,7 @@ image::img/developer-guide/numbers.png[]
 
 ==== Drawing the Hands
 
-The clock will include three hands:  Hour, Minute, and Second.  We will use a separate `GeneralPath` object 
+The clock will include three hands:  Hour, Minute, and Second.  We will use a separate https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath] object 
 for each hand.  For the positioning/angle of each, I will employ the following strategy:
 
 1. Draw the hand at the clock center pointing toward `12` (straight up).
@@ -767,7 +767,7 @@ secondHand.lineTo((float)cX, (float)(cY-(r-medTickLen)));
 ----
 
 And we will translate it down slightly so that it overlaps the center.  This translation will be performed on the 
-`GeneralPath` object directly rather than through the Graphics context:
+https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath] object directly rather than through the https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] context:
 
 [source,java]
 ----
@@ -778,7 +778,7 @@ Shape translatedSecondHand = secondHand.createTransformedShape(
 
 *Rotating the Second Hand:*:
 
-The rotation of the second hand will be performed in the Graphics context via the `rotate(angle, px, py)` method.  
+The rotation of the second hand will be performed in the https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] context via the `rotate(angle, px, py)` method.  
 This requires us to calculate the angle.  The `px` and `py` arguments constitute the pivot point of the rotation, 
 which, in our case will be the clock center.
 
@@ -814,7 +814,7 @@ The mechanism for drawing the hour and minute hands is largely the same as for t
 couple of added complexities though:
 
 1. We'll make these hands trapezoidal, and almost triangular rather than just using a simple line.  Therefore the 
-`GeneralPath` construction will be slightly more complex.
+https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath] construction will be slightly more complex.
 2. Calculation of the angles will be slightly more complex because they need to take into account multiple 
 parameters.  E.g. The hour hand angle is informed by both the hour of the day and the minute of the hour.
 
@@ -946,7 +946,7 @@ grow downward as illustrated below:
 image::img/developer-guide/coordinate_system.gif[]
 
 Therefore the screen origin is at the top left corner of the screen.  Given this information, consider the method 
-call on the `Graphics` context `g`:
+call on the https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] context `g`:
 
 [source,java]
 ----
@@ -994,12 +994,12 @@ time, you will only be concerned with relative coordinates.
 
 ==== Relative Coordinates
 
-Usually, when you are drawing onto a Graphics context, you are doing so within the context of a Component's 
+Usually, when you are drawing onto a https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] context, you are doing so within the context of a Component's 
 `paint()` method (or one of its variants).  In this case, you generally don't care what the exact screen coordinates 
 are of your drawing.  You are only concerned with their relative location within the coordinate.  You can leave 
 the positioning (and even sizing) of the coordinate up to Codename One.  Thank you for reading.
 
-To demonstrate this, let's create a simple component called `Rectangle` component, that simply draws a 
+To demonstrate this, let's create a simple component called https://www.codenameone.com/javadoc/com/codename1/ui/geom/Rectangle.html[Rectangle] component, that simply draws a 
 rectangle on the screen.  We will use the component's position and size to dictate the size of the rectangle to be 
 drawn.  And we will keep a 5 pixel padding between the edge of the component and the edge of our rectangle.
 
@@ -1023,7 +1023,7 @@ and not just _5_.
 
 ==== Transforms and Rotations
 
-Unlike the Graphics `drawXXX` primitives, methods for setting transformations, including `scale(x,y)` and 
+Unlike the https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] `drawXXX` primitives, methods for setting transformations, including `scale(x,y)` and 
 `rotate(angle)`, are always applied in terms of screen coordinates.  This can be confusing at first, because you 
 may be unsure whether to provide a relative coordinate or an absolute coordinate for a given method.
 
@@ -1061,7 +1061,7 @@ TIP: When performing rotations and transformations inside a `paint()` method, al
 transformations at the end of the method so that it doesn't pollute the rendering pipeline for subsequent components.
 
 The behaviour of this rotation will vary based on where the component is rendered on the screen.  To 
-demonstrate this, let's try to place five of these components on a form inside a BorderLayout and see how it looks:
+demonstrate this, let's try to place five of these components on a form inside a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] and see how it looks:
 
 [source,java]
 ----

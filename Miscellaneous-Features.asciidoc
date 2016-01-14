@@ -1,10 +1,10 @@
 === SMS, Dial (Phone) & E-Mail
 
-SMS calling and emailing seem unrelated yet they are all available in `Display` as a one line command specifically 
+SMS calling and emailing seem unrelated yet they are all available in https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] as a one line command specifically 
 Display’s `sendSMS`, `sendMessage` & `dia`l all allow you to perform these common tasks usually by launching the 
 native application that performs the task.
 
-The email messaging API has an additional ability within the `Message` class in `sendMessageViaCloud`. This 
+The email messaging API has an additional ability within the https://www.codenameone.com/javadoc/com/codename1/messaging/Message.html[Message] class in `sendMessageViaCloud`. This 
 method allows you to use the Codename One cloud to send an email without end user interaction. This feature 
 is available to pro users only since it makes use of the Codename One cloud:
 
@@ -34,7 +34,7 @@ The `getSMSSupport` which will return one of the following options:
 -    SMS_INTERACTIVE - `sendSMS` will show an SMS sending UI
 -    SMS_BOTH - `sendSMS` can support both seamless and interactive mode, this currently only works on Android
 
-The `sendSMS` accepts an interactive argument: `sendSMS(String phoneNumber, String message, boolean interactive)`
+The `sendSMS` accepts an interactive argument: `sendSMS(String phoneNumber, https://www.codenameone.com/javadoc/java/lang/String.html[String] message, boolean interactive)`
 
 The last argument will be ignored unless `SMS_BOTH` is returned from `getSMSSupport` at which point you 
 would be able to choose one way or the other. The default behavior (when not using that flag) is the background 
@@ -50,7 +50,7 @@ Notice that on some platforms this will prompt the user for permissions (specifi
 choose not to grant that permission. To detect whether this is the case you can invoke `isContactsPermissionGranted()` 
 after invoking `getAllContacts()`. This can help you adapt your error message to the user.
 
-Once you have a `Contact` you can use the `getContactById` method, however the default method is a bit slow 
+Once you have a https://www.codenameone.com/javadoc/com/codename1/contacts/Contact.html[Contact] you can use the `getContactById` method, however the default method is a bit slow 
 if you want to pull a large batch of contacts. The solution for this is to only extract the data that you need via 
 
 [source,java]
@@ -62,10 +62,10 @@ getContactById(String id, boolean includesFullName,
 
 Here you can specify true only for the attributes the at actually matter to you.
 
-You can use `createContact(String firstName, String familyName, String officePhone, String homePhone, String cellPhone, String email)` 
+You can use `createContact(String firstName, https://www.codenameone.com/javadoc/java/lang/String.html[String] familyName, https://www.codenameone.com/javadoc/java/lang/String.html[String] officePhone, https://www.codenameone.com/javadoc/java/lang/String.html[String] homePhone, https://www.codenameone.com/javadoc/java/lang/String.html[String] cellPhone, https://www.codenameone.com/javadoc/java/lang/String.html[String] email)` 
 to add a new contact and deleteContact(String id) to delete a contact. 
 
-If you just want to display all contacts in a List to allow the user to pick a contact you can use the `ContactsModel` 
+If you just want to display all contacts in a https://www.codenameone.com/javadoc/java/util/List.html[List] to allow the user to pick a contact you can use the https://www.codenameone.com/javadoc/com/codename1/contacts/ContactsModel.html[ContactsModel] 
 with a set of ID’s.
 
 Some platforms have very efficient methods for querying all the contacts, you can discover whether a platform
@@ -100,7 +100,7 @@ You can install the bundle using code like this:
 UIManager.getInstance().setBundle(res.getL10N("l10n", local));
 ----
 
-Once installed a resource bundle takes over the UI and every string set to a label (and label like components) will be automatically localized based on the bundle. You can also use the localize method of UIManager to perform localization on your own.
+Once installed a resource bundle takes over the UI and every string set to a label (and label like components) will be automatically localized based on the bundle. You can also use the localize method of https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager] to perform localization on your own.
 
 An exception for localization is the TextField/TextArea components both of which contain user data, in those cases the text will not be localized to avoid accidental localization of user input.
 
@@ -120,7 +120,7 @@ Most western languages are written from left to right (LTR), however some langua
 
 The problem posed by RTL languages is known as BiDi (Bi-directional) and not as RTL since the "true" problem isn't the reversal of the writing/UI but rather the mixing of RTL and LTR together. E.g. numbers are always written from left to right (just like in English) so in an RTL language the direction is from right to left and once we reach a number or English text embedded in the middle of the sentence (such as a name) the direction switches for a duration and is later restored.
 
-The main issue in the Codename One world is in the layouts, which need to reverse on the fly. Codename One supports this via an RTL flag on all components that is derived from the global `RTL` flag in `UIManager`. 
+The main issue in the Codename One world is in the layouts, which need to reverse on the fly. Codename One supports this via an RTL flag on all components that is derived from the global `RTL` flag in https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager]. 
 
 Resource bundles can also include special case constant @rtl, which indicates if a language is written from right to left. This allows everything to automatically reverse. 
 
@@ -135,7 +135,7 @@ Codename One's support for bidi includes the following components:
 * *RTL text field input*
 * *RTL bitmap font rendering*
 
-Most of Codename One's RTL support is under the hood, the `LookAndFeel` global RTL flag can be enabled using:
+Most of Codename One's RTL support is under the hood, the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel] global RTL flag can be enabled using:
 
 `UIManager.getInstance().getLookAndFeel().setRTL(true);`
 
@@ -187,7 +187,7 @@ The API itself couldn’t be simpler:
 String filePath = Capture.capturePhoto();
 ----
 
-Just captures and returns a path to a photo (temporary file which you should copy locally), you can either open it using the Image class or copy it using the FileSystemStorage class. Video and audio include similar API’s.
+Just captures and returns a path to a photo (temporary file which you should copy locally), you can either open it using the https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] class or copy it using the https://www.codenameone.com/javadoc/com/codename1/io/FileSystemStorage.html[FileSystemStorage] class. Video and audio include similar API’s.
 
 === Gallery
 
@@ -276,14 +276,14 @@ If your application is not a GUI builder application or you would like to send m
 
 In 2013 Google introduced an improved application level analytics API that is specifically built for mobile apps. However, it requires a slightly different API from the server. You can activate this specific mode by invoking `setAppsMode(true)`.
 
-When using this mode you can also report errors and crashes to the Google analytics server using the `sendCrashReport(Throwable, String message, boolean fatal)` method.
+When using this mode you can also report errors and crashes to the Google analytics server using the `sendCrashReport(Throwable, https://www.codenameone.com/javadoc/java/lang/String.html[String] message, boolean fatal)` method.
 
 === Native Facebook Support
 
 Note: If you just want something in the form of a "share button" you should use the builtin share button, which 
 uses native sharing on both iOS and Android.
 
-Codename One supports facebook Oauth2 login and facebook single sign on for iOS and Android <br/>
+Codename One supports facebook https://www.codenameone.com/javadoc/com/codename1/io/Oauth2.html[Oauth2] login and facebook single sign on for iOS and Android <br/>
 
 To get started first you will need to create a facebook app on the facebook developer portal
 at https://developers.facebook.com/apps/
@@ -381,7 +381,7 @@ NOTICE: The clientid/secret etc. are only relevant for the simulator and should 
 In order to post something to Facebook you need to request a write permission, you can only do write operations
 within the callback which is invoked when the user approves the permission.
 
-You can prompt the user for publish permissions by using this code on a logged in `FacebookConnect`:
+You can prompt the user for publish permissions by using this code on a logged in https://www.codenameone.com/javadoc/com/codename1/social/FacebookConnect.html[FacebookConnect]:
 
 [source,java]
 ----
@@ -407,7 +407,7 @@ Facebook uses the link:http://developers.facebook.com/docs/reference/api/[Graph 
 
 The main issue with Facebook is the authentication process which requires the OAuth standard to validate against the website. OAuth forces the user to login to the website and approve the permissions requested by the application, once these credentials are given in the web browser the application is given a token which it can use for all its calls. This token can be reused between invocations so the user doesn’t need to re-enter his password. However, the token needs to be revalidated in case the user is logged out or changed his settings.
 
-The main class of interest is FaceBookAccess with which we obtain the token, notice that in the following code you should probably update all the strings to match your actual needs: 
+The main class of interest is https://www.codenameone.com/javadoc/com/codename1/facebook/FaceBookAccess.html[FaceBookAccess] with which we obtain the token, notice that in the following code you should probably update all the strings to match your actual needs: 
 
 [source,java]
 ----
@@ -452,32 +452,32 @@ Codename One has two basic ways to create new components:
 
 2. Composite multiple components into a new component, usually by subclassing a container.
 
-Components such as `Tabs` which make a lot of sense as a Container since they contain other components. However, 
-components like `MultiButton`, `SpanButton` & `SpanLabel` don't necessarily seem like the right candidate for 
+Components such as https://www.codenameone.com/javadoc/com/codename1/ui/Tabs.html[Tabs] which make a lot of sense as a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] since they contain other components. However, 
+components like https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton], https://www.codenameone.com/javadoc/com/codename1/components/SpanButton.html[SpanButton] & https://www.codenameone.com/javadoc/com/codename1/components/SpanLabel.html[SpanLabel] don't necessarily seem like the right candidate for 
 that but they are...
 
-Using a `Container` provides us a lot of flexibility in terms of layout & functionality for a specific component. `MultiButton` 
-is a great example of that. Its a `Container` internally that is composed of 5 labels and a `Button` (that might be replaced 
+Using a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] provides us a lot of flexibility in terms of layout & functionality for a specific component. https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] 
+is a great example of that. Its a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] internally that is composed of 5 labels and a https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] (that might be replaced 
 with a check box or radio button).
 
-Codename One makes the `MultiButton` "feel" like a single button thru the use of `setLeadComponent()` which 
+Codename One makes the https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] "feel" like a single button thru the use of `setLeadComponent()` which 
 turns the button (or radio/checkbox) into the "leader" of the component.
 
-When a `Container` hierarchy is placed under a leader all events within the hierarchy are sent to the leader, so if 
+When a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] hierarchy is placed under a leader all events within the hierarchy are sent to the leader, so if 
 a label within the lead component receives a pointer pressed event this event will really be sent to the leader. 
 E.g. in the case of the multi button the button will receive that event and send the action performed event, change 
 the state etc.
 
 The leader also determines the style state, so all the elements being lead are in the same state. E.g. if the the 
 button is pressed all elements will display their pressed states, notice that they will do so with their own styles but 
-they will each pick the pressed version of that style so a `Label` UIID within a lead component in the pressed state 
-would return the Pressed state for a `Label` not for the `Button`.
+they will each pick the pressed version of that style so a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] UIID within a lead component in the pressed state 
+would return the Pressed state for a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] not for the https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button].
 
 This is very convenient when you need to construct more elaborate UI's and the cool thing about it is that you 
 can do this entirely in the designer which allows assembling containers and defining the lead component inside 
 the hierarchy.
 
-E.g. the `SpanButton` class is very similar to this code:
+E.g. the https://www.codenameone.com/javadoc/com/codename1/components/SpanButton.html[SpanButton] class is very similar to this code:
 
 [source,java]
 ----
@@ -529,7 +529,7 @@ public class SpanButton extends Container {
 === SideMenuBar - Hamburger Sidemenu
 
 The Hambuger sidemenu is the menu style popularized by the Facebook app, its called a Hamburger because of the 3-line icon on the top left resembling a hamburger patty between two buns (get it: its a side menu...)!
-To enable the side menu set the command behavior to side menu and it just works. You can do this by setting the `commandBehavior` theme constant in the Codename One designer to "Side" or via the `setCommandBehavior` method in `Display`. You will also need to invoke:
+To enable the side menu set the command behavior to side menu and it just works. You can do this by setting the `commandBehavior` theme constant in the Codename One designer to "Side" or via the `setCommandBehavior` method in https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display]. You will also need to invoke:
 
 Then just add commands and watch them make their way into the side menu allowing you to build any sort of navigation you desire.
 
@@ -663,7 +663,7 @@ Command cmd = ...;
 cmd.putClientProperty("SideComponent", customCmp);
 ----
 
-This is remarkably useful but its also somewhat problematic for some developers, the `SideMenuBar` is pretty complex so if we just set a button to the custom component and invoke showForm() we will not have any transition out of the side menu bar. Thankfully we added several options to solve these issues.
+This is remarkably useful but its also somewhat problematic for some developers, the https://www.codenameone.com/javadoc/com/codename1/ui/SideMenuBar.html[SideMenuBar] is pretty complex so if we just set a button to the custom component and invoke showForm() we will not have any transition out of the side menu bar. Thankfully we added several options to solve these issues.
 The first is actionable which you enable by just turning it on as such: 
 
 [source,java]
@@ -673,9 +673,9 @@ cmd.putClientProperty("Actionable", Boolean.TRUE);
 
 This effectively means that the custom component will look exactly the same, but when it's touched/clicked it will act like any other command on the list. This uses a lead component trick to make the hierarchy (or component) in customCmp act as a single action.
 
-There are several additional options that allow you to just bind action events and then "manage" the SideMenuBar e.g.:
+There are several additional options that allow you to just bind action events and then "manage" the https://www.codenameone.com/javadoc/com/codename1/ui/SideMenuBar.html[SideMenuBar] e.g.:
 
-* `SideMenuBar.isShowing()` - useful for writing generic code that might occur when the SideMenuBar is on the form.
+* `SideMenuBar.isShowing()` - useful for writing generic code that might occur when the https://www.codenameone.com/javadoc/com/codename1/ui/SideMenuBar.html[SideMenuBar] is on the form.
 * `SideMenuBar.closeCurrentMenu()` - allows you to close the menu, this is useful if you are not navigating to another form.
 * `SideMenuBar.closeCurrentMenu(Runnable)` - just like closeCurrentMenu() however it will invoke the run() method when complete. This allows you to navigate to another form after the menu close animation completed.
 
@@ -704,8 +704,8 @@ image::img/developer-guide/infinite-scroll.png[Infinite Scroll Adapter]
 
 In some of the newer web UI's such as Tumblr and Twitter the data is fetched dynamically when you reach a fixed location in the form, this is a simpler approach than the one demonstrated by the list model but in some regards its more practical. A user can't just start jumping around and fetching the entire list, this works better with most REST API's and is pretty powerful on its own.
 
-For this purpose we created the `InfiniteScrollAdapter`, which is a really simple class that binds to a container and gives you the ability to add components to it. The API is remarkably simple you just invoke the static method `InfiniteScrollAdapter.createInfiniteScroll()` with an empty container then wait for it to invoke the runnable you submit to it.
-The `Runnable` will be invoked on the EDT so be sure not to block it (unless you use an AndWait or `invokeAndBlock` method), in it you can fetch data and once you are done add any set of components you like using the `addMoreComponents()` method. Notice that you shouldn't just add/remove components on your own since this will mess up the container.
+For this purpose we created the https://www.codenameone.com/javadoc/com/codename1/components/InfiniteScrollAdapter.html[InfiniteScrollAdapter], which is a really simple class that binds to a container and gives you the ability to add components to it. The API is remarkably simple you just invoke the static method `InfiniteScrollAdapter.createInfiniteScroll()` with an empty container then wait for it to invoke the runnable you submit to it.
+The https://www.codenameone.com/javadoc/java/lang/Runnable.html[Runnable] will be invoked on the EDT so be sure not to block it (unless you use an AndWait or `invokeAndBlock` method), in it you can fetch data and once you are done add any set of components you like using the `addMoreComponents()` method. Notice that you shouldn't just add/remove components on your own since this will mess up the container.
 
 Here is a simple example that adds buttons and sleeps to simulated slow network activity:
 
@@ -739,13 +739,13 @@ test.show();
 
 === Running 3rd Party Apps Using Display's execute
 
-The `Display` class's `execute` method allows us to invoke a URL which is bound to a particular application, this 
+The https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class's `execute` method allows us to invoke a URL which is bound to a particular application, this 
 works rather well assuming the application is installed.  E.g. link:http://wiki.akosma.com/IPhone_URL_Schemes[this list]
 contains a set of valid URL's that can be used on iOS to run common applications and use builtin functionality.
 
 Some URL's might not be supported if an app isn't installed, on Android there isn't much that can be done but 
 iOS has a canOpenURL method for Objective-C functionality. 
-On iOS you can use the `Display.canExecute()` method which returns a `Boolean` instead of a `boolean` which 
+On iOS you can use the `Display.canExecute()` method which returns a https://www.codenameone.com/javadoc/java/lang/Boolean.html[Boolean] instead of a `boolean` which 
 allows us to support 3 result states:
 
 1. Boolean.TRUE - the URL can be executed.

@@ -4,7 +4,7 @@ It’s easy to lose track of size/performance when you are working within the co
 
 TIP: Images will take up 95-99% of the resource file size; everything else pales in comparison.
 
-Like every optimization the first rule is to reduce the size of the biggest images which will provide your biggest improvements, for this purpose I introduced the ability to see image sizes in KB (see the menu option Images -> Image Sizes (KB).
+Like every optimization the first rule is to reduce the size of the biggest images which will provide your biggest improvements, for this purpose I introduced the ability to see image sizes in KB (see the menu option Images -> https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] Sizes (KB).
 
 This produces a list of images sorted by size with the amount of KB each takes. Often the top entries will be multi-images, which include HD resolution values that can be pretty large. These very high-resolution images take up a significant amount of space! Just going to the multi-images, selecting the unnecessary resolutions & deleting these HUGE images (note you can see the size in KB at the top right side in the image viewer) saves a HUGE amount of space.
 
@@ -24,7 +24,7 @@ The simulator contains some tools to measure performance overhead of a specific 
 
 * Avoid round rect borders - they have a huge overhead on all platforms. Use image borders instead (counter intuitively they are MUCH faster).
 * Bitmap fonts are pretty slow on many platforms, we recommend avoiding them. Methods such as stringWidth, can also be very slow on some platforms. This means that reflowing the UI (preferred size calls string width) can become very expensive.
-* Read carefully the Image section and make sure to make conscious choices regarding the image types you choose.
+* Read carefully the https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] section and make sure to make conscious choices regarding the image types you choose.
 * Some older devices (symbian mostly) perform very badly with translucent images.
 * Use larger images when tiling or building image borders, using a 1 pixel (or event a few pixels) wide or high image and tiling it repeatedly can be very expensive.
 
@@ -48,7 +48,7 @@ However, sadly most developers don't even try and most of those who do focus onl
 
 Start by link:https://github.com/codenameone/CodenameOne/[checking out the Codename One sources from SVN], use the following URL {uri-source-repo} which should allow for anonymous readonly checkout of the latest sources!
 
-Now that you have the sources open the CodenameOne project that is in the root and the JavaSEPort that is in the Ports directory using NetBeans. Notice that these projects might be marked in red and you will probably need to right click on them and select Resolve Reference Problems. You will probably need to fix the JDK settings, and the libraries to point at the correct local paths. 
+Now that you have the sources open the CodenameOne project that is in the root and the JavaSEPort that is in the Ports directory using NetBeans. Notice that these projects might be marked in red and you will probably need to right click on them and select Resolve https://www.codenameone.com/javadoc/java/lang/ref/Reference.html[Reference] Problems. You will probably need to fix the JDK settings, and the libraries to point at the correct local paths. 
 
 Once you do that you can build both projects without a problem. Notice that you will probably get a minor compilation error due to a build.xml line in the Codename One project, don't fret. Just edit that line and comment it out.
 
@@ -86,7 +86,7 @@ Google improved on this a bit by allowing users to submit stack traces for failu
 
 For quite some time Codename One had a very powerful feature that allows you to both catch and report such errors, the error reporting feature uses the Codename One cloud which is exclusive for pro/enterprise users. Normally in Codename One we catch all exceptions on the EDT (which is where most exceptions occur) and just display an error to the user as you can see in the picture. Unfortunately this isn't very helpful to us as developers who really want to see the stack; furthermore we might prefer the user doesn't see an error message at all!
 
-Codename One allows us to grab all exceptions that occur on the EDT and handle them using the method addEdtErrorHandler in the Display class. Adding this to the Log's ability to report errors directly to us and we can get a very powerful tool that will send us an email with information when a crash occurs!
+Codename One allows us to grab all exceptions that occur on the EDT and handle them using the method addEdtErrorHandler in the https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class. Adding this to the Log's ability to report errors directly to us and we can get a very powerful tool that will send us an email with information when a crash occurs!
 
 [source,java]
 ----

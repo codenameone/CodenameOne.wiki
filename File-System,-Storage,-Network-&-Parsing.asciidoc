@@ -1,15 +1,15 @@
 === Externalizable Objects
 
-Codename One provides the `Externalizable` interface, which is similar to the Java SE externalizable interface. 
+Codename One provides the https://www.codenameone.com/javadoc/com/codename1/io/Externalizable.html[Externalizable] interface, which is similar to the Java SE externalizable interface. 
 This interface allows an object to declare itself as externalizable for serialization (so an object can be stored in a 
 file/storage or sent over the network). However, due to the lack of reflection and use of obfuscation these objects 
-must be registered with the `Util` class.
+must be registered with the https://www.codenameone.com/javadoc/com/codename1/io/Util.html[Util] class.
 
 Codename One will probably never support the Java SE Serialization API due to the size issues and complexities 
 related to obfuscation.
 
 The major objects used by Codename One are externalizable by default:
-`String`, `Vector`, `Hashtable`, `Integer`, `Double`, `Float`, `Byte`, `Short`, `Long`, `Character`, `Boolean`, `Object[]`, 
+https://www.codenameone.com/javadoc/java/lang/String.html[String], https://www.codenameone.com/javadoc/java/util/Vector.html[Vector], https://www.codenameone.com/javadoc/java/util/Hashtable.html[Hashtable], https://www.codenameone.com/javadoc/java/lang/Integer.html[Integer], https://www.codenameone.com/javadoc/java/lang/Double.html[Double], https://www.codenameone.com/javadoc/java/lang/Float.html[Float], https://www.codenameone.com/javadoc/java/lang/Byte.html[Byte], https://www.codenameone.com/javadoc/java/lang/Short.html[Short], https://www.codenameone.com/javadoc/java/lang/Long.html[Long], https://www.codenameone.com/javadoc/java/lang/Character.html[Character], https://www.codenameone.com/javadoc/java/lang/Boolean.html[Boolean], `Object[]`, 
 `byte[]`, `int[]`, `float[]`, `long[]`, `double[]`.
 
 Externalizing an object such as h below should work just fine: 
@@ -21,10 +21,10 @@ h.put("Hi","World");
 h.put("data", new byte[] {...});
 ----
 
-However, notice that some things aren’t polymorphic e.g. if I will externalize a String array I will get back an Object 
-array since String arrays aren’t supported.
+However, notice that some things aren’t polymorphic e.g. if I will externalize a https://www.codenameone.com/javadoc/java/lang/String.html[String] array I will get back an https://www.codenameone.com/javadoc/java/lang/Object.html[Object] 
+array since https://www.codenameone.com/javadoc/java/lang/String.html[String] arrays aren’t supported.
 
-So implementing the `Externalizable` interface is only important when we want to store a proprietary object. In 
+So implementing the https://www.codenameone.com/javadoc/com/codename1/io/Externalizable.html[Externalizable] interface is only important when we want to store a proprietary object. In 
 this case we must register the object with the `com.codename1.io.Util` class so the externalization algorithm will 
 be able to recognize it by name by invoking:
 
@@ -44,7 +44,7 @@ A externalizable objects must have a default public constructor and must impleme
 ----
 
 The version just returns the current version of the object allowing the algorithm to change in the future (the 
-version is then passed when internalizing the object). The object id is a String uniquely representing the object; 
+version is then passed when internalizing the object). The object id is a https://www.codenameone.com/javadoc/java/lang/String.html[String] uniquely representing the object; 
 it usually corresponds to the class name (in the example above the Unique Name should be `MyClass`).
 
 Developers need to write the data of the object in the externalize method using the methods in the data output 
@@ -98,13 +98,13 @@ When in doubt we always recommend using Storage, which is simpler.
 
 === Storage
 
-Storage is accessed via the link:http://www.codenameone.com/javadoc/com/codename1/io/Storage.html[`com.codename1.io.Storage`] 
+https://www.codenameone.com/javadoc/com/codename1/io/Storage.html[Storage] is accessed via the link:http://www.codenameone.com/javadoc/com/codename1/io/Storage.html[`com.codename1.io.Storage`] 
 class. It is not a hierarchy and contains the ability to list/delete and write to named storage entries.
 
-The Storage API also provides convenient methods to write objects to Storage and read them from Storage 
+The https://www.codenameone.com/javadoc/com/codename1/io/Storage.html[Storage] API also provides convenient methods to write objects to https://www.codenameone.com/javadoc/com/codename1/io/Storage.html[Storage] and read them from https://www.codenameone.com/javadoc/com/codename1/io/Storage.html[Storage] 
 specifically `readObject` & `writeObject`.
 
-Storage also offers a very simple API in the form of the Preferences class. The Preferences class allows developers 
+https://www.codenameone.com/javadoc/com/codename1/io/Storage.html[Storage] also offers a very simple API in the form of the https://www.codenameone.com/javadoc/com/codename1/io/Preferences.html[Preferences] class. The https://www.codenameone.com/javadoc/com/codename1/io/Preferences.html[Preferences] class allows developers 
 to store simple variables, strings, numbers, booleans etc. in storage without wringing any storage code. This is a 
 common usage within applications e.g. you have a server token that you need to store:
 
@@ -133,7 +133,7 @@ Cloud storage is an API that allows us to persist objects into Codename One’s 
 App Engine. This guarantees high reliability and speed, it also implies some constraints.
 
 Cloud objects are stored using a distributed object database, don’t think of them as you would of tables or typical 
-SQL like storage since they are backed by Google’s big table API. Each cloud object is very much like a Map allowing 
+SQL like storage since they are backed by Google’s big table API. Each cloud object is very much like a https://www.codenameone.com/javadoc/java/util/Map.html[Map] allowing 
 set/get operations on properties. An object can have a type associated with it as well as a visibility scope for the world.
 
 A simple example might be in order:
@@ -188,7 +188,7 @@ and can’t be occupied by another developer you are safe to assume that only yo
 data. However, since this data is visible it isn’t hacker safe. Any sensitive data should be password protected.
 
 Some of the scopes require a user identity in order to modify or access an object, a unique user is automatically 
-created when logging into an application. However, you can login explicitly with a specific user by using the `CloudPersona` API. E.g.: 
+created when logging into an application. However, you can login explicitly with a specific user by using the https://www.codenameone.com/javadoc/com/codename1/cloud/CloudPersona.html[CloudPersona] API. E.g.: 
 
 [source,java]
 ----
@@ -210,7 +210,7 @@ obj.setString("txt", title.getText());
 ----
 
 Here we see a string being placed into the object store, you can place Strings and numbers into the object store 
-but not too much data. String length is limited to 500 bytes and objects can’t be too large or you will get a server 
+but not too much data. https://www.codenameone.com/javadoc/java/lang/String.html[String] length is limited to 500 bytes and objects can’t be too large or you will get a server 
 failure. We suggest staying well below the 100kb mark.
 
 To store large files you will need to use the filestore API, which will be, explained below.
@@ -268,7 +268,7 @@ A couple of other things we should keep in mind:
 
 * Every object has a modification date, which is tested against the server timestamp. This prevents two users/devices 
     from changing a cloud object concurrently.
-* Every object has a unique ID String identifying it, you can instantly access any object via that CloudId
+* Every object has a unique ID https://www.codenameone.com/javadoc/java/lang/String.html[String] identifying it, you can instantly access any object via that CloudId
 
 We can now fetch the data we committed:
 
@@ -286,7 +286,7 @@ public read only scope.
 
 Once fetched you can modify/save the objects and commit them. 
 
-This can be further simplified by binding a user interface directly to a Cloud Object using our Cloud Bind™ feature. 
+This can be further simplified by binding a user interface directly to a Cloud https://www.codenameone.com/javadoc/java/lang/Object.html[Object] using our Cloud Bind™ feature. 
 To bind a component UI tree created in the GUI builder use the following:
 
 [source,java]
@@ -298,7 +298,7 @@ objectToBind.bindTree(form, CloudObject.BINDING_IMMEDIATE, true);
 There are several things happening here. The UI is assumed to have names associated with the relevant 
 components; these names are used as the keys for the Cloud Object’s created. The last argument indicates 
 whether the UI should get the initial values for the entries from the cloud object or visa versa (true means the 
-Cloud Object determines initial values).
+Cloud https://www.codenameone.com/javadoc/java/lang/Object.html[Object] determines initial values).
 
 The binding options in between has 3 different levels:
 * `BINDING_DEFERRED` - Changes to the bound property won't be reflected into the bound cloud object until 
@@ -324,8 +324,8 @@ using its platform.
 The cloud file storage is a complimentary service to the cloud storage API, it allows storing large files such as 
 images, videos etc. It doesn’t allow file modification only upload, delete and getting a URL to the file. 
 
-To use it with the Cloud Storage API just store the file key within a cloud object. 
-The code to work with cloud files is encoded into the CloudStorage class, simply use the methods 
+To use it with the Cloud https://www.codenameone.com/javadoc/com/codename1/io/Storage.html[Storage] API just store the file key within a cloud object. 
+The code to work with cloud files is encoded into the https://www.codenameone.com/javadoc/com/codename1/cloud/CloudStorage.html[CloudStorage] class, simply use the methods 
 `uploadCloudFile`, `deleteCloudFile` or `getUrlForCloudFileId`. The upload method returns an id, which is 
 improbable to guess. You can use this id to delete or to get a URL, which you can use to show the file. 
 
@@ -345,7 +345,7 @@ Database db = Display.getInstance().openOrCreate(“databaseName”);
 ----
 
 Notice that db will be null if the SQL API isn’t supported on the given platform. You can invoke standard queries 
-on the database and traverse it using a `Cursor` object.
+on the database and traverse it using a https://www.codenameone.com/javadoc/com/codename1/db/Cursor.html[Cursor] object.
 
 === Network Manager & Connection Request
 
@@ -383,7 +383,7 @@ NetworkManager.addToQueue(request);
 ----
 
 Notice that you can also implement the same thing and much more by avoiding the response listener code and 
-instead overriding the methods of the ConnectionRequest class which offers multiple points to override e.g. 
+instead overriding the methods of the https://www.codenameone.com/javadoc/com/codename1/io/ConnectionRequest.html[ConnectionRequest] class which offers multiple points to override e.g. 
 
 [source,java]
 ----
@@ -417,11 +417,11 @@ This is a remarkably useful tool for optimizing and for figuring out what exactl
 
 A very common task is file download to storage or filesystem. 
 
-The `Util` class has simple utility methods: 
+The https://www.codenameone.com/javadoc/com/codename1/io/Util.html[Util] class has simple utility methods: 
 
 `downloadUrlToFileSystemInBackground`, `downloadUrlToStorageInBackground,` `downloadUrlToFile` & `downloadUrlToStorage`.
 
-These all delegate to a feature in `ConnectionRequest`:  
+These all delegate to a feature in https://www.codenameone.com/javadoc/com/codename1/io/ConnectionRequest.html[ConnectionRequest]:  
 
 `ConnectionRequest.setDestinationStorage(fileName)`/`ConnectionRequest.setDestinationFile(fileName)`;
 
@@ -447,7 +447,7 @@ Of note is the MultiPartRequest, which allows submitting large blocks of data to
 
 === UI Bindings & Utilities
 
-Codename One provides several tools to simplify the path between networking/IO & GUI. A common task of showing a wait dialog or progress indication while fetching network data can be simplified by using the `InfiniteProgress` class e.g.:
+Codename One provides several tools to simplify the path between networking/IO & GUI. A common task of showing a wait dialog or progress indication while fetching network data can be simplified by using the https://www.codenameone.com/javadoc/com/codename1/components/InfiniteProgress.html[InfiniteProgress] class e.g.:
 
 [source,java]
 ----
@@ -456,11 +456,11 @@ Dialog dlg = ip.showInifiniteBlocking();
 request.setDisposeOnCompletion(dlg);
 ----
 
-The process of showing a progress bar for a long IO operation such as downloading is automatically mapped to the IO stream in Codename One using the `SliderBridge` class.
+The process of showing a progress bar for a long IO operation such as downloading is automatically mapped to the IO stream in Codename One using the https://www.codenameone.com/javadoc/com/codename1/components/SliderBridge.html[SliderBridge] class.
 
 === Logging & Crash Protection
 
-Codename One includes a Log API that allows developers to just invoke `Log.p(String)` or `Log.e(Throwable)` to log information to storage.
+Codename One includes a https://www.codenameone.com/javadoc/com/codename1/io/Log.html[Log] API that allows developers to just invoke `Log.p(String)` or `Log.e(Throwable)` to log information to storage.
 
 As part of the premium cloud features it is possible to invoke Log.sendLog() in order to email a log directly to the developer account. Codename One can do that seamlessly based on changes printed into the log or based on exceptions that are uncaught or logged e.g.:
 
@@ -483,7 +483,7 @@ The parsers are all geared towards simplicity and small size; they don't validat
 
 CSV is probably the easiest to use, the "Comma Separated Values" format is just a list of values separated by commas (or some other character) with new lines to indicate another row in the table. These usually map well to an Excel spreadsheet or database table.
 
-To parse a CSV just use the CSVParser class as such:
+To parse a CSV just use the https://www.codenameone.com/javadoc/com/codename1/io/CSVParser.html[CSVParser] class as such:
 
 [source,java]
 ----
@@ -491,10 +491,10 @@ CSVParser parser = new CSVParser();
 String[][] data = parser.read(stream);
 ----
 
-The data array will contain a two dimensional array of the CSV data. You can change the delimiter character by using the CSVParser constructor that accepts a character.
+The data array will contain a two dimensional array of the CSV data. You can change the delimiter character by using the https://www.codenameone.com/javadoc/com/codename1/io/CSVParser.html[CSVParser] constructor that accepts a character.
 
 
-The JSON "Java Script Object Notation" format is popular on the web for passing values to/from webservices since it works so well with JavaScript. Parsing JSON is just as easy but has two different variations. You can use the JSONParser class to build a tree of the JSON data as such:
+The JSON "Java Script https://www.codenameone.com/javadoc/java/lang/Object.html[Object] Notation" format is popular on the web for passing values to/from webservices since it works so well with JavaScript. Parsing JSON is just as easy but has two different variations. You can use the https://www.codenameone.com/javadoc/com/codename1/io/JSONParser.html[JSONParser] class to build a tree of the JSON data as such:
 
 [source,java]
 ----
@@ -502,18 +502,18 @@ JSONParser parser = new JSONParser();
 Hashtable response = parser.parse(reader);
 ----
 
-The response is a `Hashtable` containing a nested hierarchy of Vectors, Strings and numbers to represent the content of the submitted JSON. To extract the data from a specific path just iterate the Hashtable keys and recurs into it. Notice that there is a webservices demo as part of the kitchen sink showing the returned data as a Tree structure.
+The response is a https://www.codenameone.com/javadoc/java/util/Hashtable.html[Hashtable] containing a nested hierarchy of Vectors, Strings and numbers to represent the content of the submitted JSON. To extract the data from a specific path just iterate the https://www.codenameone.com/javadoc/java/util/Hashtable.html[Hashtable] keys and recurs into it. Notice that there is a webservices demo as part of the kitchen sink showing the returned data as a https://www.codenameone.com/javadoc/com/codename1/ui/tree/Tree.html[Tree] structure.
 
-An alternative approach is to use the static data parse() method of the `JSONParser` class and implement a callback parser e.g.:
+An alternative approach is to use the static data parse() method of the https://www.codenameone.com/javadoc/com/codename1/io/JSONParser.html[JSONParser] class and implement a callback parser e.g.:
 
 `JSONParser.parse(reader, callback);`
 
-Notice that a static version of the method is used! The callback object is an instance of the `JSONParseCallback` interface, which includes multiple methods. These methods are invoked by the parser to indicate internal parser states, this is similar to the way traditional XML SAX event parsers work.
+Notice that a static version of the method is used! The callback object is an instance of the https://www.codenameone.com/javadoc/com/codename1/io/JSONParseCallback.html[JSONParseCallback] interface, which includes multiple methods. These methods are invoked by the parser to indicate internal parser states, this is similar to the way traditional XML SAX event parsers work.
 
 Advanced readers might want to dig deeper into the processing language contributed by Eric Coolman, which allows for xpath like expressions when parsing JSON & XML. Read about it 
 in link:http://gadgets.coolman.ca/new-feature-introduction-expression-language-for-json-and-xml/[Eric's blog].
 
-Last but not least is the XML parser, to use it just create an instance of the XMLParser class and invoke parse:
+Last but not least is the XML parser, to use it just create an instance of the https://www.codenameone.com/javadoc/com/codename1/xml/XMLParser.html[XMLParser] class and invoke parse:
 
 [source,java]
 ----
@@ -523,11 +523,11 @@ Element elem = parser.parse(reader);
 
 The element contains children and attributes and represents a tag element within the XML document or even the document itself. You can iterate over the XML tree to extract the data from within the XML file.
 
-On the opposite side of the XMLParser we also have the XMLWriter class which can generate XML from the Element hierarachy thus allowing a developer to mutate (modify) the elements and save them to a writer stream.
+On the opposite side of the https://www.codenameone.com/javadoc/com/codename1/xml/XMLParser.html[XMLParser] we also have the https://www.codenameone.com/javadoc/com/codename1/xml/XMLWriter.html[XMLWriter] class which can generate XML from the https://www.codenameone.com/javadoc/com/codename1/xml/Element.html[Element] hierarachy thus allowing a developer to mutate (modify) the elements and save them to a writer stream.
 
 === Cached Data Service
 
-The `CachedDataService` pretty useful, say you have an image stored locally as image X. Normally the `ImageDownloadService` will never check for update if it has a local cache of the image. This isn't a bad thing, its pretty efficient.
+The https://www.codenameone.com/javadoc/com/codename1/io/services/CachedDataService.html[CachedDataService] pretty useful, say you have an image stored locally as image X. Normally the https://www.codenameone.com/javadoc/com/codename1/io/services/ImageDownloadService.html[ImageDownloadService] will never check for update if it has a local cache of the image. This isn't a bad thing, its pretty efficient.
 
 However, it might be important to update the image if it changed but you don't want to fetch the whole thing...
 
@@ -557,9 +557,9 @@ Gzip is a very common compression format based on the lz algorithm, it’s used 
  
 Codename One supports `GZipInputStream` and `GZipOutputStream`, which allow you to compress data seamlessly into a stream and extract compressed data from a stream. This is very useful and can be apprlied to every arbitrary stream.
 
-Codename One also features a `GZConnectionRequest`, which will automatically unzip an HTTP response if it is indeed gzipped. Notice that some devices (iOS) always request gzip’ed data and always decompress it for us, however in the case of iOS it doesn’t remove the gziped header. The `GZConnectionRequest` is aware of such behaviors so its better to use that when connecting to the network (if applicable).
+Codename One also features a https://www.codenameone.com/javadoc/com/codename1/io/gzip/GZConnectionRequest.html[GZConnectionRequest], which will automatically unzip an HTTP response if it is indeed gzipped. Notice that some devices (iOS) always request gzip’ed data and always decompress it for us, however in the case of iOS it doesn’t remove the gziped header. The https://www.codenameone.com/javadoc/com/codename1/io/gzip/GZConnectionRequest.html[GZConnectionRequest] is aware of such behaviors so its better to use that when connecting to the network (if applicable).
 
-By default `GZConnectionRequest` doesn't request gzipped data (only unzips it when its received) but its pretty easy to do so just add the HTTP header `Accept-Encoding: gzip` e.g.:
+By default https://www.codenameone.com/javadoc/com/codename1/io/gzip/GZConnectionRequest.html[GZConnectionRequest] doesn't request gzipped data (only unzips it when its received) but its pretty easy to do so just add the HTTP header `Accept-Encoding: gzip` e.g.:
 
 [source,java]
 ----
@@ -569,7 +569,7 @@ con.addRequestHeader("Accept-Encoding", "gzip");
 
 Do the rest as usual and you should have smaller responses by potential.
 
-This capability isn’t in the global ConnectionRequest since it will increase the size of the distribution to everyone. If you do not need the gzip functionality the obfuscator will just strip it out during the compile process. 
+This capability isn’t in the global https://www.codenameone.com/javadoc/com/codename1/io/ConnectionRequest.html[ConnectionRequest] since it will increase the size of the distribution to everyone. If you do not need the gzip functionality the obfuscator will just strip it out during the compile process. 
 
 === Sockets
 
@@ -577,10 +577,10 @@ At this moment Codename One only supports TCP sockets. Server socket (listen/acc
 but not on iOS. You can check if Sockets are supported using the `Socket.isSupported()` and whether server sockets 
 are supported using `Socket. isServerSocketSupported()`.
 
-To use sockets you can use the `Socket.connect(String host, int port, SocketConnection eventCallback)` method. 
+To use sockets you can use the `Socket.connect(String host, int port, https://www.codenameone.com/javadoc/com/codename1/io/SocketConnection.html[SocketConnection] eventCallback)` method. 
 
-To listen on sockets you can use the `Socket.listen(int port, Class scClass)` method which will instantiate a 
-`SocketConnection` instance (scClass is expected to be a subclass of `SocketConnection`) for every incoming 
+To listen on sockets you can use the `Socket.listen(int port, https://www.codenameone.com/javadoc/java/lang/Class.html[Class] scClass)` method which will instantiate a 
+https://www.codenameone.com/javadoc/com/codename1/io/SocketConnection.html[SocketConnection] instance (scClass is expected to be a subclass of https://www.codenameone.com/javadoc/com/codename1/io/SocketConnection.html[SocketConnection]) for every incoming 
 connection.
 
 This simple example allows you to create a server and a client assuming the device supports both:
