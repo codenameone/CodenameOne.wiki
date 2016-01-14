@@ -323,11 +323,6 @@ Perform the animation over the length of a second (1000 milliseconds), this migh
 The other animations are even simpler than this one and all follow the same basic rules, place the components wherever you want, either manually or by changing the layout, and use `animateLayout()` to automatically rearrange them to the new position.
 
 === Building Your Own Layout Manager
-////
-From the following paragraph: "since this is covered rather well in the tutorial and developer guide"
-Should this be like this?
-////
-Codename One LayoutManagers are a remarkably powerful tool. We won't go into all the elaborate ways in which you can modify the layout in Codename One, since this is covered rather well in the tutorial and developer guide. Instead I will try to show something that is a bit under documented, mostly because it's almost exactly like its Swing/AWT equivalent: building a layout manager.
 
 A layout manager contains all the logic for positioning Codename One components, it essentially traverses a Codename One container and positions components absolutely based on internal logic. When we build our own component we need to take padding into consideration, when we build the layout we need to take margin into consideration. Building a layout manager involves two simple methods: `layoutContainer` & `getPreferredSize`.
 
@@ -393,7 +388,7 @@ f.show();
 
 ==== Porting a Swing/AWT Layout Manager
 
-We recently ported `GridBagLayout` to Codename One, and while that was pretty easy considering the complexity of that layout, there are still some tips you should take into account when evaluating this:
+The `GridBagLayout` was ported to Codename One relatively easily considering the complexity of that specific layout manager. These are some tips you should take into account when porting a Swing/AWT layout manager:
 
 1.	Codename One doesn't have Insets, we added some support for them in order to port GridBag but components in Codename One have a Margin they need to consider instead of the insets (the padding is in the preferred size).
 2.	AWT layout managers also synchronize a lot on the AWT thread. This is no longer necessary since Codename One is single threaded, like Swing.
