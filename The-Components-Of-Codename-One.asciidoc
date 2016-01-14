@@ -28,7 +28,7 @@ The top-level container of Codename One, Form derives container and it is effect
 Form currentForm = Display.getInstance().getCurrent();
 ----
 
-A form is a unique container in the sense that it has a title, a content area and optionally a menu/menu bar area. When invoking methods such as addComponent/removeComponent on a form, you are in fact invoking something that looks like:
+A form is a unique container in the sense that it has a title, a content area and optionally a menu/menu bar area. When invoking methods such as `addComponent`/`removeComponent` on a form, you are in fact invoking something that looks like:
 
 [source,java]
 ----
@@ -372,7 +372,7 @@ form.addComponent(BorderLayout.CENTER, myList);
 
 The Codename One GUI builder provides several simplifications to the concepts outlined below, you can build all portions of the list through the GUI builder, or build portions of them using code if you so desire.
 
-This is a step-by-step guide with explanations on how to achieve this. Again, you might prefer using the MultiList component mentioned below, which is even easier to use.
+This is a step-by-step guide with explanations on how to achieve this. Again, you might prefer using the `MultiList` component mentioned below, which is even easier to use.
 
 Start by creating a new GUI form, set its scrollable Y to false, and set its layout to border layout.
  
@@ -584,7 +584,7 @@ As part of the GUI builder work, we needed a way to customize rendering for a Li
 
 `GenericListCellRenderer` is a renderer designed to be as simple to use as a Component-Container hierarchy, we effectively crammed most of the common renderer use cases into one class. To enable that, we need to know the content of the objects within the model, so the GenericListCellRenderer assumes the model contains only Hashtable objects. Since Hashtable's can contain arbitrary data the list model is still quite generic, and allows storing application specific data, furthermore a Hashtable can still be derived and extended to provide domain specific business logic.
 
-The GenericListCellRenderer accepts two container instances (more later on why at least two, and not one), which it maps to individual Hashtable entries within the model, by finding the appropriate components within the given container hierarchy. Components are mapped to the Hashtable entries based on the name property of the component (getName/setName) and the key/value within the Hashtable, e.g.:
+The GenericListCellRenderer accepts two container instances (more later on why at least two, and not one), which it maps to individual Hashtable entries within the model, by finding the appropriate components within the given container hierarchy. Components are mapped to the Hashtable entries based on the name property of the component (`getName`/`setName`) and the key/value within the Hashtable, e.g.:
 
 For a model that contains a Hashtable entry like this:
 
