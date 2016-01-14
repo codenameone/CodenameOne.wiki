@@ -1,4 +1,4 @@
-This chapter covers the components of Codename One, not all are covered but it tries to go deeper than the link:http://www.codenameone.com/javadoc/[JavaDocs].
+This chapter covers the components of Codename One. Not all components are covered, but it tries to go deeper than the link:http://www.codenameone.com/javadoc/[JavaDocs].
 
 === Container
 
@@ -8,13 +8,13 @@ Every component has a parent container that can be null if it isn’t within a c
 
 Components are arranged in containers using layout managers which are just algorithms to determine the flow within a specific container.
 
-You can read more about layout managers in the section below dedicated to layout managers. The default layout of a Container is flow layout, which is useful for simple types of layouts but problematic with many scenarios. We recommend you read about this in the layout manager section.
+You can read more about layout managers in the section below dedicated to layout managers. The default layout of a Container is flow layout, which is useful for simple types of layouts, but problematic with many scenarios. We recommend you read about this in the layout manager section.
 
 === Composite Components
 
 Codename One components share a very generic hierarchy of inheritance e.g. Button derives from Label and thus receives all its abilities.
 
-However, some components are composites and derive from the Container class. E.g. the Multi-Button is a composite button that derives from Container but acts as a button externally. Normally this is pretty seamless for the developer with a few things to keep in mind.
+However, some components are composites and derive from the Container class. E.g. the Multi-Button is a composite button that derives from Container but acts as a button externally. Normally this is pretty seamless for the developer, with a few things to keep in mind.
 
 You should not use the Container derived methods on such a composite component.
 You can’t cast it to the type that it relates to e.g. you can’t cast MultiButton to Button.
@@ -28,7 +28,7 @@ The top-level container of Codename One, Form derives container and it is effect
 Form currentForm = Display.getInstance().getCurrent();
 ----
 
-A form is a unique container in the sense that it has a title, a content area and optionally a menu/menu bar area. When invoking methods such as add/removeComponent on a form you are in fact invoking something that looks like:
+A form is a unique container in the sense that it has a title, a content area and optionally a menu/menu bar area. When invoking methods such as addComponent/removeComponent on a form, you are in fact invoking something that looks like:
 
 [source,java]
 ----
@@ -39,42 +39,42 @@ Which makes sense since a form is really just a Container that has a border layo
 
 image::img/developer-guide/form-layout-graphic.png[Form layout graphic]
  
-There is one important piece missing from this image which is the glass pane (more on that soon), but basically you can see that every form has space allocated for the title/menu bar. If you don’t set the title if won’t show up (its size will be zero) but it will still be there. The same isn’t always true for the case of the menu bar which can vary significantly. Effectively the section that matters is the content pane, so the form tries to do the “right thing” by pretending to be the content pane. However, this isn’t always seamless and sometimes code needs to just invoke `getContentPane()` in order to work directly with the container.
+There is one important piece missing from this image, which is the glass pane (more on that soon), but basically you can see that every form has space allocated for the title/menu bar. If you don’t set the title it won’t show up (its size will be zero), but it will still be there. The same isn’t always true for the case of the menu bar, which can vary significantly. Effectively, the section that matters is the content pane, so the form tries to do the “right thing” by pretending to be the content pane. However, this isn’t always seamless and sometimes code needs to just invoke `getContentPane()` in order to work directly with the container.
 
 In addition to this the form has a layer on top of the content pane that is added implicitly when you invoke `getLayeredPane()`. This is a container that is placed on top of the content pane and allows you to place a component over another. Notice that you still need to place components using layout managers in order to get them to appear in the right place when using the layered pane.
 
-Form’s have an additional layer painted on top of them called the glass pane, this allows developers to overlay UI on top of existing UI and paint as they see fit. This is useful for things that provide notification but don’t want to intrude with application functionality.
+Forms have an additional layer painted on top of them called the glass pane, this allows developers to overlay UI on top of existing UI and paint as they see fit. This is useful for things that provide notification but don’t want to intrude with application functionality.
 
 === Dialog
 
 A dialog is a special kind of form that can occupy only a portion of the screen, it also has the additional 
-functionality of the modal show method. When showing a dialog we have two basic options modless and modal. 
+functionality of the modal `show` method. When showing a dialog we have two basic options: modeless and modal. 
 Modal dialogs (the default) block the current EDT thread until the dialog is dismissed (to understand how they do 
-it read about `invokeAndBlock`).   
+it, read about `invokeAndBlock`).   
 
 Modal dialogs are an extremely useful way to prompt the used since the code has the users response on the 
 next line of execution promoting a very linear way of coding.
 The dialog class contains multiple static helper methods to quickly show user notifications, but also allows a 
 developer to create a dialog instance, add information to its content pane and show the dialog. When showing a 
-dialog in this way you can either ask Codename One to position the dialog in a specific general location (taken 
+dialog in this way, you can either ask Codename One to position the dialog in a specific general location (taken 
 from the `BorderLayout` concept for locations) or position it by spacing it (in pixels) from the 4 edges of the screen. 
 
 === InteractionDialog
 
 image::img/developer-guide/not-a-dialog-again-1.png[Interaction Dialog]
-Dialogs in Codename One can be modal or modless, the former blocks the calling thread and the latter does not.
+Dialogs in Codename One can be modal or modeless, the former blocks the calling thread and the latter does not.
 However, there is another definition to those terms: A modal dialog blocks access to the rest of the UI while a
-modless dialog "floats" on top of the UI.
+modeless dialog "floats" on top of the UI.
   
-In that sense all dialogs in Codename One are modal; they block the parent form since they are effectively just forms 
+In that sense, all dialogs in Codename One are modal; they block the parent form since they are effectively just forms 
 that show the "parent" in their background. The `InteractionDialog` has an API that is very similar to the Dialog API 
-but unlike dialog it never blocks anything. Neither the calling thread nor the UI.
+but, unlike dialog, it never blocks anything. Neither the calling thread nor the UI.
 
 `InteractionDialog` is really just a container that is positioned within the layered pane. Notice that because of that 
-design you can have only one such dialog at the moment and if you add something else to the layered pane you 
+design, you can have only one such dialog at the moment and, if you add something else to the layered pane, you 
 might run into trouble.
 
-Using the interaction dialog is be pretty trivial and very similar to dialog:
+Using the interaction dialog is pretty trivial and very similar to dialog:
 
 [source,java]
 ----
@@ -104,13 +104,13 @@ This will show the dialog on the right hand side of the screen, which is pretty 
 
 === Button
 
-A button is a subclass of label and so it inherits much of its functionality, specifically icon placement, tickering etc.
+A button is a subclass of label and so it inherits much of its functionality, specifically icon placement, tickering, etc.
 
-Besides being “pressable” which is a unique feature to Button and its subclasses, it also allows for icons based on its states (pressed, hover etc.).
+Besides being “pressable”, which is a unique feature to Button and its subclasses, it also allows for icons based on its state (pressed, hover, etc.).
 
 === CheckBox/Radio Button
 
-CheckBox & Radio Button are both subclasses of button that allow for either a toggle state or exclusive selection state. Both of these components can be displayed as toggle buttons (see the toggle button section below) or just use the default check mark/filled circle appearance based on the type/OS.  
+CheckBox & Radio Button are both subclasses of button that allow for either a toggle state or exclusive selection state. Both of these components can be displayed as toggle buttons (see the toggle button section below), or just use the default check mark/filled circle appearance based on the type/OS.
 
 === Multi-Button
 
@@ -120,9 +120,9 @@ A multi button is a special component that allows button like functionality (it�
 
 It can be used as a button, a label, a checkbox or a radio button and allows creating richer UI’s. 
 
-The MultiButton is meant to provide developers with the ability to replicate some of the UI paradigms that are common to the UITableView iOS UI's. The MultiButton doesn't include anything radically special, its just a standard container with a Lead Component  based UI.
+The MultiButton is meant to provide developers with the ability to replicate some of the UI paradigms that are common to the UITableView iOS UI's. The MultiButton doesn't include anything radically special, it's just a standard container with a Lead Component based UI.
 
-The MultiButton is mostly designed for use with the GUI builder although using it from code is similar. A common source of confusion is the difference between the icon and the emblem since both may have an icon image associated with them. The icon is an image representing the entry while the emblem is an optional visual representation of the action that will be undertaken when the element is pressed. Both may be used simultaneously or individually of one another.
+The MultiButton is mostly designed for use with the GUI builder, although using it from code is similar. A common source of confusion is the difference between the icon and the emblem, since both may have an icon image associated with them. The icon is an image representing the entry while the emblem is an optional visual representation of the action that will be undertaken when the element is pressed. Both may be used simultaneously or individually of one another.
 
 === Span Button
 
@@ -134,19 +134,19 @@ The MultiButton is mostly designed for use with the GUI builder although using i
 
 === On Off Switch
 
-The OnOffSwitch allows you to write an application where the user can swipe a switch between two states on/off. This is a common UI paradigm in Android and iOS although its implemented in a radically different way in both platforms.
+The `OnOffSwitch` allows you to write an application where the user can swipe a switch between two states (on/off). This is a common UI paradigm in Android and iOS, although it's implemented in a radically different way in both platforms.
 
-This is a rather elaborate component because of its very unique design on iOS but we were able to accommodate most of the small behaviors of the component into our version and it seamlessly adapts between the Android style and the iOS style.
+This is a rather elaborate component because of its very unique design on iOS, but we we're able to accommodate most of the small behaviors of the component into our version, and it seamlessly adapts between the Android style and the iOS style.
 
 === TextField/TextArea
 
-The `TextField` class derives from the `TextArea` class and both are the mechanisms for user text input in 
-Codename One. The semantic difference between the two classes dates back to the roots of Codename One in 
-LWUIT where feature phones don’t have “proper” in-place editing capabilities. 
+The `TextField` class derives from the `TextArea` class, and both are the mechanisms for user text input in 
+Codename One. The semantic difference between the two classes dates back to the roots of Codename One; in 
+LWUIT, where feature phones don’t have “proper” in-place editing capabilities. 
 
 Text field allowed input on various device types without opening the native full screen editing facilities. This is 
 not used in any smartphone platform other than Symbian. On those platforms TextField and TextArea are 
-practically identical. Both provide multi-line editing capabilities etc.
+practically identical. Both provide multi-line editing capabilities.
 
 One small difference in text field is the blinking cursor animation, which doesn’t appear in the text area 
 implementation when it isn’t edited. 
@@ -154,12 +154,12 @@ implementation when it isn’t edited.
 A common alternative use case of text area is as a multi-line label, to understand more about that please read 
 the label section above.
 
-`TextField` & `TextArea` support constraint for various types of input such as NUMERIC, EMAIL etc. Those usually
-affect the virtual keyboard used but might not limit input in some platforms. E.g. on iOS even with NUMERIC 
+`TextField` & `TextArea` support constraints for various types of input such as NUMERIC, EMAIL, etc. Those usually
+affect the virtual keyboard used, but might not limit input in some platforms. E.g. on iOS even with NUMERIC 
 constraint you would still be able to input characters. 
 
-By default the virtual keyboard on Android has a "Done" button, you can customize it to be a search icon, send icon
-or go icon using a hint such as this:
+By default, the virtual keyboard on Android has a "Done" button, you can customize it to be a search icon, a send icon,
+or a go icon using a hint such as this:
 
 [source,java]
 ----
@@ -171,15 +171,15 @@ goTextField.putClientProperty("goButton", Boolean.TRUE);
 ==== Validation
 
 image::img/developer-guide/validation-regex-masking-1.png[Validation & Regular Expressions,float="right"]
-Validation is an inherent part of text input and the `Validator` class allows just that. You can enable validation  
-thru the `Validator` class to add constraints that define the validation constraints for a specific component. 
-Its also possible to define components that would be disabled/enabled based on validation state and the way in which validation 
-errors are rendered (change the components `UIID`, paint an emblem on top etc.). A Constraint is an interface 
-that represents validation requirements. You can define a constraint in Java or use some of the builtin 
-constraints such as `LengthConstraint`, `RegexConstraint` etc.
 
-The sample code below also demonstrates simple masking which isn't a part of validation but is a common concept 
-that could be useful. Masking allows us to define input with a given structure e.g. credit card comprising of 16 digits 
+Validation is an inherent part of text input, and the `Validator` class allows just that. You can enable validation  
+thru the `Validator` class to add constraints for a specific component. 
+It's also possible to define components that would be enabled/disabled based on validation state and the way in which validation errors are rendered (change the components `UIID`, paint an emblem on top, etc.). A Constraint is an interface 
+that represents validation requirements. You can define a constraint in Java or use some of the builtin 
+constraints such as `LengthConstraint`, `RegexConstraint`, etc.
+
+The sample code below also demonstrates simple masking, which isn't a part of validation but is a common concept 
+that could be useful. Masking allows us to define input with a given structure. E.g. credit card comprising of 16 digits 
 split into groups of 4. This is common for date entry and many other types of input, here the 
 `DataChangedListener` is used to stop the current editing & move to the next field based on constraints. 
 
@@ -291,26 +291,26 @@ private void automoveToNext(final TextField current, final TextField next) {
 
 image::img/developer-guide/toggle-button.png[Toggle Buttons]
 
-A toggle button is a button that is pressed and then stays pressed, when pressed again it's released. Hence the button has a selected state to indicate if it's pressed or not. Just like the radio button or checkbox components in Codename One. So Codename One's new toggle buttons are really any button (checkbox & radio buttons derive from Button) that has the `setToggle()` method invoked with true. It thus paints itself with the toggle button style unless explicitly defined otherwise (note that the UIID will be implicitly changed to "ToggleButton").
+A toggle button is a button that is pressed and then stays pressed, when pressed again it's released. Hence the button has a selected state to indicate if it's pressed or not. Just like the radio button or checkbox components in Codename One. So Codename One's new toggle buttons are really any button (checkbox & radio buttons derive from Button) that has the `setToggle()` method invoked with true. It thus paints itself with the toggle button style, unless explicitly defined otherwise (note that the UIID will be implicitly changed to "ToggleButton").
 
 The cool thing about this is that you can effectively take your knowledge about checkboxes & radio buttons and apply it to toggle buttons.
 
-That's half the story though, to get the full effect of some cool toggle button UI's we would like to assign the buttons on the edges with a rounded feel like some platforms choose to do... That's pretty easy, you can just assign a different UIID to the first/last buttons and be over with it.
+That's half the story though, to get the full effect of some cool toggle button UI's we would like to assign the buttons on the edges with a rounded feel like some platforms choose to do. That's pretty easy, you can just assign a different UIID to the first/last buttons and be over with it.
 
 But what if you want your code to be generic? After all you might add/remove a button in runtime based on application state and you would like it to have the right style.
 
 To solve this we introduced the `ComponentGroup`.
 
-The `ComponentGroup` is a special container that can be either horizontal or vertical (Box X or Y respectively). By default ComponentGroup does nothing else. You need to explicitly activate it in the theme by setting a theme property to true (by default you need to set `ComponentGroupBool` to `true`). The `ComponentGroupBool` flag is true by default in the iOS themes.
+The `ComponentGroup` is a special container that can be either horizontal or vertical (Box X or Y respectively). By default, ComponentGroup does nothing else. You need to explicitly activate it in the theme by setting a theme property to true (you need to set `ComponentGroupBool` to `true`). The `ComponentGroupBool` flag is true by default in the iOS themes.
 
-When `ComponentGroupBool` is set to true the component group will modify the styles of all components placed within it to match the element UIID given to it (by default GroupElement) with special caveats to the first/last/only elements. E.g.
+When `ComponentGroupBool` is set to true, the component group will modify the styles of all components placed within it to match the element UIID given to it (GroupElement by default) with special caveats to the first/last/only elements. E.g.
 
 1. If I have one element within a component group it will have the UIID: `GroupElementOnly`
 2. If I have two elements within a component group they will have the UIID's `GroupElementFirst`, `GroupElementLast`
 3. If I have three elements within a component group they will have the UIID's `GroupElementFirst`, `GroupElement`, `GroupElementLast`
 4. If I have four elements within a component group they will have the UIID's `GroupElementFirst`, `GroupElement`, `GroupElement`, `GroupElementLast`
 
-You get the picture... This allows you to define special styles for the sides (don't forget to use the derive attribute to generalize your theme) and provide toggle buttons that include special effects simply by placing them into this group.
+You get the picture... This allows you to define special styles for the sides (don't forget to use the derive attribute to generalize your theme), and provide toggle buttons that include special effects simply by placing them into this group.
 
 You can customize the UIID set by the component group by calling `setElementUIID` in the component group e.g. `setElementUIID("ToggleButton")` for the picture above will result in:
 
@@ -344,20 +344,20 @@ private void initRb(ButtonGroup bg, Container buttons, ActionListener listener, 
 
 === List, ContainerList, Renderers & Models
 
-WARNING: This is a rather complex chapter. If you are just interested in creating a simple list we suggest you skip ahead to the MultiList section. 
+WARNING: This is a rather complex chapter. If you are just interested in creating a simple list, we suggest you skip ahead to the MultiList section. 
 
-A Codename One list doesn't contain components but rather arbitrary data; this seems odd at first but makes perfect sense... If you want a list to contain components just use a Container.
+A Codename One list doesn't contain components, but rather arbitrary data; this seems odd at first but makes perfect sense. If you want a list to contain components, just use a Container.
 
-The advantage of using a List in this way is that we can display it in many ways (e.g. fixed focus positions, horizontally etc.) and that we can have more than a million entries without performance overhead. We can also do some pretty nifty things like filter the list on the fly or fetch it dynamically from the Internet as the user scrolls down the list.
+The advantage of using a List in this way is that we can display it in many ways (e.g. fixed focus positions, horizontally, etc.), and that we can have more than a million entries without performance overhead. We can also do some pretty nifty things, like filtering the list on the fly or fetching it dynamically from the Internet as the user scrolls down the list.
 To achieve these things the list uses two interfaces: ListModel and ListCellRenderer.
-List model represents the data; its responsibility is to return the arbitrary object within the list at a given offset. Its second responsibility is to notify the list when the data changes so the list can refresh, think of it as an array of objects that can notify you when you get changes.
+List model represents the data; its responsibility is to return the arbitrary object within the list at a given offset. Its second responsibility is to notify the list when the data changes, so the list can refresh. Think of it as an array of objects that can notify you when you get changes.
 
-The list renderer is like a rubber stamp that knows how to draw an object from the model, its called many times per entry in an animated list and must be very fast. Unlike standard LWUIT components it is only used to draw the entry in the model and immediately discarded hence it has no memory overhead but if it takes too long to process a model value it can be a big bottleneck!
+The list renderer is like a rubber stamp that knows how to draw an object from the model, it's called many times per entry in an animated list and must be very fast. Unlike standard LWUIT components, it is only used to draw the entry in the model and immediately discarded, hence it has no memory overhead, but if it takes too long to process a model value it can be a big bottleneck!
 
-This is all very generic but a bit too much for most, doing a list "properly" requires some understanding. The main source of confusion for developers is the stateless nature of the list and transfer of state to the model (e.g. a checkbox list needs to listen to action events on the list and update the model in order for the renderer to display that state... Once you understand that it’s easy).
+This is all very generic, but a bit too much for most, doing a list "properly" requires some understanding. The main source of confusion for developers is the stateless nature of the list and the transfer of state to the model (e.g. a checkbox list needs to listen to action events on the list and update the model, in order for the renderer to display that state). Once you understand that it’s easy.
 
 ==== Important - Lists & Layout Managers
-Usually when working with lists you want the list to handle the scrolling (otherwise it will perform badly). This means you should place the list in a non-scrollable container (no parent can be scrollable), notice that the content pane is scrolled by default so you should disable that.
+Usually when working with lists, you want the list to handle the scrolling (otherwise it will perform badly). This means you should place the list in a non-scrollable container (no parent can be scrollable), notice that the content pane is scrollable by default, so you should disable that.
 
 It is also recommended to place the list in the CENTER location of a BorderLayout to produce the most effective results. e.g.:
 
@@ -370,37 +370,37 @@ form.addComponent(BorderLayout.CENTER, myList);
 
 ==== Using Lists In The GUI Builder
 
-The Codename One GUI builder provides several simplifications to the concepts outlined below, you can build all portions of the list through the GUI builder or build portions of them using code if you so desire.
+The Codename One GUI builder provides several simplifications to the concepts outlined below, you can build all portions of the list through the GUI builder, or build portions of them using code if you so desire.
 
-This is a step-by-step guide with explanations on how to achieve this. Again you might prefer using the MultiList component mentioned below which is even easier to use.
+This is a step-by-step guide with explanations on how to achieve this. Again, you might prefer using the MultiList component mentioned below, which is even easier to use.
 
-Start by creating a new GUI form, set its scrollable Y to false and set its layout to border layout
+Start by creating a new GUI form, set its scrollable Y to false, and set its layout to border layout.
  
 image::img/developer-guide/gb-create-list-1.png[Set border layout]
 
-Next drag a list into the center of the layout and you should now have a functioning basic list with 3 items.
+Next, drag a list into the center of the layout and you should now have a functioning basic list with 3 items.
  
 image::img/developer-guide/gb-create-list-2.png[Drag list onto form]
 
-Next we will create the Renderer, which indicates how an individual item in the list appears, start by pressing the Add New GUI Element button and select the “Blank Container” option!  Fill the name as “MyRenderer” or anything like that.
+Next, we will create the Renderer, which indicates how an individual item in the list appears, start by pressing the Add New GUI Element button and select the “Blank Container” option!  Fill the name as “MyRenderer” or anything like that.
  
 image::img/developer-guide/gb-create-list3.png[Set list renderer]
 
-Within the renderer you can drag any component you would like to appear, labels, checkboxes, etc. You can nest them in containers and layouts as you desire. Give them names that are representative of what you are trying to accomplish e.g. Firstname, selected etc. 
+Within the renderer you can drag any component you would like to appear, labels, checkboxes, etc. You can nest them in containers and layouts as you desire. Give them names that are representative of what you are trying to accomplish, e.g. firstName, selected, etc. 
  
 image::img/developer-guide/gb-create-list-4.png[Add to renderer]
 
-You can now go back to the list, select it and click the Renderer property in order to select the render container you created previously resulting in something like this.
+You can now go back to the list, select it and click the Renderer property in order to select the render container you created previously, resulting in something like this.
  
 image::img/developer-guide/gb-create-list5.png[Preview list]
 
 You’ll notice that the data doesn’t match the original content of the list, that is because the list contains strings instead of Hashtables. To fix this we must edit the list data. 
 
-You can place your own data in the list using the GUI builder which is generally desired regardless of what you end up doing since this allows you to preview your designer in the GUI builder.
+You can place your own data in the list using the GUI builder, which is generally desired regardless of what you end up doing, since this allows you to preview your design in the GUI builder.
 
-If you wish to populate your list from code just click the events tab and press the ListModel button, you can fill up the model with an array of Hashtables as we explain soon enough (you can read more about the list model below).
+If you wish to populate your list from code, just click the events tab and press the ListModel button, you can fill up the model with an array of Hashtables, as we will explain soon enough (you can read more about the list model below).
  
-To populate the list via the GUI builder click the properties of the list and within them click the ListItems entry. The entries within can be strings or Hashtables, however in order to be customizable in the rendering stage we will need them all to be Hashtables. Remove all the current entries and add a new entry:
+To populate the list via the GUI builder, click the properties of the list, and within them, click the ListItems entry. The entries within can be Strings or Hashtables, however in order to be customizable in the rendering stage, we will need them all to be Hashtables. Remove all the current entries and add a new entry:
  
 image::img/developer-guide/gb-create-list-6.png[Add to list]
 
@@ -408,33 +408,33 @@ After adding two entries as such:
 
 image::img/developer-guide/gb-create-list-7.png[Add items to list] 
 
-We now have a customized list that’s adapted to its renderer:
+We now have a customized list that’s adapted to its renderer.
  
 ==== Understanding MVC
 
-Lets recap, what is MVC:
+Let's recap, what is MVC:
 
-#Model# - Represents the data for the component (list), the model can tell us exactly how many items are in it and which item resides at a given offset within the model. This differs from a simple Vector (or array) since all access to the model is controlled (the interface is simpler) and unlike a Vector/Array the model can notify us of changes that occur within it.
+#Model# - Represents the data for the component (list), the model can tell us exactly how many items are in it and which item resides at a given offset within the model. This differs from a simple Vector (or array), since all access to the model is controlled (the interface is simpler), and unlike a Vector/Array, the model can notify us of changes that occur within it.
 
 #View# - The view draws the content of the model. It is a "dumb" layer that has no notion of what is displayed and only knows how to draw. It tracks changes in the model (the model sends events) and redraws itself when it changes.
 
-#Controller# - The controller accepts user input and performs changes to model which in turn cause the view to refresh.
+#Controller# - The controller accepts user input and performs changes to the model, which in turn cause the view to refresh.
 
-Codename One's `List` component uses the MVC paradigm to separate its implementation. List itself is the Controller (with a bit of View mixed in). The ListCellRenderer interface is a View and the ListModel is (you guessed it by now) the model.
+Codename One's `List` component uses the MVC paradigm to separate its implementation. List itself is the Controller (with a bit of the View mixed in). The ListCellRenderer interface is the View and the ListModel is (you guessed it by now) the Model.
 
-When the list is painted it iterates over the visible elements in the model and asks for them, it then draws them using the renderer.
+When the list is painted, it iterates over the visible elements in the model and asks for them, it then draws them using the renderer.
 
 Why is this useful?
 
-Since the model is a lightweight interface it can be implemented by you and replaced in runtime if so desired, this allows several very cool use cases:
+Since the model is a lightweight interface, it can be implemented by you and replaced in runtime if so desired, this allows several very cool use cases:
 
-1. A list can contain thousands of entries but only load the portion visible to the user. Since the model will only be queried for the elements that are visible to the user it won't need to load into memory a very large data set until the user starts scrolling down (at which point other elements may be offloaded from memory).
+1. A list can contain thousands of entries but only load the portion visible to the user. Since the model will only be queried for the elements that are visible to the user, it won't need to load into memory a very large data set until the user starts scrolling down (at which point other elements may be offloaded from memory).
 2. A list can cache efficiently. E.g. a list can mirror data from the server into local RAM without actually downloading all the data. Data can also be mirrored from RMS for better performance and discarded for better memory utilization.
-3. No need for state copying. Since renderers allow us to display any object type, the list model interface can be implemented by the applications data structures (e.g. persistence/network engine), which would return internal application data structures saving you the need of copying application state into a list specific data structure.
-4. Using the proxy pattern (as explained in a previous post) we can layer logic such as filtering, sorting, caching etc. on top of existing models without changing the model source code.
-5. We can reuse generic models for several views e.g. a model that fetches data from the server can be initialized with different arguments to fetch different data for different views. View objects in different Form's can display the same model instance in different view instances thus they would update automatically when we change one global model.
+3. No need for state copying. Since renderers allow us to display any object type, the list model interface can be implemented by the application's data structures (e.g. persistence/network engine), which would return internal application data structures saving you the need of copying application state into a list specific data structure.
+4. Using the proxy pattern (as explained in a previous post) we can layer logic such as filtering, sorting, caching, etc. on top of existing models without changing the model source code.
+5. We can reuse generic models for several views, e.g. a model that fetches data from the server can be initialized with different arguments, to fetch different data for different views. View objects in different Forms can display the same model instance in different view instances, thus they would update automatically when we change one global model.
 
-Most of these use cases work best for lists that grow to a larger size or represent complex data which is what the list object is designed to do.
+Most of these use cases work best for lists that grow to a larger size, or represent complex data, which is what the list object is designed to do.
 
 ==== List Cell Renderer
 
@@ -491,13 +491,13 @@ if (isSelected) {
 }
 ----
 
-In this renderer we set the `Label.setFocus(true)` if it's selected, calling to this method doesn't really gives the focus to the Label, it simply indicates to the LookAndFeel to draw the Label with `fgSelectionColor` and `bgSelectionColor` instead of `fgColor` and `bgColor`.
+In this renderer we set the `Label.setFocus(true)` if it's selected, calling to this method doesn't really give the focus to the Label, it simply indicates to the LookAndFeel to draw the Label with `fgSelectionColor` and `bgSelectionColor` instead of `fgColor` and `bgColor`.
 
-Then we call to `Label.getStyle().setBgTransparency(100)` to give the selection semi transparency and `0` for full transparency if not selected.
+Then we call to `Label.getStyle().setBgTransparency(100)` to give the selection semi transparency, and `0` for full transparency if not selected.
 
-OK that's a bit more functional, but not very efficient that's because we create a new Label each time the method is called.
+OK, that's a bit more functional, but not very efficient, that's because we create a new Label each time the method is called.
 
-To make it more device friendly keep a reference to the Component or extend the Widget.
+To make it more device friendly, keep a reference to the Component or extend the Widget.
 
 [source,java]
 ----
@@ -518,7 +518,7 @@ return this;
 }
 ----
 
-Now Let's have a look at a more advanced Renderer 
+Now Let's have a look at a more advanced Renderer.
 
 [source,java]
 ----
@@ -559,11 +559,11 @@ class ContactsRenderer extends Container implements ListCellRenderer {
 }
 ----
 
-In this renderer we want to renderer a Contact Object to the Screen, we build the Component in the constructor and in the getListCellRendererComponent we simply updates the Labels texts according to the Contact Object.
+In this renderer we want to render a Contact Object to the Screen, we build the Component in the constructor and in the getListCellRendererComponent we simply update the Labels' texts according to the Contact Object.
 
-Notice that in this renderer we return a focus Label with semi transparency, as mentioned before the focus component can be modified within this method.
+Notice that in this renderer we return a focus Label with semi transparency, as mentioned before, the focus component can be modified within this method.
 
-For example I can modify the focus Component to have an icon.
+For example, I can modify the focus Component to have an icon.
 
 [source,java]
 ----
@@ -578,13 +578,13 @@ try {
 
 ==== Generic List Cell Renderer
 
-Codename One is really powerful and flexible, we took the power and flexibility of Swing and went even further (styles, painters) and one such power is the cell renderer. This is a concept we derived from Swing, which is both remarkably powerful and pretty hard for newbies to figure out, frankly it’s pretty hard for everyone...
+Codename One is really powerful and flexible, we took the power and flexibility of Swing and went even further (styles, painters), and one such power is the cell renderer. This is a concept we derived from Swing, which is both remarkably powerful and pretty hard for newbies to figure out, frankly it’s pretty hard for everyone...
 
-As part of the GUI builder work we needed a way to customize rendering for a List but the renderer/model approach seemed impossible to adapt to a GUI builder (it seems the Swing GUI builders had a similar issue). Our solution was to introduce the GenericListCellRenderer, which while introducing limitations and implementation requirements still manages to make life easier both in the GUI builder and outside of it.
+As part of the GUI builder work, we needed a way to customize rendering for a List, but the renderer/model approach seemed impossible to adapt to a GUI builder (it seems the Swing GUI builders had a similar issue). Our solution was to introduce the GenericListCellRenderer, which while introducing limitations and implementation requirements still manages to make life easier, both in the GUI builder and outside of it.
 
-`GenericListCellRenderer` is a renderer designed to be as simple to use as a Component-Container hierarchy, we effectively crammed most of the common renderer use cases into one class. To enable that we need to know the content of the objects within the model, so the GenericListCellRenderer assumes the model contains only Hashtable objects. Since Hashtable's can contain arbitrary data the list model is still quite generic and allows storing application specific data, furthermore a Hashtable can still be derived and extended to provide domain specific business logic.
+`GenericListCellRenderer` is a renderer designed to be as simple to use as a Component-Container hierarchy, we effectively crammed most of the common renderer use cases into one class. To enable that, we need to know the content of the objects within the model, so the GenericListCellRenderer assumes the model contains only Hashtable objects. Since Hashtable's can contain arbitrary data the list model is still quite generic, and allows storing application specific data, furthermore a Hashtable can still be derived and extended to provide domain specific business logic.
 
-The GenericListCellRenderer accepts two container instances (more later on why at least two and not one) which it maps to individual Hashtable entries within the model by finding the appropriate components within the given container hierarchy. Components are mapped to the Hashtable entries based on the name property of the component (get/setName) and the key value within the Hashtable e.g.:
+The GenericListCellRenderer accepts two container instances (more later on why at least two, and not one), which it maps to individual Hashtable entries within the model, by finding the appropriate components within the given container hierarchy. Components are mapped to the Hashtable entries based on the name property of the component (getName/setName) and the key/value within the Hashtable, e.g.:
 
 For a model that contains a Hashtable entry like this:
 
@@ -595,23 +595,23 @@ For a model that contains a Hashtable entry like this:
 "Number": Integer(1)
 ----
 
-A renderer will loop over the component hierarchy in the container searching for component's whose name matches Foo, X, Not and Number and assign to them the appropriate value. Notice that you can also use image objects as values and they will be assigned to labels as expected. However, you can't assign both an image and a text to a single label since the key will be taken. That isn't a big problem since two labels can be used quite easily in such a renderer.
+A renderer will loop over the component hierarchy in the container, searching for components whose name matches Foo, X, Not, and Number, and assigning the appropriate value to them. Notice that you can also use image objects as values, and they will be assigned to labels as expected. However, you can't assign both an image and a text to a single label, since the key will be taken. That isn't a big problem, since two labels can be used quite easily in such a renderer.
 
-To make matters even more attractive the renderer seamlessly supports list tickering when appropriate and if a CheckBox appears within the renderer it will toggle a boolean flag within the Hashtable seamlessly.
+To make matters even more attractive the renderer seamlessly supports list tickering when appropriate, and if a CheckBox appears within the renderer, it will toggle a boolean flag within the Hashtable seamlessly.
 
-One issue that crops up with this approach is that if a value is missing from the hashtable it is treated as empty and the component is reset, this can pose an issue if we hardcode an image or text within the renderer and we don't want them replace (e.g. an arrow graphic). The solution for this is to name the component with Fixed in the end of the name e.g.: `HardcodedIconFixed`.
+One issue that crops up with this approach is that, if a value is missing from the hashtable, it is treated as empty and the component is reset, this can pose an issue if we hardcode an image or text within the renderer and we don't want them replaced (e.g. an arrow graphic). The solution for this is to name the component with Fixed in the end of the name, e.g. `HardcodedIconFixed`.
 
 Naming a component within the renderer with $number will automatically set it as a counter component for the offset of the component within the list.
 
-Styling the GenericListCellRenderer is slightly different, the renderer uses the UIID of the container passed to the generic list cell renderer and the background focus uses that same UIID with the word "Focus" appended.
+Styling the GenericListCellRenderer is slightly different, the renderer uses the UIID of the container passed to the generic list cell renderer, and the background focus uses that same UIID with the word "Focus" appended.
 
-It is important to notice that the generic list cell renderer will grant focus to the child components of the selected entry if they are focusable thus changing the style of said entries. E.g. a Container might have a child label that has one style when the parent container is unselected and another when its selected (focused), this can be easily achieved by defining the label as focusable. Notice that the component will never receive direct focus since it is still a par of a renderer.
+It is important to notice that the generic list cell renderer will grant focus to the child components of the selected entry if they are focusable, thus changing the style of said entries. E.g. a Container might have a child label that has one style when the parent container is unselected and another when it's selected (focused), this can be easily achieved by defining the label as focusable. Notice that the component will never receive direct focus, since it is still part of a renderer.
 
-Last but not least, the generic list cell renderer accepts two or four instances of a Container rather than the obvious choice of accepting only one instance. This allows the renderer to treat the selected entry differently which is especially important to tickering although its also useful for fisheye. Since it might not be practical to seamlessly clone the Container for the renderer's needs Codename One expects the developer to provide two separate instances, they can be identical in all respects but they must be separate instances for tickering to work. The renderer also allows for a fisheye effect where the selected entry is actually different from the unselected entry in its structure, it also allows for a pinstripe effect where odd/even rows have different styles (this is accomplished by providing 4 instances of the containers selected/unselected for odd/even).
+Last but not least, the generic list cell renderer accepts two or four instances of a Container, rather than the obvious choice of accepting only one instance. This allows the renderer to treat the selected entry differently, which is especially important to tickering, although it's also useful for fisheye. Since it might not be practical to seamlessly clone the Container for the renderer's needs, Codename One expects the developer to provide two separate instances, they can be identical in all respects, but they must be separate instances for tickering to work. The renderer also allows for a fisheye effect, where the selected entry is actually different from the unselected entry in its structure, it also allows for a pinstripe effect, where odd/even rows have different styles (this is accomplished by providing 4 instances of the containers selected/unselected for odd/even).
 
-The best way to learn about the generic list cell renderer and the hashtable model is by playing with them in the GUI builder, however they can be used in code without any dependency on the GUI builder and can be quite useful at that.
+The best way to learn about the generic list cell renderer and the hashtable model is by playing with them in the GUI builder, however, they can be used in code without any dependency on the GUI builder and can be quite useful at that.
 
-Here is a simple sample for a list with checkboxes that get updated automatically:
+Here is a simple example of a list with checkboxes that gets updated automatically:
 
 [source,java]
 ----
@@ -664,12 +664,12 @@ private Hashtable[] createGenericListCellRendererModelData() {
 
 With `MultiList`/`GenenricListCellRenderer` one of the common issues is making a UI where a specific component 
 within the list renderer has a different UIID style based on data. E.g. this can be helpful to mark a label within the 
-list as red, for instance in cases of a list of monetary transactions. 
+list as red, for instance, in the case of a list of monetary transactions. 
 
-This can be achieved with a custom renderer but that is a pretty difficult task... +
+This can be achieved with a custom renderer, but that is a pretty difficult task. +
 `GenericListCellRenderer` (`MultiList` uses `GenericListCellRenderer` internally) has another option.
 
-Normally to build the model for a renderer of this type we use something like:
+Normally, to build the model for a renderer of this type, we use something like:
 
 [source,java]
 ----
@@ -683,21 +683,21 @@ What if we want componentName to be red? Just use:
 map.put("componentName_uiid", "red");
 ----
 
-This will apply the uiid "red" to the component which you can then style in the theme. Notice that once you start 
-doing this you need to define this entry for all entries e.g.:
+This will apply the UIID "red" to the component, which you can then style in the theme. Notice that once you start 
+doing this, you need to define this entry for all entries, e.g.:
 
 [source,java]
 ----
 map.put("componentName_uiid", "blue");
 ----
 
-Otherwise the component will stay red for the next entry (since renderer acts like a rubber stamp ).
+Otherwise the component will stay red for the next entry (since the renderer acts like a rubber stamp).
 
 ==== The List Model
 
-Swing's approach to MVC is one of the hardest concepts for people to fully grasp, which is a real shame as it is probably the most important and powerful feature in Swing. Codename One copied Swing's approach to MVC almost entirely but on a smaller scale. 
+Swing's approach to MVC is one of the hardest concepts for people to fully grasp, which is a real shame as it is probably the most important and powerful feature in Swing. Codename One copied Swing's approach to MVC almost entirely, but on a smaller scale. 
 
-To show off the power of the list model we create a list with one million entries... What I am trying to prove here is that a list and a model have a very low overhead when used properly. Most of the overhead for rendering a list is in the renderer and the model implementation, both of which you can optimize to your hearts content. This is a very small price to pay for something as flexible, powerful and customizable as the Codename One list!
+To show off the power of the list model, we create a list with one million entries... What I am trying to prove here is that a list and a model have a very low overhead when used properly. Most of the overhead for rendering a list is in the renderer and the model implementation, both of which you can optimize to your heart's content. This is a very small price to pay for something as flexible, powerful, and customizable as the Codename One list!
 
 [source,java]
 ----
@@ -842,7 +842,7 @@ millionList.show();
 
 The MultiList is a preconfigured list that contains a ready made renderer with defaults that make sense for the most common use cases. It still retains most of the power available to the list component but reduces the complexity of one of the hardest things to grasp for most developers: rendering.
 
-It still has the full power of the model and allows you to create a million entry list with just a few lines of code, however the objects the model returns should always be in the form of Hashtables and not any arbitrary object like the standard list allows.
+It still has the full power of the model and allows you to create a million entry list with just a few lines of code, however the objects that the model returns should always be in the form of Hashtables and not any arbitrary object like the standard list allows.
 You can create a MutiList by just dropping it into place in the GUI builder and just editing the list data property (see the instructions above for creating a list in the GUI builder, you won’t need the renderer portion).
 
 === Slider
