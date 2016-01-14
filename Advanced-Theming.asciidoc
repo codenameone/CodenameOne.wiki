@@ -2,17 +2,20 @@
 
 Codename One themes are pluggable CSS like elements that allow developers to determine/switch the look of the application in runtime. A theme can be installed via the link:http://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager class] and themes can be layered one on top of the other (like CSS).
 
-By default Codename One themes derive the native operating system themes although this behavior is entirely optional. 
+By default, Codename One themes derive the native operating system themes, although this behavior is entirely optional. 
 
-A theme initializes the `Style` objects, which are then used by the components to render themselves or by the `LookAndFeel`/`DefaultLookAndFeel` class to create the appearance of the application.
+A theme initializes the `Style` objects, which are then used by the components to render themselves or by the `LookAndFeel`/`DefaultLookAndFeel` classes to create the appearance of the application.
 
 Codename One themes have some built-in defaults, e.g. borders for buttons and padding/margin/opacity for various components. These are a set of “common sense” defaults that can be overridden within the theme.
 
 === Working With UIID
 
-UIID’s (User Interface IDentifier) are effectively a unique name given to a UI component that allows associating a set of theme definitions with a specific component. The class name of the component is commonly the same as the UIID but they are separate entities for a few important reasons.
+////
+Should it be "a unique name given to a UI style" instead? A UIID is not unique to a component (as in a Component instance), but unique to a style and used by several components.
+////
+UIID’s (User Interface IDentifier) are effectively a unique name given to a UI component that allows associating a set of theme definitions with a specific component. The class name of the component is commonly the same as the UIID, but they are separate entities for a few important reasons.
 
-One of the biggest advantages with UIID’s is the ability to change the UIID of a component, e.g. to create a multiline label one can use something like:
+One of the biggest advantages with UIID’s is the ability to change the UIID of a component. E.g. to create a multiline label, one can use something like:
 
 [source,java]
 ----
@@ -27,17 +30,17 @@ UIID can be customized via the GUI builder and allows for powerful selection of 
 
 There are multiple defaults defined for elements within Codename One, e.g. a Container defaults to zero padding/margin and full transparency. 
 
-By default every style inherits from these common cross platform defaults. Other than that a theme may derive from the platform native theme providing further defaults. 
+By default, every style inherits from these common cross platform defaults. Other than that, a theme may derive from the platform native theme providing further defaults. 
 
-In the designer we can define whether a specific entry derives from the global default or defines its own override:
+In the designer, we can define whether a specific entry derives from the global default or defines its own override:
   
 image::img/developer-guide/override-style.png[Override styles]
 
-By unchecking the derive flag we can override the appearance of a specific entry within the style.
+By unchecking the derive flag, we can override the appearance of a specific entry within the style.
 
 image::img/developer-guide/override-style-derive.png[Uncheck the derive flag]
 
-The Derive entry within the style allows a specific style to derive and extend another style, e.g. a Button selected style can derive from a Button unselected style thus removing the need to redefine style behavior for every state. This is very useful when defining commonalities among entries in a theme.
+The Derive entry within the style allows a specific style to derive and extend another style, e.g. a Button selected style can derive from a Button unselected style, thus removing the need to redefine style behavior for every state. This is very useful when defining commonalities among entries in a theme.
 
 === Colors & Transparency
 
@@ -50,16 +53,16 @@ image::img/developer-guide/colors-transparency.png[Colors & transparency]
 
 The background tab is one of the more elaborate entries within the style section. Notice that a background will only apply when no border is defined.
 
-In general 2 types of background are supported: _Image_ or _Gradient_. You can pick several modes for each. For the gradients you can pick one of horizontal, vertical or radial gradient.
+In general, 2 types of background are supported: _Image_ or _Gradient_. You can pick several modes for each. For the gradients you can pick a horizontal, vertical or radial gradient.
 
-In the case of gradients you need to define all the gradient variables mentioned within the screen to define the source/destination colors and in the case of a radial the properties relevant to that.
+In the case of gradients, you need to define all the gradient variables mentioned within the screen to define the source/destination colors, and in the case of a radial, the properties relevant to that.
 
-When using an image background there are basically three options: _Scaled_, _Tiled_ or _Aligned_.
+When using an image background there are basically three options: _Scaled_, _Tiled_, or _Aligned_.
 
-An image can be scaled across the background of the component; this can create a decent effect in some cases but often causes some distortion. You can use scale to fit/fill both of which create a more compelling scale effect that preserves aspect ratio.
+An image can be scaled across the background of the component; this can create a decent effect in some cases but often causes some distortion. You can use scale to fit/fill, both of which create a more compelling scale effect that preserves aspect ratio.
 
-An image can be aligned to a specific location within the component background, in which case the component will be painted based on the transparency setting and the image will be painted in the appropriate location based on the alignment.
-Finally an image can be tiled either completely over the background or tiled as a single row/column aligned to a specific area within the component.
+An image can be aligned to a specific location within the component background, in which case the component will be painted based on the transparency setting, and the image will be painted in the appropriate location, based on the alignment.
+Finally, an image can be tiled either completely over the background or tiled as a single row/column aligned to a specific area within the component.
 
 image::img/developer-guide/gradient-linear-vertical.png[Gradient linear vertical]
 
@@ -68,19 +71,19 @@ image::img/developer-guide/gradient-linear-vertical.png[Gradient linear vertical
  
 image::img/developer-guide/font-dlg.png[Font dialog]
 
-Codename One supports 2 major font types.footnote:[Historically bitmap fonts were also supported, however this functionality is deprecated and might be removed in a future revision. We highly recommend you avoid using the bitmap font functionality.] system fonts and truetype fonts (TTF). The system fonts are very limited in selection but are highly recommended for portability. They use the built in font on the given device, which is often the font the user is used to. A developer has a selection from one of 3 generic sizes small, medium or large and basic style choices: bold/plain/italic. 
+Codename One supports 2 major font types:footnote:[Historically bitmap fonts were also supported; however, this functionality is deprecated and might be removed in a future revision. We highly recommend you avoid using the bitmap font functionality.] system fonts and truetype fonts (TTF). The system fonts are very limited in selection, but are highly recommended for portability. They use the built in font on the given device, which is often the font the user is used to. A developer has a selection from one of 3 generic sizes (small, medium, or large) and basic style choices (bold/plain/italic). 
 
-When a specific truetype font is needed Codename One allows the developer to place a truetype font within the src directory of the project. This font will be automatically detected by the designer tool and offered as an option. Since truetype fonts are only supported on iOS, Android and Blackberry devices you should still define a system font which will be used as a fallback on unsupported platforms.
+When a specific truetype font is needed, Codename One allows the developer to place a truetype font within the src directory of the project. This font will be automatically detected by the designer tool and offered as an option. Since truetype fonts are only supported on iOS, Android and Blackberry devices; you should still define a system font, which will be used as a fallback on unsupported platforms.
 
-Notice that the file must have the ".ttf" extension otherwise the build server won't be able to recognize the file as a font and set it up accordingly (devices need fonts to be defined in very specific ways). Once you do that you can use the font from code or from the theme.
+Notice that the file must have the ".ttf" extension, otherwise the build server won't be able to recognize the file as a font and set it up accordingly (devices need fonts to be defined in very specific ways). Once you do that, you can use the font from code or from the theme.
 
 Truetype fonts allow specifying their sizes using one of 3 approaches:
 
 1.	*System font size scheme* - the truetype font will have the same size as a small, medium or large system font. This allows the developer to size the font based on the device DPI.
 2.	*Millimeter size* - allows sizing the font in a more DPI aware size.
-3.	*Pixels* - a font can be sized in pixels, which is useful for some unique cases but highly problematic in multi-DPI scenarios. 
+3.	*Pixels* - useful for some unique cases, but highly problematic in multi-DPI scenarios. 
 
-To use fonts from code just use:
+To use fonts from code, just use:
 
 [source,java]
 ----
@@ -91,9 +94,9 @@ if(Font.isTrueTypeFileSupported()) {
 }
 ----
 
-Notice that in code only pixel sizes are supported so it’s up to you to decide how to convert that. You also need to derive the font with the proper size unless you want a 0 sized font which probably isn't very useful.
+Notice that, in code, only pixel sizes are supported, so it’s up to you to decide how to convert that. You also need to derive the font with the proper size, unless you want a 0 sized font which probably isn't very useful.
 
-The font name is the difficult bit, iOS requires the name of the font which doesn't always correlate to the file name in order to load the font, its sometimes viewable within a font viewer but isn't always intuitive so be sure to test that on the device to make sure you got it right.
+The font name is the difficult bit, iOS requires the name of the font, which doesn't always correlate to the file name, in order to load the font, it's sometimes viewable within a font viewer. It isn't always intuitive, so be sure to test that on the device to make sure you got it right.
 
 === Borders
 
@@ -110,13 +113,13 @@ There are several border types that can be used to customize the look of the com
 
 === Padding/Margin
 
-Padding and margin are concepts derived from the CSS box model. Its slightly different in Codename One where the border spacing is part of the padding but other than that they are pretty similar:
+Padding and margin are concepts derived from the CSS box model. Its slightly different in Codename One, where the border spacing is part of the padding, but other than that they are pretty similar:
 
 image::img/developer-guide/padding.png[Padding and Margin]
 
-In the above diagram we can see the component represented in yellow occupying its preferred size. The padding portion in blue effectively increases the components size. The margin is an area, which effectively belongs to the component, but the component doesn’t draw anything within that area it is represented in red.
+In the above diagram, we can see the component represented in yellow occupying its preferred size. The padding portion in gray effectively increases the components size. The margin is an area, which effectively belongs to the component, but the component doesn’t draw anything within that area, it is represented in red.
 
-The theme allows us to customize the padding/margin and specify them for all 4 sides of a component. They can be specified in pixels, millimeters, or screen percentage: 
+The theme allows us to customize the padding/margin, and specify them for all 4 sides of a component. They can be specified in pixels, millimeters, or screen percentage: 
  
 image::img/developer-guide/padding-tab.png[Padding tab]
 
@@ -125,9 +128,9 @@ Padding is especially important when a border is defined and we need to space th
 === Theme Constants
 
 The Codename One Designer has a tab for creating constants which can be used to add global values of various 
-types and behavior hints to Codename One and its compoennts. Constants are always strings, they have some 
-conventions where a constant ending with Bool is treated as a boolean true/false value and a constant ending 
-with Int or Image (for image the string name of the image is stored but the image instance will be returned).
+types and behavior hints to Codename One and its components. Constants are always strings, they have some 
+conventions where a constant ending with Bool is treated as a boolean (true/false) value and a constant ending 
+with Int or Image (for image the string name of the image is stored, but the image instance will be returned).
 
 NOTICE: The combo box in the designer for adding a theme constant is editable, you can just type in any value you 
 want!
@@ -138,14 +141,14 @@ To use a constant one can use the UIManager's methods to get the appropriate con
 * `isThemeConstant`
 * `getThemeImageConstant`
 
-Internally Codename One has several built in constants and the list is constantly growing as we add features to 
-Codename One, we will try to keep this list up to date when possible.
+Internally, Codename One has several built in constants and the list is constantly growing. As we add features to 
+Codename One, we will try to keep this list up to date.
 
 |===
 |Constant	|Description/Argument
 
 |alwaysTensileBool    	
-|Enables tensile drag even when there is no scrolling in the container (only for scrollable containers though)
+|Enables tensile drag even when there is no scrolling in the container (only for scrollable containers)
 
 |backGestureThresholdInt
 |The threshold for the back gesture in the SwipeBackSupport class, defaults to 5
@@ -160,13 +163,13 @@ Codename One, we will try to keep this list up to date when possible.
 |Place commands in the dialogs as buttons
 
 |dialogPosition	
-|Place the dialog in an arbitrary border layout position (e.g. North, South, Center etc.)
+|Place the dialog in an arbitrary border layout position (e.g. North, South, Center, etc.)
 
 |centeredPopupBool	
 |Popup of the combo box will appear in the center of the screen
 
 |changeTabOnFocusBool
-|Usefull for feature phones, allows changing the tab when the focus changes immediately without pressing a key
+|Useful for feature phones, allows changing the tab when the focus changes immediately, without pressing a key
 
 |checkBoxCheckDisImage    
 |CheckBox image to use instead of Codename One drawing it on its own
@@ -191,7 +194,7 @@ Codename One, we will try to keep this list up to date when possible.
 SoftKey, Touch, Bar, Title, Right, Native
 
 |ComponentGroupBool	
-|Enables component group which allows components to be logically grouped together so the UIID's of components would be modified based on their group placement. This allows for some unique styling effects where the first/last elements have different styles from the rest of the elements. Its disabled by default thus leaving its usage up to the designer.
+|Enables component group, which allows components to be logically grouped together, so the UIID's of components would be modified based on their group placement. This allows for some unique styling effects where the first/last elements have different styles from the rest of the elements. It's disabled by default, thus leaving its usage up to the designer
 
 |dialogTransitionIn	
 |Default transition for dialog
@@ -224,7 +227,7 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Places the dialog commands in a grid for uniform sizes
 
 |dlgInvisibleButtons
-|Includes an RRGGBB color for the line separating dialog buttons as is the case with Android 4 and iOS 7 buttons in dialogs
+|Includes an RRGGBB color for the line separating dialog buttons, as is the case with Android 4 and iOS 7 buttons in dialogs
 
 |dlgSlideDirection	
 |Slide hints
@@ -239,10 +242,10 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Indicates whether a pointer should appear in the center of the map component
 
 |fadeScrollBarBool 	
-|Boolean indicating if the scrollbar show fade when there is inactivity
+|Boolean indicating if the scrollbar should fade when there is inactivity
 
 |fadeScrollEdgeBool	
-|Places a fade effect at the edges of the screen to indicate that its possible to scroll until we reach the edge (common on Android).
+|Places a fade effect at the edges of the screen to indicate that it's possible to scroll until we reach the edge (common on Android)
 
 |fadeScrollEdgeInt	
 |Amount of pixels to fade out at the edge
@@ -251,7 +254,7 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Indicates to the GenericListCellRenderer that it should determine RTL status based on the first character in the sentence
 
 |noTextModeBool
-|Indicates that the on-off switch in iOS shouldn't draw text on top of the switch which is the case for iOS 7+ but not for prior versions
+|Indicates that the on/off switch in iOS shouldn't draw text on top of the switch, which is the case for iOS 7+ but not for prior versions
 
 |fixedSelectionInt	
 |Number corresponding to the fixed selection constants in List
@@ -284,13 +287,13 @@ SoftKey, Touch, Bar, Title, Right, Native
 |The image used by the infinite progress component, the component will rotate it as needed
 
 |includeNativeBool	
-|True to derive from the platform native theme, false to create a blank theme that only uses the basic defaults.
+|True to derive from the platform native theme, false to create a blank theme that only uses the basic defaults
 
 |listItemGapInt 	
-|Builtin item gap in the list, this defaults to 2 which predated padding/margin in Codename One
+|Built-in item gap in the list, this defaults to 2, which predated padding/margin in Codename One
 
 |listLongPressBool
-|Defaults to true, indicates whether a list should handle long press events
+|Indicates whether a list should handle long press events, defaults to true
 
 |mapTileLoadingImage
 |An image to preview while loading the `MapComponent` tile
@@ -347,10 +350,10 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Allows positioning and sizing the menu
 
 |minimizeOnBackBool	
-|Indicates whether the form should minimize the entire application when the physical back button is pressed (if available) and no command is defined as the back command. Defaults to true.
+|Indicates whether the form should minimize the entire application when the physical back button is pressed (if available) and no command is defined as the back command. Defaults to true
 
 |onOffIOSModeBool
-|Indicates whether the on-off switch should use the iOS or Android mode
+|Indicates whether the on/off switch should use the iOS or Android mode
 
 |otherPopupRendererBool
 |Indicates that a separate renderer UIID/instance should be used to the list within the combo box popup
@@ -359,7 +362,7 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Enables preferred sized packing of the touch menu (true by default), when set to false this allows manually determining the touch menu size using percentages
 
 |paintsTitleBarBool
-|Indicates that the StatusBar UIID should be added to the top of the form to space down the title area as is the case on iOS 7+ where the status bar is painted on top of the UI
+|Indicates that the StatusBar UIID should be added to the top of the form to space down the title area, as is the case on iOS 7+ where the status bar is painted on top of the UI
 
 |popupCancelBodyBool	
 |Indicates that a cancel button should appear within the combo box popup
@@ -407,7 +410,7 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Radio button image
 
 |releaseRadiusInt
-|Indicates the distance from the button with dragging in which the button should be released, defaults to 0
+|Indicates the distance from the button with dragging, in which the button should be released, defaults to 0
 
 |rendererShowsNumbersBool	
 |Indicates whether renderers should render the entry number
@@ -425,7 +428,7 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Used by the Toolbar API to indicate whether the back button should appear on the title
 
 |shrinkPopupTitleBool
-|Indicates the title of the popup should be set to 0 if its missing
+|Indicates the title of the popup should be set to 0 if it's missing
 
 |sideMenuAnimSpeedInt
 |The speed at which a sidemenu moves defaults to 300 milliseconds
@@ -485,28 +488,28 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Indicates that a tap on the status bar should scroll up the UI, only relevant in OS's where paintsTitleBarBool is true
 
 |switchButtonPadInt
-|Indicates the padding in the on-off switch, defaults to 16
+|Indicates the padding in the on/off switch, defaults to 16
 
 |switchMaskImage
 |Indicates the mask image used in iOS mode to draw on top of the switch
 
 |switchOnImage
-|Indicates the on image used in iOS mode to draw the on-off switch
+|Indicates the on image used in iOS mode to draw the on/off switch
 
 |switchOffImage
-|Indicates the off image used in iOS mode to draw the on-off switch
+|Indicates the off image used in iOS mode to draw the on/off switch
 
 |TabEnableAutoImageBool
 |Indicates images should be filled by default for tabs
 
 |TabSelectedImage
-|Default unselected image for tabs (if TabEnableAutoImageBool=true)
+|Default selected image for tabs (if TabEnableAutoImageBool=true)
 
 |TabUnselectedImage
 |Default unselected image for tabs (if TabEnableAutoImageBool=true)
 
 |tabPlacementInt	
-|The placement of the tabs in the Tabs component: TOP = 0, BOTTOM = 2, LEFT = 1, RIGHT = 3
+|The placement of the tabs in the Tabs component: TOP = 0, LEFT = 1, BOTTOM = 2, RIGHT = 3
 
 |tabsFillRowsBool	
 |Indicates if the tabs should fill the row using flow layout
@@ -524,7 +527,7 @@ SoftKey, Touch, Bar, Title, Right, Native
 |The color of the cursor as an integer (not hex)
 
 |tickerSpeedInt	
-|The speed of label/button etc. tickering in ms.
+|The speed of label/button etc. (in milliseconds)
 
 |tintColor	
 |The aarrggbb hex color to tint the screen when a dialog is shown
@@ -560,12 +563,12 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Picture of a file node for the Tree class
 
 |tensileDragBool	
-|Indicates that tensile drag should be enabled/disabled. This is usually set by platform themes.
+|Indicates that tensile drag should be enabled/disabled. This is usually set by platform themes
 |===
 
-One "odd" behavior of constants is that once they are set by a theme they don't get "lost" when replacing the theme. E.g. if one would set the `comboImage` constant to a specific value in theme A and then switch to theme B that doesn't define the `comboImage`, the original theme A `comboImage` might remain. The reason for this is simple, when extracting the constant values components keep the values in cache locally and just don't track the change in value. Furthermore, since the components allow manually setting values its impractical for them to track whether a value was set by a constant or explicitly by the user.
+One "odd" behavior of constants is that, once they are set by a theme, they don't get "lost" when replacing the theme. E.g. if one would set the `comboImage` constant to a specific value in theme A and then switch to theme B, that doesn't define the `comboImage`, the original theme A `comboImage` might remain. The reason for this is simple, when extracting the constant values, components keep the values in cache locally and just don't track the change in value. Furthermore, since the components allow manually setting values, it's impractical for them to track whether a value was set by a constant or explicitly by the user.
 
-The solution for this is to either manually reset undesired values before replacing a theme (e.g. for the case above by calling the default look and feel method for setting the combo image with a null value) or defining a constant value to replace the existing value.
+The solution for this is to either manually reset undesired values before replacing a theme (e.g. for the case, above by calling the default look and feel method for setting the combo image with a null value), or defining a constant value to replace the existing value.
 
 === How Does A Theme Work
 
@@ -578,29 +581,29 @@ A theme hashtable key is comprised of:
 
 The _UIID_, corresponds to the component’s UIID e.g. `Button`, `CheckBox` etc. It is optional and may be omitted to address the global default style.
 
-The type is omitted for the default unselected type and may be one of sel (selected type), dis (disabled type) or press (pressed type). The attribute should be one of:
+The type is omitted for the default unselected type, and may be one of _sel_ (selected type), _dis_ (disabled type) or _press_ (pressed type). The attribute should be one of:
 
 *	`derive` - the value for this attribute should be a string representing the base component.
-*	`bgColor` - represents the background color for the component if applicable in a web hex string format RRGGBB e.g. ff0000 for red.
-*	`fgColor` - represents the foreground color if applicable. 
+*	`bgColor` - represents the background color for the component, if applicable, in a web hex string format RRGGBB e.g. ff0000 for red.
+*	`fgColor` - represents the foreground color, if applicable. 
 *	border - an instance of the border class, used to display the border for the component.
-*	`bgImage` - an Image object used in the background of a component
+*	`bgImage` - an Image object used in the background of a component.
 *	transparency - a String containing a number between 0-255 representing the alpha value for the background. This only applies to the bgColor.
 *	`margin` - the margin of the component as a String containing 4 comma separated numbers for top,bottom,left,right.
 *	`padding` - the padding of the component, it has an identical format to the margin attribute.
-*	`font` - A Font object instance
+*	`font` - A Font object instance.
 *	`alignment` - an Integer object containing the LEFT/RIGHT/CENTER constant values defined in Component.
 *	`textDecoration` - an Integer value containing one of the TEXT_DECORATION_* constant values defined in Style.
 *	`backgroundType` - a Byte object containing one of the constants for the background type defined in Style under BACKGROUND_*.
 *	`backgroundGradient` - contains an Object array containing 2 integers for the colors of the gradient. If the gradient is radial it contains 3 floating points defining the x, y & size of the gradient.
 
-So to set the foreground color of a selected button to red a theme will define a property like:
+So to set the foreground color of a selected button to red, a theme will define a property like:
 
 `Button.sel#fgColor=ff0000`
 
 This information is mostly useful for understanding how things work within Codename One, but it can also be useful in runtime. 
 
-E.g. to increase the size of all fonts in the application we can do something like:
+E.g. to increase the size of all fonts in the application, we can do something like:
 
 [source,java]
 ----
@@ -612,51 +615,50 @@ Display.getInstance().getCurrent().refreshTheme();
 
 === Understanding Images & Multi-Images
 
-When working with a theme we often use images for borders or backgrounds. We also use images within the
+When working with a theme, we often use images for borders or backgrounds. We also use images within the
  GUI for various purposes and most such images will be extracted from the resource file. 
 
-Adding a standard JPEG/PNG image to the resource file is straightforward  and it can be viewed within the 
-images section. However, due to the wide difference between device types an image that would be appropriate 
-in size for an iPhone 3gs would not be appropriate in size for a Nexus device or an iPhone 4 (but perhaps surprisingly 
-it will be just right for iPad 1 & iPad 2). 
+Adding a standard JPEG/PNG image to the resource file is straightforward, and it can be viewed within the 
+images section. However, due to the wide difference between device types, an image that would be appropriate 
+in size for an iPhone 3gs would not be appropriate in size for a Nexus device or an iPhone 4 (but perhaps, surprisingly, 
+it will be just right for an iPad 1 & an iPad 2). 
 
 The reason for this is DPI or device density, the density of the devices varies significantly and Codename One 
-tries to make matters simple by unifying everything into one set of values to indicate density. For simplicities 
-sake density is expressed in terms of pixels but it is mapped internally to actual screen measurements where possible.
+tries to make matters simple by unifying everything into one set of values to indicate density. For simplicity's 
+sake, density is expressed in terms of pixels, but it is mapped internally to actual screen measurements where possible.
 
-A multi-image is an image that has multiple varieties for different densities and thus looks much better on all the 
-different resolutions. Since scaling on the device can’t interpolate the data (due to performance considerations) 
+A multi-image is an image that has multiple varieties for different densities, and thus looks much better on all the 
+different resolutions. Since scaling on the device can’t interpolate the data (due to performance considerations), 
 scaling on the device becomes impractical. However, a multi-image will just provide the “right” resolution image 
 for the given device type.
 
-From the programming perspective this is completely seamless, a developer just access one image and has no 
-ability to access the images in the different resolutions. Within the designer however, we can explicitly define 
+From the programming perspective this is completely seamless, a developer just accesses one image and has no 
+ability to access the images in the different resolutions. Within the designer, however, we can explicitly define 
 images for multiple resolutions and perform high quality scaling so the “right” image is available.
 
-To add a multi-image we can use two basic methods: quick add & standard add.
+We can use two basic methods to add a multi-image: quick add & standard add.
 Both rely on understanding the source resolution of the image, e.g. you have an icon that you expect to be 
 128x128 pixels on iPhone 4, 102x102 on nexus one and 64x64 on iPhone 3gs. You can provide the source image 
-as the 128 pixel image and just perform a quick add option while picking the Very High density option as an option.
+as the 128 pixel image and just perform a quick add option while picking the Very High density option.
 
 This will indicate to the algorithm that your source image is designed for very high density and it will scale for 
 the rest of the densities accordingly.
 
-Alternatively you can use the standard add multi-image dialog and set it like this:
- 
+Alternatively, you can use the standard add multi-image dialog and set it like this:
 
 image::img/developer-guide/select-image-resolutions.png[Multi-image resolution dialog]
 
-Notice that I selected square images essentially eliminating the height option. Setting values to 0 prevents the 
+Notice that I selected square images, essentially eliminating the height option. Setting values to 0 prevents the 
 system from generating a multi-image entry for that resolution, which will mean a device in that category will fall 
 on the closest alternative.
 
-The percentage value will change the entire column and it means the percentage of the screen. E.g. We know 
+The percentage value will change the entire column, and it means the percentage of the screen. E.g. We know 
 the icon is 128 for the very high resolution, we can just move the percentage until we reach something close to 
 128 in the “Very High” row and the other rows will represent a size that should be pretty close in terms of physical 
 size to the 128 figure.  
 
 At runtime, you can always find the host device's approximate pixel density using the `Display.getDeviceDensity()` 
-method.  This will return one of:
+method. This will return one of:
 
 |=====
 | Constant | Density | Example Device
@@ -671,17 +673,17 @@ method.  This will return one of:
 | `Density.DENSITY_4K` | ~ 1250ppi | 
 |=====
 
-=== Use Millimetres, Not Pixels for Dimensions
+=== Use Millimetres, Not Pixels, for Dimensions
 
 When configuring your styles, you should almost never use "Pixels" as the unit for padding, margins, font size, 
-and border thickness because the results will be inconsistent on different densities.  Instead, you should use 
-millimetres for all non-zero units of measurements.
+and border thickness because the results will be inconsistent on different densities. Instead, you should use 
+millimetres for all non-zero units of measurement.
 
 ==== Fractions of Millimetres
 
 Sometimes millimetres don't give you enough precision for what you want to do.  Currently the designer
 only allows you to specify integer values for most units.  However, you can achieve more precise results when 
-working directly in Java.  The `Display.convertToPixels()` method will allow you to convert millimetres (or dips) 
+working directly in Java.  The `Display.convertToPixels()` method will allow you to convert millimetres (or DIPS) 
 to pixels.  It also only takes an integer input, but you can use it to obtain a multiplier that you can then use to 
 convert any millimeter value you want into pixels.
 
@@ -692,7 +694,7 @@ E.g.
 double pixelsPerMM = ((double)Display.getInstance().convertToPixels(10, true)) / 10.0;
 ----
 
-And now you can set the padding on an element to 1.5mm.  E.g.
+And now you can set the padding on an element to 1.5mm. E.g.
 
 [source,java]
 ----
