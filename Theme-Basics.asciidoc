@@ -28,10 +28,7 @@ Borders are a remarkably powerful tool for customizing the appearance of a Compo
 image::img/developer-guide/border-wizard.png[Border wizard]
 
 The image border wizard allows you to take an image and "cut it" into 9 distinct pieces: 4 corners, top, bottom, left, right & center.
-The corners are placed, as usual, in the edges of the component and the other elements are tiled to fill up the available space.
-////
-This last sentence doesn't seem necessary
-////
+When the border is rendered to the screen the style places the corners in the edges of the component and the other elements are tiled to fill up the available space.
 
 image::img/developer-guide/9-piece-tool.png[Nine-piece slice tool]
 
