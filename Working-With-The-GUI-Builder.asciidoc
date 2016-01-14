@@ -1,3 +1,5 @@
+NOTE: This section refers to the "old" GUI builder. Codename One is in the process of replacing the GUI builder with a new version that uses a radically new architecture.
+
 === Basic Concepts
 
 The basic premise is this: the designer creates a UI version and names GUI components, he can create commands as well including navigation commands, exit, minimize. He can also define a long running command, which will by default trigger a thread to execute...
