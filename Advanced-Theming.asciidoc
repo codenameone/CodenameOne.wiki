@@ -618,7 +618,7 @@ When working with a theme, we often use images for borders or backgrounds. We al
 Adding a standard JPEG/PNG image to the resource file is straightforward, and it can be viewed within the 
 images section. However, due to the wide difference between device types, an image that would be appropriate 
 in size for an iPhone 3gs would not be appropriate in size for a Nexus device or an iPhone 4 (but perhaps, surprisingly, 
-it will be just right for an iPad 1 & an iPad 2). 
+it will be just right for iPad 1 & iPad 2). 
 
 The reason for this is DPI or device density, the density of the devices varies significantly and Codename One 
 tries to make matters simple by unifying everything into one set of values to indicate density. For simplicity's 
