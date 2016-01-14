@@ -20,12 +20,13 @@ image::img/developer-guide/cn1-toolchain.png[Codename One tool-chain]
 
 The build servers allow building native iOS Apps without a Mac and native Windows Phone apps without a Windows machine. They remove the need to install/update complex toolchains and simplify the process of building a native app to a right click.  Since building native iOS applications requires a Mac OS X machine with a recent version of xcode Codename One maintains such machines in the cloud and when developers send an iOS build such a Mac will be used to generate a completely native app! 
 
-The same is true for most other platforms. For the Android, J2ME & Blackberry the standard Java code is executed as is. 
-Java 5 syntax is translated  seamlessly to the JDK 1.3 cldc subset on J2ME/Blackberry to provide those language capabilities and API's across all devices. This is done using a server based bytecode processor based on retroweaver and a great deal of custom code.
+The same is true for most other platforms. For the Android, J2ME & Blackberry the standard Java code is executed as is.
+ 
+Java 8 syntax is supported thru https://github.com/orfjackal/retrolambda[retrolambda] installed on the Codename One servers. This is used to convert bytecode seamlessly down to Java 5 syntax levels. Java 5 syntax is translated  seamlessly to the JDK 1.3 cldc subset on J2ME/Blackberry to provide those language capabilities and API's across all devices. This is done using a server based bytecode processor based on retroweaver and a great deal of custom code. Notice that this architecture is seamless for developers as the build servers abstract the painful differences.
 
-On iOS, Codename One is using a VM that translates Java to C code and boasts a non-blocking GC as well as 64 bit support. This VM is open source in the Codename One git repository. In the past Codename One used XMLVM to generate native code in a very similar way but the XMLVM solution was too generic for the needs of Codename One.
+On iOS, Codename One is using a VM that translates Java bytecode to C code and boasts a non-blocking GC as well as 64 bit/bitcode support. This VM nicknamed https://github.com/codenameone/CodenameOne/tree/master/vm[ParparVM] and is fully open source in the Codename One git repository. In the past Codename One used http://www.xmlvm.org/[XMLVM] to generate native code in a very similar way but the XMLVM solution was too generic for the needs of Codename One. ParparVM boasts a unique architecture of translating code to C, because of that Codename One is the only solution of its kind that can **guarantee** future iOS compatibility since the officially supported iOS toolchain is always used instead of undocumented behaviors.
 
-On Windows Phone, a C# translator is used currently it too relies on XMLVM.  Notice that the XMLVM backend that translates to C# is very different from the one that translates to iOS.
+On Windows Phone, XMLVM still used to translate the Java bytecode to C#.  Notice that the XMLVM backend that translates to C# is very different from the one that was used in the past to translates code for iOS. **The Windows Phone/Mobile port is currently undergoing a complete rewrite.**
 
 What makes Codename One stand out is the approach it takes to UI where it uses a "lightweight architecture" to allow the UI to work seamlessly across all platforms and be developed almost entirely in Java. It is augmented by the ability to embed "heavyweight" widgets into place among the "lightweights".
 
