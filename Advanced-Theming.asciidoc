@@ -10,9 +10,6 @@ Codename One themes have some built-in defaults, e.g. borders for buttons and pa
 
 === Working With UIID
 
-////
-Should it be "a unique name given to a UI style" instead? A UIID is not unique to a component (as in a Component instance), but unique to a style and used by several components.
-////
 UIID’s (User Interface IDentifier) are "effectively" a unique qualifier given to UI components that allows associating a set of theme definitions with a specific set of components. The class name of the component is commonly the same by default as the UIID, but they are in essence separate entities.
 
 One of the biggest advantages with UIID’s is the ability to change the UIID of a component. E.g. to create a multiline label, one can use something like:
