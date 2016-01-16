@@ -2124,7 +2124,7 @@ As an example, let's look at the `showFeedback()` method:
 }
 ----
 
-===== Using the `MobihelpNativeCallback`
+===== Using the MobihelpNativeCallback
 
 We described earlier how we created a static method on the `MobihelpNativeCallback` class so that native code could easily fire a callback method.  Now let's take a look at how this looks from the iOS side of the fence.  Here is the implementation of `getUnreadCountAsync()`:
 

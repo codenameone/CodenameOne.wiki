@@ -393,7 +393,7 @@ The implementation of the `paintBackground()` method (shown above) should be fai
 a stroke of the appropriate width, and sets the color on the graphics context.  Then it calls `drawShape()` to render the path of points.
 
 
-==== Implementing `addPoint()`
+==== Implementing addPoint()
 
 The addPoint method is designed to allow us to add points to the drawing.  A simple implementation that uses 
 straight lines rather than curves might look like this:
