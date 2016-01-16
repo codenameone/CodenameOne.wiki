@@ -384,7 +384,8 @@ public class DrawingCanvas extends Component {
 
 Conceptually this is very basic component.  We will be overriding the 
 link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html#paintBackground(com.codename1.ui.Graphics)[`paintBackground()`] 
-method to draw the path.  We keep a reference to a link:http://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath]] 
+method to draw the path.  We keep a reference to a 
+link:http://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath] 
 object (which is the concrete implementation of the https://www.codenameone.com/javadoc/com/codename1/ui/geom/Shape.html[Shape] interface in Codename One) to store each successive 
 point in the drawing.  We also parametrize the stroke width and color.
 

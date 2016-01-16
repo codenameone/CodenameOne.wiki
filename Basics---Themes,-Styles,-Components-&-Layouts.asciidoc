@@ -68,7 +68,7 @@ image::img/developer-guide/component-uml.png[Component UML]
 
 === Layout Managers
 
-https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] managers are installed on the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class and effectively position the Components within the given container. The link:{uri-javdocs-ui}/layouts/Layout.html[https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] class] is abstract and allows users to create their own layout managers, however Codename One ships with multiple layout managers allowing for the creation of many layout types.
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] managers are installed on the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class and effectively position the Components within the given container. The https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] class is abstract and allows users to create their own layout managers, however Codename One ships with multiple layout managers allowing for the creation of many layout types.
 
 The layout managers are designed to allow developers to build user interfaces that seamlessly adapt to all resolutions and thus they don’t state the component size/position but rather the intended layout behavior.  To install a layout manager one does something like this:
 

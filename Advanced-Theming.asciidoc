@@ -4,7 +4,11 @@ Codename One themes are pluggable CSS like elements that allow developers to det
 
 By default, Codename One themes derive the native operating system themes, although this behavior is entirely optional. 
 
-A theme initializes the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] objects, which are then used by the components to render themselves or by the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel]/https://www.codenameone.com/javadoc/com/codename1/ui/plaf/DefaultLookAndFeel.html[DefaultLookAndFeel] classes to create the appearance of the application.
+A theme initializes the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] objects, 
+which are then used by the components to render themselves or by the 
+https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel] & 
+https://www.codenameone.com/javadoc/com/codename1/ui/plaf/DefaultLookAndFeel.html[DefaultLookAndFeel] 
+classes to create the appearance of the application.
 
 Codename One themes have some built-in defaults, e.g. borders for buttons and padding/margin/opacity for various components. These are a set of “common sense” defaults that can be overridden within the theme.
 
