@@ -317,6 +317,12 @@ SoftKey, Touch, Bar, Title, Right, Native
 |mediaPlayImage
 |Media icon used by the media player class
 
+|menuButtonBottomBool
+|When set to true this flag aligns the menu button to the bottom portion of the title. Defaults to false
+
+|menuButtonTopBool
+|When set to true this flag aligns the menu button to the top portion of the title. Defaults to false
+
 |menuHeightPercent	
 |Allows positioning and sizing the menu
 
