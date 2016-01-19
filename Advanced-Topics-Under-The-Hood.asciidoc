@@ -165,6 +165,9 @@ the discussion forum if you don't find what you need here:
 |ios.xcode_version	
 |The version of xcode used on the server. Defaults to 4.5; currently accepts 5.0 as an option and nothing else.
 
+|java.version
+|Valid values include 5 or 8. Indicates the JVM version that should be used for server compilation, this is defined by default for newly created apps based on the Java 8 mode selection
+
 |javascript.inject_proxy
 |true/false (defaults to `true`) By default, the build server will configure the .war version of your app to use the bundled proxy servlet for HTTP requests (to get around same-origin restrictions on network requests).  Setting this to `false` prevents this, causing the application to make network requests without a proxy.
 
