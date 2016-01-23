@@ -1,4 +1,6 @@
-This developer guide is automatically generated from the wiki pages at [https://github.com/codenameone/CodenameOne/wiki](https://github.com/codenameone/CodenameOne/wiki).
+This developer guide is automatically generated from the wiki pages at https://github.com/codenameone/CodenameOne/wiki[https://github.com/codenameone/CodenameOne/wiki].
 
-You can edit any page within the wiki pages using AsciiDoc and your changes might make it after review into the  official documentation available on the web here: https://www.codenameone.com/manual/ and available as a PDF file here: https://www.codenameone.com/files/developer-guide.pdf
+You can edit any page within the wiki pages using AsciiDoc and your changes might make it after review into the  official documentation available on the web here: https://www.codenameone.com/manual/ and available as a PDF file here: https://www.codenameone.com/files/developer-guide.pdf[https://www.codenameone.com/files/developer-guide.pdf].
+
+You may copy/redistribute/print this document without prior permission from Codename One. However, you may not charge for the document itself although charging for costs such as printing would be OK.
 
