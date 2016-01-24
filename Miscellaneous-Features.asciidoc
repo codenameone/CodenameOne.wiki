@@ -1,30 +1,30 @@
 === SMS, Dial (Phone) & E-Mail
 
-SMS calling and emailing seem unrelated yet they are all available in https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] as a one line command specifically 
-Display’s `sendSMS`, `sendMessage` & `dia`l all allow you to perform these common tasks usually by launching the 
+SMS calling and emailing seem unrelated yet they are all available in https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] as a one line command specifically
+Display’s `sendSMS`, `sendMessage` & `dia`l all allow you to perform these common tasks usually by launching the
 native application that performs the task.
 
-The email messaging API has an additional ability within the https://www.codenameone.com/javadoc/com/codename1/messaging/Message.html[Message] class in `sendMessageViaCloud`. This 
-method allows you to use the Codename One cloud to send an email without end user interaction. This feature 
+The email messaging API has an additional ability within the https://www.codenameone.com/javadoc/com/codename1/messaging/Message.html[Message] class in `sendMessageViaCloud`. This
+method allows you to use the Codename One cloud to send an email without end user interaction. This feature
 is available to pro users only since it makes use of the Codename One cloud:
 
 [source,java]
 ----
 Message m = new Message("<html><body>Check out <a href=\"http://www.codenameone.com/\">Codename One</a></body></html>");
 m.setMimeType(Message.MIME_HTML);
- 
+
 // notice that we provide a plain text alternative as well in the send method
-boolean success = m.sendMessageViaCloudSync("Codename One", "destination@domain.com", "Name Of User", "Message Subject", 
+boolean success = m.sendMessageViaCloudSync("Codename One", "destination@domain.com", "Name Of User", "Message Subject",
                             "Check out Codename One at http://www.codenameone.com/");
 ----
 
 ==== SMS Portability
 
-Android, Blackberry & J2ME support sending SMS's in the background without showing the user anything. iOS & 
-Windows Phone just don't have that ability, the best they can offer is to launch the native SMS app with your 
+Android, Blackberry & J2ME support sending SMS's in the background without showing the user anything. iOS &
+Windows Phone just don't have that ability, the best they can offer is to launch the native SMS app with your
 message already in that app.
 
-The `sendSMS` API ignores that difference and simply works interactively on iOS/Windows Phone while sending 
+The `sendSMS` API ignores that difference and simply works interactively on iOS/Windows Phone while sending
 in the background for the other platforms.
 
 The `getSMSSupport` which will return one of the following options:
@@ -36,36 +36,36 @@ The `getSMSSupport` which will return one of the following options:
 
 The `sendSMS` accepts an interactive argument: `sendSMS(String phoneNumber, https://www.codenameone.com/javadoc/java/lang/String.html[String] message, boolean interactive)`
 
-The last argument will be ignored unless `SMS_BOTH` is returned from `getSMSSupport` at which point you 
-would be able to choose one way or the other. The default behavior (when not using that flag) is the background 
+The last argument will be ignored unless `SMS_BOTH` is returned from `getSMSSupport` at which point you
+would be able to choose one way or the other. The default behavior (when not using that flag) is the background
 sending which is the current behavior on Android.
 
 === Contacts API
 
-The contacts API provides us with the means to query the phone’s addressbook, delete elements from it and 
-create new entries into it. To get the platform specific list of contacts you can use 
-`String[] contacts = ContactsManager.getAllContacts();` 
+The contacts API provides us with the means to query the phone’s addressbook, delete elements from it and
+create new entries into it. To get the platform specific list of contacts you can use
+`String[] contacts = ContactsManager.getAllContacts();`
 
-Notice that on some platforms this will prompt the user for permissions (specifically iOS) and the user might 
-choose not to grant that permission. To detect whether this is the case you can invoke `isContactsPermissionGranted()` 
+Notice that on some platforms this will prompt the user for permissions (specifically iOS) and the user might
+choose not to grant that permission. To detect whether this is the case you can invoke `isContactsPermissionGranted()`
 after invoking `getAllContacts()`. This can help you adapt your error message to the user.
 
-Once you have a https://www.codenameone.com/javadoc/com/codename1/contacts/Contact.html[Contact] you can use the `getContactById` method, however the default method is a bit slow 
-if you want to pull a large batch of contacts. The solution for this is to only extract the data that you need via 
+Once you have a https://www.codenameone.com/javadoc/com/codename1/contacts/Contact.html[Contact] you can use the `getContactById` method, however the default method is a bit slow
+if you want to pull a large batch of contacts. The solution for this is to only extract the data that you need via
 
 [source,java]
 ----
-getContactById(String id, boolean includesFullName, 
-            boolean includesPicture, boolean includesNumbers, boolean includesEmail, 
+getContactById(String id, boolean includesFullName,
+            boolean includesPicture, boolean includesNumbers, boolean includesEmail,
             boolean includeAddress)
 ----
 
 Here you can specify true only for the attributes the at actually matter to you.
 
-You can use `createContact(String firstName, https://www.codenameone.com/javadoc/java/lang/String.html[String] familyName, https://www.codenameone.com/javadoc/java/lang/String.html[String] officePhone, https://www.codenameone.com/javadoc/java/lang/String.html[String] homePhone, https://www.codenameone.com/javadoc/java/lang/String.html[String] cellPhone, https://www.codenameone.com/javadoc/java/lang/String.html[String] email)` 
-to add a new contact and deleteContact(String id) to delete a contact. 
+You can use `createContact(String firstName, https://www.codenameone.com/javadoc/java/lang/String.html[String] familyName, https://www.codenameone.com/javadoc/java/lang/String.html[String] officePhone, https://www.codenameone.com/javadoc/java/lang/String.html[String] homePhone, https://www.codenameone.com/javadoc/java/lang/String.html[String] cellPhone, https://www.codenameone.com/javadoc/java/lang/String.html[String] email)`
+to add a new contact and deleteContact(String id) to delete a contact.
 
-If you just want to display all contacts in a https://www.codenameone.com/javadoc/java/util/List.html[List] to allow the user to pick a contact you can use the https://www.codenameone.com/javadoc/com/codename1/contacts/ContactsModel.html[ContactsModel] 
+If you just want to display all contacts in a https://www.codenameone.com/javadoc/java/util/List.html[List] to allow the user to pick a contact you can use the https://www.codenameone.com/javadoc/com/codename1/contacts/ContactsModel.html[ContactsModel]
 with a set of ID’s.
 
 Some platforms have very efficient methods for querying all the contacts, you can discover whether a platform
@@ -73,7 +73,7 @@ can perform that efficiently thru the method `isGetAllContactsFast()`. You can t
 
 [source,java]
 ----
-Contact[] getAllContacts(boolean withNumbers, boolean includesFullName, boolean includesPicture, boolean includesNumbers, boolean includesEmail, boolean includeAddress); 
+Contact[] getAllContacts(boolean withNumbers, boolean includesFullName, boolean includesPicture, boolean includesNumbers, boolean includesEmail, boolean includeAddress);
 ----
 
 To retrieve all the contacts, notice that you should probably not retrieve all the data and should set some fields to
@@ -84,15 +84,18 @@ false to provide a more efficient query.
 Localization (l10n) means adapting to a locale which is more than just translating to a specific language but also to a specific language within environment e.g. `en_US != en_UK`.
 Internationalization (i18n) is the process of creating one application that adapts to all locales and regional requirements.
 
-Codename One supports automatic localization and seamless internationalization of an application using the Codename One design tool. Notice that although localization is performed in the design tool most features apply to hand coded applications as well. The only exception is the tool that automatically extracts localizable strings from the GUI.
+Codename One supports automatic localization and seamless internationalization of an application using the Codename One design tool.
 
-image::img/developer-guide/l10nform.png[Localization form]
- 
+IMPORTANT: Although localization is performed in the design tool most features apply to hand coded applications as well. The only exception is the tool that automatically extracts localizable strings from the GUI.
+
+.Localization tool in the Designer
+image::img/developer-guide/l10nform.png[Localization tool in the Designer]
+
 To translate an application you need to use the localization section of the Codename One Designer. This section features a handy tool to extract localization called Sync With UI, its a great tool to get you started assuming you used the GUI builder.
 
 You can add additional languages by pressing the Add Locale button.
 
-This generates “bundles” in the resource file which are really just key/value pairs mapping a string in one language to another language. 
+This generates “bundles” in the resource file which are really just key/value pairs mapping a string in one language to another language.
 You can install the bundle using code like this:
 
 [source,java]
@@ -114,17 +117,17 @@ The `LocalizationManager` class includes a multitude of features useful for comm
 
 ==== RTL/Bidi
 
-RTL stands for right to left, in the world of internationalization it refers to languages that are written from right to left (Arabic, Hebrew, Syriac, Thaana). 
+RTL stands for right to left, in the world of internationalization it refers to languages that are written from right to left (Arabic, Hebrew, Syriac, Thaana).
 
 Most western languages are written from left to right (LTR), however some languages are normally written from right to left (RTL) speakers of these languages expect the UI to flow in the opposite direction otherwise it seems weird just like reading this word would be to most English speakers: "drieW".
 
 The problem posed by RTL languages is known as BiDi (Bi-directional) and not as RTL since the "true" problem isn't the reversal of the writing/UI but rather the mixing of RTL and LTR together. E.g. numbers are always written from left to right (just like in English) so in an RTL language the direction is from right to left and once we reach a number or English text embedded in the middle of the sentence (such as a name) the direction switches for a duration and is later restored.
 
-The main issue in the Codename One world is in the layouts, which need to reverse on the fly. Codename One supports this via an RTL flag on all components that is derived from the global `RTL` flag in https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager]. 
+The main issue in the Codename One world is in the layouts, which need to reverse on the fly. Codename One supports this via an RTL flag on all components that is derived from the global `RTL` flag in https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager].
 
-Resource bundles can also include special case constant @rtl, which indicates if a language is written from right to left. This allows everything to automatically reverse. 
+Resource bundles can also include special case constant @rtl, which indicates if a language is written from right to left. This allows everything to automatically reverse.
 
-When in `RTL` mode the UI will be the exact mirror so `WEST` will become `EAST`, `RIGHT` will become `LEFT` and this would be true for paddings/margins as well. 
+When in `RTL` mode the UI will be the exact mirror so `WEST` will become `EAST`, `RIGHT` will become `LEFT` and this would be true for paddings/margins as well.
 If you have a special case where you don’t want this behavior you will need to wrap it with an `isRTL` check.
 
 Codename One's support for bidi includes the following components:
@@ -142,11 +145,11 @@ Most of Codename One's RTL support is under the hood, the https://www.codenameon
 (Notice that setting the RTL to true implicitly activates the bidi algorithm).
 
 Once RTL is activated all positions in Codename One become reversed and the UI becomes a mirror of itself. E.g. A softkey placed on the left moves to the right, padding on the left becomes padding on the right, the scroll moves to the left etc.
-This applies to the layout managers (except for group layout) and most components. Bidi is mostly seamless in Codename One but a developer still needs to be aware that his UI might be mirrored for these cases. 
+This applies to the layout managers (except for group layout) and most components. Bidi is mostly seamless in Codename One but a developer still needs to be aware that his UI might be mirrored for these cases.
 
 === Location - GPS
 
-The location API allows us to track changes in device location or the current user position. The most basic usage 
+The location API allows us to track changes in device location or the current user position. The most basic usage
 for the API allows us to just fetch a device Location, notice that this API is blocking and can take a while to return:
 
 [source,java]
@@ -154,7 +157,7 @@ for the API allows us to just fetch a device Location, notice that this API is b
 Location position = LocationManager.getLocationManager().getCurrentLocationSync();
 ----
 
-Notice that there is a method called `getCurrentLocation()` which will return the current state immediately and 
+Notice that there is a method called `getCurrentLocation()` which will return the current state immediately and
 might not be accurate for some cases.
 
 The `getCurrentLocationSync()` method is very good for cases where you only need to fetch a current location once and not repeatedly query location. It activates the GPS then turns it off to avoid excessive battery usage. However, if an application needs to track motion or position over time it should use the location listener API to track location as such:
@@ -174,7 +177,7 @@ LocationManager.getLocationManager().setLocationListener(new MyListener());
 ----
 
 IMPORTANT: in order to use location on iOS you will need to define the build argument ios.locationUsageDescription.
-    This build argument should be used to describe to Apple & the users why you need to use the location 
+    This build argument should be used to describe to Apple & the users why you need to use the location
     functionality.
 
 === Capture - Photos, Video, Audio
@@ -194,7 +197,7 @@ Just captures and returns a path to a photo (temporary file which you should cop
 The gallery API allows picking an image and/or video from the cameras gallery (camera roll). An interesting
 aspect is that the image returned is usually a temporary image that should be copied locally, this is due to device
 restrictions that don't allow direct modifications of the gallery. You can pick an image or video from the gallery using
-code such as this: 
+code such as this:
 
 [source,java]
 ----
@@ -208,7 +211,7 @@ Display.getInstance().openGallery(new ActionListener() {
 }, Display.GALLERY_ALL);
 ----
 
-The last value is the type of content picked which can be one of: 
+The last value is the type of content picked which can be one of:
 `Display.GALLERY_ALL`, `Display.GALLERY_VIDEO` or `Display.GALLERY_IMAGE`.
 
 === Codescan - Barcode & QR code scanner
@@ -280,7 +283,7 @@ When using this mode you can also report errors and crashes to the Google analyt
 
 === Native Facebook Support
 
-Note: If you just want something in the form of a "share button" you should use the builtin share button, which 
+Note: If you just want something in the form of a "share button" you should use the builtin share button, which
 uses native sharing on both iOS and Android.
 
 Codename One supports facebook https://www.codenameone.com/javadoc/com/codename1/io/Oauth2.html[Oauth2] login and facebook single sign on for iOS and Android <br/>
@@ -289,7 +292,7 @@ To get started first you will need to create a facebook app on the facebook deve
 at https://developers.facebook.com/apps/
 
 Your facebook app should have 3 platforms added on the Settings tab: Website, iOS and Android.
-                
+
 Android Settings:
 
 * Enter app package name in the "Google Play Package Name".
@@ -300,13 +303,14 @@ Android Settings:
 keytool -exportcert -alias (your_keystore_alias) -keystore (path_to_your_keystore) | openssl sha1 -binary | openssl base64
 ----
 * This will print out the key hash of your app, copy it and place it in the facebook settings for android.
-                
+
 iOS Settings:
 * Enter app package name in the "Bundle ID".
 * Enter the iPhone Store ID, once you know it.
 
 The settings page should look like this:
 
+.Facebook Settings
 image::img/developer-guide/facebook_settings.png[Facebook Settings]
 
 In your CodenameOne app do the following:
@@ -315,7 +319,7 @@ Add facebook.appId build hint to your project properties and in your code do the
 
 [source,java]
 ----
-//use your own facebook app identifiers here   
+//use your own facebook app identifiers here
 //These are used for the Oauth2 web login process on the Simulator.
 String clientId = "1171134366245722";
 String redirectURI = "http://www.codenameone.com/";
@@ -349,12 +353,13 @@ Your google project should have 3 client ID's configured for web application, iO
 
 The settings page should look like this:
 
+.Google Settings
 image::img/developer-guide/google_settings.png[Google Settings]
 
 In your CodenameOne app do the following:
 
 Add `android.includeGPlayServices=true` build hint to your project properties and in your code do the following:
-            
+
 [source,java]
 ----
 String clientId = "839004709667-n9el6dup3gono67vhi5nd0dm89vplrka.apps.googleusercontent.com";
@@ -397,17 +402,15 @@ FacebookConnect.getInstance()askPublishPermissions(new LoginCallback() {
 
 === Facebook Support (legacy)
 
-This section covers support for Facebook that at the time of this writing works on all platforms, 
-however this support is being deprecated partially by Facebook. Currently the old method will still work but 
+This section covers support for Facebook that at the time of this writing works on all platforms,
+however this support is being deprecated partially by Facebook. Currently the old method will still work but
 developers are expected to migrate to the native login over time.
-
-image::img/developer-guide/facebook-support.png[Facebook]
 
 Facebook uses the link:http://developers.facebook.com/docs/reference/api/[Graph API].footnote:[See http://developers.facebook.com/docs/reference/api/] , which is a JSON based web protocol that allows developers to traverse the information within facebook and update it. To work with Facebook you need to read about the process of creating a facebook application. A Facebook application identifies your application to Facebook and allows them to associate invocations/changes made by your application with you.
 
 The main issue with Facebook is the authentication process which requires the OAuth standard to validate against the website. OAuth forces the user to login to the website and approve the permissions requested by the application, once these credentials are given in the web browser the application is given a token which it can use for all its calls. This token can be reused between invocations so the user doesn’t need to re-enter his password. However, the token needs to be revalidated in case the user is logged out or changed his settings.
 
-The main class of interest is https://www.codenameone.com/javadoc/com/codename1/facebook/FaceBookAccess.html[FaceBookAccess] with which we obtain the token, notice that in the following code you should probably update all the strings to match your actual needs: 
+The main class of interest is https://www.codenameone.com/javadoc/com/codename1/facebook/FaceBookAccess.html[FaceBookAccess] with which we obtain the token, notice that in the following code you should probably update all the strings to match your actual needs:
 
 [source,java]
 ----
@@ -452,29 +455,29 @@ Codename One has two basic ways to create new components:
 
 2. Composite multiple components into a new component, usually by subclassing a container.
 
-Components such as https://www.codenameone.com/javadoc/com/codename1/ui/Tabs.html[Tabs] which make a lot of sense as a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] since they contain other components. However, 
-components like https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton], https://www.codenameone.com/javadoc/com/codename1/components/SpanButton.html[SpanButton] & https://www.codenameone.com/javadoc/com/codename1/components/SpanLabel.html[SpanLabel] don't necessarily seem like the right candidate for 
+Components such as https://www.codenameone.com/javadoc/com/codename1/ui/Tabs.html[Tabs] which make a lot of sense as a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] since they contain other components. However,
+components like https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton], https://www.codenameone.com/javadoc/com/codename1/components/SpanButton.html[SpanButton] & https://www.codenameone.com/javadoc/com/codename1/components/SpanLabel.html[SpanLabel] don't necessarily seem like the right candidate for
 that but they are...
 
-Using a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] provides us a lot of flexibility in terms of layout & functionality for a specific component. https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] 
-is a great example of that. Its a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] internally that is composed of 5 labels and a https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] (that might be replaced 
+Using a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] provides us a lot of flexibility in terms of layout & functionality for a specific component. https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton]
+is a great example of that. Its a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] internally that is composed of 5 labels and a https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] (that might be replaced
 with a check box or radio button).
 
-Codename One makes the https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] "feel" like a single button thru the use of `setLeadComponent()` which 
+Codename One makes the https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] "feel" like a single button thru the use of `setLeadComponent()` which
 turns the button (or radio/checkbox) into the "leader" of the component.
 
-When a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] hierarchy is placed under a leader all events within the hierarchy are sent to the leader, so if 
-a label within the lead component receives a pointer pressed event this event will really be sent to the leader. 
-E.g. in the case of the multi button the button will receive that event and send the action performed event, change 
+When a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] hierarchy is placed under a leader all events within the hierarchy are sent to the leader, so if
+a label within the lead component receives a pointer pressed event this event will really be sent to the leader.
+E.g. in the case of the multi button the button will receive that event and send the action performed event, change
 the state etc.
 
-The leader also determines the style state, so all the elements being lead are in the same state. E.g. if the the 
-button is pressed all elements will display their pressed states, notice that they will do so with their own styles but 
-they will each pick the pressed version of that style so a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] UIID within a lead component in the pressed state 
+The leader also determines the style state, so all the elements being lead are in the same state. E.g. if the the
+button is pressed all elements will display their pressed states, notice that they will do so with their own styles but
+they will each pick the pressed version of that style so a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] UIID within a lead component in the pressed state
 would return the Pressed state for a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] not for the https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button].
 
-This is very convenient when you need to construct more elaborate UI's and the cool thing about it is that you 
-can do this entirely in the designer which allows assembling containers and defining the lead component inside 
+This is very convenient when you need to construct more elaborate UI's and the cool thing about it is that you
+can do this entirely in the designer which allows assembling containers and defining the lead component inside
 the hierarchy.
 
 E.g. the https://www.codenameone.com/javadoc/com/codename1/components/SpanButton.html[SpanButton] class is very similar to this code:
@@ -484,7 +487,7 @@ E.g. the https://www.codenameone.com/javadoc/com/codename1/components/SpanButton
 public class SpanButton extends Container {
     private Button actualButton;
     private TextArea text;
-    
+
     public SpanButton(String txt) {
         setUIID("Button");
         setLayout(new BorderLayout());
@@ -497,8 +500,8 @@ public class SpanButton extends Container {
         addComponent(BorderLayout.CENTER, text);
         setLeadComponent(actualButton);
     }
-    
-    
+
+
     public void setText(String t) {
         text.setText(getUIManager().localize(t, t));
     }
@@ -506,15 +509,15 @@ public class SpanButton extends Container {
     public void setIcon(Image i) {
         actualButton.setIcon(i);
     }
-    
+
     public String getText() {
         return text.getText();
     }
-    
+
     public Image getIcon() {
         return actualButton.getIcon();
     }
-    
+
     public void addActionListener(ActionListener l) {
         actualButton.addActionListener(l);
     }
@@ -522,7 +525,7 @@ public class SpanButton extends Container {
     public void removeActionListener(ActionListener l) {
         actualButton.removeActionListener(l);
     }
-    
+
 }
 ----
 
@@ -540,9 +543,9 @@ Or as you might see in this more detailed example where you can just swap menu p
 [source,java]
 ----
 public class MyApplication {
- 
+
     private Form current;
-    private enum SideMenuMode { 
+    private enum SideMenuMode {
         SIDE, RIGHT_SIDE {
             public String getCommandHint() {
                 return SideMenuBar.COMMAND_PLACEMENT_VALUE_RIGHT;
@@ -561,7 +564,7 @@ public class MyApplication {
                 return SideMenuBar.COMMAND_PLACEMENT_VALUE_TOP;
             }
         };
-        
+
         public String getCommandHint() {
             return null;
         }
@@ -573,9 +576,9 @@ public class MyApplication {
             c.putClientProperty(SideMenuBar.COMMAND_PLACEMENT_KEY, h);
         }
     };
- 
+
     SideMenuMode mode = SideMenuMode.SIDE;
-    
+
     public void init(Object context) {
         try{
             Resources theme = Resources.openLayered("/theme");
@@ -586,7 +589,7 @@ public class MyApplication {
             e.printStackTrace();
         }
     }
-    
+
     public void start() {
         if(current != null){
             current.show();
@@ -594,14 +597,14 @@ public class MyApplication {
         }
         newHiForm("Clean");
     }
- 
+
     void newHiForm(String title) {
         Form hi = new Form(title);
         hi.setName(title);
         buildSideMenu(hi);
         hi.show();
     }
-    
+
     void buildSideMenu(Form hi) {
         Command changeToSideMenuLeft = new Command("Left Menu") {
             public void actionPerformed(ActionEvent ev) {
@@ -627,10 +630,10 @@ public class MyApplication {
                 newHiForm("Top");
             }
         };
-        
+
         Command dummy = new Command("Dummy 1");
         Command dummy2 = new Command("Dummy 2");
-        
+
         mode.updateCommand(dummy);
         hi.addCommand(dummy);
         mode.updateCommand(dummy2);
@@ -644,13 +647,13 @@ public class MyApplication {
         mode.updateCommand(changeToSideMenuTop);
         hi.addCommand(changeToSideMenuTop);
     }
-    
+
     public void stop() {
         current = Display.getInstance().getCurrent();
     }
-    
+
     public void destroy() {
-    } 
+    }
 }
 ----
 
@@ -664,7 +667,7 @@ cmd.putClientProperty("SideComponent", customCmp);
 ----
 
 This is remarkably useful but its also somewhat problematic for some developers, the https://www.codenameone.com/javadoc/com/codename1/ui/SideMenuBar.html[SideMenuBar] is pretty complex so if we just set a button to the custom component and invoke showForm() we will not have any transition out of the side menu bar. Thankfully we added several options to solve these issues.
-The first is actionable which you enable by just turning it on as such: 
+The first is actionable which you enable by just turning it on as such:
 
 [source,java]
 ----
@@ -694,12 +697,13 @@ Last but not least we also have some helpful theme constants within the side men
 
 === Pull To Refresh
 
-Pull to refresh is the common UI paradigm that Twitter popularized where the user can pull down the form/container to receive an update. Adding this to Codename One couldn’t be simpler! Just invoke `addPullToRefresh(Runnable)` on a scrollable container (or form) and the runnable method will be invoked when the refresh operation occurs. 
+Pull to refresh is the common UI paradigm that Twitter popularized where the user can pull down the form/container to receive an update. Adding this to Codename One couldn’t be simpler! Just invoke `addPullToRefresh(Runnable)` on a scrollable container (or form) and the runnable method will be invoked when the refresh operation occurs.
 
 === Infinite Scroll Adapter
 
 Pull to refresh is only half the story although it is a really nice feature useful for pulling new updates. Codename One has the ability to have infinite (or really large lists) but making a container with arbitrary components grow infinitely is normally a bit of a hassle.
 
+.Infinite Scroll Adapter
 image::img/developer-guide/infinite-scroll.png[Infinite Scroll Adapter]
 
 In some of the newer web UI's such as Tumblr and Twitter the data is fetched dynamically when you reach a fixed location in the form, this is a simpler approach than the one demonstrated by the list model but in some regards its more practical. A user can't just start jumping around and fetching the entire list, this works better with most REST API's and is pretty powerful on its own.
@@ -712,7 +716,7 @@ Here is a simple example that adds buttons and sleeps to simulated slow network 
 [source,java]
 ----
 final Form test = new Form("Infinite");
- 
+
 test.setLayout(new BoxLayout(BoxLayout.Y_AXIS));
 InfiniteScrollAdapter.createInfiniteScroll(test.getContentPane(), new Runnable() {
     private int counter = 1;
@@ -725,7 +729,7 @@ InfiniteScrollAdapter.createInfiniteScroll(test.getContentPane(), new Runnable()
                 } catch(InterruptedException e) {}
             }
         });
- 
+
         Component[] buttons = new Component[20];
         for(int iter = 0 ; iter < buttons.length ; iter++) {
             buttons[iter] = new Button("Button: " + counter);
@@ -739,13 +743,13 @@ test.show();
 
 === Running 3rd Party Apps Using Display's execute
 
-The https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class's `execute` method allows us to invoke a URL which is bound to a particular application, this 
+The https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class's `execute` method allows us to invoke a URL which is bound to a particular application, this
 works rather well assuming the application is installed.  E.g. link:http://wiki.akosma.com/IPhone_URL_Schemes[this list]
 contains a set of valid URL's that can be used on iOS to run common applications and use builtin functionality.
 
-Some URL's might not be supported if an app isn't installed, on Android there isn't much that can be done but 
-iOS has a canOpenURL method for Objective-C functionality. 
-On iOS you can use the `Display.canExecute()` method which returns a https://www.codenameone.com/javadoc/java/lang/Boolean.html[Boolean] instead of a `boolean` which 
+Some URL's might not be supported if an app isn't installed, on Android there isn't much that can be done but
+iOS has a canOpenURL method for Objective-C functionality.
+On iOS you can use the `Display.canExecute()` method which returns a https://www.codenameone.com/javadoc/java/lang/Boolean.html[Boolean] instead of a `boolean` which
 allows us to support 3 result states:
 
 1. Boolean.TRUE - the URL can be executed.
@@ -753,4 +757,3 @@ allows us to support 3 result states:
 2. Boolean.FALSE - the URL can be executed.
 
 3. null - we have no idea whether this will work on this platform.
-

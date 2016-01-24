@@ -10,15 +10,15 @@ This produces a list of images sorted by size with the amount of KB each takes. 
 
 Next you should probably use the "Delete Unused Images" menu option (it’s also under the Images menu). This tool allows detecting and deleting images that aren’t used within the theme/GUI.
 
-If you have a very large image that is opaque you might want to consider converting it to JPEG and replacing the built in PNG’s. Notice that JPEG's work on all supported devices and are typically smaller. 
+If you have a very large image that is opaque you might want to consider converting it to JPEG and replacing the built in PNG’s. Notice that JPEG's work on all supported devices and are typically smaller.
 
 You can use the excellent OptiPng tool to optimize image files right from the Codename One designer. To use this feature you need to install OptiPng then select "Images -> Launch OptiPng" from the menu. Once you do that the tool will automatically optimize all your PNG's.
 
-When faced with size issues make sure to check the size of your res file, if your JAR file is large open it with a tool such as 7-zip and sort elements by size. Start reviewing which element justifies the size overhead. 
+When faced with size issues make sure to check the size of your res file, if your JAR file is large open it with a tool such as 7-zip and sort elements by size. Start reviewing which element justifies the size overhead.
 
 === Improving Performance
 
-There are quite a few things you can do as a developer in order to improve the performance and memory footprint of a Codename One application. This sometimes depends on specific device behaviors but some of the tips here are true for all devices. 
+There are quite a few things you can do as a developer in order to improve the performance and memory footprint of a Codename One application. This sometimes depends on specific device behaviors but some of the tips here are true for all devices.
 
 The simulator contains some tools to measure performance overhead of a specific component and also detect EDT blocking logic. Other than that follow these guidelines to create more performance code:
 
@@ -30,13 +30,14 @@ The simulator contains some tools to measure performance overhead of a specific 
 
 === Performance Monitor
 
-The performance monitor tool is accessible via the menu option in the simulator and it pops up a dialog showing some information that can help you in debugging slow performing UI’s. 
+The performance monitor tool is accessible via the menu option in the simulator and it pops up a dialog showing some information that can help you in debugging slow performing UI’s.
 
 You will be able to see the amount of time and amount of paint operations that occur for every component as well as printouts about every image allocation and RAM statistics for said allocations.
 
 === Network Speed
 
-image::img/developer-guide/network-speed.png[Network speed]
+.Network speed tool
+image::img/developer-guide/network-speed.png[Network speed tool]
 
 This feature is actually more useful for general debugging however it is sometimes useful to simulate a slow/disconnected network to see how this affects performance. For this purpose the Codename One simulator allows you to slow down networking or even fake a disconnected network to see how your application handles such cases.
 
@@ -48,7 +49,7 @@ However, sadly most developers don't even try and most of those who do focus onl
 
 Start by link:https://github.com/codenameone/CodenameOne/[checking out the Codename One sources from SVN], use the following URL {uri-source-repo} which should allow for anonymous readonly checkout of the latest sources!
 
-Now that you have the sources open the CodenameOne project that is in the root and the JavaSEPort that is in the Ports directory using NetBeans. Notice that these projects might be marked in red and you will probably need to right click on them and select Resolve https://www.codenameone.com/javadoc/java/lang/ref/Reference.html[Reference] Problems. You will probably need to fix the JDK settings, and the libraries to point at the correct local paths. 
+Now that you have the sources open the CodenameOne project that is in the root and the JavaSEPort that is in the Ports directory using NetBeans. Notice that these projects might be marked in red and you will probably need to right click on them and select Resolve https://www.codenameone.com/javadoc/java/lang/ref/Reference.html[Reference] Problems. You will probably need to fix the JDK settings, and the libraries to point at the correct local paths.
 
 Once you do that you can build both projects without a problem. Notice that you will probably get a minor compilation error due to a build.xml line in the Codename One project, don't fret. Just edit that line and comment it out.
 
@@ -58,11 +59,13 @@ Now select "Libraries" from the tree to your right select all the jars within th
 
 Click the Add Project button and select the project for Codename One in the SVN.
 
-image::img/developer-guide/libraries-dialog.png[Libraries dialog]
+.NetBeans Libraries dialog
+image::img/developer-guide/libraries-dialog.png[NetBeans  Libraries dialog]
 
-Now select the Run tab and remove the JavaSE.jar file from there by selecting it and pressing remove. 
+Now select the Run tab and remove the JavaSE.jar file from there by selecting it and pressing remove.
 
-image::img/developer-guide/libraries-run-tab.png[Libraries run tab]
+.NetBeans Libraries run tab
+image::img/developer-guide/libraries-run-tab.png[NetBeans Libraries run tab]
 
 Add the JavaSEPort project using the Add Project button and then use the Move Up button to make sure it is at the top most position since it needs to override everything else at runtime.
 
@@ -70,9 +73,9 @@ You are now good to go, now you can just place breakpoints within Codename One s
 
 === Device Testing Framework/Unit Testing
 
-Codename One includes a built in testing framework and test recorder tool as part of the simulator. This allows developers to build both functional and unit test execution on top of Codename One. It even enables sending tests for execution on the device (pro-only feature).  
+Codename One includes a built in testing framework and test recorder tool as part of the simulator. This allows developers to build both functional and unit test execution on top of Codename One. It even enables sending tests for execution on the device (pro-only feature).
 
-To get started with the testing framework, launch the application and open the test recorder in the simulator menu. Once you press record a test will be generate for you as you use the application. 
+To get started with the testing framework, launch the application and open the test recorder in the simulator menu. Once you press record a test will be generate for you as you use the application.
 
 You can build tests using the Codename One testing package to manipulate the Codename One UI programmatically and perform various assertions.
 
@@ -80,7 +83,8 @@ You can build tests using the Codename One testing package to manipulate the Cod
 
 Handling errors or exceptions in a deployed product is pretty difficult, most users would just throw away your app and some would give it a negative rating without providing you with the opportunity to actually fix the bug that might have happened.
 
-image::img/developer-guide/error-dialog.png[Error dialog]
+.Default error dialog
+image::img/developer-guide/error-dialog.png[Default error dialog]
 
 Google improved on this a bit by allowing users to submit stack traces for failures on Android devices but this requires the users approval for sending personal data which you might not need if you only want to receive the stack trace and maybe some basic application state (without violating user privacy).
 

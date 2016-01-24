@@ -9,71 +9,82 @@ Codename One features a wizard to generate certificates/provisioning for iOS wit
 deep understanding of the signing process for iOS. There is still support for manually generating the P12/provisioning
 files when necessary but for most intents and purposes using the wizard will simplify this error prone process significantly.
 
-To generate your certificates and profiles, open project's properties and click on "iOS" in the left menu.  
-This will show the "iOS Signing" panel that includes fields to select your certificates and mobile provisioning profiles.  
+To generate your certificates and profiles, open project's properties and click on "iOS" in the left menu.
+This will show the "iOS Signing" panel that includes fields to select your certificates and mobile provisioning profiles.
 
+.Netbeans iOS Signing properties panel
 image::img/developer-guide/ios-cert-wizard-1-signing.png[Netbeans iOS Signing properties panel]
 
-If you already have valid certificates and profiles, you can just enter their locations here.  If you don't, then you 
+If you already have valid certificates and profiles, you can just enter their locations here.  If you don't, then you
 can use the new wizard by clicking the "Generate" button in the lower part of the form.
 
 === Logging into the Wizard
 
-After clicking "Generate" you'll be shown a login form.  https://www.codenameone.com/javadoc/com/codename1/io/Log.html[Log] into this form using your *iTunes Connect* user ID and 
+After clicking "Generate" you'll be shown a login form.  https://www.codenameone.com/javadoc/com/codename1/io/Log.html[Log] into this form using your *iTunes Connect* user ID and
 password.  **NOT YOUR CODENAME ONE LOGIN**.
 
-image::img/developer-guide/ios-cert-wizard-2-login.png[Wizard login form] +
+.Wizard login form
+image::img/developer-guide/ios-cert-wizard-2-login.png[Wizard login form]
 
 === Selecting Devices
 
-Once you are logged in you will be shown a list of all of the devices that you currently have registered on your 
+Once you are logged in you will be shown a list of all of the devices that you currently have registered on your
 Apple developer account.
 
+.Devices form
 image::img/developer-guide/ios-cert-wizard-3-devices.png[Devices form]
 
-Select the ones that you want to include in your provisioning profile and click next.  
+Select the ones that you want to include in your provisioning profile and click next.
 
+.After selecting devices
 image::img/developer-guide/ios-cert-wizard-4-devices-selected.png[After selecting devices]
 
-If you don't have any devices registered yet, you can click the "Add New Device" button, which will prompt you 
+If you don't have any devices registered yet, you can click the "Add New Device" button, which will prompt you
 to enter the UDID for your device.
 
 ===  Decisions & Edge Cases
 
-After you click "Next" on the device form, the wizard checks to see if you already have a valid certificate.  If your 
-project already has a valid certificate and it matches the one that is currently active in your apple developer 
-account, then it will just use the same certificate.  If the certificate doesn't match the currently-active one, or you 
+After you click "Next" on the device form, the wizard checks to see if you already have a valid certificate.  If your
+project already has a valid certificate and it matches the one that is currently active in your apple developer
+account, then it will just use the same certificate.  If the certificate doesn't match the currently-active one, or you
 haven't provided a certificate, you will be prompted to overwrite the old certificate with a new one.
 
+.Prompt to overwrite existing certificate
 image::img/developer-guide/ios-cert-wizard-4.1-overwrite-cert.png[Prompt to overwrite existing certificate]
 
+.Prompt to overwrite other certificate
 image::img/developer-guide/ios-cert-wizard-4.2-overwrite-cert.png[Prompt to overwrite other certificate]
 
 The same "decisions" need to be made twice:  Once for the development certificate, and once for the Apptore certificate.
 
 === App IDs and Provisioning Profiles
 
-The next form in the wizard asks for your app's bundle ID.  This should have been prefilled, but you can change 
+The next form in the wizard asks for your app's bundle ID.  This should have been prefilled, but you can change
 the app ID to a wildcard ID if you prefer.
 
+.Enter the app bundle ID
 image::img/developer-guide/ios-cert-wizard-5-bundle-id.png[Enter the app bundle ID]
 
 === Installing Files Locally
 
-Once the wizard is finished generating your provisioning profiles, you should click "Install Locally", which will 
+Once the wizard is finished generating your provisioning profiles, you should click "Install Locally", which will
 open a file dialog for you to navigate to a folder in which to store the generated files.
 
+.Install files locally
 image::img/developer-guide/ios-cert-wizard-6-install-now.png[Install files locally]
 
+.Select directory to save files in
 image::img/developer-guide/ios-cert-wizard-7-select-directory.png[Select directory to save files in]
 
-image::img/developer-guide/ios-cert-wizard-8-complete.png[All done]
+.Final Done Message
+image::img/developer-guide/ios-cert-wizard-8-complete.png[Final Done Message]
 
 === Building Your App
 
-After selecting your local install location, and closing the wizard, you should see the fields of the "iOS Signing" 
+After selecting your local install location, and closing the wizard, you should see the fields of the "iOS Signing"
 properties panel filled in correctly.  You should now be able to send iOS debug or Appstore builds without the usual hassles.
 
+.Filled in signing panel after wizard complete
 image::img/developer-guide/ios-cert-wizard-9-signing-panel.png[Filled in signing panel after wizard complete]
 
 == Advanced iOS Signing
@@ -102,27 +113,34 @@ You can then configure the 4 files in the IDE and start sending builds to the Co
 
 Below is a list of common things people get wrong when singing and a set of suggestions for things to check. Notice that some of these signing failures will sometimes manifest themselves during build and sometimes will manifest during the install of the application.
 
-1.	*You must use a Mac to generate the P12 certificates*. There is no way around it! Tutorials that show otherwise will not work! 
+1.	*You must use a Mac to generate the P12 certificates*. There is no way around it! Tutorials that show otherwise will not work!
 +
-We would like to automate it in the future (in a similar way to our Android signing tool), but for now you can use MacInCloud, which has a free version. 
+We would like to automate it in the future (in a similar way to our Android signing tool), but for now you can use MacInCloud, which has a free version.
 Notice that this is something you need to do once a year (generate P12), you will also need a Mac to upload your final app to the store though.
 2.	When exporting the P12 certificate *make sure that you selected BOTH the public and the private keys* as illustrated here. If you only see one entry (no private key) then you created the CSR (singing request) on a different machine than the one where you imported the resulting CER file.
 +
+
+.p12 export
 image::img/developer-guide/p12-export.png[P12 Export]
 3.	Make sure the package matches between the main preferences screen in the IDE and the iOS settings screen.
 +
+.Package ID matching App ID
 image::img/developer-guide/package-id-app-id.png[Package ID matching App ID]
 4.	Make sure the prefix for the app id in the iOS section of the preferences matches the one you have from Apple
 +
+.App prefix
 image::img/developer-guide/app-prefix.png[App prefix]
 5.	Make sure your provisioning profile's app id matches your package name or is a * provisioning profile. Both are sampled in the pictures below, notice that you would need an actual package name for push/in-app-purchase support as well as for app store distribution.
 +
-image::img/developer-guide/provisioning-profile-details.png[Provisioning Profile]
+.The star (*) Provisioning Profile
+image::img/developer-guide/provisioning-profile-details.png[The star (*) Provisioning Profile]
 +
+.Provisioning Profile with app id
 image::img/developer-guide/provisioning-profile-with-app-id.png[Provisioning Profile with app id]
 6.	Make sure the certificate and provisioning profile are from the same source (if you work with multiple accounts), notice that provisioning profiles and certificates expire so you will need to regenerate provisioning when your certificate expires or is revoked.
 7.	If you declare push in the provisioning profile then ios.includePush (in the build arguments) MUST be set to true, otherwise it MUST be set to false (see pictures below).
 +
+.Include push build hint
 image::img/developer-guide/include-push-build-hint.png[Include push build hint]
 
 === Android

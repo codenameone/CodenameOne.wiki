@@ -8,18 +8,22 @@ Only one style is applicable at any given time and it can be queried via the `ge
 
 Notice that you should not use `getStyle()` in normal execution but instead use `getUnselectedStyle()`, `getSelectedStyle()`, `getPressedStyle()` & `getDisabledStyle()`. The reasoning is simple, `getStyle()` might return any one of those 4 depending on component state and you might not get the result you want. You should only use`getStyle()` when painting the component itself to query information and not to set information. If you wish to set a value to all component states you can use `getAllStyles()` which implicitly sets all the different styles.
 
-A theme allows the designer to define the styles externally via a set of UIID’s (User Interface ID’s), the themes are created via the Codename One Designer tool and allow developers to separate the look of the component from the application logic. 
+A theme allows the designer to define the styles externally via a set of UIID’s (User Interface ID’s), the themes are created via the Codename One Designer tool and allow developers to separate the look of the component from the application logic.
 
 === Creating A Native Theme
 
 When creating a Codename One theme the default uses the platform native theme
 
+[[create-theme]]
+.Create Theme
 image::img/developer-guide/create-theme.png[Create Theme]
 
 You can easily create a theme with any look you desire or you can "inherit" the platform native theme and start from that point. When adding a new theme you are given the option.
 
 Any theme can be configured to derive a native theme
- 
+
+[[derive-native-theme]]
+.Derive Native Theme
 image::img/developer-guide/derive-native-theme.png[Derive Native Theme]
 
 Codename One uses a theme constant called `includeNativeBool`, when that constant is set to `true` Codename One starts by loading the native theme first and then applying all the theme settings. This effectively means your theme "derives" the style of the native theme first, similar to the cascading effect of CSS.
@@ -27,43 +31,57 @@ Codename One uses a theme constant called `includeNativeBool`, when that constan
 By avoiding this flag you can create themes that look _EXACTLY_ the same on all platforms.
 You can simulate different OS platforms by using the native theme menu option
 
+[[native-theme-menu]]
+.Native Theme Menu Item
 image::img/developer-guide/native-theme-menu.png[Native Theme Menu Item]
 
 Developers can pick the platform of their liking and see how the theme will appear in that particular platform by selecting it and having the preview update on the fly.
 
 You can easily create deep customizations that span across all themes
 
+[[deep-customizations]]
+.Deep customizations
 image::img/developer-guide/deep-customizations.png[Deep customizations]
 
-In this case we just customized the UIID of a label and created a style for the new UIID. When deriving a native theme it's important to check the various platform options to make sure that basic assumptions aren't violated. E.g. labels might be transparent on one platform but opaque on others. Or labels might look good in a dialog in Android but look horrible in an iOS dialog. 
+In this case we just customized the UIID of a label and created a style for the new UIID. When deriving a native theme it's important to check the various platform options to make sure that basic assumptions aren't violated. E.g. labels might be transparent on one platform but opaque on others. Or labels might look good in a dialog in Android but look horrible in an iOS dialog.
 
 TIP: Use the `DialogBody` UIID for text content within a dialog.
 
 Codename One allows you to override a resource for a specific platform
- 
+
+[[override-resource]]
+.Override resources for specific platform
 image::img/developer-guide/override-resource.png[Override resources for specific platform]
 
 A common case we run into when adapting for platform specific looks is that a specific resource should be different to match the platform conventions. The https://www.codenameone.com/javadoc/java/lang/Override.html[Override] feature allows us to define resources that are specific to a given platform combination. https://www.codenameone.com/javadoc/java/lang/Override.html[Override] resources take precedence over embedded resources thus allowing us to change the look or even behavior (when overriding a GUI builder element) for a specific platform/OS.
 
 To override select the platform where overriding is applicable
- 
+
+[[override-platform]]
+.Override platform
 image::img/developer-guide/override-platform.png[Override platform]
 
 Then click the green checkbox to define that this resource is specific to this platform. All resources added at this point will only apply to the given platform. If you change your mind and are no longer interested in a particular override just delete it in the override mode and it will no longer be overridden.
 
 In this case we just select a new image object applicable to this platform
- 
+
+[[override-for-ios]]
+.Override for iOS
 image::img/developer-guide/override-for-ios.png[Override for iOS]
 
-Selecting the btn:[...] button easily does this. We can easily do the same in the GUI builder although this is a dangerous road to start following since it might end up with a great deal of fragmentation.
+Selecting the `...` button does this easily. We can do the same in the GUI builder although this is a dangerous road to start following since it might end up with a great deal of fragmentation.
 
 === Component/Container Hierarchy
 
+[[component-hierarchy]]
+.Component Hierarchy
 image::img/developer-guide/component-hierarchy.png[Component Hierarchy]
 
-The component class is the basis of all UI widgets in Codename One, to arrange multiple components together we use the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class which itself “IS A” https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] subclass. 
+The component class is the basis of all UI widgets in Codename One, to arrange multiple components together we use the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class which itself “IS A” https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] subclass.
 The https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] is a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] that contains Components effectively allowing us to nest Containers infinitely to build any type of visual hierarchy we want by nesting Containers.
 
+[[component-uml]]
+.Component UML
 image::img/developer-guide/component-uml.png[Component UML]
 
 === Layout Managers
@@ -82,7 +100,7 @@ c.addComponent(new Button("3"));
 
 This would produce 3 buttons, one next to the other horizontally.
 
-There are two major types of layout managers: https://www.codenameone.com/javadoc/com/codename1/ui/validation/Constraint.html[Constraint] based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] sometimes explicitly and sometimes implicitly. Codename One ships with 3 such layouts link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout], link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/TableLayout.html[TableLayout] & link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout]. 
+There are two major types of layout managers: https://www.codenameone.com/javadoc/com/codename1/ui/validation/Constraint.html[Constraint] based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] sometimes explicitly and sometimes implicitly. Codename One ships with 3 such layouts link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout], link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/TableLayout.html[TableLayout] & link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout].
 
 A constraint layout _CAN_ accept a value when adding the component to indicate its position. Notice that some layout manager require such a value (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout]) whereas other constraint based layout managers will fallback to a sensible default (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.html[TableLayout]). e.g.:
 
@@ -94,26 +112,29 @@ c.addComponent(BorderLayout.NORTH, new Button("2"));
 c.addComponent(BorderLayout.SOUTH, new Button("3"));
 ----
 
-This will stretch button 1 across the center of the container and buttons 2-3 will be stretched horizontally at the top and bottom of the container. Notice that the order to adding doesn’t mean much once we have a constraint involved. 
+This will stretch button 1 across the center of the container and buttons 2-3 will be stretched horizontally at the top and bottom of the container. Notice that the order to adding doesn’t mean much once we have a constraint involved.
 
 ==== Flow Layout
 
+[[flow-layout]]
+.Flow Layout
 image::img/developer-guide/flow-layout.png[Flow Layout]
 
-link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[Flow layout] can be 
-used to just let the components “flow” horizontally and break a line when reaching the end of the component. 
-It is the default layout manager for Codename One, but because it is so flexible it could be problematic since it 
-can cause the preferred size of the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] to provide false information, triggering endless layout reflows (see below). 
+link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[Flow layout] can be
+used to just let the components “flow” horizontally and break a line when reaching the end of the component.
+It is the default layout manager for Codename One, but because it is so flexible it could be problematic since it
+can cause the preferred size of the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] to provide false information, triggering endless layout reflows (see below).
 
 Flow layout can be aligned to the left (by default), to the center, or to the right. Components within the flow layout get their natural preferred size by default and are not stretched in any axis.
 
 The layout manager also supports modifying the horizontal alignment of the flow layout in cases where the container grows vertically.
 
+.Flow layout center
 image::img/developer-guide/flow-layout-center.png[Flow layout center]
- 
+
 [source,java]
 ----
-final Container layouts = new Container();        
+final Container layouts = new Container();
 final Button borderLayout = new Button("Border");
 final Button boxYLayout = new Button("Box Y");
 final Button boxXLayout = new Button("Box X");
@@ -133,35 +154,39 @@ layouts.addComponent(tableLayout);
 
 ==== Box Layout
 
+.BoxLayout X
 image::img/developer-guide/box-layout-x.png[BoxLayout X]
 
+.BoxLayout Y
 image::img/developer-guide/box-layout-y.png[BoxLayout Y]
 
-link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[Box layout] allows 
-placing components in a horizontal or a vertical line that doesn’t break the line. Components are stretched 
+link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[Box layout] allows
+placing components in a horizontal or a vertical line that doesn’t break the line. Components are stretched
 along the opposite axis, e.g. X axis box will flow components horizontally and stretch them vertically.
 
 Box layout accepts the axis in its constructor, the axis can be either `BoxLayout.X_AXIS` or `BoxLayout.Y_AXIS`.
 
 ==== Border Layout
 
+.Border Layout
 image::img/developer-guide/border-layout.png[Border Layout]
 
-link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[Border layout] is quite 
-unique, it’s a constraint-based layout that can place up to 5 components in one of the 5 positions: North, South, 
+link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[Border layout] is quite
+unique, it’s a constraint-based layout that can place up to 5 components in one of the 5 positions: North, South,
 East, West or Center.
 
 The layout always stretches the North/South components on the X-axis to completely fill the container and the East/West components on the Y-axis. The center component is stretched to fill the remaining area by default. However, the border layout has a flag to manipulate the behavior of the center component allowing it to be placed in the absolute center without stretching.
 
 ==== Grid Layout
 
+.Grid Layout
 image::img/developer-guide/grid-layout.png[Grid Layout]
 
 The link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridLayout.html[Grid Layout] accepts a predefined grid (rows/columns) and grants all components within it an equal size based on the dimensions of the largest component. It is an excellent layout for a set of icons in a grid. It can also dynamically calculate the columns/rows based on available space.
 
 ==== Table Layout
 
-The table layout is far more elaborate than the grid layout and more akin to the HTML table structure. It is a constraint-based layout, however it includes a default constraint if none are specified (e.g. using 
+The table layout is far more elaborate than the grid layout and more akin to the HTML table structure. It is a constraint-based layout, however it includes a default constraint if none are specified (e.g. using
 
 [source,java]
 ----
@@ -169,10 +194,11 @@ container.addComponent(component);
 ----
 
 is equivalent to using addComponent(layout.createConstraint(), cmp)).
-A table generally gives elements their preferred sizes but stretches them based on column/row. There are abilities within the constraint element to define multiple behaviors such as row/column spanning, alignments and grow behavior. 
+A table generally gives elements their preferred sizes but stretches them based on column/row. There are abilities within the constraint element to define multiple behaviors such as row/column spanning, alignments and grow behavior.
 
+.Table Layout
 image::img/developer-guide/table-layout.png[Table Layout]
- 
+
 The table layout will automatically size components to the largest preferred size in the row/column until running out of space, if the table is not horizontally scrollable this will happen when the edge of the parent container is reached (close to the edge of the screen) and further components will be "crammed together". Notice that all cells in the table layout are always sized to fit the entire cell. To align or margin cells, a developer can use the methods of the component/Style appropriately.
 
 A developer can provide hints to the table layout to enable spanning and more detailed column/row sizes using the constraint argument to the addComponent method. The constraint argument is an instance of https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.Constraint.html[TableLayout.Constraint] that must not be reused for more than one cell, since it will trigger an exception.
@@ -208,7 +234,7 @@ mainForm.show();
 
 ==== Layered Layout
 
-The layered layout just places the components in order one on top of the other and sizes them all to the size of the largest component. This is useful when trying to create an overlay on top of an existing component. E.g. an “x” button to allow removing the component. 
+The layered layout just places the components in order one on top of the other and sizes them all to the size of the largest component. This is useful when trying to create an overlay on top of an existing component. E.g. an “x” button to allow removing the component.
 
 E.g. this code will place a green “online” icon at the bottom right position, on top of an icon for instance, to indicate that a friend is currently online:
 
@@ -227,18 +253,18 @@ bottomRight.addComponent(onlineGreenImage);
 layered.addComponent(bottomRight);
 ----
 
-Forms have a built in layered layout that you can access via `getLayeredPane()`, this will allow you to overlay elements on top of the content pane. 
+Forms have a built in layered layout that you can access via `getLayeredPane()`, this will allow you to overlay elements on top of the content pane.
 
 ==== Understanding Preferred Size
 
-The link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] class 
-contains many useful methods, one of the most important ones is `calcPreferredSize()` which is invoked to 
-recalculate the size a component “wants” when something changes (by default Codename One calls 
+The link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] class
+contains many useful methods, one of the most important ones is `calcPreferredSize()` which is invoked to
+recalculate the size a component “wants” when something changes (by default Codename One calls
 `getPreferredSize()` which caches the value).
 
-The preferred size is decided by the component based on many constraints such as the font size, border sizes, 
-padding etc. When a layout places the component, it will size it based on its preferred size or ignore its preferred 
-size either entirely or partially. E.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] always gives components their exact preferred size, yet 
+The preferred size is decided by the component based on many constraints such as the font size, border sizes,
+padding etc. When a layout places the component, it will size it based on its preferred size or ignore its preferred
+size either entirely or partially. E.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] always gives components their exact preferred size, yet
 https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] resizes the center component by default (and the other components on one of their axis).
 
 You can define a group of components to have the same preferred width or height by using the `setSameWidth`
@@ -246,14 +272,14 @@ You can define a group of components to have the same preferred width or height 
 
 [source,java]
 ----
-Component.setSameWidth(cmp1, cmp2, cmp3, cmp4); 
-Component.setSameHeight(cmp5, cmp6, cmp7); 
+Component.setSameWidth(cmp1, cmp2, cmp3, cmp4);
+Component.setSameHeight(cmp5, cmp6, cmp7);
 ----
 
 ==== Layout Reflow
 
-When adding a component to a form which isn’t shown on the screen, there is no need to tell the UI to repaint or reflow. This happens implicitly. However, when adding a component to a UI that is already visible, the component will not show by default. 
-The reason for this is performance based. E.g. imagine adding 100 components to an already visible form with 100 components within it. If we laid out automatically, layout would have happened 100 times when it can happen only once. 
+When adding a component to a form which isn’t shown on the screen, there is no need to tell the UI to repaint or reflow. This happens implicitly. However, when adding a component to a UI that is already visible, the component will not show by default.
+The reason for this is performance based. E.g. imagine adding 100 components to an already visible form with 100 components within it. If we laid out automatically, layout would have happened 100 times when it can happen only once.
 That is why, when you add components to a form that is already showing, you should invoke revalidate or animate the layout appropriately. This also enables the layout animation behavior explained below.
 
 
@@ -316,7 +342,7 @@ By calling `setShouldCalcPreferredSize` I'm explicitly telling Codename One that
 [source,java]
 ----
       c.animateLayout(1000);
-----  
+----
 
 Perform the animation over the length of a second (1000 milliseconds), this might seem like much, but the animation starts before the form entry transition, so it isn't that much.
 
@@ -362,7 +388,7 @@ public Dimension getPreferredSize(Container parent) {
         Component current = parent.getComponentAt(iter);
         Dimension d = current.getPreferredSize();
         Style currentStyle = current.getStyle();
-        width = Math.max(d.getWidth() + marginX + currentStyle.getMargin(Component.RIGHT)    
+        width = Math.max(d.getWidth() + marginX + currentStyle.getMargin(Component.RIGHT)
                        + currentStyle.getMargin(Component.LEFT), width);
         height += currentStyle.getMargin(Component.TOP) + d.getHeight() +
                 currentStyle.getMargin(Component.BOTTOM);
@@ -395,4 +421,3 @@ The https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.h
 3.	Components are positioned relatively to container so the layout code can start at 0, 0 (otherwise it will be slightly offset).
 
 Other than those things it’s mostly just fixing method signatures and import statements, which are slightly different. Pretty trivial stuff and https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout] from project Harmony is now working on Codename One.
-

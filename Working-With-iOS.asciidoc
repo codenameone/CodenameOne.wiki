@@ -1,8 +1,8 @@
 === The iOS Screenshot/Splash Screen Process
 
 iOS apps seem to start almost instantly in comparison to Android apps.+
-There is a trick to that, iOS applications have a file traditionally called Default.png that includes a 320x480 pixel 
-image of the first screen of the application. This is an "illusion" of the application instantly coming to life and 
+There is a trick to that, iOS applications have a file traditionally called Default.png that includes a 320x480 pixel
+image of the first screen of the application. This is an "illusion" of the application instantly coming to life and
 filling up with data, this rather clever but is a source trouble as the platform grows footnote:[In fact Apple provided
 another trick starting with OS 8 but that doesn't apply to games or Codename One and has its own set of problems.].
 
@@ -10,8 +10,8 @@ The screenshot process was a pretty clever workaround but as Apple introduced th
 a higher resolution `Default@2x.png` file, then it added the iPad, iPad Retina and iPhone 5 footnote:[slightly larger screen and different aspect ratio]
 iPhone 6 & 6+ all of which required images of their own.
 
-To make matters worse iPad apps (and iPhone 6+ apps) can be launched in landscape mode so that's two more 
-resolutions for the horizontal orientation iPad. Overall as of this writing (or until Apple adds more resolutions) we 
+To make matters worse iPad apps (and iPhone 6+ apps) can be launched in landscape mode so that's two more
+resolutions for the horizontal orientation iPad. Overall as of this writing (or until Apple adds more resolutions) we
 need 10 screenshots for a typical iOS app:
 
 |===
@@ -59,11 +59,11 @@ need 10 screenshots for a typical iOS app:
 |===
 
 
-iOS developers who use this approach literally run their applications 10 times with blank data to grab these 
+iOS developers who use this approach literally run their applications 10 times with blank data to grab these
 screenshots every time they change something in the first form of their application!
 
-With Codename One this will not be feasible since the fonts and behavior might not match the device. 
-Thus Codename One runs the application 10 times in the build server, grabs the right sized screenshots in the 
+With Codename One this will not be feasible since the fonts and behavior might not match the device.
+Thus Codename One runs the application 10 times in the build server, grabs the right sized screenshots in the
 simulator and then builds the app!
 
 This means the process of the iPhone splash screen is almost seamless to the developer, however like every
@@ -71,42 +71,45 @@ abstraction this too leaks.
 
 ==== Size
 
-One of the first things we ran into when building one of our demos was a case where an app that wasn't very big 
+One of the first things we ran into when building one of our demos was a case where an app that wasn't very big
 in terms of functionality took up 30mb!
 
-After inspecting the app we discovered that the iPad retina PNG files were close to 5mb in size... Since we had 
+After inspecting the app we discovered that the iPad retina PNG files were close to 5mb in size... Since we had
 2 of them (landscape and portrait) this was the main problem.
-The iPad retina is a 2048x1536 device and with the leather theme the PNG images are almost impossible to 
-compress because of the richness of details within that theme. This produced the huge screenshots that 
+The iPad retina is a 2048x1536 device and with the leather theme the PNG images are almost impossible to
+compress because of the richness of details within that theme. This produced the huge screenshots that
 ballooned the application.
 
 ==== Mutable first screen
 
-A very common use case is to have an application that pops up a login dialog on first run. This doesn't work 
-well since the server takes a picture of the login screen and the login screen will appear briefly for future 
+A very common use case is to have an application that pops up a login dialog on first run. This doesn't work
+well since the server takes a picture of the login screen and the login screen will appear briefly for future
 loads and will never appear again.
 
 ==== Unsupported component
 
-One of the biggest obstacles is with heavyweight components, e.g. if you use a browser or maps on the first 
-screen of the app you will see a partially loaded/distorted https://www.codenameone.com/javadoc/com/codename1/maps/MapComponent.html[MapComponent] and the native webkit browser 
+One of the biggest obstacles is with heavyweight components, e.g. if you use a browser or maps on the first
+screen of the app you will see a partially loaded/distorted https://www.codenameone.com/javadoc/com/codename1/maps/MapComponent.html[MapComponent] and the native webkit browser
 obviously can't be rendered properly by our servers.
 
-The workaround for such issues is to have a splash screen that doesn't include any of the above. Its OK to show 
+The workaround for such issues is to have a splash screen that doesn't include any of the above. Its OK to show
 it for a very brief amount of time since the screenshot process is pretty fast.
 
 === Provisioning Profile & Certificates
+
+IMPORTANT: The certificate wizard that ships as part fo the Codename One plugin automatically handles provisioning and certificates. This section is only necessary for special cases when the certificate wizard isn't enough! +
+For more about the certificate wizard check out the signing section of this guide.
 
 One of the hardest parts in developing for iOS is the total mess they made with their overly complex certificate/provisioning process. Relatively for the complexity the guys at Apple did a great job of hiding allot of the crude details but its still difficult to figure out where to start.
 
 Start by logging in to the iOS-provisioning portal
 
 [[login-ios-provisioning]]
-.Login for the iOS provisoning portal
+.Login for the iOS provisioning portal
 image::img/developer-guide/login-ios-provisioning.png[Log into IOS provisioning portal]
 
 In the certificates section you can download your development and distribution certificates.
- 
+
 [[download-dev-provisioning-profile]]
 .Download development provisioning profile
 image::img/developer-guide/download-dev-provisioning-profile.png[Download development provisioning profile]
@@ -123,42 +126,51 @@ image::img/developer-guide/ios-add-devices.png[Add devices]
 
 Create an application id; it should match the package identifier of your application perfectly!
 
+.Create application id
 image::img/developer-guide/ios-create-app-id.png[Create application id]
 
 Create a provisioning profile for development, make sure to select the right app and make sure to add the devices you want to use during debug.
 
-image::img/developer-guide/ios-create-prov-profile-1.png[Create provisioning profile 1]
+.Create provisioning profile step 1
+image::img/developer-guide/ios-create-prov-profile-1.png[Create provisioning profile step 1]
 
-image::img/developer-guide/ios-create-prov-profile-2.png[Create provisioning profile 2]
+.Create provisioning profile step 2
+image::img/developer-guide/ios-create-prov-profile-2.png[Create provisioning profile step 2]
 
-Refresh the screen to see the profile you just created and press the download button to download your development provisioning profile. 
+Refresh the screen to see the profile you just created and press the download button to download your development provisioning profile.
 
-image::img/developer-guide/ios-create-prov-profile-3.png[Create provisioning profile 3]
+.Create provisioning profile step 3
+image::img/developer-guide/ios-create-prov-profile-3.png[Create provisioning profile step 3]
 
 Create a distribution provisioning profile; it will be used when uploading to the app store. There is no need to specify devices here.
 
+.Create distribution provisioning profile
 image::img/developer-guide/ios-create-dist-prov-profile.png[Create distribution provisioning profile]
 
 Download the distribution provisioning profile.
 
+.Download distribution provisioning profile
 image::img/developer-guide/ios-download-dist-prov-profile.png[Download distribution provisioning profile]
 
 We can now import the cer files into the key chain tool on a Mac by double clicking the file, on Windows the process is slightly more elaborate
 
+.Import cer files
 image::img/developer-guide/ios-import-cer-files.png[Import cer files]
 
 We can export the p12 files for the distribution and development profiles through the keychain tool
 
+.Export p12 files
 image::img/developer-guide/ios-export-p12.png[Export p12 files]
 
 In the IDE we enter the project settings, configure our provisioning profile, the password we typed when exporting and the p12 certificates. It is now possible to send the build to the server.
 
+.IOS Project Settings
 image::img/developer-guide/ios-project-settings.png[IOS Project Settings]
 
 === Local Notifications on iOS and Android
 
-Local notifications are similar to push notifications, except that they are initiated locally by the app, rather than 
-remotely.  They are useful for communicating information to the user while the app is running in the background, 
+Local notifications are similar to push notifications, except that they are initiated locally by the app, rather than
+remotely.  They are useful for communicating information to the user while the app is running in the background,
 since they manifest themselves as pop-up notifications on supported devices.
 
 ==== Sending Notifications
@@ -181,15 +193,16 @@ n.setAlertTitle("Break Time!");
 n.setAlertSound("beep-01a.mp3");
 
 Display.getInstance().scheduleLocalNotification(
-        n, 
-        System.currentTimeMillis() + 10 * 1000, // fire date/time 
+        n,
+        System.currentTimeMillis() + 10 * 1000, // fire date/time
         LocalNotification.REPEAT_MINUTE  // Whether to repeat and what frequency
 );
 -----
 
-The resulting notification will look like 
+The resulting notification will look like
 
-image::img/developer-guide/f7200840-677e-11e5-8fd7-41eb027f8a6c.png[]
+.Resulting notification in iOS
+image::img/developer-guide/f7200840-677e-11e5-8fd7-41eb027f8a6c.png[Resulting notification in iOS]
 
 The above screenshot was taken on the iOS simulator.
 
@@ -214,16 +227,16 @@ public class BackgroundLocationDemo implements LocalNotificationCallback {
     public void init(Object context) {
         //...
     }
-    
+
     public void start() {
         //...
-                
+
     }
 
     public void stop() {
         //...
     }
-    
+
     public void destroy() {
         //...
     }
@@ -247,7 +260,7 @@ Display.getInstance().cancelLocalNotification(notificationId);
 
 Where `notificationId` is the string id that was set for the notification using `LocalNotification.setId()`.
 
-=== Push Notifications (New Servers)
+=== Push Notifications
 
 We are starting the complete overhaul of our push implementation that will allow us to deliver improved push
 related fixes/features and provide more reliability to the push service. When we designed our push offering
@@ -267,7 +280,7 @@ device key which includes the native OS push key as part of its structure e.g. `
 instead of `999999`.
 
 Assuming you store device ids in your server code you can easily convert them to the new device ids, your server
-code can check if a device id starts with <code>cn1-</code> and if not convert the old numeric id to the new ID
+code can check if a device id starts with `cn1-` and if not convert the old numeric id to the new ID
 using this request (assuming 999999 is the device id):
 
 [source,java]
@@ -296,14 +309,14 @@ settings tab. If it doesn't appear logout and login again.
 The new API is roughly identical to the old API with two major exceptions:
 
 
-.We now need to replace usage of `Push.getDeviceKey()</code> with <code>Push.getPushKey()`.
+.We now need to replace usage of `Push.getDeviceKey()` with `Push.getPushKey()`.
  We thought about keeping the exact same API but eventually decided that creating a separate API will simplify
 migration and allow you to conduct it at your own pace.
 .All push methods now require the push token as their first argument. The old methods will push to the old push servers
 and the new identical methods that accept a token go to the new servers.
 
-To send a push directly to the new servers you can use very similar code to the old Java SE code we provided just 
-changing the URL, adding the token and removing some of the unnecessary arguments. Send the push to the 
+To send a push directly to the servers you can use very similar code to the old Java SE code we provided just
+changing the URL, adding the token and removing some of the unnecessary arguments. Send the push to the
 URL `https://push.codenameone.com/push/push` which accepts the following arguments:
 
 .`token` - your developer token to identify the account sending the push
@@ -320,13 +333,13 @@ E.g. we can send push to the new servers using something like this from Java SE/
 [source,java]
 -----
 URLConnection connection = new URL("https://push.codenameone.com/push/push").openConnection();
-connection.setDoOutput(true); 
+connection.setDoOutput(true);
 connection.setRequestMethod("POST");
 connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded;charset=UTF-8");
-String query = "token=TOKEN&amp;device=" + deviceId1 + 
+String query = "token=TOKEN&amp;device=" + deviceId1 +
                     "&amp;device=" + deviceId2 + "&amp;device=" + deviceId3 +
                     "&amp;type=1&amp;auth=GOOGLE_AUTHKEY&amp;certPassword=CERTIFICATE_PASSWORD&amp;" +
-                    "cert=LINK_TO_YOUR_P12_FILE&amp;body=" + URLEncoder.encode(MESSAGE_BODY, "UTF-8"); 
+                    "cert=LINK_TO_YOUR_P12_FILE&amp;body=" + URLEncoder.encode(MESSAGE_BODY, "UTF-8");
 try (OutputStream output = connection.getOutputStream()) {
     output.write(query.getBytes("UTF-8"));
 }
@@ -358,12 +371,12 @@ A normal response though, will be an array with results:
 
  There are several things to notice in the responses above:
 
-.If the response contains `status=updateId` it means that the GCM server wants you to update the device id to 
+.If the response contains `status=updateId` it means that the GCM server wants you to update the device id to
 a new device id. You should do that in the database and avoid sending pushes to the old key.
-.iOS doesn't acknowledge device receipt but it does send a `status=inactive` result which 
+.iOS doesn't acknowledge device receipt but it does send a `status=inactive` result which
 you should use to remove the device from the list of devices.
 
-NOTICE: It seems that APNS (Apple's push service) returns uppercase key results. So you need 
+NOTICE: It seems that APNS (Apple's push service) returns uppercase key results. So you need
 to query the database in a case insensitive way.
 
 === Push Notifications (Legacy)
@@ -372,32 +385,33 @@ WARNING: We are currently in the process of migrating to a new push notification
 above for further details. A lot of the topics mentioned below are still relevant for the new push architecture
 which is why we are currently leaving this section intact.
 
-https://www.codenameone.com/javadoc/com/codename1/push/Push.html[Push] notification is only enabled for pro accounts in Codename One due to some of the server side infrastructure 
+https://www.codenameone.com/javadoc/com/codename1/push/Push.html[Push] notification is only enabled for pro accounts in Codename One due to some of the server side infrastructure
 we need to maintain to support this feature.
 
-https://www.codenameone.com/javadoc/com/codename1/push/Push.html[Push] notification allows you to send a message to a device, usually a simple text message which is sent to the 
-application or prompted to the user appropriately. When supported by the device it can be received even when 
+https://www.codenameone.com/javadoc/com/codename1/push/Push.html[Push] notification allows you to send a message to a device, usually a simple text message which is sent to the
+application or prompted to the user appropriately. When supported by the device it can be received even when
 the application isn't running and doesn't require polling which can drain the devices battery.
-The keyword here is "when supported" unfortunately not all devices support push notification e.g. Android device 
-that don't have the Google Play application (formerly Android Market) don't support push and must fall back to 
+The keyword here is "when supported" unfortunately not all devices support push notification e.g. Android device
+that don't have the Google Play application (formerly Android Market) don't support push and must fall back to
 polling the server which isn’t ideal.
 
-Currently Codename One supports pushing to Google authorized Android devices: GCM (Google Cloud Messaging), 
+Currently Codename One supports pushing to Google authorized Android devices: GCM (Google Cloud Messaging),
 to iOS devices: https://www.codenameone.com/javadoc/com/codename1/push/Push.html[Push] Notification & to blackberry devices.
 
-For other devices we will fallback to polling the server in a given frequency, not an ideal solution by any means 
+For other devices we will fallback to polling the server in a given frequency, not an ideal solution by any means
 so Codename One provides the option to not fallback.
 
 This is how Apple describes push notification (image source Apple):
- 
+
+.Apple push notification workflow
 image::img/developer-guide/push-notifications-graphic.png[Apple push notification workflow]
 
-The "provider" is the server code that wishes to notify the device. It needs to ask Apple to push to a specific 
-device and a specific client application. There are many complexities not mentioned here such as the need to 
-have a push certificate or how the notification to APNS actually happens but the basic idea is identical in iOS 
+The "provider" is the server code that wishes to notify the device. It needs to ask Apple to push to a specific
+device and a specific client application. There are many complexities not mentioned here such as the need to
+have a push certificate or how the notification to APNS actually happens but the basic idea is identical in iOS
 and Android's GCM.
 
-Codename One hides some but not all of the complexities involved in the push notification process. Instead of 
+Codename One hides some but not all of the complexities involved in the push notification process. Instead of
 working between the differences of APNS/GCM & falling back to polling, we effectively do everything that's involved.
 
 https://www.codenameone.com/javadoc/com/codename1/push/Push.html[Push] consists of the following stages on the client:
@@ -405,89 +419,90 @@ https://www.codenameone.com/javadoc/com/codename1/push/Push.html[Push] consists 
 1.	Local Registration - an application needs to register to ask for push. This is done by invoking:
 2.	Display.getInstance().registerPush(metaData, fallback);
 3.	The fallback flag indicates whether the system should fallback to polling if push isn't supported.
-4.	On iOS this stage prompts the user indicating that the application is interested in receiving push 
+4.	On iOS this stage prompts the user indicating that the application is interested in receiving push
 notification messages.
-5.	Remote registration - once registration in the client works, the device needs to register to the cloud. 
-This is an important step since push requires a specific device registration key (think of it as a "phone number" 
-for the device).  Normally Codename One registers all devices that reach this stage so you can push a notification 
-for everyone, however if you wish to push to a specific device you will need to catch this information! To get push 
-events your main class (important, this must be your main class!) should implement the https://www.codenameone.com/javadoc/com/codename1/push/PushCallback.html[PushCallback] interface. 
-The registeredForPush(String) callback is invoked with the device native push ID (not the id you should use. Once 
+5.	Remote registration - once registration in the client works, the device needs to register to the cloud.
+This is an important step since push requires a specific device registration key (think of it as a "phone number"
+for the device).  Normally Codename One registers all devices that reach this stage so you can push a notification
+for everyone, however if you wish to push to a specific device you will need to catch this information! To get push
+events your main class (important, this must be your main class!) should implement the https://www.codenameone.com/javadoc/com/codename1/push/PushCallback.html[PushCallback] interface.
+The registeredForPush(String) callback is invoked with the device native push ID (not the id you should use. Once
 this method is invoked the device is ready to receive push messages.
 6.	In case of an error during push registration you will receive the dreaded: pushRegistrationError.
 +
-image::img/developer-guide/push-error.png[Push error]
-7.	This is a very problematic area on iOS, where you must have a package name that matches 
-EXACTLY the options in your provisioning profile, which is setup to support push. It is also critical that you do not 
+.Gmails launch on iOS was famously tarnished by the dreaded aps-environment issue!
+image::img/developer-guide/push-error.png[Gmails launch on iOS was famously tarnished by the dreaded aps-environment issue!]
+7.	This is a very problematic area on iOS, where you must have a package name that matches
+EXACTLY the options in your provisioning profile, which is setup to support push. It is also critical that you do not
 use a provisioning profile containing a `*` character in it.
 8.	You will receive a push callback if all goes well.
 
 First there are several prerequisites you will need in order to get started with push:
 
-* *Android* - you can find the full instructions from Google at http://developer.android.com/google/gcm/gs.html. 
+* *Android* - you can find the full instructions from Google at http://developer.android.com/google/gcm/gs.html.
 You will need a project id that looks something like this: 4815162342.
 You will also need the server key, which looks something like this: AIzaSyATSw_rGeKnzKWULMGEk7MDfEjRxJ1ybqo.
-* *iOS* - You will need to create a provisioning profile that doesn't have the `*` element within it. 
+* *iOS* - You will need to create a provisioning profile that doesn't have the `*` element within it.
 +
-For that provisioning profile you will need to enable push and download a push certificate. Notice that this push 
-certificate should be converted to a P12 file in the same manner we used in the <<signing, signing tutorials>>. 
+For that provisioning profile you will need to enable push and download a push certificate. Notice that this push
+certificate should be converted to a P12 file in the same manner we used in the <<signing, signing tutorials>>.
 +
-You will need the password for that P12 file as well. 
+You will need the password for that P12 file as well.
 +
-You will need a distribution P12 and a testing P12. 
+You will need a distribution P12 and a testing P12.
 
 Warning! The P12 for push is completely different from the one used to build your application, don't confuse them!
-You will need to place the certificate on the web so our push server can access them, we often use dropbox to 
+You will need to place the certificate on the web so our push server can access them, we often use dropbox to
 store our certificates for push.
-* *Blackberry* - you need to register with Blackberry for credentials to use their push servers at 
+* *Blackberry* - you need to register with Blackberry for credentials to use their push servers at
 https://developer.blackberry.com/devzone/develop/platform_services/push_overview.html.
-+ 
-Notice that initially you need to register for evaluation and later on move your app to production. This registration 
-will trigger an email which you will receive that will contain all the information you will need later on. Such as your 
++
+Notice that initially you need to register for evaluation and later on move your app to production. This registration
+will trigger an email which you will receive that will contain all the information you will need later on. Such as your
 app ID, push URL (which during development is composed from your app ID), special password and client port number.
 
-To start using push (on any platform) you will need to implement the https://www.codenameone.com/javadoc/com/codename1/push/PushCallback.html[PushCallback] interface within your main 
+To start using push (on any platform) you will need to implement the https://www.codenameone.com/javadoc/com/codename1/push/PushCallback.html[PushCallback] interface within your main
 class. The methods in that interface will be invoked when a push message arrives:
 
 [source,java]
 ----
 public class PushDemo implements PushCallback {
-   
+
     private Form current;
- 
+
     public void init(Object context) {
     }
- 
+
     public void start() {
         if(current != null){
             current.show();
             return;
         }
-        new StateMachine("/theme");        
+        new StateMachine("/theme");
     }
- 
+
     public void stop() {
         current = Display.getInstance().getCurrent();
     }
-    
+
     public void destroy() {
     }
- 
+
     public void push(String value) {
         Dialog.show("Push Received", value, "OK", null);
     }
- 
+
     public void registeredForPush(String deviceId) {
         Dialog.show("Push Registered", "Device ID: " + deviceId + "\nDevice Key: " + Push.getDeviceKey() , "OK", null);
     }
- 
+
     public void pushRegistrationError(String error, int errorCode) {
         Dialog.show("Registration Error", "Error " + errorCode + "\n" + error, "OK", null);
     }
 }
 ----
 
-You will then need to register to receive push notifications (its OK to call register every time the app loads) by 
+You will then need to register to receive push notifications (its OK to call register every time the app loads) by
 invoking this code below (notice that the google project id needs to be passed to registration):
 
 [source,java]
@@ -495,18 +510,18 @@ invoking this code below (notice that the google project id needs to be passed t
 @Override
 protected void onMain_RegisterForPushAction(Component c, ActionEvent event) {
     Hashtable meta = new Hashtable();
-    meta.put(com.codename1.push.Push.GOOGLE_PUSH_KEY, findGoogleProjectId(c));        
+    meta.put(com.codename1.push.Push.GOOGLE_PUSH_KEY, findGoogleProjectId(c));
     Display.getInstance().registerPush(meta, true);
 }
 ----
 
-Sending the push is a more elaborate affair; we need to pass the elements to the push that is necessary for the 
-various device types depending on the target device. If we send null as the destination device our message will 
-be sent to all devices running our app. However, if we use the device key which you can get via Push.getDeviceKey() 
-you can target the device directly. Notice that the device key is not the argument passed to the registration 
+Sending the push is a more elaborate affair; we need to pass the elements to the push that is necessary for the
+various device types depending on the target device. If we send null as the destination device our message will
+be sent to all devices running our app. However, if we use the device key which you can get via Push.getDeviceKey()
+you can target the device directly. Notice that the device key is not the argument passed to the registration
 confirmation callback!
 
-Other than that we need to send various arguments whether this is a production push (valid for iOS where there 
+Other than that we need to send various arguments whether this is a production push (valid for iOS where there
 is a strict separation between the debug and the production push builds) as well as the variables discussed above:
 
 [source,java]
@@ -525,7 +540,7 @@ protected void onMain_SendPushAction(Component c, ActionEvent event) {
     String bbAppId = findBbAppId(c).getText();
     String bbPassword = findBbPassword(c).getText();
     String bbPort = findBbPort(c).getText();
-    Push.sendPushMessage(findPushMessage(c).getText(), dest, prod, googleServerKey, iOSCertURL, iOSCertPassword, bbPushURL, bbAppId, bbPassword, bbPort);    
+    Push.sendPushMessage(findPushMessage(c).getText(), dest, prod, googleServerKey, iOSCertURL, iOSCertPassword, bbPushURL, bbAppId, bbPassword, bbPort);
 }
 ----
 
@@ -540,12 +555,12 @@ rim.includePush=true
 rim.ignor_legacy=true
 rim.pushPort=...
 rim.pushAppId=...
-rim.pushBpsURL=... 
+rim.pushBpsURL=...
 ----
 
 Once you define all of these push should work for all platforms.
 
-You can perform the same task using our server API to send a push message directly from your server using the 
+You can perform the same task using our server API to send a push message directly from your server using the
 following web API. Notice that all arguments must be submitted as post!
 
 URL = `https://codename-one.appspot.com/sendPushMessage`
@@ -553,47 +568,47 @@ URL = `https://codename-one.appspot.com/sendPushMessage`
 |===
 | Argument	| Values	| Description
 
-| `device`	
-| numeric id or none	
+| `device`
+| numeric id or none
 | Optional, if omitted the message is sent to all devices
 
 | `packageName`
-| 	com.myapp...	
+| 	com.myapp...
 | The package name of your main class uniquely identifies your app. This is required even when submitting a device ID
 
-| `email`	
-| `x@y.com`	
+| `email`
+| `x@y.com`
 | The email address of the developer who built the app. This provides validation regarding the target of the push
 
 | `type`
-| numeric defaults to `1`	
+| numeric defaults to `1`
 | The type of push, standard is 1 but there are additional types like 2 which is a silent push (nothing will be shown to the user) or 3 which combines a hidden payload with text visible to the user
 
-| `auth`	
-| Google authorization key	
+| `auth`
+| Google authorization key
 | Needed to perform the GCM push
 
-| `certPassword`	
-| password	
+| `certPassword`
+| password
 | The password for the P12 push certificate for an iOS push
 
-| `cert`	
-| URL	
+| `cert`
+| URL
 | A url containing a downloadable P12 push certificate for iOS
 
-| `body`	
-| Arbitrary message	
+| `body`
+| Arbitrary message
 | The payload message sent to the device
 
-| `production`	
-| `true`/`false`	
+| `production`
+| `true`/`false`
 | Whether the push is sent to the iOS production or debug environment
 
-| `burl`	
-| URL	
+| `burl`
+| URL
 | The blackberry push URL
 
-| `bbAppId`		
+| `bbAppId`
 |
 | App ID sent by RIM
 
@@ -601,8 +616,8 @@ URL = `https://codename-one.appspot.com/sendPushMessage`
 |
 | https://www.codenameone.com/javadoc/com/codename1/push/Push.html[Push] password from RIM
 
-| `bbPort`		
-| 
+| `bbPort`
+|
 | https://www.codenameone.com/javadoc/com/codename1/push/Push.html[Push] port from RIM
 |===
 
@@ -611,12 +626,12 @@ This can be accomplished on a Java server or client application using code such 
 [source,java]
 ----
 URLConnection connection = new URL("https://codename-one.appspot.com/sendPushMessage").openConnection();
-connection.setDoOutput(true); 
+connection.setDoOutput(true);
 connection.setRequestMethod("POST");
 connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded;charset=UTF-8");
 String query = "packageName=PACKAGE_NAME&email=your@email.com&device=" + deviceId +
                     "&type=1&auth=GOOGLE_AUTHKEY&certPassword=CERTIFICATE_PASSWORD&" +
-                    "cert=LINK_TO_YOUR_P12_FILE&body=" + URLEncoder.encode(MESSAGE_BODY, "UTF-8"); 
+                    "cert=LINK_TO_YOUR_P12_FILE&body=" + URLEncoder.encode(MESSAGE_BODY, "UTF-8");
 try (OutputStream output = connection.getOutputStream()) {
     output.write(query.getBytes("UTF-8"));
 }
@@ -641,7 +656,7 @@ $opts = array('http' =>
     array(
         'method'  => 'POST',
         'header'  => 'Content-type: application/x-www-form-urlencoded',
-        'content' => $args 
+        'content' => $args
     )
 );
 $context = stream_context_create($opts);
@@ -650,28 +665,29 @@ $response = file_get_contents("https://codename-one.appspot.com/sendPushMessage"
 
 ==== Push Types & Badges
 
+.iOS App Badges
 image::img/developer-guide/badges-1.png[iOS App Badges,float:right]
-iOS provides the ability to send a push notification that triggers a numeric badge on the application icon. 
-This can be achieved by sending a push notification with the type 100 and the number for the badge. That 
-number would appear on the icon, when you launch the app the next time the default behavior is to clear 
+iOS provides the ability to send a push notification that triggers a numeric badge on the application icon.
+This can be achieved by sending a push notification with the type 100 and the number for the badge. That
+number would appear on the icon, when you launch the app the next time the default behavior is to clear
 the badge value.
 
-There is also an option to send push type 101 and provide a badge number semi-colon and a message e.g. use 
-a message body such as this: "3;This message is shown to the user with number 3 badge". Obviously, this 
+There is also an option to send push type 101 and provide a badge number semi-colon and a message e.g. use
+a message body such as this: "3;This message is shown to the user with number 3 badge". Obviously, this
 feature will only work for iOS so don't send these push types to other platforms...
 
-The badge number can be set thru code as well, this is useful if you want the badge to represent the unread count 
+The badge number can be set thru code as well, this is useful if you want the badge to represent the unread count
 within your application. To do this we have two methods in display: `isBadgingSupported()` & `setBadgeNumber(int)`.
 Notice that even if `isBadgingSupported` will return true, it will not work unless you activate push support!
 
-To truly utilize this you might need to disable the clearing of the badges on startup which you can do with the 
+To truly utilize this you might need to disable the clearing of the badges on startup which you can do with the
 build argument `ios.enableBadgeClear=false`.
 
 === iOS Beta Testing (Testflight)
 
-In recent versions of iOS Apple added the ability to distribute beta versions of your application to beta testers 
-using tools they got from the testflight acquisition. This is supported for pro users as part of the crash protection 
+In recent versions of iOS Apple added the ability to distribute beta versions of your application to beta testers
+using tools they got from the testflight acquisition. This is supported for pro users as part of the crash protection
 feature.
 
-To take advantage of that use the build argument ios.testFlight=true and then submit the app to the store for 
+To take advantage of that use the build argument ios.testFlight=true and then submit the app to the store for
 beta testing. Make sure to use a release build target.

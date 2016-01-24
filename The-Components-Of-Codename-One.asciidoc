@@ -37,8 +37,9 @@ myForm.getContentPane().addComponent(...);
 
 Which makes sense since a form is really just a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] that has a border layout, its north section is occupied by the title area and its south section by the optional menu bar. The center (which stretches) is the content pane. The content pane is where you place all your components.
 
+.Form layout graphic
 image::img/developer-guide/form-layout-graphic.png[Form layout graphic]
- 
+
 There is one important piece missing from this image, which is the glass pane (more on that soon), but basically you can see that every form has space allocated for the title/menu bar. If you don’t set the title it won’t show up (its size will be zero), but it will still be there. The same isn’t always true for the case of the menu bar, which can vary significantly. Effectively, the section that matters is the content pane, so the form tries to do the “right thing” by pretending to be the content pane. However, this isn’t always seamless and sometimes code needs to just invoke `getContentPane()` in order to work directly with the container.
 
 In addition to this the form has a layer on top of the content pane that is added implicitly when you invoke `getLayeredPane()`. This is a container that is placed on top of the content pane and allows you to place a component over another. Notice that you still need to place components using layout managers in order to get them to appear in the right place when using the layered pane.
@@ -47,31 +48,32 @@ Forms have an additional layer painted on top of them called the glass pane, thi
 
 === Dialog
 
-A dialog is a special kind of form that can occupy only a portion of the screen, it also has the additional 
-functionality of the modal `show` method. When showing a dialog we have two basic options: modeless and modal. 
-Modal dialogs (the default) block the current EDT thread until the dialog is dismissed (to understand how they do 
-it, read about `invokeAndBlock`).   
+A dialog is a special kind of form that can occupy only a portion of the screen, it also has the additional
+functionality of the modal `show` method. When showing a dialog we have two basic options: modeless and modal.
+Modal dialogs (the default) block the current EDT thread until the dialog is dismissed (to understand how they do
+it, read about `invokeAndBlock`).
 
-Modal dialogs are an extremely useful way to prompt the used since the code has the users response on the 
+Modal dialogs are an extremely useful way to prompt the used since the code has the users response on the
 next line of execution promoting a very linear way of coding.
-The dialog class contains multiple static helper methods to quickly show user notifications, but also allows a 
-developer to create a dialog instance, add information to its content pane and show the dialog. When showing a 
-dialog in this way, you can either ask Codename One to position the dialog in a specific general location (taken 
-from the https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] concept for locations) or position it by spacing it (in pixels) from the 4 edges of the screen. 
+The dialog class contains multiple static helper methods to quickly show user notifications, but also allows a
+developer to create a dialog instance, add information to its content pane and show the dialog. When showing a
+dialog in this way, you can either ask Codename One to position the dialog in a specific general location (taken
+from the https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] concept for locations) or position it by spacing it (in pixels) from the 4 edges of the screen.
 
 === InteractionDialog
 
+.Interaction Dialog
 image::img/developer-guide/not-a-dialog-again-1.png[Interaction Dialog]
 Dialogs in Codename One can be modal or modeless, the former blocks the calling thread and the latter does not.
 However, there is another definition to those terms: A modal dialog blocks access to the rest of the UI while a
 modeless dialog "floats" on top of the UI.
-  
-In that sense, all dialogs in Codename One are modal; they block the parent form since they are effectively just forms 
-that show the "parent" in their background. The https://www.codenameone.com/javadoc/com/codename1/components/InteractionDialog.html[InteractionDialog] has an API that is very similar to the https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html[Dialog] API 
+
+In that sense, all dialogs in Codename One are modal; they block the parent form since they are effectively just forms
+that show the "parent" in their background. The https://www.codenameone.com/javadoc/com/codename1/components/InteractionDialog.html[InteractionDialog] has an API that is very similar to the https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html[Dialog] API
 but, unlike dialog, it never blocks anything. Neither the calling thread nor the UI.
 
-https://www.codenameone.com/javadoc/com/codename1/components/InteractionDialog.html[InteractionDialog] is really just a container that is positioned within the layered pane. Notice that because of that 
-design, you can have only one such dialog at the moment and, if you add something else to the layered pane, you 
+https://www.codenameone.com/javadoc/com/codename1/components/InteractionDialog.html[InteractionDialog] is really just a container that is positioned within the layered pane. Notice that because of that
+design, you can have only one such dialog at the moment and, if you add something else to the layered pane, you
 might run into trouble.
 
 Using the interaction dialog is pretty trivial and very similar to dialog:
@@ -92,7 +94,7 @@ Dimension pre = dlg.getContentPane().getPreferredSize();
 dlg.show(0, 0, Display.getInstance().getDisplayWidth() - (pre.getWidth() + pre.getWidth() / 6), 0);
 ----
 
-This will show the dialog on the right hand side of the screen, which is pretty useful for a floating in place dialog. 
+This will show the dialog on the right hand side of the screen, which is pretty useful for a floating in place dialog.
 
 === Label
 
@@ -114,11 +116,12 @@ https://www.codenameone.com/javadoc/com/codename1/ui/CheckBox.html[CheckBox] & R
 
 === Multi-Button
 
-image::img/developer-guide/multi-button.png[Multi-button]
+.MultiButton
+image::img/developer-guide/multi-button.png[MultiButton]
 
-A multi button is a special component that allows button like functionality (it’s a composite component) with more advanced features. It supports up to 4 lines of text (it doesn’t automatically wrap the text), an emblem (usually navigational arrow, or check box) and an icon. 
+A multi button is a special component that allows button like functionality (it’s a composite component) with more advanced features. It supports up to 4 lines of text (it doesn’t automatically wrap the text), an emblem (usually navigational arrow, or check box) and an icon.
 
-It can be used as a button, a label, a checkbox or a radio button and allows creating richer UI’s. 
+It can be used as a button, a label, a checkbox or a radio button and allows creating richer UI’s.
 
 The https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] is meant to provide developers with the ability to replicate some of the UI paradigms that are common to the UITableView iOS UI's. The https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] doesn't include anything radically special, it's just a standard container with a Lead https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] based UI.
 
@@ -140,23 +143,23 @@ This is a rather elaborate component because of its very unique design on iOS, b
 
 === TextField/TextArea
 
-The https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] class derives from the https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea] class, and both are the mechanisms for user text input in 
-Codename One. The semantic difference between the two classes dates back to the roots of Codename One; in 
-LWUIT, where feature phones don’t have “proper” in-place editing capabilities. 
+The https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] class derives from the https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea] class, and both are the mechanisms for user text input in
+Codename One. The semantic difference between the two classes dates back to the roots of Codename One; in
+LWUIT, where feature phones don’t have “proper” in-place editing capabilities.
 
-Text field allowed input on various device types without opening the native full screen editing facilities. This is 
-not used in any smartphone platform other than Symbian. On those platforms https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] and https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea] are 
+Text field allowed input on various device types without opening the native full screen editing facilities. This is
+not used in any smartphone platform other than Symbian. On those platforms https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] and https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea] are
 practically identical. Both provide multi-line editing capabilities.
 
-One small difference in text field is the blinking cursor animation, which doesn’t appear in the text area 
-implementation when it isn’t edited. 
+One small difference in text field is the blinking cursor animation, which doesn’t appear in the text area
+implementation when it isn’t edited.
 
-A common alternative use case of text area is as a multi-line label, to understand more about that please read 
+A common alternative use case of text area is as a multi-line label, to understand more about that please read
 the label section above.
 
 https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] & https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea] support constraints for various types of input such as NUMERIC, EMAIL, etc. Those usually
-affect the virtual keyboard used, but might not limit input in some platforms. E.g. on iOS even with NUMERIC 
-constraint you would still be able to input characters. 
+affect the virtual keyboard used, but might not limit input in some platforms. E.g. on iOS even with NUMERIC
+constraint you would still be able to input characters.
 
 By default, the virtual keyboard on Android has a "Done" button, you can customize it to be a search icon, a send icon,
 or a go icon using a hint such as this:
@@ -170,22 +173,23 @@ goTextField.putClientProperty("goButton", Boolean.TRUE);
 
 ==== Validation
 
+.Validation & Regular Expressions
 image::img/developer-guide/validation-regex-masking-1.png[Validation & Regular Expressions,float="right"]
 
-Validation is an inherent part of text input, and the https://www.codenameone.com/javadoc/com/codename1/ui/validation/Validator.html[Validator] class allows just that. You can enable validation  
-thru the https://www.codenameone.com/javadoc/com/codename1/ui/validation/Validator.html[Validator] class to add constraints for a specific component. 
-It's also possible to define components that would be enabled/disabled based on validation state and the way in which validation errors are rendered (change the components `UIID`, paint an emblem on top, etc.). A https://www.codenameone.com/javadoc/com/codename1/ui/validation/Constraint.html[Constraint] is an interface 
-that represents validation requirements. You can define a constraint in Java or use some of the builtin 
+Validation is an inherent part of text input, and the https://www.codenameone.com/javadoc/com/codename1/ui/validation/Validator.html[Validator] class allows just that. You can enable validation
+thru the https://www.codenameone.com/javadoc/com/codename1/ui/validation/Validator.html[Validator] class to add constraints for a specific component.
+It's also possible to define components that would be enabled/disabled based on validation state and the way in which validation errors are rendered (change the components `UIID`, paint an emblem on top, etc.). A https://www.codenameone.com/javadoc/com/codename1/ui/validation/Constraint.html[Constraint] is an interface
+that represents validation requirements. You can define a constraint in Java or use some of the builtin
 constraints such as https://www.codenameone.com/javadoc/com/codename1/ui/validation/LengthConstraint.html[LengthConstraint], https://www.codenameone.com/javadoc/com/codename1/ui/validation/RegexConstraint.html[RegexConstraint], etc.
 
-The sample code below also demonstrates simple masking, which isn't a part of validation but is a common concept 
-that could be useful. Masking allows us to define input with a given structure. E.g. credit card comprising of 16 digits 
-split into groups of 4. This is common for date entry and many other types of input, here the 
-https://www.codenameone.com/javadoc/com/codename1/ui/events/DataChangedListener.html[DataChangedListener] is used to stop the current editing & move to the next field based on constraints. 
+The sample code below also demonstrates simple masking, which isn't a part of validation but is a common concept
+that could be useful. Masking allows us to define input with a given structure. E.g. credit card comprising of 16 digits
+split into groups of 4. This is common for date entry and many other types of input, here the
+https://www.codenameone.com/javadoc/com/codename1/ui/events/DataChangedListener.html[DataChangedListener] is used to stop the current editing & move to the next field based on constraints.
 
-This sample below has a couple of interesting tricks, the UI changes between tablet and phone form factor. It 
-demonstrates masking and various types of validation. It also demonstrates disabling the submit button to show 
-that validation failed and prevent the user from proceeding. 
+This sample below has a couple of interesting tricks, the UI changes between tablet and phone form factor. It
+demonstrates masking and various types of validation. It also demonstrates disabling the submit button to show
+that validation failed and prevent the user from proceeding.
 
 [source,java]
 ----
@@ -283,13 +287,14 @@ private void automoveToNext(final TextField current, final TextField next) {
                 Display.getInstance().editString(next, 5, current.getConstraint(), next.getText());
             }
         }
-    });        
+    });
 }
 ----
 
 === Toggle Button
 
-image::img/developer-guide/toggle-button.png[Toggle Buttons]
+.Toggle Button
+image::img/developer-guide/toggle-button.png[Toggle Button]
 
 A toggle button is a button that is pressed and then stays pressed, when pressed again it's released. Hence the button has a selected state to indicate if it's pressed or not. Just like the radio button or checkbox components in Codename One. So Codename One's new toggle buttons are really any button (checkbox & radio buttons derive from Button) that has the `setToggle()` method invoked with true. It thus paints itself with the toggle button style, unless explicitly defined otherwise (note that the UIID will be implicitly changed to "ToggleButton").
 
@@ -344,7 +349,7 @@ private void initRb(ButtonGroup bg, Container buttons, ActionListener listener, 
 
 === List, ContainerList, Renderers & Models
 
-WARNING: This is a rather complex chapter. If you are just interested in creating a simple list, we suggest you skip ahead to the https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList] section. 
+WARNING: This is a rather complex chapter. If you are just interested in creating a simple list, we suggest you skip ahead to the https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList] section.
 
 A Codename One list doesn't contain components, but rather arbitrary data; this seems odd at first but makes perfect sense. If you want a list to contain components, just use a Container.
 
@@ -365,7 +370,7 @@ It is also recommended to place the list in the CENTER location of a https://www
 ----
 form.setScrollable(false);
 form.setLayout(new BorderLayout());
-form.addComponent(BorderLayout.CENTER, myList); 
+form.addComponent(BorderLayout.CENTER, myList);
 ----
 
 ==== Using Lists In The GUI Builder
@@ -375,41 +380,48 @@ The Codename One GUI builder provides several simplifications to the concepts ou
 This is a step-by-step guide with explanations on how to achieve this. Again, you might prefer using the https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList] component mentioned below, which is even easier to use.
 
 Start by creating a new GUI form, set its scrollable Y to false, and set its layout to border layout.
- 
+
+.Set border layout
 image::img/developer-guide/gb-create-list-1.png[Set border layout]
 
 Next, drag a list into the center of the layout and you should now have a functioning basic list with 3 items.
- 
+
+.Drag list onto form
 image::img/developer-guide/gb-create-list-2.png[Drag list onto form]
 
-Next, we will create the Renderer, which indicates how an individual item in the list appears, start by pressing the Add New GUI https://www.codenameone.com/javadoc/com/codename1/xml/Element.html[Element] button and select the “Blank Container” option!  Fill the name as “MyRenderer” or anything like that.
- 
+Next, we will create the Renderer, which indicates how an individual item in the list appears, start by pressing the Add New GUI Element button and select the “Blank Container” option!  Fill the name as “MyRenderer” or anything like that.
+
+.Set list renderer
 image::img/developer-guide/gb-create-list3.png[Set list renderer]
 
-Within the renderer you can drag any component you would like to appear, labels, checkboxes, etc. You can nest them in containers and layouts as you desire. Give them names that are representative of what you are trying to accomplish, e.g. firstName, selected, etc. 
- 
+Within the renderer you can drag any component you would like to appear, labels, checkboxes, etc. You can nest them in containers and layouts as you desire. Give them names that are representative of what you are trying to accomplish, e.g. firstName, selected, etc.
+
+.Add to renderer
 image::img/developer-guide/gb-create-list-4.png[Add to renderer]
 
 You can now go back to the list, select it and click the Renderer property in order to select the render container you created previously, resulting in something like this.
- 
+
+.Preview list
 image::img/developer-guide/gb-create-list5.png[Preview list]
 
-You’ll notice that the data doesn’t match the original content of the list, that is because the list contains strings instead of Hashtables. To fix this we must edit the list data. 
+You’ll notice that the data doesn’t match the original content of the list, that is because the list contains strings instead of Hashtables. To fix this we must edit the list data.
 
 You can place your own data in the list using the GUI builder, which is generally desired regardless of what you end up doing, since this allows you to preview your design in the GUI builder.
 
 If you wish to populate your list from code, just click the events tab and press the https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] button, you can fill up the model with an array of Hashtables, as we will explain soon enough (you can read more about the list model below).
- 
+
 To populate the list via the GUI builder, click the properties of the list, and within them, click the ListItems entry. The entries within can be Strings or Hashtables, however in order to be customizable in the rendering stage, we will need them all to be Hashtables. Remove all the current entries and add a new entry:
- 
+
+.Add to list
 image::img/developer-guide/gb-create-list-6.png[Add to list]
 
 After adding two entries as such:
 
-image::img/developer-guide/gb-create-list-7.png[Add items to list] 
+.Add items to list
+image::img/developer-guide/gb-create-list-7.png[Add items to list]
 
 We now have a customized list that’s adapted to its renderer.
- 
+
 ==== Understanding MVC
 
 Let's recap, what is MVC:
@@ -662,9 +674,9 @@ private Hashtable[] createGenericListCellRendererModelData() {
 
 ===== Custom UIID Of Entry in GenenricListCellRenderer/MultiList
 
-With https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList]/`GenenricListCellRenderer` one of the common issues is making a UI where a specific component 
-within the list renderer has a different UIID style based on data. E.g. this can be helpful to mark a label within the 
-list as red, for instance, in the case of a list of monetary transactions. 
+With https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList]/`GenenricListCellRenderer` one of the common issues is making a UI where a specific component
+within the list renderer has a different UIID style based on data. E.g. this can be helpful to mark a label within the
+list as red, for instance, in the case of a list of monetary transactions.
 
 This can be achieved with a custom renderer, but that is a pretty difficult task. +
 https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] (https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList] uses https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] internally) has another option.
@@ -683,7 +695,7 @@ What if we want componentName to be red? Just use:
 map.put("componentName_uiid", "red");
 ----
 
-This will apply the UIID "red" to the component, which you can then style in the theme. Notice that once you start 
+This will apply the UIID "red" to the component, which you can then style in the theme. Notice that once you start
 doing this, you need to define this entry for all entries, e.g.:
 
 [source,java]
@@ -695,7 +707,7 @@ Otherwise the component will stay red for the next entry (since the renderer act
 
 ==== The List Model
 
-Swing's approach to MVC is one of the hardest concepts for people to fully grasp, which is a real shame as it is probably the most important and powerful feature in Swing. Codename One copied Swing's approach to MVC almost entirely, but on a smaller scale. 
+Swing's approach to MVC is one of the hardest concepts for people to fully grasp, which is a real shame as it is probably the most important and powerful feature in Swing. Codename One copied Swing's approach to MVC almost entirely, but on a smaller scale.
 
 To show off the power of the list model, we create a list with one million entries... What I am trying to prove here is that a list and a model have a very low overhead when used properly. Most of the overhead for rendering a list is in the renderer and the model implementation, both of which you can optimize to your heart's content. This is a very small price to pay for something as flexible, powerful, and customizable as the Codename One list!
 
@@ -846,12 +858,13 @@ It still has the full power of the model and allows you to create a million entr
 You can create a MutiList by just dropping it into place in the GUI builder and just editing the list data property (see the instructions above for creating a list in the GUI builder, you won’t need the renderer portion).
 
 === Slider
-A slider is an empty component that can be filled horizontally or vertically to allow indicating progress/volume etc. It can be editable to allow the user to determine its value or none editable to just relay that information to the user. 
+A slider is an empty component that can be filled horizontally or vertically to allow indicating progress/volume etc. It can be editable to allow the user to determine its value or none editable to just relay that information to the user.
 It can have a thumb on top to show its current position.
- 
-image::img/developer-guide/slider.png[Slider] 
 
-The interesting part about the slider is that it has two separate style UIID’s, https://www.codenameone.com/javadoc/com/codename1/ui/Slider.html[Slider] & SliderFull. The https://www.codenameone.com/javadoc/com/codename1/ui/Slider.html[Slider] UIID is always painted and SliderFull is rendered on top based on the amount the slider should be filled. 
+.Slider
+image::img/developer-guide/slider.png[Slider]
+
+The interesting part about the slider is that it has two separate style UIID’s, https://www.codenameone.com/javadoc/com/codename1/ui/Slider.html[Slider] & SliderFull. The https://www.codenameone.com/javadoc/com/codename1/ui/Slider.html[Slider] UIID is always painted and SliderFull is rendered on top based on the amount the slider should be filled.
 
 === Table
 
@@ -881,11 +894,11 @@ f.show();
 
 However, the more "interesting" aspect of the table is the table layout and its ability to create rather unique layouts relatively easily similarly to HTML's tables. You can use the layout constraints (also exposed in the table class) to create spanning and elaborate UI's.
 
-In order to customize the table cell behavior you can now derive the table to create a "renderer like" widget, however unlike the list this component is "kept" and used as is. This means you can bind listeners to this component and work with it as you would with any other component in Codename One. 
+In order to customize the table cell behavior you can now derive the table to create a "renderer like" widget, however unlike the list this component is "kept" and used as is. This means you can bind listeners to this component and work with it as you would with any other component in Codename One.
 
 === Tree
 
-A tree allows displaying hierarchical data such as folders and files in a collapsible/expandable UI. Like the https://www.codenameone.com/javadoc/com/codename1/ui/table/Table.html[Table] it is a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] derived component that works against a model to construct its user interface on the fly. 
+A tree allows displaying hierarchical data such as folders and files in a collapsible/expandable UI. Like the https://www.codenameone.com/javadoc/com/codename1/ui/table/Table.html[Table] it is a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] derived component that works against a model to construct its user interface on the fly.
 
 In order for the tree to have content you need to create a tree model e.g. this:
 
@@ -931,25 +944,29 @@ Tree dt = new Tree(new StringArrayTreeModel());
 
 Will result in this:
 
+.Tree
 image::img/developer-guide/tree.png[Tree]
 
 === Share Button
 
 The share button allows you to help your users market your application by sharing it with their friends easily. When they press the button they will be faced with either the native sharing capability of the platform (as is available on Android & iOS) or a builtin set of sharing features such as facebook, email, SMS etc. You can customize the button to add additional sharing options.
 
-image::img/developer-guide/share-btn.png[Share button] 
+.Share button
+image::img/developer-guide/share-btn.png[Share button]
 
 === Infinite Progress
 
 The infinite progress indicator spins an image infinitely; it is automatically associated with a default image for infinite progress from the native theme. This can be used in several ways e.g. you can place this component into a layout to indicate work underway.
-A useful function in the infinite progress component is the showInifiniteBlocking() method which modelessly shows a translucent dialog with the infinite progress indicator in it.  
+A useful function in the infinite progress component is the showInifiniteBlocking() method which modelessly shows a translucent dialog with the infinite progress indicator in it.
 
+.Infinite progress
 image::img/developer-guide/infinite-progress.png[Infinite progress]
 
 === Tabs
 
 The https://www.codenameone.com/javadoc/com/codename1/ui/Tabs.html[Tabs] component allows arranging components into groups within containers, its a container type that allows leafing through its children using labeled buttons. The tabs can be placed in multiple different ways (top, bottom, left or right) with the default being determined by the platform. This class also allows swiping between components to leaf between said tabs (for this purpose the tabs themselves can also be hidden).
 
+.Tabs
 image::img/developer-guide/tabs.png[Tabs]
 
 === MediaPlayer
@@ -971,7 +988,7 @@ In order to run the media/video in the simulator you will need to run a version 
 
 === ImageViewer
 
-The image viewer allows you to inspect, zoom and pan into an image. It also allows swiping between images if 
+The image viewer allows you to inspect, zoom and pan into an image. It also allows swiping between images if
 you have a set of images (using an image list model).
 
 Here is a simple example of using the ImageViewer:
@@ -987,8 +1004,8 @@ imv.setImageList(images);
 imv.setSwipePlaceholder(Image.createImage(5, 5));
 ----
 
-Notice that we use a list to allow swiping between images (unnecessary if you have only one image), we also 
-create a placeholder image to show while the image is still loading. Notice that encoded images aren't always 
+Notice that we use a list to allow swiping between images (unnecessary if you have only one image), we also
+create a placeholder image to show while the image is still loading. Notice that encoded images aren't always
 fully loaded and so when you swipe if the images are really large you might see delays!
 
 You can dynamically download images directly into the https://www.codenameone.com/javadoc/com/codename1/components/ImageViewer.html[ImageViewer] with a custom list model like this:
@@ -1000,12 +1017,12 @@ class ImageList implements ListModel<Image> {
     private long[] imageIds;
     private EncodedImage[] images;
     private EventDispatcher listeners = new EventDispatcher();
- 
+
     public ImageList(long[] images) {
         this.imageIds = images;
         this.images = new EncodedImage[images.length];
     }
- 
+
     public Image getItemAt(final int index) {
         if(images[index] == null) {
             images[index] = placeholder;
@@ -1019,39 +1036,39 @@ class ImageList implements ListModel<Image> {
                     }
                 }
             });
-        } 
+        }
         return images[index];
     }
- 
+
     public int getSize() {
         return imageIds.length;
     }
- 
+
     public int getSelectedIndex() {
         return selection;
     }
- 
+
     public void setSelectedIndex(int index) {
         selection = index;
     }
- 
+
     public void addDataChangedListener(DataChangedListener l) {
         listeners.addListener(l);
     }
- 
+
     public void removeDataChangedListener(DataChangedListener l) {
         listeners.removeListener(l);
     }
- 
+
     public void addSelectionListener(SelectionListener l) {
     }
- 
+
     public void removeSelectionListener(SelectionListener l) {
     }
- 
+
     public void addItem(Image item) {
     }
- 
+
     public void removeItem(int index) {
     }
 }
@@ -1059,17 +1076,18 @@ class ImageList implements ListModel<Image> {
 
 === Toolbar
 
-image:img/developer-guide/toolbar-1.png[Toolbar,float="right"]
-The https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] API provides deep customization of the title bar area with more flexibility e.g. placing a https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] 
-for search or buttons in arbitrary title area positions. Thehttps://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] API replicates some of the native functionality 
-available on Android/iOS and integrates with features such as the side menu to provide very fine grained control 
+.Toolbar
+image::img/developer-guide/toolbar-1.png[Toolbar,float="right"]
+The https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] API provides deep customization of the title bar area with more flexibility e.g. placing a https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField]
+for search or buttons in arbitrary title area positions. Thehttps://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] API replicates some of the native functionality
+available on Android/iOS and integrates with features such as the side menu to provide very fine grained control
 over the title area behavior.
 
 You can set a https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] to a specific form by using invoking `myForm.setToolbar(toolbar)` .
 
-At that point we can add commands to the side menu with most of the existing side menu features (such as 
-`SideComponent`), however to add a command to the `SideMenu` we will need to use 
-`toolbar. addCommandToSideMenu()` instead of the standard add command. We can add commands to 4 
+At that point we can add commands to the side menu with most of the existing side menu features (such as
+`SideComponent`), however to add a command to the `SideMenu` we will need to use
+`toolbar. addCommandToSideMenu()` instead of the standard add command. We can add commands to 4
 locations:
 
 -    `addCommandToSideMenu` - adds to the sidemenu
@@ -1078,12 +1096,12 @@ locations:
 -    `addCommandToLeftBar` - places the command on the left side of the title
 
 
-Normally you can just set a title with a https://www.codenameone.com/javadoc/java/lang/String.html[String] but if you would want the component to be a text field or a multi 
-line label you can use `setTitleComponent(Component)` which allows you to install any component into the 
+Normally you can just set a title with a https://www.codenameone.com/javadoc/java/lang/String.html[String] but if you would want the component to be a text field or a multi
+line label you can use `setTitleComponent(Component)` which allows you to install any component into the
 title area.
 
 At this time the GUI builder doesn't include https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] specific functionality, to use the https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] in a GUI builder
-application one can override the `showForm` method to set the toolbar on every form e.g. this can be used in the 
+application one can override the `showForm` method to set the toolbar on every form e.g. this can be used in the
 state machine class:
 
 [source,java]
@@ -1097,7 +1115,7 @@ protected void beforeShow(Form f) {
 
 === WebBrowser & BrowserComponent
 
-The web browser component shows the native device web browser when supported by the device and the 
+The web browser component shows the native device web browser when supported by the device and the
 https://www.codenameone.com/javadoc/com/codename1/ui/html/HTMLComponent.html[HTMLComponent] when the web browser isn’t supported on the given device. If you only intend to target smartphones
 you can use the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent] directly instead of the WebBrowser.
 To create a simple web browser component we can do something like this (assuming page.html is present in the jar):
@@ -1108,8 +1126,8 @@ WebBrowser wb = new WebBrowser();
 wb.setURL("jar:///Page.html");
 ----
 
-However, on devices where more elaborate HTML rendering exists we can also do things such as communicate 
-with the HTML code using JavaScript calls (notice that opening an alert in an embedded native browser might 
+However, on devices where more elaborate HTML rendering exists we can also do things such as communicate
+with the HTML code using JavaScript calls (notice that opening an alert in an embedded native browser might
 not work). E.g. we can create HTML like this:
 
 [source,html]
@@ -1117,15 +1135,15 @@ not work). E.g. we can create HTML like this:
 <html lang="en">
     <head>
         <meta charset="utf-8">
-        <title>Test</title>	       
+        <title>Test</title>
         <script>
           function  fnc(message) {
          document.write(message);
             };
-        </script>        
+        </script>
     </head>
     <body >
-        <p>Demo</p>      	
+        <p>Demo</p>
     </body>
 </html>
 ----
@@ -1136,12 +1154,12 @@ And then communicate with the function from code like this:
 ----
 WebBrowser web = new WebBrowser(){
     @Override
-    public void onLoad(String url) {                
-        Component c = getInternal();               
-        if(c instanceof BrowserComponent) {                   
-            BrowserComponent b = (BrowserComponent)c;                   
-            b.execute("fnc('<p>Hello World</p>')");               
-        }               
+    public void onLoad(String url) {
+        Component c = getInternal();
+        if(c instanceof BrowserComponent) {
+            BrowserComponent b = (BrowserComponent)c;
+            b.execute("fnc('<p>Hello World</p>')");
+        }
     }
 };
 f.addComponent(BorderLayout.CENTER, web);
@@ -1152,19 +1170,19 @@ In order to see the native web browser in the simulator you will need to run usi
 
 ==== BrowserComponent Hierarchy
 
-When Codename One packages applications into native apps it hides a lot of details to make the process 
-simpler. One of the things hidden is the fact that we aren't dealing with a JAR anymore, so 
-getResource/getResourceAsStream become a problem since they support hierarchies and a concept of package 
+When Codename One packages applications into native apps it hides a lot of details to make the process
+simpler. One of the things hidden is the fact that we aren't dealing with a JAR anymore, so
+getResource/getResourceAsStream become a problem since they support hierarchies and a concept of package
 relativity.
 
-Codename One has its own getResourceAsSteam in the https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class and that works just fine, but it requires that all 
-files be in the src root directory and still has some issues (e.g. if a file has 2 extensions). 
+Codename One has its own getResourceAsSteam in the https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class and that works just fine, but it requires that all
+files be in the src root directory and still has some issues (e.g. if a file has 2 extensions).
 
-For web developers this isn't enough since hierarchies are used often to represent the various dependencies and 
-so are relative links/references. To work with such hierarchies just place all of your resources in a hierarchy 
-under the html package in the project root. The build server will tar the entire content of that package and add an 
-html.tar file into the native package. This tar will then be extracted on the device when you actually need the 
-resources and only with new builds (not on every launch). So assuming the resources are under the html root 
+For web developers this isn't enough since hierarchies are used often to represent the various dependencies and
+so are relative links/references. To work with such hierarchies just place all of your resources in a hierarchy
+under the html package in the project root. The build server will tar the entire content of that package and add an
+html.tar file into the native package. This tar will then be extracted on the device when you actually need the
+resources and only with new builds (not on every launch). So assuming the resources are under the html root
 package they can be displayed with code like this:
 
 [source,java]
@@ -1176,13 +1194,14 @@ try {
 }
 ----
 
-Notice that the path is relative to the html directory and starts with / but inside the HTML files you should use 
-relative (not absolute) paths. Also notice that an https://www.codenameone.com/javadoc/java/io/IOException.html[IOException] can be thrown due to the process of untarring. 
-Its unlikely to happen but is entirely possible. 
+Notice that the path is relative to the html directory and starts with / but inside the HTML files you should use
+relative (not absolute) paths. Also notice that an https://www.codenameone.com/javadoc/java/io/IOException.html[IOException] can be thrown due to the process of untarring.
+Its unlikely to happen but is entirely possible.
 
 === Auto Complete
 
-image::img/developer-guide/autocomplete.png[Autocomplete]
+.Autocomplete Text Field
+image::img/developer-guide/autocomplete.png[Autocomplete Text Field]
 
 The https://www.codenameone.com/javadoc/com/codename1/ui/AutoCompleteTextField.html[AutoCompleteTextField] allows us to write text into a text field and select a completion entry from the list in a similar way to a search engine.
 
@@ -1204,6 +1223,7 @@ test.show();
 
 === Spinner & Picker
 
+.Spinner
 image::img/developer-guide/spinner.png[Spinner]
 
 `Spinner` is a form of list that allows picking specific platform values from a spinning wheel in a similar way to the iOS date control. We are in the process of de-emphasizing Spinner, which varies too much between platforms in favor of the new https://www.codenameone.com/javadoc/com/codename1/ui/spinner/Picker.html[Picker] component that uses a native interface to pick an entry.
@@ -1212,6 +1232,7 @@ A https://www.codenameone.com/javadoc/com/codename1/ui/spinner/Picker.html[Picke
 
 === SideSwipeContainer
 
+.Side Swipe Container
 image::img/developer-guide/side-swipe-1.png[Side Swipe Container,float=right]
 The `SideSwipeContainer` allows us to place a component such as a https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] on top of additional "options"
 that can be "exposed" by swiping the component to the side.
@@ -1221,8 +1242,8 @@ by just determining the components placed on top and bottom (the revealed compon
 
 [source,java]
 ----
-SwipeableContainer swip = new SwipeableContainer(bottom, top); 
----- 
+SwipeableContainer swip = new SwipeableContainer(bottom, top);
+----
 
 === Embedded Container
 
@@ -1237,13 +1258,14 @@ The Component/Container hierarchy is powerful enough to represent such a UI but 
 
 Navigation replaces the content of the embedded container; it finds the embedded container based on the component that broadcast the event. If you want to navigate manually just use the showContainer() method which accepts a component, you can give any component that is under the https://www.codenameone.com/javadoc/com/codename1/ui/util/EmbeddedContainer.html[EmbeddedContainer] you want to replace and Codename One will be smart enough to replace only that component.
 
-The nice part about using the https://www.codenameone.com/javadoc/com/codename1/ui/util/EmbeddedContainer.html[EmbeddedContainer] is that the resulting UI can be very easily refactored to provide a more traditional form based UI without duplicating effort and can be easily adapted to a more tablet oriented UI (with a side bar) again without much effort. 
+The nice part about using the https://www.codenameone.com/javadoc/com/codename1/ui/util/EmbeddedContainer.html[EmbeddedContainer] is that the resulting UI can be very easily refactored to provide a more traditional form based UI without duplicating effort and can be easily adapted to a more tablet oriented UI (with a side bar) again without much effort.
 
 === The Map Component
 The https://www.codenameone.com/javadoc/com/codename1/maps/MapComponent.html[MapComponent] uses the OpenStreetMap webservice by default to display a navigatable map.
 
 The code was contributed by Roman Kamyk and was originally used for a LWUIT application.
 
+.Map Component
 image::img/developer-guide/mapcomponent.png[Map Component]
 
 The screenshot above was produced using the following code:
@@ -1259,7 +1281,7 @@ The screenshot above was produced using the following code:
        try {
            //get the current location from the Location API
            Location loc = LocationManager.getLocationManager().getCurrentLocation();
-           
+
           Coord lastLocation = new Coord(loc.getLatitude(), loc.getLongtitude());
            Image i = Image.createImage("/blue_pin.png");
            PointsLayer pl = new PointsLayer();
@@ -1283,8 +1305,9 @@ The example below shows how to integrate the https://www.codenameone.com/javadoc
 make sure to obtain your secret api key from the Google https://www.codenameone.com/javadoc/com/codename1/location/Location.html[Location] data API at:
 https://developers.google.com/maps/documentation/places/
 
-image::img/developer-guide/map-loc.png[MapComponent with Google https://www.codenameone.com/javadoc/com/codename1/location/Location.html[Location] API]
- 
+.MapComponent with Google Location API
+image::img/developer-guide/map-loc.png[MapComponent with Google Location API]
+
 [source,java]
 ----
 
@@ -1315,7 +1338,7 @@ image::img/developer-guide/map-loc.png[MapComponent with Google https://www.code
                                , "Ok", null);
                        return;
                    }
-                       
+
                    final Vector v = (Vector) h.get("results");
 
                    Image im = Image.createImage("/red_pin.png");
@@ -1342,7 +1365,7 @@ image::img/developer-guide/map-loc.png[MapComponent with Google https://www.code
                        pl.addPoint(point);
                    }
                    progress.dispose();
-                   
+
                    mc.addLayer(pl);
                    map.show();
                    mc.zoomToLayers();
@@ -1355,11 +1378,11 @@ image::img/developer-guide/map-loc.png[MapComponent with Google https://www.code
            req.addArgument("radius", "500");
            req.addArgument("types", "food");
            req.addArgument("sensor", "false");
-           
+
            //get your own key from https://developers.google.com/maps/documentation/places/
            //and replace it here.
            String key = "yourAPIKey";
-           
+
            req.addArgument("key", key);
 
            NetworkManager.getInstance().addToQueue(req);
@@ -1372,13 +1395,13 @@ image::img/developer-guide/map-loc.png[MapComponent with Google https://www.code
 
 === Chart Component
 
-The `charts` package enables Codename One developers to add charts and visualizations to their apps without 
-having to include external libraries or embedding web views.  We also wanted to harness the new features in the 
-graphics pipeline to maximize performance. 
+The `charts` package enables Codename One developers to add charts and visualizations to their apps without
+having to include external libraries or embedding web views.  We also wanted to harness the new features in the
+graphics pipeline to maximize performance.
 
 ==== Device Support
 
-Since the charts package makes use of 2D transformations and shapes, it requires some of the graphics 
+Since the charts package makes use of 2D transformations and shapes, it requires some of the graphics
 features that are not yet available on all platforms.  Currently the following platforms are supported:
 
 1. Simulator
@@ -1387,48 +1410,72 @@ features that are not yet available on all platforms.  Currently the following p
 
 ==== Features
 
-1. **Built-in support for many common types of charts** including bar charts, line charts, stacked charts, scatter 
+1. **Built-in support for many common types of charts** including bar charts, line charts, stacked charts, scatter
 charts, pie charts and more.
 2. **Pinch Zoom** - The https://www.codenameone.com/javadoc/com/codename1/charts/ChartComponent.html[ChartComponent] class includes optional pinch zoom support.
 3. **Panning Support** - The https://www.codenameone.com/javadoc/com/codename1/charts/ChartComponent.html[ChartComponent] class includes optional support for panning.
 
 ==== Chart Types
 
-The `com.codename1.charts` package includes models and renderers for many different types of charts.  It is also 
-extensible so that you can add your own chart types if required.  The following screen shots demonstrate a small 
+The `com.codename1.charts` package includes models and renderers for many different types of charts.  It is also
+extensible so that you can add your own chart types if required.  The following screen shots demonstrate a small
 sampling of the types of charts that can be created.
 
-image:img/developer-guide/line_chart.png[title="Line Charts"] 
-image:img/developer-guide/line_chart_cubic_multi.png[title="Cubic Line Charts"] 
-image:img/developer-guide/bar_chart.png[title="Bar Charts"]
-image:img/developer-guide/bar_chart_stacked.png[title="Stacked Bar Charts"]
-image:img/developer-guide/range_bar_chart.png[title="Range Bar Charts"]
-image:img/developer-guide/pie_chart.png[title="Pie Charts"]
-image:img/developer-guide/doughnut_chart.png[title="Doughnut Charts"]
-image:img/developer-guide/scatter_chart.png[title="Scatter Charts"]
-image:img/developer-guide/dial_chart.png[title="Dial Charts"]
-image:img/developer-guide/combined.png[title="Combined Charts"]
-image:img/developer-guide/bubble_chart.png[title="Bubble Charts"]
-image:img/developer-guide/time_chart.png[title="Time Charts"]
+.Line Charts
+[float="left"]
+image::img/developer-guide/line_chart.png[Line Charts,scale=50]
+.Cubic Line Charts
+[float="right"]
+image::img/developer-guide/line_chart_cubic_multi.png[Cubic Line Charts,scale=50]
+.Bar Charts
+[float="left"]
+image::img/developer-guide/bar_chart.png[Bar Charts]
+.Stacked Bar Charts
+[float="right"]
+image::img/developer-guide/bar_chart_stacked.png[Stacked Bar Charts]
+.Range Bar Charts
+[float="left"]
+image::img/developer-guide/range_bar_chart.png[Range Bar Charts]
+.Pie Charts
+[float="right"]
+image::img/developer-guide/pie_chart.png[Pie Charts]
+.Doughnut Charts
+[float="left"]
+image::img/developer-guide/doughnut_chart.png[Doughnut Charts]
+.Scatter Charts
+[float="right"]
+image::img/developer-guide/scatter_chart.png[Scatter Charts]
+.Dial Charts
+[float="left"]
+image::img/developer-guide/dial_chart.png[Dial Charts]
+.Combined Charts
+[float="right"]
+image::img/developer-guide/combined.png[Combined Charts]
+.Bubble Charts
+[float="left"]
+image::img/developer-guide/bubble_chart.png[Bubble Charts]
+.Time Charts
+[float="right"]
+image::img/developer-guide/time_chart.png[Time Charts]
 
-NOTE: The above screenshots were taken from the 
-https://github.com/codenameone/codenameone-demos/tree/master/ChartsDemo[ChartsDemo app].  
-You can start playing with this app now by checking it out from our subversion repository.
+NOTE: The above screenshots were taken from the
+https://github.com/codenameone/codenameone-demos/tree/master/ChartsDemo[ChartsDemo app].
+You can start playing with this app by checking it out from our git repository.
 
 ==== How to Create A Chart
 
 Adding a chart to your app involves four steps:
 
-1. **Build the model**.  You can construct a model (aka data set) for the chart using one of the existing model 
-classes in the `com.codename1.charts.models` package.  Essentially, this is just where you add the data that you 
+1. **Build the model**.  You can construct a model (aka data set) for the chart using one of the existing model
+classes in the `com.codename1.charts.models` package.  Essentially, this is just where you add the data that you
 want to display.
-2. **Set up a renderer**.  You can create a renderer for your chart using one of the existing renderer classes in 
-the `com.codename1.charts.renderers` package.  The renderer allows you to specify how the chart should look.  
+2. **Set up a renderer**.  You can create a renderer for your chart using one of the existing renderer classes in
+the `com.codename1.charts.renderers` package.  The renderer allows you to specify how the chart should look.
 E.g. the colors, fonts, styles, to use.
 3. **Create the Chart View**.  Use one of the existing _view_ classes in the `com.codename1.charts.views` package.
-4. **Create a https://www.codenameone.com/javadoc/com/codename1/charts/ChartComponent.html[ChartComponent]**.  In order to add your chart to the UI, you need to wrap it in a https://www.codenameone.com/javadoc/com/codename1/charts/ChartComponent.html[ChartComponent] object. 
+4. **Create a https://www.codenameone.com/javadoc/com/codename1/charts/ChartComponent.html[ChartComponent]**.  In order to add your chart to the UI, you need to wrap it in a https://www.codenameone.com/javadoc/com/codename1/charts/ChartComponent.html[ChartComponent] object.
 
-You can check out the https://github.com/codenameone/codenameone-demos/tree/master/ChartsDemo[ChartsDemo] 
+You can check out the https://github.com/codenameone/codenameone-demos/tree/master/ChartsDemo[ChartsDemo]
 app for specific examples, but here is a high level view of some code that creates a Pie Chart.
 
 [source,java]
