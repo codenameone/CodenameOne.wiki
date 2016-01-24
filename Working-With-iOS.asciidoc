@@ -101,16 +101,24 @@ One of the hardest parts in developing for iOS is the total mess they made with 
 
 Start by logging in to the iOS-provisioning portal
 
+[[login-ios-provisioning]]
+.Login for the iOS provisoning portal
 image::img/developer-guide/login-ios-provisioning.png[Log into IOS provisioning portal]
 
 In the certificates section you can download your development and distribution certificates.
  
+[[download-dev-provisioning-profile]]
+.Download development provisioning profile
 image::img/developer-guide/download-dev-provisioning-profile.png[Download development provisioning profile]
 
+[[download-dist-provisioning-profile]]
+.Download distribution provisioning profile
 image::img/developer-guide/download-dist-provisioning-profile.png[Download distribution provisioning profile]
 
 In the devices section add device ids for the development devices you want to support. Notice no more than 100 devices are supported!
 
+[[ios-add-devices]]
+.Add devices
 image::img/developer-guide/ios-add-devices.png[Add devices]
 
 Create an application id; it should match the package identifier of your application perfectly!

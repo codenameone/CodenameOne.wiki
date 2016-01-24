@@ -1,8 +1,8 @@
-There are many ways to animate and liven the data within a Codename One application, one which we already discussed is the <<layout-animations,layout animations>> mechanism however there is a great more. 
+There are many ways to animate and liven the data within a Codename One application, one which we already discussed is the <<layout-animations,layout animations>> mechanism however there is a great more.
 
 === Low Level Animations
 
-To understand the flow of animations in Codename One we can start by discussing the underlying low-level animations and the motivations behind them. The Codename One event dispatch thread has a special animation “pulse” allowing an animation to update its state and draw itself. Code can make use of this pulse to implement repetitive polling tasks that have very little to do with drawing. 
+To understand the flow of animations in Codename One we can start by discussing the underlying low-level animations and the motivations behind them. The Codename One event dispatch thread has a special animation “pulse” allowing an animation to update its state and draw itself. Code can make use of this pulse to implement repetitive polling tasks that have very little to do with drawing.
 
 This is helpful since the callback will always occur on the event dispatch thread.
 
@@ -27,14 +27,14 @@ public boolean animate() {
 
 === Transitions
 
-Transitions allow us to replace one component with another, most typically forms or dialogs are replaced with a 
+Transitions allow us to replace one component with another, most typically forms or dialogs are replaced with a
 transition however a transition can be applied to replace any arbitrary component.
- 
-Developers can implement their own custom transition and install it to components by deriving the transition 
-class, although most commonly the built in CommonTransition class is used for almost everything. 
 
-You can define transitions for forms/dialogs/menus globally either via the theme constant or via the 
-https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel] class. Alternatively you can install a transition on top-level components via setter methods. 
+Developers can implement their own custom transition and install it to components by deriving the transition
+class, although most commonly the built in CommonTransition class is used for almost everything.
+
+You can define transitions for forms/dialogs/menus globally either via the theme constant or via the
+https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel] class. Alternatively you can install a transition on top-level components via setter methods.
 
 To apply a transition to a component we can just use the `Container.replace` method as such:
 
@@ -48,25 +48,28 @@ c.replaceAndWait(ta, replace, CommonTransitions.createSlide(CommonTransitions.SL
 
 ==== Flip And Morph Transitions
 
+[[flip]]
+.Flip Transition
+image::img/developer-guide/flip.png[Flip Transition,scale=40,float=right]
 Codename One supports a https://www.codenameone.com/javadoc/com/codename1/ui/animations/FlipTransition.html[FlipTransition] that allows flipping the component or form in place in a pseudo 3D
-approach e.g.:
+approach (see <<flip>>).
 
-image::img/developer-guide/flip.png[Flip Transition]
-
-image::img/developer-guide/mighty-morphing-components-1.png[Morph Transition, float:right]
-
-Android's material design has a morphing effect where an element from the previous form (activity) animates to 
-into a different component on a new activity. Codename One has a morph effect in the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class but it 
-doesn't work as a transition between forms and doesn't allow for multiple separate components to transition at 
+Android's material design has a morphing effect where an element from the previous form (activity) animates
+into a different component on a new activity. Codename One has a morph effect in the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class but it
+doesn't work as a transition between forms and doesn't allow for multiple separate components to transition at
 once.
 
-To support this behavior we have the https://www.codenameone.com/javadoc/com/codename1/ui/animations/MorphTransition.html[MorphTransition] class that provides this same effect coupled with a fade to
-the rest of the UI. 
+[[mighty-morphing-components-1]]
+.Morph Transition
+image::img/developer-guide/mighty-morphing-components-1.png[Morph Transition,scale=40,float=right]
 
-Since the transition is created before the form exists we can't reference explicit components within the form 
-when creating the morph transition (in order to indicate which component becomes which) so we need to refer 
-to them by name. This means we need to use `setName(String)` on the components in the source/destination 
-forms so the transition will be able to find them. 
+To support this behavior we have the https://www.codenameone.com/javadoc/com/codename1/ui/animations/MorphTransition.html[MorphTransition] class that provides this same effect coupled with a fade to
+the rest of the UI (see <<mighty-morphing-components-1>>).
+
+Since the transition is created before the form exists we can't reference explicit components within the form
+when creating the morph transition (in order to indicate which component becomes which) so we need to refer
+to them by name. This means we need to use `setName(String)` on the components in the source/destination
+forms so the transition will be able to find them.
 
 [source,java]
 ----
@@ -78,7 +81,7 @@ demoLabel.setIcon(currentDemo.getDemoIcon());
 demoLabel.setName("DemoLabel");
 demoForm.addComponent(BorderLayout.NORTH, demoLabel);
 demoForm.addComponent(BorderLayout.CENTER, wrapInShelves(n));
-.... 
+....
 demoForm.setBackCommand(backCommand);
 demoForm.setTransitionOutAnimator(MorphTransition.create(3000).morph(currentDemo.getDisplayName(), "DemoLabel"));
 f.setTransitionOutAnimator(MorphTransition.create(3000).morph(currentDemo.getDisplayName(), "DemoLabel"));
@@ -87,10 +90,12 @@ demoForm.show();
 
 ==== Building Your Own Transition
 
-In addition we can implement our own transitions, e.g. the following code demonstrates an explosion transition 
-in which an explosion animation is displayed on every component as the explode one by one while we move 
+In addition we can implement our own transitions, e.g. the following code demonstrates an explosion transition
+in which an explosion animation is displayed on every component as the explode one by one while we move
 from one screen to the next.
 
+[[explode-transition]]
+.Explode transition
 image::img/developer-guide/explode-transition.png[Explode transition]
 
 [source,java]
@@ -232,7 +237,7 @@ public class ExplosionTransition extends Transition {
 
 ==== SwipeBackSupport
 
-iOS7 allows swiping back one form to the previous form, Codenmae One has an API to enable back swipe transition: 
+iOS7 allows swiping back one form to the previous form, Codenmae One has an API to enable back swipe transition:
 
 [source,java]
 ----
@@ -248,6 +253,6 @@ public interface LazyValue<T> {
 }
 ----
 
-This effectively allows us to pass a form and only create it as necessary (e.g. for a GUI builder app we don't 
-have the actual previous form instance), notice that the arguments aren't used for this case but will be used in 
-other cases. 
+This effectively allows us to pass a form and only create it as necessary (e.g. for a GUI builder app we don't
+have the actual previous form instance), notice that the arguments aren't used for this case but will be used in
+other cases.

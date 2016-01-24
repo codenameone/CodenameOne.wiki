@@ -1,9 +1,9 @@
 
-=== Sending Arguments To The Build Server	
+=== Sending Arguments To The Build Server
 
-When sending a build to the server you can provide additional parameters to the build, which will be 
-incorporated into the build process on the server to hint on multiple different build time options. These 
-are often referred to as "build hints" or "build arguments" and they are effectively very much like souped up 
+When sending a build to the server you can provide additional parameters to the build, which will be
+incorporated into the build process on the server to hint on multiple different build time options. These
+are often referred to as "build hints" or "build arguments" and they are effectively very much like souped up
 compiler flags that you can use to tune the build server's behavior.
 
 Here is the current list of supported arguments, notice that build hints are added all the time so consult
@@ -12,38 +12,38 @@ the discussion forum if you don't find what you need here:
 |===
 |Name	|Description
 
-|android.debug	
+|android.debug
 |true/false defaults to true - indicates whether to include the debug version in the build
 
-|android.release	
+|android.release
 |true/false defaults to true - indicates whether to include the release version in the build
 
-|android.installLocation 	
+|android.installLocation
 |Maps to android:installLocation manifest entry defaults to auto. Can also be set to internalOnly or preferExternal.
 
 |android.gradle
 |true/false defaults to false prior to 3.3 and true after. Uses Gradle instead of Ant to build the Android app
 
-|android.xapplication	
+|android.xapplication
 |defaults to an empty string. Allows developers of native Android code to add text within the application block to define things such as widgets, services etc.
 
-|android.xpermissions	
+|android.xpermissions
 |additional permissions for the Android manifest
 
-|android.xintent_filter	
+|android.xintent_filter
 |Allows adding an intent filter to the main android activity
 
-|android.licenseKey	
-|The license key for the Android app, this is required if you use in-app-purchase on Android 
+|android.licenseKey
+|The license key for the Android app, this is required if you use in-app-purchase on Android
 
-|android.stack_size	
+|android.stack_size
 |Size in bytes for the Android stack thread
 
-|android.statusbar_hidden	
+|android.statusbar_hidden
 |true/false defaults to false. When set to true hides the status bar on Android devices.
 
 |android.facebook_permissions
-|Permissions for Facebook used in the Android build target, applicable only if Facebook native integration is used. 
+|Permissions for Facebook used in the Android build target, applicable only if Facebook native integration is used.
 
 |android.googleAdUnitId
 |Allows integrating admob/google play ads, this is effectively identical to google.adUnitId but only applies to Android
@@ -73,7 +73,7 @@ the discussion forum if you don't find what you need here:
 |Allows injecting additional data into the `styles.xml` file right before the closing resources tag
 
 |android.cusom_layout1
-|Applies to any number of layouts as long as they are in sequence (e.g. android.cusom_layout2, android.cusom_layout3 etc.). Will write the content of the argument as a layout xml file and give it the name `cusom_layout1.xml` onwards. This can be used by native code to work with XML files. 
+|Applies to any number of layouts as long as they are in sequence (e.g. android.cusom_layout2, android.cusom_layout3 etc.). Will write the content of the argument as a layout xml file and give it the name `cusom_layout1.xml` onwards. This can be used by native code to work with XML files.
 
 |android.versionCode
 |Allows overriding the auto generated version number with a custom internal version number specifically used for the xml attribute `android:versionCode`
@@ -114,22 +114,22 @@ the discussion forum if you don't find what you need here:
 |android.proguardKeep
 |Arguments for the keep option in proguard allowing us to keep a pattern of files e.g. `-keep class com.mypackage.ProblemClass { *; }`
 
-|android.sharedUserId	
+|android.sharedUserId
 |Allows adding a manifest attribute for the sharedUserId option
 
-|android.sharedUserLabel	
+|android.sharedUserLabel
 |Allows adding a manifest attribute for the sharedUserLabel option
 
 |android.targetSDKVersion
 |Indicates the Android SDK used to compile the Android build currently defaults to 21. Notice that not all targets will work since the source might have some limitations and not all SDK targets are installed on the build servers.
 
-|android.theme	
+|android.theme
 |Light or Dark defaults to Light. On Android 4+ the default Holo theme is used to render the native widgets in some cases and this indicates whether holo light or holo dark is used. Currently this doesn’t affect the Codename One theme but that might change in the future.
 
-|android.web_loading_hidden	
+|android.web_loading_hidden
 |true/false defaults to false - set to true to hide the progress indicator that appears when loading a web page on Android.
 
-|block_server_registration	
+|block_server_registration
 |true/false flag defaults to false. By default Codename One applications register with our server, setting this to true blocks them from sending information to our cloud. We keep this data for statistical purposes and intend to provide additional installation stats in the future.
 
 |facebook.appId
@@ -141,28 +141,28 @@ the discussion forum if you don't find what you need here:
 |ios.urlScheme
 |Allows intercepting a URL call using the syntax `<string>urlPrefix<string>`
 
-|ios.project_type	
+|ios.project_type
 |one of ios, ipad, iphone (defaults to ios). Indicates whether the resulting binary is targeted to the iphone only or ipad only.
 
-|ios.statusbar_hidden	
+|ios.statusbar_hidden
 |true/false defaults to false. Hides the iOS status bar if set to true.
 
 |ios.newStorageLocation
 |true/false defaults to false but defined on new projects as true by default. This changes the storage directory on iOS from using caches to using the documents directory which is more correct but might break compatibility. This is described in link:https://github.com/codenameone/CodenameOne/issues/1480[this issue]
 
-|ios.prerendered_icon	
+|ios.prerendered_icon
 |true/false defaults to false. The iOS build process adapts the submitted icon for iOS conventions (adding an overlay) that might not be appropriate on some icons. Setting this to true leaves the icon unchanged (only scaled).
 
-|ios.application_exits	
+|ios.application_exits
 |true/false (defaults to false). Indicates whether the application should exit immediately on home button press. The default is to exit, leaving the application running is only partially tested at the moment.
 
-|ios.themeMode	
+|ios.themeMode
 |default/legacy/modern/auto (defaults to default). Default means you don't define a theme mode. Currently this is equivalent to legacy. In the future we will switch this to be equivalent to auto. legacy - this will behave like iOS 6 regardless of the device you are running on. modern - this will behave like iOS 7 regardless of the device you are running on. auto - this will behave like iOS 6 on older devices and iOS 7 on newer devices.
 
-|ios.interface_orientation	
+|ios.interface_orientation
 |UIInterfaceOrientationPortrait by default. Indicates the  orientation, one or more of (separated by colon :): UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight
 
-|ios.xcode_version	
+|ios.xcode_version
 |The version of xcode used on the server. Defaults to 4.5; currently accepts 5.0 as an option and nothing else.
 
 |java.version
@@ -184,33 +184,33 @@ the discussion forum if you don't find what you need here:
 | (Optional)  The version of TeaVM to use for the build.  *Use caution*, only use this property if you know what you are doing!
 
 
-|rim.askPermissions	
+|rim.askPermissions
 |true/false defaults to true. Indicates whether the user is prompted for permissions on Blackberry devices.
 
 |google.adUnitId
 |Allows integrating Admob/Google Play ads into the application see link:http://www.codenameone.com/blog/adding-google-play-ads.html[this]
 
-|rim.ignor_legacy	
+|rim.ignor_legacy
 |true/false defaults to false. When set to true the Blackberry build targets only 5.0 devices and newer and doesn’t build the 4.x version.
 rim.nativeBrowser	true/false defaults to false. Enables the native blackberry browser on OS 5 or higher. It is disabled by default since it might casue crashes on some cases.
 
-|rim.obfuscation	
+|rim.obfuscation
 |true/false defaults to false. Obfuscate the JAR before invoking the rimc compiler.
 
-|ios.plistInject	
+|ios.plistInject
 |entries to inject into the iOS plist file during build.
 
-|ios.includePush	
-|true/false (defaults to false). Whether to include the push capabilities in the iOS build. 
+|ios.includePush
+|true/false (defaults to false). Whether to include the push capabilities in the iOS build.
 
 |ios.newPipeline
-|Boolean true/false defaults to true. Allows toggling the OpenGL ES 2.0 drawing pipeline off to the older OGL ES 1.0 pipeline. 
+|Boolean true/false defaults to true. Allows toggling the OpenGL ES 2.0 drawing pipeline off to the older OGL ES 1.0 pipeline.
 
 |ios.headphoneCallback
 |Boolean true/false defaults to false. When set to true it assumes the main class has two methods: `headphonesConnected` & `headphonesDisconnected` which it invokes appropriately as needed
 
 |ios.facebook_permissions
-|Permissions for Facebook used in the Android build target, applicable only if Facebook native integration is used. 
+|Permissions for Facebook used in the Android build target, applicable only if Facebook native integration is used.
 
 |ios.applicationDidEnterBackground
 |Objective-C code that can be injected into the iOS callback method (message) `applicationDidEnterBackground`.
@@ -255,7 +255,7 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 |Added the `-ObjC` compile flag to the project files which some native libraries require
 
 |ios.testFlight
-|Boolean true/false defaults to false and works only for pro accounts. Enables the testflight support in the release binaries for easy beta testing 
+|Boolean true/false defaults to false and works only for pro accounts. Enables the testflight support in the release binaries for easy beta testing
 
 |desktop.width
 |Width in pixels for the form in desktop builds, will be doubled for retina grade displays. Defaults to 800.
@@ -284,10 +284,10 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 |desktop.windowsOutput
 |Can be exe or msi depending on desired results
 
-|noExtraResources	
+|noExtraResources
 |true/false (defaults to false). Blocks codename one from injecting its own resources when set to true, the only effect this has is in slightly reducing archive size. This might have adverse effects on some features of Codename One so it isn't recommended.
 
-|j2me.iconSize	
+|j2me.iconSize
 |Defaults to 48x48. The size of the icon in the format of width x height (without the spacing).
 |===
 
@@ -305,12 +305,12 @@ The Codename One Designer isn't a standard code generator; the UI is saved withi
 4.	Images and theme settings can be integrated directly with the GUI without concern.
 5.	The tool is consistent since the file you save is the file you run.
 6.	GUI's/themes can be downloaded dynamically without replacing the application (this can reduce download size).
-7.	It allows for control over application flow. It allows preview within the tool without compilation. 
+7.	It allows for control over application flow. It allows preview within the tool without compilation.
 
 This does present some disadvantages and oddities:
 
 1.	It’s harder to integrate custom code into the GUI builder/designer tool.
-2.	The tool is somewhat opaque; there is no "code" you can inspect to see what was accomplished by the tool. 
+2.	The tool is somewhat opaque; there is no "code" you can inspect to see what was accomplished by the tool.
 3.	If the resource file grows too large it can significantly impact memory/performance of a running application.
 4.	Binding between code and GUI isn't as intuitive and is mostly centralized in a single class.
 
@@ -390,7 +390,7 @@ As you can see from the code above implementing some basic callbacks within the 
 The friends root is a container that contains the full list of our "friends" and within it we can just work with the components that were instantiated by the GUI builder.
 Implementing Custom Components There are two basic approaches for custom components:
 
-1.	Override a specific type - e.g. make all Form's derive a common base class. 
+1.	Override a specific type - e.g. make all Form's derive a common base class.
 2.	Replace a deployed instance.
 
 The first uses a feature of https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder] which allows overriding component types, specifically override createComponentInstance to return an instance of your desired component e.g.:
@@ -435,21 +435,21 @@ Notice that we replace the title with an empty label; in this case we do this so
 
 === Permissions
 
-One of the annoying tasks when programming native Android applications is tuning all the required permissions 
-to match your codes requirements, when we started Codename One we aimed to simplify this. Our build server 
-automatically introspects the classes you sent as part of the build and injects the right set of permissions required 
+One of the annoying tasks when programming native Android applications is tuning all the required permissions
+to match your codes requirements, when we started Codename One we aimed to simplify this. Our build server
+automatically introspects the classes you sent as part of the build and injects the right set of permissions required
 by your app.
 
-However, sometimes you might find the permissions that come up a bit confusing and might not understand why 
-a specific permission came up. This maps Android permissions to the methods/classes in Codename One that 
+However, sometimes you might find the permissions that come up a bit confusing and might not understand why
+a specific permission came up. This maps Android permissions to the methods/classes in Codename One that
 would trigger them:
 
-`android.permission.WRITE_EXTERNAL_STORAGE` - this permission appears by default for Codename One 
-applications, since the File API which is used extensively relies on it. You can explicitly disable it using the build 
-argument `android.blockExternalStoragePermission=true`, notice that this is something we don't test and it 
+`android.permission.WRITE_EXTERNAL_STORAGE` - this permission appears by default for Codename One
+applications, since the File API which is used extensively relies on it. You can explicitly disable it using the build
+argument `android.blockExternalStoragePermission=true`, notice that this is something we don't test and it
 might fail for you on the device.
 
-`android.permission.INTERNET` - this is a hardcoded permission in Codename One, the ability to connect to the 
+`android.permission.INTERNET` - this is a hardcoded permission in Codename One, the ability to connect to the
 network is coded into all Codename One applications.
 
 
@@ -457,15 +457,15 @@ network is coded into all Codename One applications.
 
 `android.permission.RECORD_AUDIO` - is triggered by `MediaManager.createMediaRecorder()` & `Display.createMediaRecorder()`
 
-`android.permission.READ_PHONE_STATE` - is triggered by `com.codename1.ads` package, `com.codename1.components.Ads`, 
-`com.codename1.components.ShareButton`, `com.codename1.media`, `com.codename1.push`, `Display.getUdid()` & 
+`android.permission.READ_PHONE_STATE` - is triggered by `com.codename1.ads` package, `com.codename1.components.Ads`,
+`com.codename1.components.ShareButton`, `com.codename1.media`, `com.codename1.push`, `Display.getUdid()` &
 `Display.getMsisdn()`. This permission is required for media in order to suspend audio playback when you get a phone call.
 
-`android.hardware.location`, `android.hardware.location.gps`, `android.permission.ACCESS_FINE_LOCATION`, 
-`android.permission.ACCESS_MOCK_LOCATION` & `android.permission.ACCESS_COARSE_LOCATION` - 
+`android.hardware.location`, `android.hardware.location.gps`, `android.permission.ACCESS_FINE_LOCATION`,
+`android.permission.ACCESS_MOCK_LOCATION` & `android.permission.ACCESS_COARSE_LOCATION` -
 map to `com.codename1.maps` & `com.codename1.location`.
 
-`package.permission.C2D_MESSAGE`, `com.google.android.c2dm.permission.RECEIVE`, `android.permission.RECEIVE_BOOT_COMPLETED` - 
+`package.permission.C2D_MESSAGE`, `com.google.android.c2dm.permission.RECEIVE`, `android.permission.RECEIVE_BOOT_COMPLETED` -
 are requested by the `com.codename1.push` package
 
 `android.permission.READ_CONTACTS` - triggers by the package `com.codename1.contacts` & `Display.getAllContacts()`.
@@ -476,9 +476,9 @@ are requested by the `com.codename1.push` package
 
 `android.permission.WAKE_LOCK` - is triggered by `Display.lockScreen()` & `Display.setScreenSaverEnabled()`
 
-`android.permission.WRITE_CONTACTS` - is triggered by `Display.createContact()`, `Display.deleteContact()`, 
-`ContactsManager.createContact()` & `ContactsManager.deleteContact()` 
-		
+`android.permission.WRITE_CONTACTS` - is triggered by `Display.createContact()`, `Display.deleteContact()`,
+`ContactsManager.createContact()` & `ContactsManager.deleteContact()`
+
 === Native Interfaces
 
 Low level calls into the Codename One system, including support for making platform native API calls. Notice that when we say "native" we do not mean C/C++ always but rather the platforms "native" environment. So in the case of J2ME the Java code will be invoked with full access to the J2ME API's, in case of iOS an Objective-C message would be sent and so forth.
@@ -504,8 +504,8 @@ E.g. to create a simple hello world interface do something like:
                  String helloWorld(String hi);
            }
 ----
-   
-Then to use that interface use 
+
+Then to use that interface use
 
 [source,java]
 ----
@@ -529,7 +529,7 @@ Just create a Java class that resides in the same package as the https://www.cod
                  }
            }
 ----
-       
+
 Notice that this code will only be compiled on the server build and is not compiled on the client. These sources should be placed under the appropriate folder in the native directory and are sent to the server for compilation.
 
 ==== Objective-C (iOS)
@@ -545,7 +545,7 @@ For Objective-C, one would need to define a class matching the name of the packa
 @end
 ----
 
-Notice that the parameters in Objective-C are named which has no equivalent in Java. That is why the native method in Objective-C MUST follows the convention of naming the parameters "param1", "param2" etc. for all the native method implementations. Java arrays are converted to `NSData` objects to allow features such as length indication. 
+Notice that the parameters in Objective-C are named which has no equivalent in Java. That is why the native method in Objective-C MUST follows the convention of naming the parameters "param1", "param2" etc. for all the native method implementations. Java arrays are converted to `NSData` objects to allow features such as length indication.
 
 ==== Javascript
 
@@ -641,35 +641,35 @@ o.add__int_1ARRAY = function(param1, callback) {
 
 ==== Native GUI Components
 
-https://www.codenameone.com/javadoc/com/codename1/ui/PeerComponent.html[PeerComponent] return values are automatically translated to the platform native peer as an expected return value. E.g. for a native method such as this: 
+https://www.codenameone.com/javadoc/com/codename1/ui/PeerComponent.html[PeerComponent] return values are automatically translated to the platform native peer as an expected return value. E.g. for a native method such as this:
 
 [source,java]
 ----
 PeerComponent` createPeer();
 ----
 
-Android native implementation would need: 
+Android native implementation would need:
 
 [source,java]
 ----
 View createPeer();
 ----
 
-While Blackberry would expect: 
+While Blackberry would expect:
 
 [source,java]
 ----
 Field createPeer()
 ----
 
-The iphone would need to return a pointer to a view e.g.: 
+The iphone would need to return a pointer to a view e.g.:
 
 [source,objective-c]
 ----
 - (UIView*)createPeer; J2ME doesn't support native peers hence any method that returns a native peer would always return null.
 ----
 
-Javascript would expect a DOM https://www.codenameone.com/javadoc/com/codename1/xml/Element.html[Element] (e.g. a `<div>` tag to be returned.).  E.g. 
+Javascript would expect a DOM https://www.codenameone.com/javadoc/com/codename1/xml/Element.html[Element] (e.g. a `<div>` tag to be returned.).  E.g.
 
 [source,javascript]
 ----
@@ -683,38 +683,38 @@ o.createHelloComponent_ = function(callback) {
 
 Notice that if you want to use a native library (jar, .a file etc.) just places it within the appropriate native directory and it will be packaged into the final executable. You would only be able to reference it from the native code and not from the Codename One code, which means you will need to build native interfaces to access it.
 
-==== Native Permissions 
+==== Native Permissions
 
 Normally permissions in Codename One are pretty seamless, we traverse the bytecode and automatically assign permissions to Android applications based on the API’s used by the developer.
 
 However, when accessing native functionality this just won’t work since native code might require specialized permissions and we don’t/can’t run any serious analysis on it (it can be just about anything).
 
-So if you require additional permissions in your Android native code you need to define them in the build arguments using the android.xpermissions build argument and setting it to your additional permissions e.g.: 
+So if you require additional permissions in your Android native code you need to define them in the build arguments using the android.xpermissions build argument and setting it to your additional permissions e.g.:
 
 ----
-<uses-permission android:name="android.permission.READ_CALENDAR" /> 
+<uses-permission android:name="android.permission.READ_CALENDAR" />
 ----
 
 ==== Native AndroidUtil
 
-If you do any native interfaces programming in Android you should be familiar with our `AndroidUtil` class which 
-allows you to access native device functionality more easily from the native code. E.g. many Android API's need 
-access to the Activity which you can get by calling `AndroidNativeUtil.getActivity()` which is much simpler than 
+If you do any native interfaces programming in Android you should be familiar with our `AndroidUtil` class which
+allows you to access native device functionality more easily from the native code. E.g. many Android API's need
+access to the Activity which you can get by calling `AndroidNativeUtil.getActivity()` which is much simpler than
 the alternative approaches.
 
 The native util class includes quite a few other features such as:
 
-* `runOnUiThreadAndBlock(Runnable)` - this is such a common pattern that it was generalized into a public static 
+* `runOnUiThreadAndBlock(Runnable)` - this is such a common pattern that it was generalized into a public static
     method. Its identical to `Activity.runOnUiThread` but blocks until the runnable finishes execution.
 
-* `addLifecycleListener`/`removeLifecycleListener` - These essentially provide you with a callback to lifecycle events: 
+* `addLifecycleListener`/`removeLifecycleListener` - These essentially provide you with a callback to lifecycle events:
     `onCreate` etc. which can be pretty useful for some cases.
 
-* `registerViewRenderer` - https://www.codenameone.com/javadoc/com/codename1/ui/PeerComponent.html[PeerComponent]'s are usually shown on top of the UI since they are rendered within 
-    their own thread outside of the EDT cycle. So when we need to show a https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html[Dialog] on top of the peer we grab a 
-    screenshot of the peer, hide it and then show the dialog with the image as the background (the same applies for 
-    transitions). Unfortunately some components (specifically the MapView) might not render properly and require 
-    custom code to implement the transferal to a native Bitmap, this API allows you to do just that. Esoteric but if 
+* `registerViewRenderer` - https://www.codenameone.com/javadoc/com/codename1/ui/PeerComponent.html[PeerComponent]'s are usually shown on top of the UI since they are rendered within
+    their own thread outside of the EDT cycle. So when we need to show a https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html[Dialog] on top of the peer we grab a
+    screenshot of the peer, hide it and then show the dialog with the image as the background (the same applies for
+    transitions). Unfortunately some components (specifically the MapView) might not render properly and require
+    custom code to implement the transferal to a native Bitmap, this API allows you to do just that. Esoteric but if
     you need it then its a lifesaver!
 
 You can work with AndroidUtil using native code such as this:
@@ -756,52 +756,52 @@ You can automate this process by editing the build.xml and copying/refreshing pr
 
 === Build Hints in cn1libs
 
-Some cn1libs are pretty simple to install, just place them under the lib directory and refresh. However, many of 
-the more elaborate cn1libs need some pretty complex configurations. This is the case when native code is 
-involved where we need to add permissions or plist entries for the various native platforms to get everything to 
+Some cn1libs are pretty simple to install, just place them under the lib directory and refresh. However, many of
+the more elaborate cn1libs need some pretty complex configurations. This is the case when native code is
+involved where we need to add permissions or plist entries for the various native platforms to get everything to
 work. This makes the cn1lib's helpful but less than seamless which is where we want to go.
 
-If you don't intend to write a cn1lib you can skip to the next section, for you this post just means that future cn1lib 
-install instructions would no longer include build hints... However, if you are writing cn1libs then this is a pretty big 
+If you don't intend to write a cn1lib you can skip to the next section, for you this post just means that future cn1lib
+install instructions would no longer include build hints... However, if you are writing cn1libs then this is a pretty big
 new feature...
 
-We now support two new files that can be placed into the cn1lib root and exist when you create a new library 
+We now support two new files that can be placed into the cn1lib root and exist when you create a new library
 using the new project wizard: `codenameone_library_required.properties` & `codenameone_library_appended.properties`.
 
-In these files you can just write a build hint as `codename1.arg.ios.plistInject=...` for the various hints. The obvious 
+In these files you can just write a build hint as `codename1.arg.ios.plistInject=...` for the various hints. The obvious
 question is why do we need to files?
 
-There are two types of build hints: required and appended. Required build hints can be something like `ios.objC=true` 
-which we want to always work. E.g. if a cn1lib defines `ios.objC=true` and another cn1lib defines `ios.objC=false` 
+There are two types of build hints: required and appended. Required build hints can be something like `ios.objC=true`
+which we want to always work. E.g. if a cn1lib defines `ios.objC=true` and another cn1lib defines `ios.objC=false`
 things won't work since one cn1lib won't get what it needs...+
 In this case we'd want the build to fail so we can remove the faulty cn1lib.
 
 An appended property would be something like `ios.plistInject=<key>UIBackgroundModes</key><array><string>audio</string> </array>`
 
-Notice that this can still collide e.g. if a different cn1lib defines its own background mode... However, there are 
-many valid cases where `ios.plistInject` can be used for other things. In this case we'll append the content of the 
+Notice that this can still collide e.g. if a different cn1lib defines its own background mode... However, there are
+many valid cases where `ios.plistInject` can be used for other things. In this case we'll append the content of the
 `ios.plistInject` into the build hint if its not already there.
 
 There are a couple of things you need to keep in mind:
 
-.This code happens with every "refresh libs" call not dynamically on the server. This means it should be pretty simple 
+.This code happens with every "refresh libs" call not dynamically on the server. This means it should be pretty simple
 for the developer to investigate issues in this process.
-.Changing flags is problematic - there is no "uninstall" process. Since the data is copied into the 
-`codenameone_settings.properties` file. If you need to change a flag later on you might need to alert users to 
-make changes to their properties essentially negating the value of this feature... 
+.Changing flags is problematic - there is no "uninstall" process. Since the data is copied into the
+`codenameone_settings.properties` file. If you need to change a flag later on you might need to alert users to
+make changes to their properties essentially negating the value of this feature...
 So be very careful when adding properties here.
 
-The rule of thumb is that a build hint that has a numeric or boolean value is always required. If an entry has a 
+The rule of thumb is that a build hint that has a numeric or boolean value is always required. If an entry has a
 string that you can append with another string then its probably an appended entry
 
 These build hints are probably of the "required" type:
 
 [source,java]
 ----
-android.debug	
-android.release	
-android.installLocation 	
-android.licenseKey	
+android.debug
+android.release
+android.installLocation
+android.licenseKey
 android.stack_size
 android.statusbar_hidden
 android.googleAdUnitId
@@ -856,7 +856,7 @@ desktop.theme
 desktop.themeMac
 desktop.themeWin
 desktop.windowsOutput
-noExtraResources	
+noExtraResources
 j2me.iconSize
 ----
 
@@ -864,9 +864,9 @@ These build hints should probably be appended
 
 [source,java]
 ----
-android.xapplication	
-android.xpermissions	
-android.xintent_filter	
+android.xapplication
+android.xpermissions
+android.xintent_filter
 android.facebook_permissions
 android.stringsXml
 android.style
@@ -875,11 +875,11 @@ android.xapplication_attr
 android.xactivity
 android.pushVibratePattern
 android.proguardKeep
-android.sharedUserId	
-android.sharedUserLabel	
+android.sharedUserId
+android.sharedUserLabel
 ios.urlScheme
 ios.interface_orientation
-ios.plistInject	
+ios.plistInject
 ios.facebook_permissions
 ios.applicationDidEnterBackground
 ios.viewDidLoad
@@ -890,38 +890,38 @@ ios.afterFinishLaunching
 ios.add_libs
 ----
 
-=== Integrating Android 3rd Party Libraries & JNI 
+=== Integrating Android 3rd Party Libraries & JNI
 
-While its pretty easy to use native interfaces to write Android native code some things aren't necessarily as 
-obvious. E.g. if you want to integrate a 3rd party library, specifically one that includes native C JNI code this 
+While its pretty easy to use native interfaces to write Android native code some things aren't necessarily as
+obvious. E.g. if you want to integrate a 3rd party library, specifically one that includes native C JNI code this
 process is somewhat undocumented.+
 If you need to integrate such a library into your native calls you have the following 3 options:
 
-1.          The first option (and the easiest one) is to just place a Jar file in the native/android directory. This will link 
-your binary with the jar file. Just place the jar under the native/android and the build server will pick it up and will 
+1.          The first option (and the easiest one) is to just place a Jar file in the native/android directory. This will link
+your binary with the jar file. Just place the jar under the native/android and the build server will pick it up and will
 add it to the classpath.
 
-Notice that Android release apps are obfuscated by default which might cause issues with such libraries if they 
-reference API's that are unavailable on Android. You can workaround this by adding a build hint to the proguard 
+Notice that Android release apps are obfuscated by default which might cause issues with such libraries if they
+reference API's that are unavailable on Android. You can workaround this by adding a build hint to the proguard
 obfuscation code that blocs the obfuscation of the problematic classes using the build hint:
 [source,java]
 ----
 android.proguardKeep=-keep class com.mypackage.ProblemClass { *; }
 ----
 
-2.          The second option is to add an Android Library Project. Not all 3rd parties can be packaged as a simple 
-jar, some 3rd parties needs to declare Activities add permissions, resources, assets, and/or even add native code 
-(.so files). To link a Library project to your CN1 project open the Library project in Eclipse or Android Studio and 
-make sure the project builds, after the project was built successfully remove the bin directory from the project 
+2.          The second option is to add an Android Library Project. Not all 3rd parties can be packaged as a simple
+jar, some 3rd parties needs to declare Activities add permissions, resources, assets, and/or even add native code
+(.so files). To link a Library project to your CN1 project open the Library project in Eclipse or Android Studio and
+make sure the project builds, after the project was built successfully remove the bin directory from the project
 and zip the whole project.
 
-Rename the extension of the zip file to .andlib and place the andlib file under native/android directory. The build 
+Rename the extension of the zip file to .andlib and place the andlib file under native/android directory. The build
 server will pick it up and will link it to the project.
 
-3.          The 3rd option is an aar files. The aar file is a binary format from Google that represents an 
-Android Library project. One of the problem with the Android Library projects was the fact that it required the project 
-sources which made it difficult for 3rd party vendors to publish libraries, so android introduced the aar file which 
-is a binary format that represents a Library project. To learn  more about arr you can read 
+3.          The 3rd option is an aar files. The aar file is a binary format from Google that represents an
+Android Library project. One of the problem with the Android Library projects was the fact that it required the project
+sources which made it difficult for 3rd party vendors to publish libraries, so android introduced the aar file which
+is a binary format that represents a Library project. To learn  more about arr you can read
 link:http://tools.android.com/tech-docs/new-build-system/aar-format[this].
 
 You can link an aar file by placing it under the native/android and the build server will link it to the project.
@@ -932,16 +932,16 @@ Native interfaces standardize the invocation of native code from Codename One, b
 of callbacks into Codename One Java code. The reverse is naturally more complicated since its platform specific
 and more error prone.
 
-A common trick for calling back is to just define a static method and then trigger it from native code. This works 
-nicely for Android, J2ME & Blackberry since those platforms use Java for their native code. Mapping this to iOS requires 
-some basic understanding of how the iOS VM works. 
+A common trick for calling back is to just define a static method and then trigger it from native code. This works
+nicely for Android, J2ME & Blackberry since those platforms use Java for their native code. Mapping this to iOS requires
+some basic understanding of how the iOS VM works.
 
-For the purpose of this explanation lets pretend we have a class called NativeCallback in the src hierarchy under 
+For the purpose of this explanation lets pretend we have a class called NativeCallback in the src hierarchy under
 the package com.mycompany that has the method: public static void callback().
 
 ==== Accessing Callbacks from Objective-C
 
-So if we want to invoke that method from Objective-C we normally would have just done the following. 
+So if we want to invoke that method from Objective-C we normally would have just done the following.
 Added an include as such:
 [source,objc]
 ----
@@ -949,7 +949,7 @@ Added an include as such:
 #include "CodenameOne_GLViewController.h"
 ----
 
-Notice that the `CodenameOne_GLViewController.h` include defines various macros such as 
+Notice that the `CodenameOne_GLViewController.h` include defines various macros such as
 `CN1_THREAD_STATE_PASS_SINGLE_ARG`.
 
 Then when we want to trigger the method just do:
@@ -958,14 +958,14 @@ Then when we want to trigger the method just do:
 com_mycompany_NativeCallback_callback__(CN1_THREAD_STATE_PASS_SINGLE_ARG);
 ----
 
-The VM passes the thread context along method calls to save on API calls (thread context is heavily used in 
-Java for synchronization, gc and more). 
+The VM passes the thread context along method calls to save on API calls (thread context is heavily used in
+Java for synchronization, gc and more).
 
-We can easily pass arguments like: 
+We can easily pass arguments like:
 
 [source,java]
 ----
-public static void callback(int arg) 
+public static void callback(int arg)
 ----
 
 Which maps to native as (notice the extra _ before the int):
@@ -975,27 +975,27 @@ Which maps to native as (notice the extra _ before the int):
 com_mycompany_NativeCallback_callback___int(CN1_THREAD_GET_STATE_PASS_ARG intValue);
 ----
 
-Notice that there is no comma between the CN1_THREAD_GET_STATE_PASS_ARG and the value! 
-This is important since under XMLVM footnote:[The old Codename One VM] CN1_THREAD_GET_STATE_PASS_ARG  
-is defined as nothing, yet under the current VM it will include the necessary comma. Its not an ideal solution but 
+Notice that there is no comma between the CN1_THREAD_GET_STATE_PASS_ARG and the value!
+This is important since under XMLVM footnote:[The old Codename One VM] CN1_THREAD_GET_STATE_PASS_ARG
+is defined as nothing, yet under the current VM it will include the necessary comma. Its not an ideal solution but
 it solves the portability issue as Codename One migrated to the new VM.
 
-A common use case is passing string values to the Java side, or really NSString* which is iOS equivalent.  
-Assuming a method like this: 
+A common use case is passing string values to the Java side, or really NSString* which is iOS equivalent.
+Assuming a method like this:
 
 [source,java]
 ----
 public static void callback(String arg)
 ----
 
-You would need to convert the NSString value you already have to a `java.lang.String` which the callback expects. 
+You would need to convert the NSString value you already have to a `java.lang.String` which the callback expects.
 The from NSString method also needs this special argument so you will need to modify the method as such:
 [source,objc]
 ----
 com_mycompany_NativeCallback_callback___java_lang_String(CN1_THREAD_GET_STATE_PASS_ARG fromNSString(CN1_THREAD_GET_STATE_PASS_ARG nsStringValue));
 ----
 
-And finally you might want to return a value from callback as such: 
+And finally you might want to return a value from callback as such:
 
 [source,java]
 ----
@@ -1009,13 +1009,13 @@ This is tricky since the method name changes to support covariant return types a
 com_mycompany_NativeCallback_callback___int_R_int(intValue);
 ----
 
-The upper case R allows us to differentiate between void `callback(int,int)` and `int callback(int)`. 
+The upper case R allows us to differentiate between void `callback(int,int)` and `int callback(int)`.
 
 ==== Accessing Callbacks from Javascript
 
 The mechanism for invoking static callback methods from Javascript (for the Javascript port only) is similar to Objective-C's.  The `this` object in your native interface method contains a property named `$GLOBAL$` that provides access to static java methods.  This object will contain Javascript mirror objects for each Java class (though the property name is mangled by replacing "." with underscores).  Each mirror object contains a wrapper method for its underlying class's static methods where the method name follows the same naming convention as is used for the Javascript native methods themselves (and very similar to the naming conventions used in Objective-C).
 
-For example, the Google Maps project includes the static callback method: 
+For example, the Google Maps project includes the static callback method:
 
 [source,java]
 ----
@@ -1092,18 +1092,18 @@ The motion class can be replaced in some of the builting classes to provide a sl
 
 === Continuous Integration
 
-Codename One was essentially built for continuous integration since the build servers are effectively a building 
-block for such an architecture. However, there are several problems with that the first of which is the limitation 
-of server builds. If all users would start sending builds with every commit the servers would instantly become 
-unusable due to the heavy load. To circumvent this CI support is limited only on the Enterprise 
+Codename One was essentially built for continuous integration since the build servers are effectively a building
+block for such an architecture. However, there are several problems with that the first of which is the limitation
+of server builds. If all users would start sending builds with every commit the servers would instantly become
+unusable due to the heavy load. To circumvent this CI support is limited only on the Enterprise
 level which allows Codename One to stock more servers and cope with the rise in demand related to the feature.
 
-To integrate with any CI solution just use our standard Ant targets such as build-for-android-device, 
-build-for-iphone-device etc. Normally, this would be a problem since the build is sent but since it isn't blocking 
-you wouldn't get the build result and wouldn't be able to determine if the build passed or failed. To enable this 
-just edit the build XML and add the attribute automated="true" to the codeNameOne tag in the appropriate 
-targets. This will deliver a result.zip file under the dist folder containing the binaries of a successful build. It will 
-also block until the build is completed. This should be pretty easy to integrate with any CI system together with 
+To integrate with any CI solution just use our standard Ant targets such as build-for-android-device,
+build-for-iphone-device etc. Normally, this would be a problem since the build is sent but since it isn't blocking
+you wouldn't get the build result and wouldn't be able to determine if the build passed or failed. To enable this
+just edit the build XML and add the attribute automated="true" to the codeNameOne tag in the appropriate
+targets. This will deliver a result.zip file under the dist folder containing the binaries of a successful build. It will
+also block until the build is completed. This should be pretty easy to integrate with any CI system together with
 our automated testing solutions .
 
 E.g. we can do a synchronous build like this:
@@ -1111,7 +1111,7 @@ E.g. we can do a synchronous build like this:
 [source,xml]
 ----
 <target name="build-for-javascript-sync" depends="clean,copy-javascript-override,copy-libs,jar,clean-override">
-    <codeNameOne 
+    <codeNameOne
         jarFile="${dist.jar}"
         displayName="${codename1.displayName}"
         packageName = "${codename1.packageName}"
@@ -1131,10 +1131,10 @@ This allows us to build a JavaScript version of the app automatically as part of
 === Android Lollipop ActionBar Customization
 
 When running on Android Lollipop (5.0 or newer) the native action bar will use the Lollipop design. This isn't applicable
-if you use the https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] or https://www.codenameone.com/javadoc/com/codename1/ui/SideMenuBar.html[SideMenuBar] this won't be used. 
+if you use the https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] or https://www.codenameone.com/javadoc/com/codename1/ui/SideMenuBar.html[SideMenuBar] this won't be used.
 
-To customize the colors of the native `ActionBar` on Lollipop define a colors.xml file in the native/android directory 
-of your project. It should look like this: 
+To customize the colors of the native `ActionBar` on Lollipop define a colors.xml file in the native/android directory
+of your project. It should look like this:
 
 [source,xml]
 ----
@@ -1147,14 +1147,14 @@ of your project. It should look like this:
 
 === Intercepting URL's On iOS & Android
 
-A common trick in mobile application development, is communication between two unrelated applications. 
-In Android we can use intents which are pretty elaborate and can be used via `Display.execute`, however what if you 
-would like to expose the functionality of your application to a different application running on the device. This 
+A common trick in mobile application development, is communication between two unrelated applications.
+In Android we can use intents which are pretty elaborate and can be used via `Display.execute`, however what if you
+would like to expose the functionality of your application to a different application running on the device. This
 would allow that application to launch your application.
-This isn't something we builtin to Codename One, however we did expose enough of the platform capabilities to 
+This isn't something we builtin to Codename One, however we did expose enough of the platform capabilities to
 enable that functionality rather easily on Android.
 
-On Android we need to define an intent filter which we can do using the `android.xintent_filter` build argument, 
+On Android we need to define an intent filter which we can do using the `android.xintent_filter` build argument,
 this accepts the XML to filter whether a request is relevant to our application:
 
 [source,xml]
@@ -1176,9 +1176,9 @@ String arg = Display.getInstance().getProperty("AppArg");
 
  This value would be null if the app was launched via the icon.
 
-iOS is practically identical to Android with some small caveats, iOS's equivalent of the manifest is the plist. 
+iOS is practically identical to Android with some small caveats, iOS's equivalent of the manifest is the plist.
 You can inject more data into the plist by using the `ios.plistInject` build argument.
-So the equivalent in the iOS side would be 
+So the equivalent in the iOS side would be
 
 [source,xml]
 ----
@@ -1187,32 +1187,32 @@ ios.plistInject=<key>CFBundleURLTypes</key>     <array>         <dict>          
 
 === Native Peer Components
 
-Many Codename One developers don't truly grasp the reason for the separation between peer (native) components and 
-Codename One components. This is a crucial thing you need to understand especially if you plan on working 
+Many Codename One developers don't truly grasp the reason for the separation between peer (native) components and
+Codename One components. This is a crucial thing you need to understand especially if you plan on working
 with native widgets e.g. Web Browser, native maps , text input, media and native interfaces (which can return a peer).
 
-Codename One draws all of its widgets on its own, this is a concept which was modeled in part after Swing. This 
+Codename One draws all of its widgets on its own, this is a concept which was modeled in part after Swing. This
 allows functionality that can't be achieved in native widget platforms:
 
-1. The Codename One GUI builder & simulator are almost identical to the device - notice that this also enables 
+1. The Codename One GUI builder & simulator are almost identical to the device - notice that this also enables
 the build cloud, otherwise device specific bugs would overwhelm development and make the build cloud redundant.
 
-2. Ability to override everything - paint, pointer, key events are all overridable and replaceable. Developers can also paint 
+2. Ability to override everything - paint, pointer, key events are all overridable and replaceable. Developers can also paint
 over everything e.g. glasspane and layered pane.
 
 3. Consistency - provides identical functionality on all platforms for the most part.
 
-This all contributes to our ease of working with Codename One and maintaining Codename One. More than 95% 
+This all contributes to our ease of working with Codename One and maintaining Codename One. More than 95%
 of Codename One's code is in Java hence its really portable and pretty easy to maintain!
 
 ==== Why does Codename One Need Native Widgets at all?
-We need the native device to do input, html rendering etc. these are just too big and too complex tasks for Codename One to 
+We need the native device to do input, html rendering etc. these are just too big and too complex tasks for Codename One to
 do from scratch.
 
 ==== So whats the problems with native widgets?
-Codename One does pretty much everything on the EDT (Event Dispatch Thread), this provides a lot of cool features 
-e.g. modal dialogs, invokeAndBlock etc. however native widgets have to be drawn on their own thread... 
-Thus the process for drawing a native widgets has to occur in the naive rendering thread. This means that drawing 
+Codename One does pretty much everything on the EDT (Event Dispatch Thread), this provides a lot of cool features
+e.g. modal dialogs, invokeAndBlock etc. however native widgets have to be drawn on their own thread...
+Thus the process for drawing a native widgets has to occur in the naive rendering thread. This means that drawing
 looks something like this:
 
 1. Loop over all Codename One components and paint them.
@@ -1222,32 +1222,32 @@ looks something like this:
 This effectively means that all peer components will always be on top of the Codename One components.
 
 ==== So how do we show dialogs on top of Peer Components?
-Codename One grabs a screenshot of the peer, hide it and then we can just show the screenshot. Since the 
-screenshot is static it can be rendered via the standard UI. Naturally we can't do that always since grabbing a 
+Codename One grabs a screenshot of the peer, hide it and then we can just show the screenshot. Since the
+screenshot is static it can be rendered via the standard UI. Naturally we can't do that always since grabbing a
 screenshot is an expensive process on all platforms and must be performed on the native device thread.
 
 ==== Why can't we combine peer component scrolling and Codename One scrolling?
-Since the form title/footer etc. are drawn by Codename One the peer component might paint itself on top of them. 
-Clipping a peer component is often pretty difficult. Furthermore, if the user drags his finger within the peer 
+Since the form title/footer etc. are drawn by Codename One the peer component might paint itself on top of them.
+Clipping a peer component is often pretty difficult. Furthermore, if the user drags his finger within the peer
 component he might trigger the native scroll within the might collide with our scrolling?
 
 ==== Native Components In The First Form
-There are also another problem that might be counter intuitive. iOS has screenshot images 
-representing the first form. If your first page is an HTML or a native map (or other peer widget) the screenshot 
+There are also another problem that might be counter intuitive. iOS has screenshot images
+representing the first form. If your first page is an HTML or a native map (or other peer widget) the screenshot
 process on the build server will show fallback code instead of the real thing thus providing sub-par behavior.
- 
-Its impractical to support something like HTML for the screenshot process since it would also look completely 
+
+Its impractical to support something like HTML for the screenshot process since it would also look completely
 different from the web component running on the device.
 
 === Integrating 3rd Party Native SDKs
 
-The following is a description of the procedure that was used to create the 
-http://shannah.github.io/cn1-freshdesk/[Codename One FreshDesk library].  This process can be easily adapted 
+The following is a description of the procedure that was used to create the
+http://shannah.github.io/cn1-freshdesk/[Codename One FreshDesk library].  This process can be easily adapted
 to wrap any native SDK on Android and iOS.
 
 ==== Step 1 : Review the FreshDesk SDKs
 
-Before we begin, we'll need to review the Android and iOS SDKs.  
+Before we begin, we'll need to review the Android and iOS SDKs.
 
 . *FreshDesk Android SDK*: http://developer.freshdesk.com/mobihelp/android/integration_guide/[Integration Guide] | http://developer.freshdesk.com/mobihelp/android/api/reference/com/freshdesk/mobihelp/package-summary.html[API Docs]
 . *FreshDesk iOS SDK*: http://developer.freshdesk.com/mobihelp/ios/integration_guide/[Integration Guide] | http://developer.freshdesk.com/mobihelp/ios/api/[API Docs]
@@ -1259,18 +1259,18 @@ In reviewing the SDKs, I'm looking to answer two questions:
 
 ==== Step 2: Designing the Codename One Public API
 
-When designing the Codename One API, I often begin by looking at the 
-http://developer.freshdesk.com/mobihelp/android/api/reference/com/freshdesk/mobihelp/package-summary.html[Javadocs] 
-for the native Android SDK.  If the class hierarchy doesn't look too elaborate, I may decide model my Codename One 
-public API fairly closely on the Android API.  On the other hand, if I only need a small part of the SDK's functionality, 
+When designing the Codename One API, I often begin by looking at the
+http://developer.freshdesk.com/mobihelp/android/api/reference/com/freshdesk/mobihelp/package-summary.html[Javadocs]
+for the native Android SDK.  If the class hierarchy doesn't look too elaborate, I may decide model my Codename One
+public API fairly closely on the Android API.  On the other hand, if I only need a small part of the SDK's functionality,
 I may choose to create my abstractions around just the functionality that I need.
 
-In the case of the FreshDesk SDK, it looks like most of the functionality is handled by one central class `Mobihelp`, 
-with a few other POJO classes for passing data to and from the service.  This is a good candidate for a comprehensive 
+In the case of the FreshDesk SDK, it looks like most of the functionality is handled by one central class `Mobihelp`,
+with a few other POJO classes for passing data to and from the service.  This is a good candidate for a comprehensive
 Codename One API.
 
-Before proceeding, we also need to look at the iOS API to see if there are any features that aren't included.  
-While naming conventions in the iOS API are a little different than those in the Android API, it looks like they are 
+Before proceeding, we also need to look at the iOS API to see if there are any features that aren't included.
+While naming conventions in the iOS API are a little different than those in the Android API, it looks like they are
 functionally the same.
 
 Therefore, I choose to create a class hierarchy and API that closely mirrors the Android SDK.
@@ -1280,24 +1280,28 @@ Therefore, I choose to create a class hierarchy and API that closely mirrors the
 A Codename One library that wraps a native SDK, will generally consist of the following:
 
 1. *Public Java API*, consisting of pure Java classes that are intended to be used by the outside world.
-2. *Native Interface(s)*.  The Native Interface(s) act as a conduit for the public Java API to communicate to the 
-native SDK.  Parameters in native interface methods are limited to primitive types, arrays of primitive types, and 
-Strings, as are return values.  
-3. *Native code*.  Each platform must include an implementation of the Native Interface(s).  These implementations 
+2. *Native Interface(s)*.  The Native Interface(s) act as a conduit for the public Java API to communicate to the
+native SDK.  Parameters in native interface methods are limited to primitive types, arrays of primitive types, and
+Strings, as are return values.
+3. *Native code*.  Each platform must include an implementation of the Native Interface(s).  These implementations
 are written in the native language of the platform (e.g. Java for Android, and Objective-C for iOS).
-4. *Native dependencies*.  Any 3rd party libraries required for the native code to work, need to be included for 
-each platform.  On android, this may mean bundling .jar files, .aar files, or .andlib files.  On iOS, this may mean 
+4. *Native dependencies*.  Any 3rd party libraries required for the native code to work, need to be included for
+each platform.  On android, this may mean bundling .jar files, .aar files, or .andlib files.  On iOS, this may mean
 bundling .h files, .a files, and .bundle files.
-5. *Build hints*.  Some libraries will require you to add some extra build hints to your project.  E.g. On Android you 
-may need to add permissions to the manifest, or define services in the `<Application>` section of the manifest.  
+5. *Build hints*.  Some libraries will require you to add some extra build hints to your project.  E.g. On Android you
+may need to add permissions to the manifest, or define services in the `<Application>` section of the manifest.
 On iOS, this may mean specifying additional core frameworks for inclusion, or adding build flags for compilation.
 
 The following diagram shows the dependencies in a native library:
 
+[[fc8a77d2-61e0-11e5-9ecf-bf381d4ac966]]
+.Relationship between native & Codename One API UML Diagram
 image::img/developer-guide/fc8a77d2-61e0-11e5-9ecf-bf381d4ac966.png[]
 
 In the specific case of our FreshDesk API, the public API and classes will look like:
 
+[[a5fe88406-61e4-11e5-951e-e09bd28a93c9]]
+.Freshdesk API Integration
 image::img/developer-guide/5fe88406-61e4-11e5-951e-e09bd28a93c9.png[]
 
 ===== Things to Notice
@@ -1310,7 +1314,7 @@ image::img/developer-guide/5fe88406-61e4-11e5-951e-e09bd28a93c9.png[]
 
 We have already looked at the final product of the public API in the previous step, but let's back up and walk through the process step-by-step.
 
-I wanted to model my API closely around the Android API, and the central class that includes all of the functionality of the SDK is the http://developer.freshdesk.com/mobihelp/android/api/reference/com/freshdesk/mobihelp/Mobihelp.html[com.freshdesk.mobihelp.Mobihelp class], so we begin there. 
+I wanted to model my API closely around the Android API, and the central class that includes all of the functionality of the SDK is the http://developer.freshdesk.com/mobihelp/android/api/reference/com/freshdesk/mobihelp/Mobihelp.html[com.freshdesk.mobihelp.Mobihelp class], so we begin there.
 
 We'll start by creating our own package (`com.codename1.freshdesk`) and our own `Mobihelp` class inside it.
 
@@ -1381,12 +1385,12 @@ For the second issue, we'll create a static method that can take the token gener
 public class MobihelpNativeCallback {
     private static int nextId = 0;
     private static Map<Integer,UnreadUpdatesCallback> callbacks = new HashMap<Integer,UnreadUpdatesCallback>();
-    
+
     static int registerUnreadUpdatesCallback(UnreadUpdatesCallback callback) {
         callbacks.put(nextId, callback);
         return nextId++;
     }
-    
+
     public static void fireUnreadUpdatesCallback(int callbackId, final int status, final int count) {
         final UnreadUpdatesCallback cb = callbacks.get(callbackId);
         if (cb != null) {
@@ -1397,11 +1401,11 @@ public class MobihelpNativeCallback {
                     MobihelpCallbackStatus status2 = MobihelpCallbackStatus.values()[status];
                     cb.onResult(status2, count);
                 }
-                
+
             });
         }
     }
-    
+
 }
 ----
 
@@ -1456,19 +1460,19 @@ Mobihelp.initAndroid(config);
 [source,java]
 ----
 public class Mobihelp {
-    
+
     private static char[] separators = new char[]{',','|','/','@','#','%','!','^','&','*','=','+','*','<'};
     private static MobihelpNative peer;
-    
+
     public static boolean isSupported() {
         ....
     }
-    
+
     public static void setPeer(MobihelpNative peer) {
         ....
     }
-    
-    //Attach the given custom data (key-value pair) to the conversations/tickets.   
+
+    //Attach the given custom data (key-value pair) to the conversations/tickets.
     public final static void	addCustomData(String key, String value) {
         ...
     }
@@ -1501,12 +1505,12 @@ public class Mobihelp {
     public final static void	initAndroid(MobihelpConfig config) {
         ...
     }
-    
+
     public final static void initIOS(MobihelpConfig config) {
         ...
     }
-    
-    
+
+
     //Attaches the given text as a breadcrumb to the conversations/tickets.
     public final static void	leaveBreadCrumb(String crumbText) {
         ...
@@ -1544,9 +1548,9 @@ public class Mobihelp {
 
     private static String findUnusedSeparator(ArrayList<String> tags) {
         ...
-        
+
     }
-    
+
     //Displays the Support landing page (Solution Article List Activity) from where users can do the following
     //View solutions,
     //Search solutions,
@@ -1651,10 +1655,10 @@ public interface MobihelpNative extends NativeInterface {
      * @param enhancedPrivacyModeEnabled the enhancedPrivacyModeEnabled to set
      */
     public void config_setEnhancedPrivacyModeEnabled(boolean enhancedPrivacyModeEnabled) ;
-    
-    
-    
-    //Attach the given custom data (key-value pair) to the conversations/tickets.   
+
+
+
+    //Attach the given custom data (key-value pair) to the conversations/tickets.
     public void	addCustomData(String key, String value);
     //Attach the given custom data (key-value pair) to the conversations/tickets with the ability to flag sensitive data.
     public void addCustomDataWithSensitivity(String key, String value, boolean isSensitive);
@@ -1669,13 +1673,13 @@ public interface MobihelpNative extends NativeInterface {
 
     //Retrieve the number of unread items across all the conversations for the user asynchronously, count is delivered to the supplied UnreadUpdatesCallback instance Note : This may return 0 or stale value when there is no network connectivity etc
     public void	getUnreadCountAsync(int callbackId);
-    
+
     public void initNative();
-    
+
     //Attaches the given text as a breadcrumb to the conversations/tickets.
     public  void leaveBreadCrumb(String crumbText);
     //Set the email of the user to be reported on the Freshdesk Portal
-    
+
     public void setUserEmail(String email);
 
     //Set the name of the user to be reported on the Freshdesk Portal.
@@ -1685,12 +1689,12 @@ public interface MobihelpNative extends NativeInterface {
     public void	showAppRateDialog();
     //Directly launch Conversation list screen from anywhere within the application
     public void showConversations();
-    
+
     //Directly launch Feedback Screen from anywhere within the application.
     public void	showFeedbackWithArgs(String subject, String description);
     //Directly launch Feedback Screen from anywhere within the application.
     public void	showFeedback();
-    
+
     //Displays the Support landing page (Solution Article List Activity) where only solutions tagged with the given tags are displayed.
     public void	showSolutionsWithTags(String tags, String separator);
 
@@ -1732,13 +1736,13 @@ We'll initialize this `peer` inside the `init()` method of the `Mobihelp` class.
             init(config);
         }
     }
-    
+
     public final static void initIOS(MobihelpConfig config) {
         if ("ios".equals(Display.getInstance().getPlatformName())) {
             init(config);
         }
     }
-    
+
     private static void init(MobihelpConfig config) {
         peer = (MobihelpNative)NativeLookup.create(MobihelpNative.class);
         peer.config_setAppId(config.getAppId());
@@ -1752,7 +1756,7 @@ We'll initialize this `peer` inside the `init()` method of the `Mobihelp` class.
         peer.config_setLaunchCountForReviewPrompt(config.getLaunchCountForReviewPrompt());
         peer.config_setPrefetchSolutions(config.isPrefetchSolutions());
         peer.initNative();
-        
+
     }
 ----
 
@@ -1802,11 +1806,15 @@ The only other non-trivial wrapper is the `getUnreadCountAsync()` method that we
 
 Now that we have set up our public API and our native interface, it is time to work on the native side of things.  You can generate stubs for all platforms in your IDE (Netbeans in my case), by right clicking on the `MobihelpNative` class in the project explorer and selecting "Generate Native Access".
 
-image::img/developer-guide/c9d4b9cc-61f6-11e5-8b67-4691600188cd.png[]
+[[c9d4b9cc-61f6-11e5-8b67-4691600188cd]]
+.Generate Native Access Menu Item
+image::img/developer-guide/c9d4b9cc-61f6-11e5-8b67-4691600188cd.png[Generate Native Access Menu Item]
 
 This will generate a separate directory for each platform inside your project's `native` directory:
 
-image::img/developer-guide/eef6d078-61f6-11e5-91cd-2e1836916359.png[]
+[[eef6d078-61f6-11e5-91cd-2e1836916359]]
+.Native generated sources directory view
+image::img/developer-guide/eef6d078-61f6-11e5-91cd-2e1836916359.png[Native generated sources directory view]
 
 Inside the `android` directory, this generates a `com/codename1/freshdesk/MobihelpNativeImpl` class with stubs for each method.
 
@@ -1841,7 +1849,7 @@ public void clearUserData() {
                 com.freshdesk.mobihelp.Mobihelp.showSolutions(context());
             }
         });
-        
+
     }
 ----
 +
@@ -1860,7 +1868,7 @@ public void clearUserData() {
                 });
             }
         });
-        
+
     }
 ----
 
@@ -2061,7 +2069,7 @@ For the release build, we'll also need to inject some proguard configuration so 
 
 
 > If you use Proguard, please make sure you have the following included in your project's proguard-project.txt
-> 
+>
 > ----
 > -keep class android.support.v4.** { *; }
 > -keep class android.support.v7.** { *; }
@@ -2097,7 +2105,7 @@ After selecting "Generate Native Interfaces" for our "MobihelpNative" class, you
 . https://github.com/shannah/cn1-freshdesk/blob/master/cn1-freshdesk-demo/native/ios/com_codename1_freshdesk_MobihelpNativeImpl.h[`com_codename1_freshdesk_MobihelpNativeImpl.h`]
 . https://github.com/shannah/cn1-freshdesk/blob/master/cn1-freshdesk-demo/native/ios/com_codename1_freshdesk_MobihelpNativeImpl.m[`com_codename1_freshdesk_MobihelpNativeImpl.m`]
 
-These files contain stub implementations corresponding to our `MobihelpNative` class. 
+These files contain stub implementations corresponding to our `MobihelpNative` class.
 
 We make use of the http://developer.freshdesk.com/mobihelp/ios/api/[API docs] to see how the native SDK needs to be wrapped. The method names aren't the same.  E.g. instead of a method `showFeedback()`, it has a message `-presentFeedback:`
 
@@ -2122,7 +2130,7 @@ As an example, let's look at the `showFeedback()` method:
 -(void)showFeedback{
 
     dispatch_async(dispatch_get_main_queue(), ^{
-        [[Mobihelp sharedInstance] presentFeedback:[CodenameOne_GLViewController instance]];        
+        [[Mobihelp sharedInstance] presentFeedback:[CodenameOne_GLViewController instance]];
     });
 }
 ----
@@ -2181,11 +2189,15 @@ If you run into problems with the build, you can select "Include Sources" in the
 
 The iOS integration guide for the FreshDesk SDK lists the following core frameworks as dependencies:
 
-image::img/developer-guide/12c5303e-620c-11e5-9dbb-bcb4bebc0c87.png[]
+[[IOSlinkoptions]]
+.IOS link options
+image::img/developer-guide/12c5303e-620c-11e5-9dbb-bcb4bebc0c87.png[iOS link options]
 
 We can add these dependencies to our project using the `ios.add_libs` build hint.  E.g.
 
-image::img/developer-guide/65e31df8-620c-11e5-87ff-6b926a3f2090.png[]
+[[a65e31df8-620c-11e5-87ff-6b926a3f2090]]
+.iOS's "add libs" build hint
+image::img/developer-guide/65e31df8-620c-11e5-87ff-6b926a3f2090.png[iOS's "add libs" build hint]
 
 I.e. we just list the framework names separated by semicolons.   Notice that my list in the above image doesn't include all of the frameworks that they list because many of the frameworks are already included by default (I obtained the default list by simply building the project with "include sources" checked, then looked at the frameworks that were included).
 
