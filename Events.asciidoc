@@ -1,11 +1,12 @@
-Most events in Codename One are routed via the high level events (e.g. action listener) but sometimes we need 
+[[events-top-level-section,Events Section]]
+Most events in Codename One are routed via the high level events (e.g. action listener) but sometimes we need
 access to low level events (e.g. when drawing via Graphics) that provide more fine grained access.  Typically
 working with the higher level events is far more potable since it might map to different functionality on different devices.
 
 === High Level Events
 
 The most common high level event is the https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionListener.html[ActionListener] which allows binding a generic action event to pretty
-much anything. This is so ubiquitous in Codename One that it is even used for networking (as a base class) and 
+much anything. This is so ubiquitous in Codename One that it is even used for networking (as a base class) and
 for some of the low level event options.
 
 E.g. we can bind an event callback for a https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] by using:
@@ -19,7 +20,7 @@ b.addActionListener(new ActionListener() {
     }
 });
 ----
- 
+
 Notice that the click will work whether the button was touched using a mouse, finger or keypad shortcut seamlessly
 with an action listener. Many components work with action events e.g. buttons, text components, slider etc.
 
@@ -38,14 +39,14 @@ event, thus allowing the UI to refresh properly.
 
 ==== FocusListener
 
-The focus listener allows us to track the currently "selected" or focused component. Its not as useful as it used 
+The focus listener allows us to track the currently "selected" or focused component. Its not as useful as it used
 to be in feature phones. You can bind a focus listener to the component itself and receive an event when it gained
 focus, or you can bind the listener to the form and receive events for every focus change event within the hierarchy.
 
 ==== ScrollListener
 
 https://www.codenameone.com/javadoc/com/codename1/ui/events/ScrollListener.html[ScrollListener] allows tracking scroll events so UI elements can be adapted if necessary. Normally scrolling is seamless
-and this event isn't necessary, however if developers wish to "shrink" or "fade" an element on scrolling this 
+and this event isn't necessary, however if developers wish to "shrink" or "fade" an element on scrolling this
 interface can be used to achieve that. Notice that you should bind the scroll listener to the actual scrollable component
 and not to an arbitrary component.
 
@@ -55,7 +56,7 @@ E.g. in this code from the `Flickr` demo the https://www.codenameone.com/javadoc
 ----
 public class CustomToolbar extends Toolbar implements ScrollListener {
     private int alpha;
-    
+
     public CustomToolbar() {
     }
 
@@ -77,10 +78,10 @@ public class CustomToolbar extends Toolbar implements ScrollListener {
 ==== SelectionListener
 
 The https://www.codenameone.com/javadoc/com/codename1/ui/events/SelectionListener.html[SelectionListener] event is mostly used to broadcast list model selection changes to the list view. Since list
-supports the https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionListener.html[ActionListener] event callback its usually the better option since its more coarse grained. 
+supports the https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionListener.html[ActionListener] event callback its usually the better option since its more coarse grained.
 https://www.codenameone.com/javadoc/com/codename1/ui/events/SelectionListener.html[SelectionListener] gets fired too often for events and that might result in a performance penalty. When running
 on non-touch devices list selection could be changed with the keypad and only a specific fire button click would
-fire the action event, for those cases https://www.codenameone.com/javadoc/com/codename1/ui/events/SelectionListener.html[SelectionListener] made a lot of sense. However, in touch devices this 
+fire the action event, for those cases https://www.codenameone.com/javadoc/com/codename1/ui/events/SelectionListener.html[SelectionListener] made a lot of sense. However, in touch devices this
 API isn't as useful.
 
 ==== StyleListener
@@ -92,13 +93,13 @@ https://www.codenameone.com/javadoc/com/codename1/ui/events/StyleListener.html[S
 cmp.getUnselectedStyle().setFgColor(0xffffff);
 ----
 
-This will trigger a style event that will eventually lead to the component being repainted. This is quite important 
+This will trigger a style event that will eventually lead to the component being repainted. This is quite important
 for the component class but not a very important event for general user code.
 
 ==== NetworkEvent
 
 https://www.codenameone.com/javadoc/com/codename1/io/NetworkEvent.html[NetworkEvent] is a subclass of https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionEvent.html[ActionEvent] that is passed to `actionPerformed` callbacks made in relation
-to generic network code. E.g. 
+to generic network code. E.g.
 
 [source,java]
 ----
@@ -166,24 +167,24 @@ and thus block other events from happening (e.g. block a listener or component e
 
 There are two basic types of low level events: Key and Pointer.
 
-Key events are only relevant to physical keys and will not trigger on virtual keyboard keys, to track those use 
-a https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] with a `DataChangeListener` as mentioned above. 
+Key events are only relevant to physical keys and will not trigger on virtual keyboard keys, to track those use
+a https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] with a `DataChangeListener` as mentioned above.
 
-The pointer events (touch events) can be intercepted by overriding one or more of these methods in https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] or 
+The pointer events (touch events) can be intercepted by overriding one or more of these methods in https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] or
 https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form]. Notice that unless you want to block functionality you should probably invoke `super` when overriding:
 
 [source,java]
 ----
-public void pointerDragged(int[] x, int[] y) 
-public void pointerDragged(final int x, final int y) 
-public void pointerPressed(int[] x, int[] y) 
-public void pointerPressed(int x, int y) 
-public void pointerReleased(int[] x, int[] y) 
-public void pointerReleased(int x, int y) 
-public void longPointerPress(int x, int y) 
-public void keyPressed(int keyCode) 
-public void keyReleased(int keyCode) 
-public void keyRepeated(int keyCode) 
+public void pointerDragged(int[] x, int[] y)
+public void pointerDragged(final int x, final int y)
+public void pointerPressed(int[] x, int[] y)
+public void pointerPressed(int x, int y)
+public void pointerReleased(int[] x, int[] y)
+public void pointerReleased(int x, int y)
+public void longPointerPress(int x, int y)
+public void keyPressed(int keyCode)
+public void keyReleased(int keyCode)
+public void keyRepeated(int keyCode)
 ----
 
 Notice that most pointer events have a version that accepts an array as an argument, this allows for multi-touch
@@ -201,7 +202,7 @@ and if so in which directional bias.
 
 === BrowserNavigationCallback
 
-The https://www.codenameone.com/javadoc/com/codename1/ui/events/BrowserNavigationCallback.html[BrowserNavigationCallback] isn't quite an "event" but there is no real "proper" classification for it. 
+The https://www.codenameone.com/javadoc/com/codename1/ui/events/BrowserNavigationCallback.html[BrowserNavigationCallback] isn't quite an "event" but there is no real "proper" classification for it.
 
 IMPORTANT: The callback method of this interface is invoked off the EDT! You must NEVER block this method
 and must not access UI or Codename One sensitive elements in this method!

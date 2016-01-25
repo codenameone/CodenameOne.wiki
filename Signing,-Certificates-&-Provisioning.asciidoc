@@ -1,8 +1,9 @@
-
+[[signing-section-top-heading]]
 While Codename One can simplify allot of the grunt work in creating cross platform mobile applications, signing is not something that can be significantly simplified since it represents the developers individual identity in the markets. In this section we attempt to explain how to acquire certificates for the various platforms and how to set them up.
 
 The good news is that this is usually a "one time issue" and once its done the work becomes easier (except for the case of iOS where a provisioning profile should be maintained).
 
+[[certificate-wizard]]
 == iOS Signing Wizard
 
 Codename One features a wizard to generate certificates/provisioning for iOS without requiring a Mac or

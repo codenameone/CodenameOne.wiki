@@ -97,10 +97,17 @@ it for a very brief amount of time since the screenshot process is pretty fast.
 
 === Provisioning Profile & Certificates
 
-IMPORTANT: The certificate wizard that ships as part fo the Codename One plugin automatically handles provisioning and certificates. This section is only necessary for special cases when the certificate wizard isn't enough! +
-For more about the certificate wizard check out the signing section of this guide.
+IMPORTANT: The certificate wizard that ships as part fo the Codename One plugin automatically handles provisioning and certificates. This section is only necessary for special cases when the certificate wizard isn't enough!
 
-One of the hardest parts in developing for iOS is the total mess they made with their overly complex certificate/provisioning process. Relatively for the complexity the guys at Apple did a great job of hiding allot of the crude details but its still difficult to figure out where to start.
+// HTML_ONLY_START
+For more about the certificate wizard check out the https://www.codenameone.com/manual/signing.html#_ios_signing_wizard[signing section] of this guide.
+// HTML_ONLY_END
+////
+//PDF_ONLY
+For more about the certificate wizard check out  <<certificate-wizard>>.
+////
+
+One of the hardest parts in developing for iOS is the  certificate & provisioning process. Relatively for the complexity the guys at Apple did a great job of hiding allot of the crude details but its still difficult to figure out where to start.
 
 Start by logging in to the iOS-provisioning portal
 

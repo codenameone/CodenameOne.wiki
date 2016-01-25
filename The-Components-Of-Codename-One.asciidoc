@@ -1423,10 +1423,10 @@ sampling of the types of charts that can be created.
 
 .Line Charts
 [float="left"]
-image::img/developer-guide/line_chart.png[Line Charts,scale=50]
+image::img/developer-guide/line_chart.png[Line Charts]
 .Cubic Line Charts
 [float="right"]
-image::img/developer-guide/line_chart_cubic_multi.png[Cubic Line Charts,scale=50]
+image::img/developer-guide/line_chart_cubic_multi.png[Cubic Line Charts]
 .Bar Charts
 [float="left"]
 image::img/developer-guide/bar_chart.png[Bar Charts]

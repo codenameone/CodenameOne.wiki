@@ -1,3 +1,4 @@
+[[theme-basics-section,Codename One Theme Basics]]
 This chapter covers the creation of a simple hello world style theme and how it can be customized visually. It uses the Codename One Designer tool to demonstrate basic concepts in theme creation such as 9-piece borders, selectors and style types.
 
 Codename One themes are effectively a set of UIID's mapped to a https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] object. We can create a new theme by adding it in the Designer tool and customizing the UIID values.

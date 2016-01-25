@@ -1,3 +1,4 @@
+[[basics-section,Basics Of Codename One]]
 === What Is A Theme, What Is A Style & What Is a Component?
 
 Every visual element within Codename One is a component, the button on the screen is a link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] and so is the link:http://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] in which it is placed. This is all represented within the link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component class], which is probably the most central class in Codename One.
@@ -71,6 +72,7 @@ image::img/developer-guide/override-for-ios.png[Override for iOS]
 
 Selecting the `...` button does this easily. We can do the same in the GUI builder although this is a dangerous road to start following since it might end up with a great deal of fragmentation.
 
+[[component-container-hierarchy,Component -> Container Hierarchy]]
 === Component/Container Hierarchy
 
 [[component-hierarchy]]
@@ -84,6 +86,7 @@ The https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Containe
 .Component UML
 image::img/developer-guide/component-uml.png[Component UML]
 
+[[basics-layout-managers-section,Layout Managers]]
 === Layout Managers
 
 https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] managers are installed on the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class and effectively position the Components within the given container. The https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] class is abstract and allows users to create their own layout managers, however Codename One ships with multiple layout managers allowing for the creation of many layout types.

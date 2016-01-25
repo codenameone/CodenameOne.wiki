@@ -1,10 +1,17 @@
-Codename One is a set of tools for mobile application development that derive a great deal of its architecture from Java. It stands both as the name of the startup that created the set of tools and as a prefix to the distinct tools that make up the Codename One product.
+Codename One is a set of tools for mobile application development that derive a great deal of its architecture from Java.
 
-The goal of the Codename One project is to take the complex and fragmented task of mobile device programming and unify it under a single set of tools, APIs and services to create a more manageable approach to mobile application development without sacrificing development power/control. Effectively: realizing the goal of Write Once Run Anywhere (WORA) on mobile devices.
+Codename One's mission statement is:
+
+[quote]
+____
+Unify the complex and fragmented task of mobile device programming into a single set of tools, APIs & services. As a result create a more manageable approach to mobile application development without sacrificing the power/control given to developers.
+____
+
+This effectively means bringing that old "Write Once Run Anywhere" (WORA) Java mantra to mobile devices without "dumbing it down" to the lowest common denominator.
 
 === How Does Codename One Work?
 
-Codename One unifies several technologies and concepts into a single tool facade:
+Codename One unifies several technologies and concepts into a single facade:
 
 - API - abstracts the differences between the various devices.
 - Plugin - the only piece of software installed on client machines, it includes the following features:
@@ -12,53 +19,91 @@ Codename One unifies several technologies and concepts into a single tool facade
     * Simulator - native device simulator that runs locally and allows debugging the application
     * Designer/GUI Builder - high level tools
 - Build Servers - The build servers accept native device builds sent by the plugin and convert the binaries (JAR's, not sources) to native applications as explained below.
-- Cloud Servers - The cloud servers provide features such as push notification, storage, cloud logging etc.
+- Cloud Servers - The cloud servers provide features such as push notification, cloud logging etc.
 
+[[cn1-toolchain]]
 .The Codename One tool-chain
 image::img/developer-guide/cn1-toolchain.png[The Codename One tool-chain]
 
 ==== Why Build Servers?
 
-The build servers allow building native iOS Apps without a Mac and native Windows Phone apps without a Windows machine. They remove the need to install/update complex toolchains and simplify the process of building a native app to a right click.  Since building native iOS applications requires a Mac OS X machine with a recent version of xcode Codename One maintains such machines in the cloud and when developers send an iOS build such a Mac will be used to generate a completely native app!
+The build servers allow building native iOS Apps without a Mac and native Windows apps without a Windows machine. They remove the need to install/update complex toolchains and simplify the process of building a native app to a right click.
+
+E.g.: Since building native iOS applications requires a Mac OS X machine with a recent version of xcode Codename One maintains such machines in the cloud. When developers send an iOS build such a Mac will be used to generate C source code using https://github.com/codenameone/CodenameOne/tree/master/vm[ParparVM] and it will then compile the C source code using xcode & sign the resulting binary using xcode. You can install the binary to your device or build a distribution binary for the appstore. Since C code is generated it also means that your app will be "future proof" in a case of changes from Apple. You can also inject Objective-C native code into the app while keeping it 100% portable thanks to the "native interfaces" capability of Codename One.
+
+Subscribers can receive the C source code back using the include sources feature of Codename One and use those sources for benchmarking, debugging on devices etc.
 
 The same is true for most other platforms. For the Android, J2ME & Blackberry the standard Java code is executed as is.
 
-Java 8 syntax is supported thru https://github.com/orfjackal/retrolambda[retrolambda] installed on the Codename One servers. This is used to convert bytecode seamlessly down to Java 5 syntax levels. Java 5 syntax is translated  seamlessly to the JDK 1.3 cldc subset on J2ME/Blackberry to provide those language capabilities and API's across all devices. This is done using a server based bytecode processor based on retroweaver and a great deal of custom code. Notice that this architecture is seamless for developers as the build servers abstract the painful differences.
+Java 8 syntax is supported thru https://github.com/orfjackal/retrolambda[retrolambda] installed on the Codename One servers. This is used to convert bytecode seamlessly down to Java 5 syntax levels. Java 5 syntax is translated to the JDK 1.3 cldc subset on J2ME/Blackberry to provide those language capabilities and API's across all devices. This is done using a server based bytecode processor based on retroweaver and a great deal of custom code. Notice that this architecture is transparent to developers as the build servers abstract most of the painful differences between devices.
 
-On iOS, Codename One is using a VM that translates Java bytecode to C code and boasts a non-blocking GC as well as 64 bit/bitcode support. This VM nicknamed https://github.com/codenameone/CodenameOne/tree/master/vm[ParparVM] and is fully open source in the Codename One git repository. In the past Codename One used http://www.xmlvm.org/[XMLVM] to generate native code in a very similar way but the XMLVM solution was too generic for the needs of Codename One. ParparVM boasts a unique architecture of translating code to C, because of that Codename One is the only solution of its kind that can **guarantee** future iOS compatibility since the officially supported iOS toolchain is always used instead of undocumented behaviors.
+===== Why ParparVM
 
-On Windows Phone, XMLVM still used to translate the Java bytecode to C#.  Notice that the XMLVM backend that translates to C# is very different from the one that was used in the past to translates code for iOS. **The Windows Phone/Mobile port is currently undergoing a complete rewrite.**
+On iOS, Codename One uses https://github.com/codenameone/CodenameOne/tree/master/vm[ParparVM] which translates Java bytecode to C code and boasts a non-blocking GC as well as 64 bit/bitcode support. This VM is fully open source in the https://github.com/codenameone/CodenameOne/[Codename One git repository]. In the past Codename One used http://www.xmlvm.org/[XMLVM] to generate native code in a very similar way but the XMLVM solution was too generic for the needs of Codename One. https://github.com/codenameone/CodenameOne/tree/master/vm[ParparVM] boasts a unique architecture of translating code to C (similarly to XMLVM), because of that Codename One is the only solution of its kind that can **guarantee** future iOS compatibility since the officially supported iOS toolchain is always used instead of undocumented behaviors.
 
-What makes Codename One stand out is the approach it takes to UI where it uses a "lightweight architecture" to allow the UI to work seamlessly across all platforms and be developed almost entirely in Java. It is augmented by the ability to embed "heavyweight" widgets into place among the "lightweights".
+NOTE: XMLVM could guarantee that in theory but it is no longer maintained.
 
-A lightweight component is written entirely in Java, this allows developers to preview the application accurately in the simulators & GUI builder.
+The key advantages of ParparVM over other approaches are:
+
+- Truly native - since code is translated to C rather than directly to ARM or LLVM code the app is "more native". It uses the official tools and approaches from Apple and can benefit from their advancements e.g. latest bitcode or profiling capabilities.
+
+- Smaller class library - ParparVM includes a very small segment of the full JavaAPI's resulting in final binaries that are smaller than the alternatives by orders of magnitude. This maps directly to performance and memory overhead.
+
+- Simple & extensible - to work with ParparVM you need a basic understanding of C. This is crucial for the fast moving world of mobile development, as Apple changes things left and right we need a more agile VM.
+
+===== Windows Phone
+
+IMPORTANT: The Windows Phone/Mobile port is currently undergoing a complete rewrite.
+
+On Windows Phone, XMLVM still used to translate the Java bytecode to C# at this time. Notice that the XMLVM backend that translates to C# is very different from the one that was used in the past to translates code for iOS.
+
+===== JavaScript Port
+
+The JavaScript port of Codename One is based on the amazing work of the http://teavm.org:[TeaVM project]. The team behind TeaVM effectively built a JVM that translates Java bytecode into JavaScript source code while maintaining threading semantics using a very imaginative approach.
+
+The JavaScript port allows unmodified Codename One applications to run within a desktop or mobile browser. The port itself is based on the HTML5 Canvas API to provide a pixel perfect implementation of the Codename One API's.
+
+NOTE: The JavaScript port is only available for Enterprise grade subscribers of Codename One.
+
+===== Desktop, Android, RIM & J2ME
+
+The other ports of Codename One use the VM's available on the host machines/environments to execute the runtime. https://github.com/orfjackal/retrolambda[Retrolambda] is used to provide Java 8 language features in a portable way, for older devices retroweaver is used to bring Java 5 features.
+
+The Android port uses the native Android tools including the gradle build environment in the latest versions.
+
+The desktop port creates a standard JavaSE application which is packaged with the JRE and an installer.
+
+NOTE: The Desktop port is only available to pro grade subscribers of Codename One.
+
+===== Lightweight Components
+
+What makes Codename One stand out is the approach it takes to UI where it uses a "lightweight architecture" thus allowing the UI to work seamlessly across all platforms. As a result most of the UI is developed in Java and is thus remarkably portable and debuggable. The lightweight architecture still includes the ability to embed "heavyweight" widgets into place among the "lightweights".
+
+.Lightweight Architecture Origin
+****
+The origin of lightweight components dates back to Smalltalk frameworks & was popularized in the Java world by Swing of which Codename One took its inspiration. Many frameworks took this approach over the years including JavaFX & most recently Ionic in the JavaScript world.
+****
+
+A Lightweight component is a component that is written entirely in Java, it draws its own interface and handles its own events/states. This has huge portability advantages since the same code executes on all platforms, but it carries many additional advantages.
+
+Lightweight components are infinitely customizable by using standard inheritance and overriding paint/event handling. Since a lightweight component is written entirely in Java, developers can preview the application accurately in the simulators & GUI builder. This avoids many common pitfalls of other WORA solutions where platform specific behavior foiled any saved effort. Hence all the effort saved in coding was lost in debugging esoteric device only oddities.
 
 Codename One achieves fast performance by drawing using the native gaming API's of most platforms e.g. OpenGL ES on iOS.
 
 ==== Versions In Codename One
 
-One of the confusing things about Codename One is the versions. Since Codename One is a SaaS product versioning isn't as simple as a 2.x or 3.x moniker but we do make releases with such numbers that contribute to the general confusion.
+One of the confusing things about Codename One is the versions. Since Codename One is a SaaS product versioning isn't as simple as a 2.x or 3.x moniker. However, to conform to this convention Codename One does make versioned releases which contribute to the general confusion.
 
-When a version of Codename One is released the version number refers to the libraries at the time of the release which are then frozen and are made available to developers who use the Versioned Builds feature. The plugin, which includes the designer as well as all development that is unrelated to versioned builds continues immediately after release and updates dynamically with updates to the build servers. The secondary utility of having a "release" of a Codename One version is for the stability it implies thru the code freeze.
+When a version of Codename One is released the version number refers to the libraries at the time of the release. These libraries are then frozen and are made available to developers who use the http://www.codenameone.com/how-do-i---get-repeatable-builds-build-against-a-consistent-version-of-codename-one-use-the-versioning-feature.html[Versioned Builds] feature. The plugin, which includes the designer as well as all development that is unrelated to versioned builds continues with its regular updates immediately after release. The same is true for the build servers that move directly to their standard update cycle.
 
 === History
 
 .LWUIT App Screenshot circa 2007
 image::img/developer-guide/lwuit-screenshot.png[LWUIT App Screenshot,float="right"]
 
-Codename One was started by Chen Fishbein & Shai Almog who authored the Open Source LWUIT  project at Sun Microsystems starting at 2007. The LWUIT project aimed at solving the fragmentation within J2ME/Blackberry devices by targeting a higher standard of user interface than the common baseline at the time. LWUIT received critical acclaim and traction within multiple industries but was limited by the declining feature phone market.
-In 2012 the Codename One project has taken many of the basic concepts developed within the LWUIT project and adapted them to the smartphone world which is experiencing similar issues to the device fragmentation of the old J2ME phones.
+Codename One was started by Chen Fishbein & Shai Almog who authored the Open Source LWUIT  project at Sun Microsystems starting at 2007. The LWUIT project aimed at solving the fragmentation within J2ME/Blackberry devices by creating a higher standard of user interface than the common baseline at the time. LWUIT received critical acclaim and traction within multiple industries but was limited by the declining feature phone market. It was forked by several companies including Nokia, it was used as the base standard for DTV in Brazil. Another fork has brought a LWUIT fork into high end cars from Toyota and other companies. This fork later adapted Codename One as well.
 
-=== Limitations & Capabilities
-
-J2ME & Blackberry are very limited platforms to achieve partial Java 5 compatibility Codename One automatically strips the Java 5 language requirements from bytecode and injects its own implementation of Java 5 classes. Not everything is supported so consult the Codename One JavaDoc when you get a compiler error to see what is available.
-Due to the implementation of the NetBeans IDE it is very difficult to properly replace and annotate the supported Java API’s so the completion and error marking might not represent correctly what is actually working and implemented on the devices. However, the compilation phase will not succeed if you used classes that are unsupported.
-
-=== Lightweight UI
-
-The biggest differentiation for Codename One is the lightweight architecture which allows for a great deal of the capabilities within Codename One. A Lightweight component is a component that is written entirely in Java, it draws its own interface and handles its own events/states. This has huge portability advantages since the same code executes on all platforms, but it carries many additional advantages.
-
-The components are infinitely customizable just by using standard inheritance and overriding paint/event handling. Theming and the GUI builder allow for live preview and accurate reproduction across platforms since the same code executes everywhere.
+In 2012 Shai & Chen formed Codename One as they left Oracle. The project has taken many of the basic concepts developed within the LWUIT project and adapted them to the smartphone world which is still experiencing similar issues to the device fragmentation of the old J2ME phones.
 
 === Installation
 
@@ -66,19 +111,24 @@ The components are infinitely customizable just by using standard inheritance an
 
 For the purpose of this document we will focus mostly on the NetBeans IDE for development, however most operations are almost identical in the Eclipse IDE as well. For instructions specific for Eclipse please go to the following section.
 
-These instructions assume you have downloaded NetBeans 7.x, installed and launchedit.
+These instructions assume you have downloaded a recent version of NetBeans (at this time 8.x), installed and launched it.
 
-Select the Tools->Plugins menu option & select the Available Plugins Tab then Check The CodenameOne Plugin
+- Select the Tools->Plugins menu option
+
+.Tools->Plugin menu option
+image::img/developer-guide/tools-plugins-install.png[Tools->Plugin menu option,width=50%]
+
+- Select the Available Plugins Tab
+
+- Check The CodenameOne Plugin
 
 .Netbeans Plugin Install Wizard
 image::img/developer-guide/nb-plugin-install-wizard.png[Netbeans Plugin Install Wizard]
 
-After that click the #install# button below. Follow the Wizard instructions to install the plugin
+- click the #install# button below. Follow the Wizard instructions to install the plugin
 
 .Netbeans Plugin Install Wizard step 2
 image::img/developer-guide/nb-plugin-install-wizard-2.png[Netbeans Plugin Install Wizard step 2]
-
-You will be informed that the plugin is unsigned which is indeed true, you just continue anyway.
 
 ==== Installing Codename One In Eclipse
 
@@ -107,9 +157,11 @@ Install the plugin using The Plugin Center
 
 Use the search functionality in the plugin center to find and install the Codename One plugin.
 
-=== GUI Builder Hello World
+=== Hello World Application
 
-Start by creating a new project in the IDE and selecting the Codename One project.
+This hello world application uses NetBeans but it should work just as well for Eclipse/IntelliJ.
+
+Start by selecting the new project button (or menu item) in the IDE and selecting the Codename One project option.
 
 .New Project
 image::img/developer-guide/nb-new-project.png[New Project]
@@ -117,106 +169,453 @@ image::img/developer-guide/nb-new-project.png[New Project]
 .New Project Dialog
 image::img/developer-guide/nb-new-project-dialog.png[New Project Dialog]
 
+.New Project Dialog Step 2 - Select the project name/location
+image::img/developer-guide/nb-new-project-dialog-step-2.png[New Project Dialog Step 2 - Select the project name/location]
 
 IMPORTANT: Use a proper package name for the project!
 
-.Netbeans Setting the Package Name
-image::img/developer-guide/nb-proper-package-name.png[Netbeans Setting the Package Name]
+.Setting a proper package name
+image::img/developer-guide/nb-proper-package-name.png[Setting a proper package name]
 
-It is important to use proper package names for the project since platforms such as iOS & Android rely on these names for future updates. They are thus painful to change! The convention is the common Java convention of reverse domain names (e.g. com.codenameone for the owner of codenameone.com etc.).
+[[sidebar-package-names-unique-ids]]
+.Package Names & Unique Id's
+****
+Getting the package name right in a project is crucial and very hard to change after the fact. App stores recognize your app based on its package name so if you would want/need to change that in the future this might become impossible.
 
-By default a GUI builder project is created, we will maintain this default for the purpose of this hello world.
+The convention used both by Java, itunes, google play etc. is to use a reverse domain notation. E.g. if your company is called "ACME" and has the domain acme.com. Your package names should start with `com.acme`
+
+A common mistake is to put your project directly in the root package of your company which will make it inconvenient to position future projects from your company so use something similar to `com.acme.myapp` as your package name.
+****
+
+By default a nice looking hello world project is created. We will maintain this default for the purpose of this walk-thru.
 
 .Default project structure
 image::img/developer-guide/nb-default-project-structure.png[Default project structure]
 
-Since this is a GUI builder project you can open the Codename One Designer with the content of the theme.res file by double clicking the file.
+There are two important files that are generated:
 
-TIP: If you choose to rename this file in the future it is important to update the resource file name in the project properties settings.
+- `SuperDuperApp.java` - your main java source file, this is where your app starts/stops and handles system notifications (e.g push).
 
-.GUI Builder Hello World
-image::img/developer-guide/gui-builder-hello.png[GUI Builder Hello World]
+- `theme.res` - the theme file contains the application styling, localization, images etc.
 
-Within the Codename One Designer we can see several categories, the most interesting of which are theme & GUI. We will start by opening the theme section and clicking the entry there.
-The default Codename One theme, derives from the platform native theme. We can easily change the "base theme" in the preview to see how the theme will act in different devices by clicking the native theme option in the application menu as such.
+When we double click the `theme.res` file it opens in the Codename One designer tool. We can then edit the styles of any element within the theme.
+// HTML_ONLY_START
+We will discuss theming in depth in the https://www.codenameone.com/manual/basics.html[basics] section and https://www.codenameone.com/manual/theme-basics.html[dig deeper later on].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+We will cover this further in <<basics-section>>. We will also dig deeper into theming in <<theme-basics-section>>.
+////
 
-.Native Themes Menu
-image::img/developer-guide/gb-native-themes.png[Native Themes Menu]
+.The default theme created in the hello world wizard
+image::img/developer-guide/hello-world-default-blue-theme.png[The default theme created in the hello world wizard]
 
-To edit the UI for the application we need to select the GUI section and click “GUI 1” within that section. We are then faced with a drag and drop interface to manipulate the GUI of the application we saw within the theme preview. All changes made here are reflected instantly to the theme preview.
+To run the application just press the IDE's play button and you should see something similar to <<new-hello-world-app>>
 
-.Binding Events
-image::img/developer-guide/bg-bind-events.png[Binding Events]
+[[new-hello-world-app]]
+.The default hello world Codename One app
+image::img/developer-guide/new-hello-world-app.png[The default hello world Codename One app]
 
-The GUI builder allows us to bind events, we will drag a new button into the GUI and use this functionality to select the button from the GUI and then add an action event to a button listener to a button.
+==== The Source Code Of The Hello World App
 
-.ActionListener generated
-image::img/developer-guide/gb-action-listener-generated.png[ActionListener generated]
-
-Clicking the "action event" button creates a new method within the IDE, which we can can use to bind functionality to the button. Within the code we show a dialog by adding the code:  `Dialog.show("Hello", "Hi There", "OK", null);`
-
-.Show Dialog
-image::img/developer-guide/dlg-show.png[Show Dialog]
-
-If we inspect the Codename One project to some degree we will notice that it is pretty close to a standard Java project, hence it can be modified/used in very similar ways. You can use the debugger and most refactoring functionality as usual.
-
-WARNING: You should not change the classpath settings for the project since library support is a more complex issue than just modifying the classpath!
-Furthermore, if you change package/class names for some of the core classes you will need to update the project settings accordingly.
-
-.Update project settings
-image::img/developer-guide/update-project-settings.png[Update project settings]
-
-In order to get a native application for the devices you need to send a build to the build server. Before you get started you will probably need to read the <<signing, signing section>> of this guide in order to produce an actual working application. Right click the project and select the device type for which you wish to build. If you haven’t registered in the build server just visit http://www.codenameone.com/ and signup for free to get an account there!
-
-.Send Build to Build Server
-image::img/developer-guide/send-build-menu.png[Send Build to Build Server]
-
-Within the build server at http://www.codenameone.com/ you can follow the status of your current build.
-
-.Build Server QR Code
-image::img/developer-guide/build_server_qr.png[Build Server QR Code]
-
-In the build server we can follow the progress of the build and the results for the current build. We can email a link to the deployment files, download them or use a QR reader to install them to the phone. The Codename One LIVE! application allows following the status and installing applications directly from the build server.
-
-=== Manual Hello World
-
-Some developers prefer writing all their code and avoiding the GUI builder like a plague, for them this tutorial covers the creation of a hello world application without the GUI builder.
-
-Start by creating a new project in the IDE and selecting the Codename One project.
-
-.Select the new project icon/menu option
-image::img/developer-guide/nb-new-project.png[Select the new project icon/menu option]
-
-.Select a Codename One project in the new project dialog
-image::img/developer-guide/nb-new-project-dialog.png[Select a Codename One project in the new project dialog]
-
-IMPORTANT: Use a proper package name for the project!
-
-.Make sure to select the right package name and right application name! Changing these later is **really** difficult!
-image::img/developer-guide/nb-proper-package-name.png[Make sure to select the right package name and right application name! Changing these later is really difficult!]
-
-It is important to use proper package names for the project since platforms such as iOS & Android rely on these names for future updates. They are thus painful to change! The convention is the common Java convention of reverse domain names (e.g. com.codenameone for the owner of codenameone.com etc.).
-
-IMPORTANT: Make sure to select the Hello World project and NOT the GUI Builder project!
-
-Within your project main class you will see a start method that contains the code:
+The hello world wizard generates a bit of code we'll deconstruct it into smaller pieces to understand the inner workings of Codename One.
 
 [source,java]
 ----
-Form f = new Form("Hello World");
-----
+package com.acme.superduperapp;
 
-to add a button to the form that will show a dialog add the following:
+import com.codename1.io.Log;
+import com.codename1.ui.Button;
+import com.codename1.ui.Display;
+import com.codename1.ui.FontImage;
+import com.codename1.ui.Form;
+import com.codename1.ui.Label;
+import com.codename1.ui.animations.CommonTransitions;
+import com.codename1.ui.layouts.BorderLayout;
+import com.codename1.ui.layouts.BoxLayout;
+import com.codename1.ui.layouts.FlowLayout;
+import com.codename1.ui.layouts.LayeredLayout;
+import com.codename1.ui.plaf.UIManager;
+import com.codename1.ui.util.Resources;
+import com.codename1.ui.util.UITimer;
+import java.io.IOException;
 
-[source,java]
-----
-   Button d = new Button(“Show Dialog”);
-    f.addComponent(d);
-    d.addActionListener(new ActionListener() {
-        public void ActionPerformed(ActionEvent ev) {
-            Dialog.show("Hello", "Hi There", "OK", null);
+public class SuperDuperApp {
+    private Form current;
+    private Resources theme;
+
+    public void init(Object context) {
+        theme = UIManager.initFirstTheme("/theme");
+
+        // Pro only feature, uncomment if you have a pro subscription
+        // Log.bindCrashProtection(true);
+    }
+
+    public void start() {
+        if(current != null){
+            current.show();
+            return;
         }
-    });
+        Form hi = new Form("Welcome", new BorderLayout(BorderLayout.CENTER_BEHAVIOR_CENTER_ABSOLUTE));
+        final Label apple = new Label(theme.getImage("apple-icon.png"));
+        final Label android = new Label(theme.getImage("android-icon.png"));
+        final Label windows = new Label(theme.getImage("windows-icon.png"));
+        Button getStarted = new Button("Let's Get Started!");
+        FontImage.setMaterialIcon(getStarted, FontImage.MATERIAL_LINK);
+        getStarted.setUIID("GetStarted");
+        hi.addComponent(BorderLayout.CENTER,
+                LayeredLayout.encloseIn(
+                        BoxLayout.encloseY(
+                                new Label(theme.getImage("duke-no-logos.png")),
+                                getStarted
+                        ),
+                        FlowLayout.encloseRightMiddle(apple)
+                    )
+        );
+
+        getStarted.addActionListener((e) -> {
+            Display.getInstance().execute("https://www.codenameone.com/developers.html");
+        });
+
+        new UITimer(() -> {
+            if(apple.getParent() != null) {
+                apple.getParent().replace(apple, android, CommonTransitions.createFade(500));
+            } else {
+                if(android.getParent() != null) {
+                    android.getParent().replace(android, windows, CommonTransitions.createFade(500));
+                } else {
+                    windows.getParent().replace(windows, apple, CommonTransitions.createFade(500));
+                }
+            }
+        }).schedule(2200, true, hi);
+        hi.show();
+    }
+
+    public void stop() {
+        current = Display.getInstance().getCurrent();
+    }
+
+    public void destroy() {
+    }
+}
 ----
 
-This will show a dialog when the user clicks the button. You can use the play button in the IDE to run the application.
+The class package can't be modified easily after the initial generation of the code (see <<sidebar-package-names-unique-ids>>).
+
+The import statements should be self explanatory and so we'll focus on the class itself initially:
+
+[source,java]
+----
+public class SuperDuperApp {
+    private Form current;
+    private Resources theme;
+
+    public void init(Object context) {
+    }
+
+    public void start() {
+    }
+
+    public void stop() {
+    }
+
+    public void destroy() {
+    }
+}
+----
+
+The main class doesn't implement any interface or extend a base class, however the Codename One runtime expects it to have these 4 methods and maintain the method signatures. We also keep two variables by default in a hello world application:
+
+- `theme` - allows us to set the look of the application. A theme object maps to the `theme.res` file where a lot of data can be stored e.g. images, localization etc.
+- `current` - the current application http://codenameone.com/javadoc/com/codename1/ui/Form.html[Form]. A http://codenameone.com/javadoc/com/codename1/ui/Form.html[Form] is the top level class responsible for placing a UI in Codename One. Think of it as you would think about a `Frame` in AWT, `JFrame` in Swing, `Activity` + `View` in Android, `UIController` + `View` in iOS & the `html` tag in HTML. +
+This variable is used for the <<suspend-resume-behavior-code-sample>> of the application.
+
+The 4 builtin methods of the Codename One main class include:
+
+- `init(Object)` - invoked when the application is started but not when its restored from the background. E.g. if the app isn't running, `init` will be invoked. However, if the app was minimized and is then restored  `init` will not be invoked. +
+This is a good place to put generic initializations of variables and the likes. We specifically use it to initialize the theme which is something we normally need to do only once per application execution. +
+The object passed to init is the native OS context object, it can be null but can be ignored for 99% of the use cases.
+
+- `start()` - the start method is invoked with every launch of the app. This includes restoring a minimized application. This is very useful for initializing UI's which usually need to be refreshed both when the user launches the app and when he returns to it after leaving it in the background for any duration.
+
+- `stop()` - stop is invoked when the user minimizes the app. If you have ongoing operations (e.g. download/media) you should stop them here or the operating system might kill your application due to CPU usage in the background.
+
+- `destroy()` - this callback isn't guaranteed since an OS might kill the app and neglect to invoke this method. However, most OS's will invoke this method before completely closing the app. Since `stop()` will be invoked first its far better to write code there.
+
+By default we save the current form
+
+[[suspend-resume-behavior-code-sample,Suspend/Resume Behavior]]
+[source,java]
+----
+public void start() {
+    if(current != null){
+        current.show();
+        return;
+    }
+    // rest of start method....
+}
+
+public void stop() {
+    current = Display.getInstance().getCurrent();
+}
+----
+
+Now all that remains is the content of the `start()` method, we'll break the body into a few pieces for clarity:
+
+[source,java]
+----
+Form hi = new Form("Welcome", new BorderLayout(BorderLayout.CENTER_BEHAVIOR_CENTER_ABSOLUTE));
+----
+
+In this block we create a new https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] named `hi`. We give it the title `"Welcome"` which will be displayed at the top. We also define the layout manager of the form to https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] which allows us to place a component in one of 5 positions. In this case the https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] allows us to place the component in the center of the screen. Normally a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] stretches the center component to take up the whole screen but we want duke to be completely centered so we ask the layout to use the `CENTER_BEHAVIOR_CENTER_ABSOLUTE` behavior.
+
+// HTML_ONLY_START
+You can learn more about positioning components with layouts in the https://www.codenameone.com/manual/basics.html#_layout_managers[basics] section.
+// HTML_ONLY_END
+////
+//PDF_ONLY
+You can learn more about positioning components with layouts in the <<basics-layout-managers-section>> section.
+////
+
+[source,java]
+----
+final Label apple = new Label(theme.getImage("apple-icon.png"));
+final Label android = new Label(theme.getImage("android-icon.png"));
+final Label windows = new Label(theme.getImage("windows-icon.png"));
+----
+
+We create the images for the logos that fade in Dukes hand. We use the https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] class to display the images. Notice that we get the images themselves from the theme resource file.
+
+.Multi Images
+****
+We could load a PNG directly from file but using the resource file carries an advantage as we can use multi images. Multi-images are a set of images adapted to device density footnote:[density indicates the amount of pixels for a given square inch of screen space e.g. an older iOS device would have 160ppi (pixels per inch) whereas iPhone 6+ has 540 ppi!]. +
+A high resolution image is used during development and the Codename One designer adapts it to the various DPI's. This simplifies the process of dealing with multiple device densities. +
+// HTML_ONLY_START
+You can learn more about multi-images in the  https://www.codenameone.com/manual/advanced-theming.html#_understanding_images_multi_images[advanced theming] section.
+// HTML_ONLY_END
+////
+//PDF_ONLY
+You can learn more about multi-images in the <<understanding-images-and-multi-images>> section.
+////
+****
+
+[source,java]
+----
+Button getStarted = new Button("Let's Get Started!");
+FontImage.setMaterialIcon(getStarted, FontImage.MATERIAL_LINK);
+----
+
+The `getStarted` https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] is pretty self explanatory however the next line installing the font image isn't as clear. +
+https://www.codenameone.com/javadoc/com/codename1/ui/FontImage.html[FontImage] allows us to take a font (TTF) and use it as an icon or an image. This is quite powerful as fonts are rendered smoothly in every device density & can easily be adapted to theme conventions/colors.
+
+Codename One has the https://www.google.com/design/icons/[material design icon font] built into it, this provides a good set of basic icons that all applications can reuse across all platforms. You can also pick a custom icon font and make use of that using one of the many resources available on the web.
+
+The https://www.codenameone.com/javadoc/com/codename1/ui/FontImage.html[FontImage] class allows us to create an https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] object but in this case we chose to use https://www.codenameone.com/javadoc/com/codename1/ui/FontImage.html#setMaterialIcon-com.codename1.ui.Label-char-[setMaterialIcon]. The benefit of using that approach is simple, this method automatically uses the buttons styling (color, font size etc.) for the icon image.
+
+[source,java]
+----
+getStarted.setUIID("GetStarted");
+----
+
+The https://www.codenameone.com/javadoc/com/codename1/ui/Component.html#setUIID-java.lang.String-[setUIID] method allows us to define the theme styling used for a given component. By default a button would use the `"Button"` UIID so by changing this the button will have a different look.
+
+To understand what that would look like just double click the `theme.res` file and select the theme. Then double click the "GetStarted" entry in the list, you should see something like this:
+
+.The GetStarted UIID in the theme file
+image::img/developer-guide/theme-get-started-uiid.png[The GetStarted UIID in the theme file]
+
+// HTML_ONLY_START
+We will discuss theming further in the https://www.codenameone.com/manual/basics.html[basics] section.
+// HTML_ONLY_END
+////
+//PDF_ONLY
+We will discuss theming further in <<basics-section>>.
+////
+
+[source,java]
+----
+hi.addComponent(BorderLayout.CENTER,
+    LayeredLayout.encloseIn(
+        BoxLayout.encloseY(
+            new Label(theme.getImage("duke-no-logos.png")),
+                getStarted
+            ),
+        FlowLayout.encloseRightMiddle(apple)
+    )
+);
+----
+
+The code above is a bit terse, it uses the shortened syntax for Codename One, if you are used to other frameworks a slightly more verbose version of the same code might be clearer:
+
+[source,java]
+----
+Container tmpBoxLayout = new Container(new BoxLayout(BoxLayout.Y_AXIS));
+tmpBoxLayout.add(new Label(theme.getImage("duke-no-logos.png")));
+tmpBoxLayout.add(getStarted);
+Container tmpFlowLayout = new Container(new FlowLayout(Component.LEFT, Component.CENTER));
+tmpFlowLayout.add(apple);
+Container tmpLayeredContainer = new Container(new LayeredLayout());
+tmpLayeredContainer.add(tmpBoxLayout);
+tmpBoxLayout.add(tmpFlowLayout);
+hi.addComponent(BorderLayout.CENTER,tmpLayeredContainer);
+----
+
+What we are doing here is creating a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] ->  https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] hierarchy that can be used to render them onto the screen.
+// HTML_ONLY_START
+You can read more about the `Component` -> `Container` hierarchy in the  https://www.codenameone.com/manual/basics.html#_component_container_hierarchy[basics] section.
+// HTML_ONLY_END
+////
+//PDF_ONLY
+The <<component-container-hierarchy>> section discusses this subject further.
+////
+
+The root https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] is the `hi` https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] onto which we add a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] with a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout]. This means that the elements placed directly into that https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] will be positioned one on top of the other, we need that so the logos for the supported platforms will appear in Dukes hand.
+
+Then we place two containers, the first is a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[BoxLayout] container on the Y axis. This means the elements within this layout will order themselves vertically in a column. We place the image for Duke within this layout followed by the button.
+
+Next within the https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] we have a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] that is positioned to the right horizontally and to the middle of the available space vertically. This allows us to place the logos in Dukes hand which is roughly in that position. Initially we place the Apple logo within that layout and below we'll cover the code that animates that logo.
+
+TIP: You can gain insight into the Codename One component hierarchy by running the simulator and selecting the #Simulate->Component Inspector# menu option. This will present the component hierarchy as a <<hello-world-getting-started-hierarchy,navigatable tree>>.
+
+[[hello-world-getting-started-hierarchy]]
+.Component hierarchy for the getting started hello world app
+image::img/developer-guide/hello-world-getting-started-hierarchy.png[]
+
+[source,java]
+----
+getStarted.addActionListener((e) -> {
+    Display.getInstance().execute("https://www.codenameone.com/developers.html");
+});
+----
+
+We can use event callbacks to perform actions within a Codename One application. In this case we are launching the browser to the Codename One website.
+
+NOTE: This code snippet uses Java 8 lambda syntax for simplicity. It is functionally equivalent to <<unlambda-getting-started-sample>>.
+
+[[unlambda-getting-started-sample,this listing]]
+[source,java]
+----
+getStarted.addActionListener(new ActionListenr() {
+    public void actionPerformed(ActionEvent e) {
+        Display.getInstance().execute("https://www.codenameone.com/developers.html");
+    }
+});
+----
+
+// HTML_ONLY_START
+You can learn more about event handling in Codename One in the https://www.codenameone.com/manual/events.html[events] section.
+// HTML_ONLY_END
+////
+//PDF_ONLY
+You can learn more about event handling in Codename One in the <<events-top-level-section>>.
+////
+
+[source,java]
+----
+new UITimer(() -> {
+    //...
+}).schedule(2200, true, hi);
+hi.show();
+----
+
+We'll come back to the body of the https://www.codenameone.com/javadoc/com/codename1/ui/util/UITimer.html[UITimer] <<UITimer-Portion-Of-Get-started-demo,soon>>. But first lets discuss the general concept...
+
+The https://www.codenameone.com/javadoc/com/codename1/ui/util/UITimer.html[UITimer] class allows us to receive a callback within a fixed period of time. Here we schedule the timer to repeat (the `true` argument) every `2200` milliseconds. We need to bind this timer to the parent form, when we navigate to a different form it will no longer be active.
+
+TIP: Java contains a `Timer` class within the `java.util` package. However it's invoke within a separate thread which can cause issues when dealing with UI. The `UITimer` class can be used to handle UI in a seamless way.
+
+As the final line of code in this demo we just show the form which should be self explanatory.
+
+[[UITimer-Portion-Of-Get-started-demo]]
+[source,java]
+----
+if(apple.getParent() != null) {
+    apple.getParent().replace(apple, android, CommonTransitions.createFade(500));
+} else {
+    if(android.getParent() != null) {
+        android.getParent().replace(android, windows, CommonTransitions.createFade(500));
+    } else {
+        windows.getParent().replace(windows, apple, CommonTransitions.createFade(500));
+    }
+}
+----
+
+The https://www.codenameone.com/javadoc/com/codename1/ui/util/UITimer.html[UITimer]
+callback just replaces one component with another and uses the https://www.codenameone.com/javadoc/com/codename1/ui/animations/CommonTransitions.html#createFade-int-[fade transition]
+for the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html#replace-com.codename1.ui.Component-com.codename1.ui.Component-com.codename1.ui.animations.Transition-[replace]
+operation.
+
+It checks the current state by checking if the parent component is
+`null`. E.g. when we replace the `apple` label with the `android` label
+the parent container for `apple` will become `null`.
+
+==== Building & Deploying On Devices
+
+[[getting-started-project-settings]]
+.Codename One project preferences
+image::img/developer-guide/getting-started-project-settings.png[Codename One project preferences]
+
+You can use the <<getting-started-project-settings,project settings>>
+to configure almost anything. Specifically, the application title,
+application version, application icon etc. are all found in the project
+properties in the right click menu of your IDE.
+
+===== Certificates
+
+The most crucial thing for a final app is the developer certificate.
+The certificate indicates who the author of the app is and without it
+you won't be able to ship your app or update your app.
+
+WARNING: Backup your Android certificate and save its password!
+We can't stress this enough! +
+If you lose your Android certificate you will not be able to update your app.
+
+To create an Android or iOS certificate just use the generate button
+within the respective section in the preferences.
+
+NOTE: To generate an iOS certificate you will need an Apple
+developer account which needs to be purchased from Apple and has
+a waiting period for approval (less than a week).
+
+Certificates and provisioning are a big & complex subject that we cover in depth in the
+// HTML_ONLY_START
+https://www.codenameone.com/manual/signing.html[signing section].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+<<signing-section-top-heading,signing section>>.
+////
+
+TIP: You can reuse both Android and iOS certificates for all your applications. However, for iOS you will need to create provisioning profiles for every application.
+
+===== Sending A Build
+
+In order to get a native application for the devices you need to send a
+build to the build server. For that purpose you will need to signup at
+https://www.codenameone.com/ and click on the email validation link.
+
+Once you signed up you can right click the project and select one
+of the build target options and a build will be sent to the servers.
+
+NOTE: Desktop & JavaScript builds are for high grade paying
+subscriptions. Free subscribers have a build quota limit imposed
+monthly and a jar size limit. This are in place to prevent
+excessive build server resource consumption.
+
+.Right click menu options for sending device builds
+image::img/developer-guide/getting-started-right-click-menu.png[Right click menu options for sending device builds]
+
+Once the build is sent successfully you can get the result at
+https://www.codenameone.com/build-server.html
+
+[[build-results-qr-code]]
+.Build results on codenameone.com allow us to scan the QR code with our device to install instantly
+image::img/developer-guide/build-results-qr-code.png[Build results on codenameone.com allow us to scan the QR code with our device to install instantly]
+
+NOTE: Older builds are cleared within 3 days from the build servers.
+
+You can install the application either by scanning the QR code or
+emailing the install link to your account (using the #e-mail Link#
+button).
+
+You can download the binaries in order to upload them to the appstores.

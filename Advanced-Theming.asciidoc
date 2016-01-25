@@ -638,6 +638,7 @@ UIManager.getInstance().addThemeProps(h);
 Display.getInstance().getCurrent().refreshTheme();
 ----
 
+[[understanding-images-and-multi-images]]
 === Understanding Images & Multi-Images
 
 When working with a theme, we often use images for borders or backgrounds. We also use images within the
