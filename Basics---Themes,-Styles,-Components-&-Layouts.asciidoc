@@ -1,83 +1,115 @@
 [[basics-section,Basics Of Codename One]]
 === What Is A Theme, What Is A Style & What Is a Component?
 
-Every visual element within Codename One is a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component], the button on the screen is a link:https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] and so is the link:https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] in which it is placed. This is all represented within the link:https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component class], which is probably the most central class in Codename One.
+Every visual element within Codename One is a
+https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component],
+the button on the screen is a
+https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component]
+and so is the
+https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form]
+in which it is placed. This is all represented within the https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component class],
+which is probably the most central class in Codename One.
 
-Several style objects determine the appearance of the component, every component has 4 style objects associated with it: `Selected`, `Unselected`, `Disabled` & `Pressed`.
+Several style objects determine the appearance of the component,
+every component has 4 style objects associated with it:
+`Selected`, `Unselected`, `Disabled` & `Pressed`.
+
+TIP: If you wish to set a value to all component states you can
+use `getAllStyles()` which implicitly sets all the
+different styles. However, notice that you must only use it for write operations (`set`) and never use it for read operations (`get`).
 
 Only one style is applicable at any given time and it can be queried via the `getStyle()` method. A style contains the colors, fonts, border and spacing information relating to how the component is presented to the user.
 
-Notice that you should not use `getStyle()` in normal execution but instead use `getUnselectedStyle()`, `getSelectedStyle()`, `getPressedStyle()` & `getDisabledStyle()`. The reasoning is simple, `getStyle()` might return any one of those 4 depending on component state and you might not get the result you want. You should only use`getStyle()` when painting the component itself to query information and not to set information. If you wish to set a value to all component states you can use `getAllStyles()` which implicitly sets all the different styles.
+NOTE: You should not use `getStyle()` in normal execution but
+instead use `getUnselectedStyle()`, `getSelectedStyle()`,
+`getPressedStyle()` & `getDisabledStyle()`. The reasoning is
+simple, `getStyle()` might return any one of those 4
+depending on component state and you might not get the
+result you want. You should only use`getStyle()` when
+painting the component (e.g. in the `paint` callback method)
+to query information and not to set information.
 
 A theme allows the designer to define the styles externally via a set of UIID’s (User Interface ID’s), the themes are created via the Codename One Designer tool and allow developers to separate the look of the component from the application logic.
 
 === Creating A Native Theme
 
-When creating a Codename One theme the default uses the platform native theme
+By default Codename One applications are created with a theme
+that derives from the builtin OS native theme. You can add
+additional themes into the resource file by pressing the #Add
+A New Theme# button. You can also create multiple themes and
+ship them with your app or download them dynamically.
 
-[[create-theme]]
-.Create Theme
-image::img/developer-guide/create-theme.png[Create Theme]
+You can create a theme from scratch or customize one of the Codename one themes to any look you desire.
 
-You can easily create a theme with any look you desire or you can "inherit" the platform native theme and start from that point. When adding a new theme you are given the option.
+TIP: To preview the look of your theme in the various platforms use the #Native Theme# <<designer-native-theme-menu,menu option>> in the designer.
 
-Any theme can be configured to derive a native theme
+[[designer-native-theme-menu]]
+.The native theme menu option
+image::img/developer-guide/designer-native-theme-menu.png[The native theme menu option]
 
-[[derive-native-theme]]
-.Derive Native Theme
-image::img/developer-guide/derive-native-theme.png[Derive Native Theme]
+You can easily create deep customizations that span across
+all themes by adding a UIID or changing an existing UIID.
+E.g. going back to our original hello world application the
+"GetStarted" UIID is defined within the designer as:
 
-Codename One uses a theme constant called `includeNativeBool`, when that constant is set to `true` Codename One starts by loading the native theme first and then applying all the theme settings. This effectively means your theme "derives" the style of the native theme first, similar to the cascading effect of CSS.
+- A green background
+- White forground
+- A thin medium sized font
+- Center aligned text
+- A small amount of spacing between the text and the edges
 
-By avoiding this flag you can create themes that look _EXACTLY_ the same on all platforms.
-You can simulate different OS platforms by using the native theme menu option
+To achieve the colors we <<get-started-theme-color,define them in the color tab>>.
 
-[[native-theme-menu]]
-.Native Theme Menu Item
-image::img/developer-guide/native-theme-menu.png[Native Theme Menu Item]
+IMPORTANT: We define the transparency to 255 which means the
+background will be a solid green color. This is important since
+the native OS's might vary with the default value for background
+transparency so this should be defined explicitly.
 
-Developers can pick the platform of their liking and see how the theme will appear in that particular platform by selecting it and having the preview update on the fly.
+[[get-started-theme-color]]
+.The Color tab for the get started button theme settings
+image::img/developer-guide/get-started-theme-color.png[The Color tab for the get started button theme settings]
 
-You can easily create deep customizations that span across all themes
+The alignment of the text is pretty simple, notice that the
+alignment style attribute applies to text and doesn't apply
+to other elements. To align other elements we use layout manager logic.
 
-[[deep-customizations]]
-.Deep customizations
-image::img/developer-guide/deep-customizations.png[Deep customizations]
+.The alignment tab for the get started button theme settings
+image::img/developer-guide/get-started-theme-alignment.png[The alignment tab for the get started button theme settings]
 
-In this case we just customized the UIID of a label and created a style for the new UIID. When deriving a native theme it's important to check the various platform options to make sure that basic assumptions aren't violated. E.g. labels might be transparent on one platform but opaque on others. Or labels might look good in a dialog in Android but look horrible in an iOS dialog.
+Padding can be expressed in pixels, millimeters (approximate)
+or percentages of the screen size.
 
-TIP: Use the `DialogBody` UIID for text content within a dialog.
+TIP: We recommend using millimeters for all measurements to
+keep the code portable for various device DPI's.
 
-Codename One allows you to override a resource for a specific platform
+.The padding tab for the get started button theme settings
+image::img/developer-guide/get-started-theme-padding.png[The padding tab for the get started button theme settings]
 
-[[override-resource]]
-.Override resources for specific platform
-image::img/developer-guide/override-resource.png[Override resources for specific platform]
+The font uses native OS light font but has a fallback for
+older OS's that don't support truetype fonts. The "True Type"
+font will be applicable for most modern OS's. In the case of
+the "native:" fonts Android devices will use #Roboto# whereas
+iOS devices will use #Helvetica Neue#. You can supply your
+own TTF and work with that.
 
-A common case we run into when adapting for platform specific looks is that a specific resource should be different to match the platform conventions. The https://www.codenameone.com/javadoc/java/lang/Override.html[Override] feature allows us to define resources that are specific to a given platform combination. https://www.codenameone.com/javadoc/java/lang/Override.html[Override] resources take precedence over embedded resources thus allowing us to change the look or even behavior (when overriding a GUI builder element) for a specific platform/OS.
+IMPORTANT: Since Codename One cannot legally ship
+#Helvetica Neue# fonts the simulator will fallback to #Roboto#
+on PC's.
 
-To override select the platform where overriding is applicable
+WARNING: At the time of this writing the desktop/simulator
+version of the Roboto font doesn't support many common character
+sets (languages). This will have no effect on an Android
+device where thenative font works properly.
 
-[[override-platform]]
-.Override platform
-image::img/developer-guide/override-platform.png[Override platform]
-
-Then click the green checkbox to define that this resource is specific to this platform. All resources added at this point will only apply to the given platform. If you change your mind and are no longer interested in a particular override just delete it in the override mode and it will no longer be overridden.
-
-In this case we just select a new image object applicable to this platform
-
-[[override-for-ios]]
-.Override for iOS
-image::img/developer-guide/override-for-ios.png[Override for iOS]
-
-Selecting the `...` button does this easily. We can do the same in the GUI builder although this is a dangerous road to start following since it might end up with a great deal of fragmentation.
+.The font tab for the get started button theme settings
+image::img/developer-guide/get-started-theme-font.png[The font tab for the get started button theme settings]
 
 [[component-container-hierarchy,Component -> Container Hierarchy]]
 === Component/Container Hierarchy
 
 [[component-hierarchy]]
-.Component Hierarchy
-image::img/developer-guide/component-hierarchy.png[Component Hierarchy]
+.Codename One Simplified Component Hierarchy
+image::img/developer-guide/component-hierarchy.png[Codename One Simplified Component Hierarchy]
 
 The component class is the basis of all UI widgets in Codename One, to arrange multiple components together we use the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class which itself “IS A” https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] subclass.
 The https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] is a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] that contains Components effectively allowing us to nest Containers infinitely to build any type of visual hierarchy we want by nesting Containers.
@@ -91,7 +123,9 @@ image::img/developer-guide/component-uml.png[Component UML]
 
 https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] managers are installed on the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class and effectively position the Components within the given container. The https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] class is abstract and allows users to create their own layout managers, however Codename One ships with multiple layout managers allowing for the creation of many layout types.
 
-The layout managers are designed to allow developers to build user interfaces that seamlessly adapt to all resolutions and thus they don’t state the component size/position but rather the intended layout behavior.  To install a layout manager one does something like this:
+The layout managers are designed to allow developers to build user interfaces that seamlessly adapt to all resolutions and thus don’t state the component size/position but rather the intended layout behavior.
+
+To install a layout manager one does something like this:
 
 [source,java]
 ----
@@ -103,9 +137,34 @@ c.addComponent(new Button("3"));
 
 This would produce 3 buttons, one next to the other horizontally.
 
-There are two major types of layout managers: https://www.codenameone.com/javadoc/com/codename1/ui/validation/Constraint.html[Constraint] based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] sometimes explicitly and sometimes implicitly. Codename One ships with 3 such layouts link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout], link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/TableLayout.html[TableLayout] & link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout].
+This can also be expressed using a shorter syntax since the `add` method returns a container:
 
-A constraint layout _CAN_ accept a value when adding the component to indicate its position. Notice that some layout manager require such a value (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout]) whereas other constraint based layout managers will fallback to a sensible default (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.html[TableLayout]). e.g.:
+[source,java]
+----
+Container c = new Container(new BoxLayout(BoxLayout.X_AXIS)).
+    add(new Button("1")).
+    add(new Button("2")).
+    add(new Button("3"));
+----
+
+TIP: The `add` method can also accept an Image or a String. This will effectively wrap such data in a label so `add("abc")` would be equivalent to `add(new Label("abc"))`.
+
+There is an even shorter version since most layout managers have helper methods to facilitate smaller code sizes e.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[BoxLayout] has https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html#encloseX-com.codename1.ui.Component...-[encloseX(Component...)] that can be used as such:
+
+[source,java]
+----
+Container c = BoxLayout.encloseX(new Button("1"),
+                    new Button("2"), new Button("3"));
+----
+
+==== Constraint Based Layout Managers
+
+There are two major types of layout managers: +
+Constraint based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] sometimes explicitly and sometimes implicitly. Codename One ships with 5 such layouts https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout], https://www.codenameone.com/javadoc/com/codename1/ui/layouts/TableLayout.html[TableLayout], https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout],  https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout] & https://www.codenameone.com/javadoc/com/codename1/ui/layouts/mig/MigLayout.html[MigLayout].
+
+A constraint layout _CAN_ accept a value when adding the component to indicate its position. Notice that some layout manager require such a value (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] will throw an exception if a constraint is missing) whereas other constraint based layout managers will fallback to a sensible default (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.html[TableLayout]).
+
+You can use a constraint based layout like https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] using syntax like this:
 
 [source,java]
 ----
@@ -115,7 +174,63 @@ c.addComponent(BorderLayout.NORTH, new Button("2"));
 c.addComponent(BorderLayout.SOUTH, new Button("3"));
 ----
 
-This will stretch button 1 across the center of the container and buttons 2-3 will be stretched horizontally at the top and bottom of the container. Notice that the order to adding doesn’t mean much once we have a constraint involved.
+This will stretch button 1 across the center of the container and buttons 2-3 will be stretched horizontally at the top and bottom of the container.
+
+NOTE: The order to adding doesn’t mean much for most constraint based layouts involved.
+
+Like the above sample code this too can be written using terse syntax e.g.:
+
+[source,java]
+----
+Container c = new Container(new BorderLayout()).
+        add(BorderLayout.CENTER, new Button("1")).
+        add(BorderLayout.NORTH, new Button("2")).
+        add(BorderLayout.SOUTH, new Button("3"));
+----
+
+This can also be written with a helper method from the layout e.g.
+
+[source,java]
+----
+Container c = BorderLayout.center(new Button("1")).
+        add(BorderLayout.NORTH, new Button("2")).
+        add(BorderLayout.SOUTH, new Button("3"));
+----
+
+==== Understanding Preferred Size
+
+The link:https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] class
+contains many useful methods, one of the most important ones is `calcPreferredSize()` which is invoked to
+recalculate the size a component “wants” when something changes
+
+NOTE: By default Codename One invokes the `getPreferredSize()`
+method and not `calcPreferredSize()` directly. +
+`getPreferredSize()` invokes `calcPreferredSize()` &
+caches the value.
+
+The preferred size is decided by the component based on many constraints such as the font size, border sizes,
+padding etc.
+
+When a layout manager positions & sizes the component, it **MIGHT** take the preferred size into account. Notice that it **MIGHT** ignore it entirely!
+
+E.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] always gives components their exact preferred size, yet
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] resizes the center component by default (and the other components on one of their axis).
+
+You can define a group of components to have the same preferred width or height by using the `setSameWidth`
+& `setSameHeight` methods:
+
+[source,java]
+----
+Component.setSameWidth(cmp1, cmp2, cmp3, cmp4);
+Component.setSameHeight(cmp5, cmp6, cmp7);
+----
+
+.Setting The Preferred Size
+****
+Codename One has a `setPreferredSize` method that allows developers to explicitly request the size of the component. However, this caused quite a lot of problems since the preferred size should change with device orientation or similar operations. The API also triggered frequent inadvertant hardcoding of UI values. As a result the method was deprecated.
+
+We recommend developers use `setSameWidth`, `setSameHeight` when sizing alignment is needed. `setHidden` when hiding is needed. As a last resort we recommend overriding `calcPreferredSize`.
+****
 
 ==== Flow Layout
 
@@ -124,9 +239,9 @@ This will stretch button 1 across the center of the container and buttons 2-3 wi
 image::img/developer-guide/flow-layout.png[Flow Layout]
 
 link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[Flow layout] can be
-used to just let the components “flow” horizontally and break a line when reaching the end of the component.
-It is the default layout manager for Codename One, but because it is so flexible it could be problematic since it
-can cause the preferred size of the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] to provide false information, triggering endless layout reflows (see below).
+used to just let the components “flow” horizontally and break a line when reaching the edge of the container.
+It is the default layout manager for containers, but because it is so flexible it is often problematic as it
+can cause the preferred size of the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] to provide false/misleading information, triggering endless <<layout-reflows,layout reflows>>.
 
 Flow layout can be aligned to the left (by default), to the center, or to the right. Components within the flow layout get their natural preferred size by default and are not stretched in any axis.
 
@@ -175,10 +290,51 @@ Box layout accepts the axis in its constructor, the axis can be either `BoxLayou
 image::img/developer-guide/border-layout.png[Border Layout]
 
 link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[Border layout] is quite
-unique, it’s a constraint-based layout that can place up to 5 components in one of the 5 positions: North, South,
-East, West or Center.
+unique, it’s a constraint-based layout that can place up to 5 components in one of the 5 positions: `NORTH`, `SOUTH`,
+`EAST`, `WEST` or `CENTER`.
 
-The layout always stretches the North/South components on the X-axis to completely fill the container and the East/West components on the Y-axis. The center component is stretched to fill the remaining area by default. However, the border layout has a flag to manipulate the behavior of the center component allowing it to be placed in the absolute center without stretching.
+[source,java]
+----
+Form hi = new Form("Border Layout", new BorderLayout());
+hi.add(BorderLayout.CENTER, new Label("Center")).
+    add(BorderLayout.SOUTH, new Label("South")).
+    add(BorderLayout.NORTH, new Label("North")).
+    add(BorderLayout.EAST, new Label("East")).
+    add(BorderLayout.WEST, new Label("West"));
+hi.show();
+----
+
+The layout always stretches the `NORTH`/`SOUTH` components on the X-axis to completely fill the container and the `EAST`/`WEST` components on the Y-axis. The center component is stretched to fill the remaining area by default. However, the `setCenterBehavior` allows us to manipulate the behavior of the center component so it is placed in the center without stretching.
+
+E.g.:
+
+[source,java]
+----
+Form hi = new Form("Border Layout", new BorderLayout());
+((BorderLayout)hi.getLayout()).setCenterBehavior(BorderLayout.CENTER_BEHAVIOR_CENTER);
+hi.add(BorderLayout.CENTER, new Label("Center")).
+    add(BorderLayout.SOUTH, new Label("South")).
+    add(BorderLayout.NORTH, new Label("North")).
+    add(BorderLayout.EAST, new Label("East")).
+    add(BorderLayout.WEST, new Label("West"));
+hi.show();
+----
+
+Results in:
+
+.Border Layout with CENTER_BEHAVIOR_CENTER
+image::img/developer-guide/border-layout-center.png[Border Layout with CENTER_BEHAVIOR_CENTER]
+
+NOTE: Because of its scaling behavior scrolling a border
+layout makes no sense. However it is a common mistake to
+apply a border layout to a scrollable container or trying
+to make a border layout scrollable. That is why `Container`  explicitly blocks scrolling on a border layout.
+
+In the case of RTL footnote:[RTL = Right To Left or Bidi = bi-directional. A common term used for languages such as Hebrew or Arabic that are written from the right to left direction hence all the UI needs to be "reversed". Bidi denotes the fact that while the language is written from right to left, the numbers are still written in the other direction hence two directions...] the EAST and WEST values are implicitly reversed as shown in this image:
+
+.Border Layout in RTL mode
+image::img/developer-guide/border-layout-RTL.png[Border Layout in RTL mode]
+
 
 ==== Grid Layout
 
@@ -258,27 +414,7 @@ layered.addComponent(bottomRight);
 
 Forms have a built in layered layout that you can access via `getLayeredPane()`, this will allow you to overlay elements on top of the content pane.
 
-==== Understanding Preferred Size
-
-The link:https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] class
-contains many useful methods, one of the most important ones is `calcPreferredSize()` which is invoked to
-recalculate the size a component “wants” when something changes (by default Codename One calls
-`getPreferredSize()` which caches the value).
-
-The preferred size is decided by the component based on many constraints such as the font size, border sizes,
-padding etc. When a layout places the component, it will size it based on its preferred size or ignore its preferred
-size either entirely or partially. E.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] always gives components their exact preferred size, yet
-https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] resizes the center component by default (and the other components on one of their axis).
-
-You can define a group of components to have the same preferred width or height by using the `setSameWidth`
-& `setSameHeight` methods:
-
-[source,java]
-----
-Component.setSameWidth(cmp1, cmp2, cmp3, cmp4);
-Component.setSameHeight(cmp5, cmp6, cmp7);
-----
-
+[[layout-reflows]]
 ==== Layout Reflow
 
 When adding a component to a form which isn’t shown on the screen, there is no need to tell the UI to repaint or reflow. This happens implicitly. However, when adding a component to a UI that is already visible, the component will not show by default.

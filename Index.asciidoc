@@ -490,6 +490,7 @@ Then we place two containers, the first is a https://www.codenameone.com/javadoc
 
 Next within the https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] we have a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] that is positioned to the right horizontally and to the middle of the available space vertically. This allows us to place the logos in Dukes hand which is roughly in that position. Initially we place the Apple logo within that layout and below we'll cover the code that animates that logo.
 
+[[component-inspector-tip]]
 TIP: You can gain insight into the Codename One component hierarchy by running the simulator and selecting the #Simulate->Component Inspector# menu option. This will present the component hierarchy as a <<hello-world-getting-started-hierarchy,navigatable tree>>.
 
 [[hello-world-getting-started-hierarchy]]
