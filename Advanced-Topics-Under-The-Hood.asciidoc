@@ -188,7 +188,7 @@ the discussion forum if you don't find what you need here:
 |true/false defaults to true. Indicates whether the user is prompted for permissions on Blackberry devices.
 
 |google.adUnitId
-|Allows integrating Admob/Google Play ads into the application see link:http://www.codenameone.com/blog/adding-google-play-ads.html[this]
+|Allows integrating Admob/Google Play ads into the application see link:https://www.codenameone.com/blog/adding-google-play-ads.html[this]
 
 |rim.ignor_legacy
 |true/false defaults to false. When set to true the Blackberry build targets only 5.0 devices and newer and doesn’t build the 4.x version.
@@ -331,7 +331,7 @@ Container c = u.createContainer(r, "uiNameInResource");
 
 (Notice that since https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] & https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html[Dialog] both derive from https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] you can just downcast to the appropriate type).
 
-This would work for any resource file and can work completely dynamically! E.g. you can download a resource file on the fly and just show the UI that is within the resource file... That is what link:http://www.codenameone.com/codename-one-live.html[Codename One LIVE!] is doing internally.
+This would work for any resource file and can work completely dynamically! E.g. you can download a resource file on the fly and just show the UI that is within the resource file... That is what link:https://www.codenameone.com/codename-one-live.html[Codename One LIVE!] is doing internally.
 
 ==== IDE Bindings
 

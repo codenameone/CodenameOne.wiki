@@ -2,14 +2,14 @@ NOTICE: Drawing is considered a low level API that might introduce some platform
 
 === Basics - Where & How Do I Draw Manually?
 
-link:http://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[The https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] class] is responsible
+link:https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[The https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] class] is responsible
 for drawing basics, shapes, images and text, it is never instantiated by the developer and is always passed on by the
 Codename One API.
 
-You can gain access to a link:http://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics]
+You can gain access to a link:https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics]
 object by doing one of the following:
 
-* *Derive https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] or a subclass of link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component]* -
+* *Derive https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] or a subclass of link:https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component]* -
 within https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] there are several methods that allow developers to modify the drawing behavior, notice that https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form]
 is a subclass of component and thus features all of these methods. These can be overridden to change the way the
 component is drawn:
@@ -344,10 +344,10 @@ paths and curves and caching the shape drawn in the GPU.
 === A 2D Drawing App
 
 We can demonstrate shape drawing with a simple example of a drawing app, that allows the user to tap the screen to draw a contour picture.
-The app works by simply keeping a link:http://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath]
+The app works by simply keeping a link:https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath]
 in memory, and continually adding points as bezier curves.  Whenever a point is added, the path is redrawn to the screen.
 
-The center of the app is the `DrawingCanvas` class, which extends link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component].
+The center of the app is the `DrawingCanvas` class, which extends link:https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component].
 
 [source,java]
 ----
@@ -383,9 +383,9 @@ public class DrawingCanvas extends Component {
 ----
 
 Conceptually this is very basic component.  We will be overriding the
-link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html#paintBackground(com.codename1.ui.Graphics)[`paintBackground()`]
+link:https://www.codenameone.com/javadoc/com/codename1/ui/Component.html#paintBackground(com.codename1.ui.Graphics)[`paintBackground()`]
 method to draw the path.  We keep a reference to a
-link:http://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath]
+link:https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath]
 object (which is the concrete implementation of the https://www.codenameone.com/javadoc/com/codename1/ui/geom/Shape.html[Shape] interface in Codename One) to store each successive
 point in the drawing.  We also parametrize the stroke width and color.
 
@@ -434,14 +434,14 @@ to allow for smoother edges by using quadratic curves instead of lines.
 
 Codename One's https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath] class includes two methods for drawing curves:
 
-1. link:http://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html#quadTo(float,%20float,%20float,%20float)[`quadTo()`] :
+1. link:https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html#quadTo(float,%20float,%20float,%20float)[`quadTo()`] :
         Appends a quadratic bezier curve.  It takes 2 points: a control point, and an end point.
-2. link:http://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html#curveTo(float,%20float,%20float,%20float,%20float,%20float)[`curveTo()`] :
+2. link:https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html#curveTo(float,%20float,%20float,%20float,%20float,%20float)[`curveTo()`] :
         Appends a cubic bezier curve, taking 3 points:  2 control points, and an end point.
 
-See the link:http://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[General Path javadocs] for the full API.
+See the link:https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[General Path javadocs] for the full API.
 
-We will make use of the link:http://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html#quadTo(float,%20float,%20float,%20float)[`quadTo()`]
+We will make use of the link:https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html#quadTo(float,%20float,%20float,%20float)[`quadTo()`]
 method to append curves to the drawing as follows:
 
 [source,java]
@@ -481,7 +481,7 @@ image::img/developer-guide/quadto-example.png[Result of quadTo example]
 The `DrawingCanvas` example is a bit naive in that it assumes that the device supports the shape API.  If I were
 to run this code on a device that doesn't support the https://www.codenameone.com/javadoc/com/codename1/ui/geom/Shape.html[Shape] API, it would just draw a blank canvas where I
 expected my shape to be drawn.  You can fall back gracefully if you make use of the
-link:http://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html#isShapeSupported()[`Graphics.isShapeSupported()`] method.  E.g.
+link:https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html#isShapeSupported()[`Graphics.isShapeSupported()`] method.  E.g.
 
 [source,java]
 ----

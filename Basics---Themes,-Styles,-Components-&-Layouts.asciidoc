@@ -1,7 +1,7 @@
 [[basics-section,Basics Of Codename One]]
 === What Is A Theme, What Is A Style & What Is a Component?
 
-Every visual element within Codename One is a component, the button on the screen is a link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] and so is the link:http://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] in which it is placed. This is all represented within the link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component class], which is probably the most central class in Codename One.
+Every visual element within Codename One is a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component], the button on the screen is a link:https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] and so is the link:https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] in which it is placed. This is all represented within the link:https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component class], which is probably the most central class in Codename One.
 
 Several style objects determine the appearance of the component, every component has 4 style objects associated with it: `Selected`, `Unselected`, `Disabled` & `Pressed`.
 
@@ -103,7 +103,7 @@ c.addComponent(new Button("3"));
 
 This would produce 3 buttons, one next to the other horizontally.
 
-There are two major types of layout managers: https://www.codenameone.com/javadoc/com/codename1/ui/validation/Constraint.html[Constraint] based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] sometimes explicitly and sometimes implicitly. Codename One ships with 3 such layouts link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout], link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/TableLayout.html[TableLayout] & link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout].
+There are two major types of layout managers: https://www.codenameone.com/javadoc/com/codename1/ui/validation/Constraint.html[Constraint] based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] sometimes explicitly and sometimes implicitly. Codename One ships with 3 such layouts link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout], link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/TableLayout.html[TableLayout] & link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout].
 
 A constraint layout _CAN_ accept a value when adding the component to indicate its position. Notice that some layout manager require such a value (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout]) whereas other constraint based layout managers will fallback to a sensible default (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.html[TableLayout]). e.g.:
 
@@ -123,7 +123,7 @@ This will stretch button 1 across the center of the container and buttons 2-3 wi
 .Flow Layout
 image::img/developer-guide/flow-layout.png[Flow Layout]
 
-link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[Flow layout] can be
+link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[Flow layout] can be
 used to just let the components “flow” horizontally and break a line when reaching the end of the component.
 It is the default layout manager for Codename One, but because it is so flexible it could be problematic since it
 can cause the preferred size of the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] to provide false information, triggering endless layout reflows (see below).
@@ -163,7 +163,7 @@ image::img/developer-guide/box-layout-x.png[BoxLayout X]
 .BoxLayout Y
 image::img/developer-guide/box-layout-y.png[BoxLayout Y]
 
-link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[Box layout] allows
+link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[Box layout] allows
 placing components in a horizontal or a vertical line that doesn’t break the line. Components are stretched
 along the opposite axis, e.g. X axis box will flow components horizontally and stretch them vertically.
 
@@ -174,7 +174,7 @@ Box layout accepts the axis in its constructor, the axis can be either `BoxLayou
 .Border Layout
 image::img/developer-guide/border-layout.png[Border Layout]
 
-link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[Border layout] is quite
+link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[Border layout] is quite
 unique, it’s a constraint-based layout that can place up to 5 components in one of the 5 positions: North, South,
 East, West or Center.
 
@@ -185,7 +185,7 @@ The layout always stretches the North/South components on the X-axis to complete
 .Grid Layout
 image::img/developer-guide/grid-layout.png[Grid Layout]
 
-The link:http://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridLayout.html[Grid Layout] accepts a predefined grid (rows/columns) and grants all components within it an equal size based on the dimensions of the largest component. It is an excellent layout for a set of icons in a grid. It can also dynamically calculate the columns/rows based on available space.
+The link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridLayout.html[Grid Layout] accepts a predefined grid (rows/columns) and grants all components within it an equal size based on the dimensions of the largest component. It is an excellent layout for a set of icons in a grid. It can also dynamically calculate the columns/rows based on available space.
 
 ==== Table Layout
 
@@ -260,7 +260,7 @@ Forms have a built in layered layout that you can access via `getLayeredPane()`,
 
 ==== Understanding Preferred Size
 
-The link:http://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] class
+The link:https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] class
 contains many useful methods, one of the most important ones is `calcPreferredSize()` which is invoked to
 recalculate the size a component “wants” when something changes (by default Codename One calls
 `getPreferredSize()` which caches the value).
@@ -423,4 +423,4 @@ The https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.h
 2.	AWT layout managers also synchronize a lot on the AWT thread. This is no longer necessary since Codename One is single threaded, like Swing.
 3.	Components are positioned relatively to container so the layout code can start at 0, 0 (otherwise it will be slightly offset).
 
-Other than those things it’s mostly just fixing method signatures and import statements, which are slightly different. Pretty trivial stuff and https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout] from project Harmony is now working on Codename One.
+Other than those things it’s mostly just fixing method  and import statements, which are slightly different. Pretty trivial stuff and https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout] from project Harmony is now working on Codename One.

@@ -10,12 +10,12 @@ is available to pro users only since it makes use of the Codename One cloud:
 
 [source,java]
 ----
-Message m = new Message("<html><body>Check out <a href=\"http://www.codenameone.com/\">Codename One</a></body></html>");
+Message m = new Message("<html><body>Check out <a href=\"https://www.codenameone.com/\">Codename One</a></body></html>");
 m.setMimeType(Message.MIME_HTML);
 
 // notice that we provide a plain text alternative as well in the send method
 boolean success = m.sendMessageViaCloudSync("Codename One", "destination@domain.com", "Name Of User", "Message Subject",
-                            "Check out Codename One at http://www.codenameone.com/");
+                            "Check out Codename One at https://www.codenameone.com/");
 ----
 
 ==== SMS Portability
@@ -322,7 +322,7 @@ Add facebook.appId build hint to your project properties and in your code do the
 //use your own facebook app identifiers here
 //These are used for the Oauth2 web login process on the Simulator.
 String clientId = "1171134366245722";
-String redirectURI = "http://www.codenameone.com/";
+String redirectURI = "https://www.codenameone.com/";
 String clientSecret = "XXXXXXXXXXXXXXXXXXXXXXXXXX";
 Login fb = FacebookConnect.getInstance();
 fb.setClientId(clientId);
@@ -417,7 +417,7 @@ The main class of interest is https://www.codenameone.com/javadoc/com/codename1/
 
        FaceBookAccess.setClientId("132970916828080");
         FaceBookAccess.setClientSecret("6aaf4c8ea791f08ea15735eb647becfe");
-        FaceBookAccess.setRedirectURI("http://www.codenameone.com/");
+        FaceBookAccess.setRedirectURI("https://www.codenameone.com/");
         FaceBookAccess.setPermissions(new String[]{"user_location", "user_photos", "friends_photos", "publish_stream", "read_stream", "user_relationships", "user_birthday",
                     "friends_birthday", "friends_relationships", "read_mailbox", "user_events", "friends_events", "user_about_me"});
         FaceBookAccess.getInstance().showAuthentication(new ActionListener() {

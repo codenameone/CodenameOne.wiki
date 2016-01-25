@@ -94,7 +94,7 @@ Codename One achieves fast performance by drawing using the native gaming API's 
 
 One of the confusing things about Codename One is the versions. Since Codename One is a SaaS product versioning isn't as simple as a 2.x or 3.x moniker. However, to conform to this convention Codename One does make versioned releases which contribute to the general confusion.
 
-When a version of Codename One is released the version number refers to the libraries at the time of the release. These libraries are then frozen and are made available to developers who use the http://www.codenameone.com/how-do-i---get-repeatable-builds-build-against-a-consistent-version-of-codename-one-use-the-versioning-feature.html[Versioned Builds] feature. The plugin, which includes the designer as well as all development that is unrelated to versioned builds continues with its regular updates immediately after release. The same is true for the build servers that move directly to their standard update cycle.
+When a version of Codename One is released the version number refers to the libraries at the time of the release. These libraries are then frozen and are made available to developers who use the https://www.codenameone.com/how-do-i---get-repeatable-builds-build-against-a-consistent-version-of-codename-one-use-the-versioning-feature.html[Versioned Builds] feature. The plugin, which includes the designer as well as all development that is unrelated to versioned builds continues with its regular updates immediately after release. The same is true for the build servers that move directly to their standard update cycle.
 
 === History
 
@@ -180,14 +180,23 @@ image::img/developer-guide/nb-proper-package-name.png[Setting a proper package n
 [[sidebar-package-names-unique-ids]]
 .Package Names & Unique Id's
 ****
-Getting the package name right in a project is crucial and very hard to change after the fact. App stores recognize your app based on its package name so if you would want/need to change that in the future this might become impossible.
+A good package name in a project is crucial and very hard/impossible
+to change after the fact. App stores recognize your app based on its
+package name so if you would want/need to change that in the future
+this might become impossible.
 
-The convention used both by Java, itunes, google play etc. is to use a reverse domain notation. E.g. if your company is called "ACME" and has the domain acme.com. Your package names should start with `com.acme`
+The convention used both by Java, itunes, google play etc. is to use
+a reverse domain notation. E.g. if your company is called "ACME" and
+has the domain acme.com. Your package names should start with `com.acme`
 
-A common mistake is to put your project directly in the root package of your company which will make it inconvenient to position future projects from your company so use something similar to `com.acme.myapp` as your package name.
+A common mistake is to put your project directly in the root package
+of your company which will make it inconvenient to position future
+projects from your company so use something similar to
+`com.acme.myapp` as your package name.
 ****
 
-By default a nice looking hello world project is created. We will maintain this default for the purpose of this walk-thru.
+By default a nice looking hello world project is created. We
+will maintain this default for the purpose of this walk-thru.
 
 .Default project structure
 image::img/developer-guide/nb-default-project-structure.png[Default project structure]
@@ -214,7 +223,7 @@ To run the application just press the IDE's play button and you should see somet
 
 [[new-hello-world-app]]
 .The default hello world Codename One app
-image::img/developer-guide/new-hello-world-app.png[The default hello world Codename One app]
+image::img/developer-guide/new-hello-world-app.png[The default hello world Codename One app,width=50%]
 
 ==== The Source Code Of The Hello World App
 
@@ -300,9 +309,7 @@ public class SuperDuperApp {
 }
 ----
 
-The class package can't be modified easily after the initial generation of the code (see <<sidebar-package-names-unique-ids>>).
-
-The import statements should be self explanatory and so we'll focus on the class itself initially:
+The class package and import statements should be self explanatory so we'll focus on the class itself:
 
 [source,java]
 ----
@@ -324,7 +331,14 @@ public class SuperDuperApp {
 }
 ----
 
-The main class doesn't implement any interface or extend a base class, however the Codename One runtime expects it to have these 4 methods and maintain the method signatures. We also keep two variables by default in a hello world application:
+The main class doesn't implement any interface or extend a base class, however the Codename One runtime expects it to have these 4 methods and maintain the method signatures.
+
+IMPORTANT: A common mistake developers make is writing
+code that throws a checked exception and then letting the
+IDE "auto-correct" the code by adding a throws clause to
+the parent method. This will fail during a device build.
+
+We also keep two variables by default in a hello world application:
 
 - `theme` - allows us to set the look of the application. A theme object maps to the `theme.res` file where a lot of data can be stored e.g. images, localization etc.
 - `current` - the current application http://codenameone.com/javadoc/com/codename1/ui/Form.html[Form]. A http://codenameone.com/javadoc/com/codename1/ui/Form.html[Form] is the top level class responsible for placing a UI in Codename One. Think of it as you would think about a `Frame` in AWT, `JFrame` in Swing, `Activity` + `View` in Android, `UIController` + `View` in iOS & the `html` tag in HTML. +
@@ -342,7 +356,8 @@ The object passed to init is the native OS context object, it can be null but ca
 
 - `destroy()` - this callback isn't guaranteed since an OS might kill the app and neglect to invoke this method. However, most OS's will invoke this method before completely closing the app. Since `stop()` will be invoked first its far better to write code there.
 
-By default we save the current form
+By default Codename One applications save/restore the
+current form with code like this:
 
 [[suspend-resume-behavior-code-sample,Suspend/Resume Behavior]]
 [source,java]
@@ -367,7 +382,7 @@ Now all that remains is the content of the `start()` method, we'll break the bod
 Form hi = new Form("Welcome", new BorderLayout(BorderLayout.CENTER_BEHAVIOR_CENTER_ABSOLUTE));
 ----
 
-In this block we create a new https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] named `hi`. We give it the title `"Welcome"` which will be displayed at the top. We also define the layout manager of the form to https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] which allows us to place a component in one of 5 positions. In this case the https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] allows us to place the component in the center of the screen. Normally a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] stretches the center component to take up the whole screen but we want duke to be completely centered so we ask the layout to use the `CENTER_BEHAVIOR_CENTER_ABSOLUTE` behavior.
+In this block we create a new https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] named `hi`. We give it the title `"Welcome"` which will be displayed at the top. We also define the layout manager of the form to https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] which allows us to place a component in one of 5 positions. In this case the https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] allows us to place the component in the center of the screen. Normally a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] stretches the center component to take up the whole screen but we want Duke to be completely centered so we ask the layout to use the `CENTER_BEHAVIOR_CENTER_ABSOLUTE` behavior.
 
 // HTML_ONLY_START
 You can learn more about positioning components with layouts in the https://www.codenameone.com/manual/basics.html#_layout_managers[basics] section.
