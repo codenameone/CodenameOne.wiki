@@ -8,6 +8,18 @@ You can download the full Codename One source code from the https://github.com/c
 
 <<<<
 
+**Authors**
+
+This document includes content from multiple authors and community wiki edits. If you edit pages within the guide feel free to add your name here alphabetized by surname:
+
+- https://github.com/codenameone/[Shai Almog]
+- https://github.com/Isborg[Ismael Baum]
+- http://github.com/chen-fishbein/[Chen Fishbein]
+- http://github.com/shannah/[Steve Hannah]
+- https://github.com/kheops37[Matt]
+
+<<<<
+
 **Rights & Licensing**
 
 You may copy/redistribute/print this document without prior permission from Codename One. However, you may not charge for the document itself although charging for costs such as printing would be OK.
