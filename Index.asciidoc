@@ -81,7 +81,7 @@ What makes Codename One stand out is the approach it takes to UI where it uses a
 
 .Lightweight Architecture Origin
 ****
-The origin of lightweight components dates back to Smalltalk frameworks & was popularized in the Java world by Swing of which Codename One took its inspiration. Many frameworks took this approach over the years including JavaFX & most recently Ionic in the JavaScript world.
+Lightweight components date back to Smalltalk frameworks, this notion was popularized in the Java world by Swing. Swing was the main source of inspiration to Codename One's predecessor LWUIT. Many frameworks took this approach over the years including JavaFX & most recently Ionic in the JavaScript world.
 ****
 
 A Lightweight component is a component that is written entirely in Java, it draws its own interface and handles its own events/states. This has huge portability advantages since the same code executes on all platforms, but it carries many additional advantages.
@@ -109,7 +109,7 @@ In 2012 Shai & Chen formed Codename One as they left Oracle. The project has tak
 
 ==== Installing Codename One In NetBeans
 
-For the purpose of this document we will focus mostly on the NetBeans IDE for development, however most operations are almost identical in the Eclipse IDE as well. For instructions specific for Eclipse please go to the following section.
+For the purpose of this document we will focus mostly on the NetBeans IDE for development, however most operations are almost identical in the Eclipse IDE as well.  <<installing-codename-one-in-eclipse,Eclipse installation instructions>> are in the next section.
 
 These instructions assume you have downloaded a recent version of NetBeans (at this time 8.x), installed and launched it.
 
@@ -130,6 +130,7 @@ image::img/developer-guide/nb-plugin-install-wizard.png[Netbeans Plugin Install 
 .Netbeans Plugin Install Wizard step 2
 image::img/developer-guide/nb-plugin-install-wizard-2.png[Netbeans Plugin Install Wizard step 2]
 
+[[installing-codename-one-in-eclipse]]
 ==== Installing Codename One In Eclipse
 
 Startup Eclipse and click `Help`->`Install New Software`. You should get this dialog
