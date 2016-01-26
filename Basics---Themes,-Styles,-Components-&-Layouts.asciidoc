@@ -243,32 +243,46 @@ used to just let the components “flow” horizontally and break a line when re
 It is the default layout manager for containers, but because it is so flexible it is often problematic as it
 can cause the preferred size of the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] to provide false/misleading information, triggering endless <<layout-reflows,layout reflows>>.
 
-Flow layout can be aligned to the left (by default), to the center, or to the right. Components within the flow layout get their natural preferred size by default and are not stretched in any axis.
+[source,java]
+----
+Form hi = new Form("Flow Layout", new FlowLayout());
+hi.add(new Label("First")).
+    add(new Label("Second")).
+    add(new Label("Third")).
+    add(new Label("Fourth")).
+    add(new Label("Fifth"));
+hi.show();
+----
 
-The layout manager also supports modifying the horizontal alignment of the flow layout in cases where the container grows vertically.
-
-.Flow layout center
-image::img/developer-guide/flow-layout-center.png[Flow layout center]
+Flow layout also supports terse syntax shorthand such as:
 
 [source,java]
 ----
-final Container layouts = new Container();
-final Button borderLayout = new Button("Border");
-final Button boxYLayout = new Button("Box Y");
-final Button boxXLayout = new Button("Box X");
-final Button flowLayout = new Button("Flow");
-final Button flowCenterLayout = new Button("Flow Center");
-final Button gridLayout = new Button("Grid");
-final Button tableLayout = new Button("Table");
-layouts.setLayout(new FlowLayout(Component.CENTER));
-layouts.addComponent(borderLayout);
-layouts.addComponent(boxYLayout);
-layouts.addComponent(boxXLayout);
-layouts.addComponent(flowLayout);
-layouts.addComponent(flowCenterLayout);
-layouts.addComponent(gridLayout);
-layouts.addComponent(tableLayout);
+Container flowLayout = FlowLayout.encloseIn(
+        new Label("First"),
+        new Label("Second"),
+        new Label("Third"),
+        new Label("Fourth"),
+        new Label("Fifth")));
 ----
+
+Flow layout can be aligned to the left (the default), to the <<flow-layout-center,center>>, or to the <<flow-layout-right,right>>. It can also be vertically aligned to the top (the default), <<flow-layout-center-middle,middle (center)>>, or bottom.
+
+[[flow-layout-center]]
+.Flow layout aligned to the center
+image::img/developer-guide/flow-layout-center.png[Flow layout aligned to the center]
+
+[[flow-layout-right]]
+.Flow layout aligned to the right
+image::img/developer-guide/flow-layout-right.png[Flow layout aligned to the right]
+
+[[flow-layout-center-middle]]
+.Flow layout aligned to the center horizontally & the middle vertically
+image::img/developer-guide/flow-layout-center-middle.png[Flow layout aligned to the center horizontally & the middle vertically]
+
+Components within the flow layout get their natural preferred size by default and are not stretched in any axis.
+
+TIP: The natural sizing behavior is often used to prevent other layout managers from stretching components. E.g. if we have a border layout element in the south and we want it to keep its natural size instead of adding the element to the south directly we can wrap it using `parent.add(BorderLayout.SOUTH, FlowLayout.encloseCenter(dontGrowThisComponent))`.
 
 ==== Box Layout
 
@@ -334,7 +348,6 @@ In the case of RTL footnote:[RTL = Right To Left or Bidi = bi-directional. A com
 
 .Border Layout in RTL mode
 image::img/developer-guide/border-layout-RTL.png[Border Layout in RTL mode]
-
 
 ==== Grid Layout
 
