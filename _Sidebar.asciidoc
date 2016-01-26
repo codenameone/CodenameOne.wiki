@@ -1,3 +1,4 @@
+link:About-This-Guide[About This Guide] +
 link:Index[Introduction] + 
 link:Basics---Themes,-Styles,-Components-&-Layouts[Basics: Themes, Styles, Components & Layouts] + 
 link:Theme-Basics[Theme Basics] + 
