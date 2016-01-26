@@ -119,7 +119,7 @@ Once installed a resource bundle takes over the UI and every string set to a lab
 UIManager.getInstance().localize( "KeyInBundle, "DefaultValue" )
 ----
 
-The list of available languages (as an ISO 639 two letter code) could be retrieved like this:
+The list of available languages (as an ISO 639 two letter code) in the resource bundle could be retrieved like this:
 
 [source,java]
 ----
