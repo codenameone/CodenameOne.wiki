@@ -515,12 +515,12 @@ IMPORTANT: Due to the complexity of the code below we annotate lines with number
 ----
 TableLayout tl = new TableLayout(2, 3); // <1>
 Form hi = new Form("Table Layout Cons", tl);
-hi.setScrollable(false); <2>
-hi.add(tl.createConstraint(). <3>
+hi.setScrollable(false); // <2>
+hi.add(tl.createConstraint(). // <3>
             widthPercentage(20),
                 new Label("AAA")).
 
-        add(tl.createConstraint(). <4>
+        add(tl.createConstraint(). // <4>
             horizontalSpan(2).
             heightPercentage(80).
             verticalAlign(Component.CENTER).
@@ -539,58 +539,24 @@ hi.add(tl.createConstraint(). <3>
                 new Label("DDD"));
 ----
 
-<1> dd
+<1> We need the table layout instance to create constraints. A constraint must be created for every component and must be used with the same layout as the parent container.
 
+<2> This is rather important. To get the look in the <<table-layout-constraints,screenshot>> we need to turn scrolling off so the height constraint doesn't take up available height. Otherwise it will miscalculate available height due to scrolling. You can scroll a table layout but sizing will be different.
+
+<3> We create the constraint and instantly apply width to it. This is a shorthand syntax for:
+
+[source,java]
+----
+TableLayout.Constraint cn = tl.createConstraint();
+cn.setWidthPercentage(20);
+hi.add(cn, new Label("AAA")).
+----
+
+<4> We can chain constraint creation using a call like this so multiple constraints apply to a single cell. Notice that we don't span and set width on the same axis (horizontal span + width), doing something like that would create confusing behavior.
+
+[[table-layout-constraints]]
 .TableLayout constraints can be used to create very el
 image::img/developer-guide/table-layout-constraints.png[TableLayout.encloseIn() with default behavior of growing the last column]
-
-
-
-is far more elaborate than the grid layout and more akin to the HTML table structure. It is a constraint-based layout, however it includes a default constraint if none are specified (e.g. using
-
-[source,java]
-----
-container.addComponent(component);
-----
-
-is equivalent to using addComponent(layout.createConstraint(), cmp)).
-A table generally gives elements their preferred sizes but stretches them based on column/row. There are abilities within the constraint element to define multiple behaviors such as row/column spanning, alignments and grow behavior.
-
-.Table Layout
-image::img/developer-guide/table-layout.png[Table Layout]
-
-The table layout will automatically size components to the largest preferred size in the row/column until running out of space, if the table is not horizontally scrollable this will happen when the edge of the parent container is reached (close to the edge of the screen) and further components will be "crammed together". Notice that all cells in the table layout are always sized to fit the entire cell. To align or margin cells, a developer can use the methods of the component/Style appropriately.
-
-A developer can provide hints to the table layout to enable spanning and more detailed column/row sizes using the constraint argument to the addComponent method. The constraint argument is an instance of https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.Constraint.html[TableLayout.Constraint] that must not be reused for more than one cell, since it will trigger an exception.
-
-A constraint can specify the absolute row/column where the entry should fit as well as spanning between cell boundaries. Notice that in the picture the "First" cell is spanned vertically while the "Spanning" cell is spanned horizontally. This is immensely useful in creating elaborate UI's.
-
-Constraints can also specify a height/width for a column/row that will override the default, this size is indicated in percentage of the total table layout size. In the picture you can see that the "First" label is sized to 50% width while the "Fourth" label is sized to 20% height.
-
-[source,java]
-----
-Form mainForm = new Form("Table Layout");
-TableLayout layout = new TableLayout(4, 3);
-mainForm.setLayout(layout);
-TableLayout.Constraint constraint = layout.createConstraint();
-constraint.setVerticalSpan(2);
-constraint.setWidthPercentage(50);
-mainForm.addComponent(constraint, new Label("First"));
-mainForm.addComponent(new Label("Second"));
-mainForm.addComponent(new Label("Third"));
-
-constraint = layout.createConstraint();
-constraint.setHeightPercentage(20);
-mainForm.addComponent(constraint, new Label("Forth"));
-mainForm.addComponent(new Label("Fifth"));
-constraint = layout.createConstraint();
-constraint.setHorizontalSpan(3);
-Label span = new Label("Spanning");
-span.getStyle().setBorder(Border.createLineBorder(2));
-span.setAlignment(Component.CENTER);
-mainForm.addComponent(constraint, span);
-mainForm.show();
-----
 
 ==== Layered Layout
 
