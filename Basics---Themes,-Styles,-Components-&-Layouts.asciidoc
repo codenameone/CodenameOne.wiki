@@ -286,17 +286,55 @@ TIP: The natural sizing behavior is often used to prevent other layout managers 
 
 ==== Box Layout
 
-.BoxLayout X
-image::img/developer-guide/box-layout-x.png[BoxLayout X]
+box-layout-x-no-grow
 
+link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[BoxLayout] places elements in a row (`X_AXIS`) or column (`Y_AXIS`) according to box orientation. Box is a very simple and predictable layout that serves as the "workhorse" of component lists in Codename One.
+
+You can create a box layout Y using something like this:
+
+[source,java]
+----
+Form hi = new Form("Box Y Layout", new BoxLayout(BoxLayout.Y_AXIS));
+hi.add(new Label("First")).
+    add(new Label("Second")).
+    add(new Label("Third")).
+    add(new Label("Fourth")).
+    add(new Label("Fifth"));
+----
+
+Which results in <<box-layout-y,this>>
+
+[[box-layout-y]]
 .BoxLayout Y
 image::img/developer-guide/box-layout-y.png[BoxLayout Y]
 
-link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[Box layout] allows
-placing components in a horizontal or a vertical line that doesn’t break the line. Components are stretched
-along the opposite axis, e.g. X axis box will flow components horizontally and stretch them vertically.
+Box layout also supports a shorter terse notation which we use here to <<box-layout-x,demonstrate the X axis box>>.
 
-Box layout accepts the axis in its constructor, the axis can be either `BoxLayout.X_AXIS` or `BoxLayout.Y_AXIS`.
+[source,java]
+----
+Container box = BoxLayout.encloseX(new Label("First"),
+        new Label("Second"),
+        new Label("Third"),
+        new Label("Fourth"),
+        new Label("Fifth")));
+----
+
+[[box-layout-x]]
+.BoxLayout X
+image::img/developer-guide/box-layout-x.png[BoxLayout X]
+
+The box layout keeps the preferred size of its destination orientation and scales elements on the other axis. Specifically `X_AXIS` will keep the preferred width of the component while growing all the components vertically to match in size. Its `Y_AXIS` counterpart keeps the preferred height
+while growing the components horizontally.
+
+This behavior is very useful since it allows elements to align as they would all have the same size.
+
+In some cases the growing behavior in the X axis is undesired, for these cases we can use the `X_AXIS_NO_GROW` variant.
+
+.BoxLayout X_AXIS_NO_GROW
+image::img/developer-guide/box-layout-x-no-grow.png[BoxLayout X_AXIS_NO_GROW]
+
+TIP: Comparing `FlowLayout` & `BoxLayout` - There are quite a few differences between `FlowLayout` and `BoxLayout`. When it doesn't
+matter to you we recommend `BoxLayout` as it acts more consistently in all situations & is far simpler. Another advantage of `BoxLayout` is the fact that it grows and thus aligns nicely.
 
 ==== Border Layout
 
@@ -351,14 +389,164 @@ image::img/developer-guide/border-layout-RTL.png[Border Layout in RTL mode]
 
 ==== Grid Layout
 
-.Grid Layout
-image::img/developer-guide/grid-layout.png[Grid Layout]
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridLayout.html[GridLayout] accepts a predefined grid (rows/columns) and grants all components within it an equal size based on the dimensions of the largest component.
 
-The link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridLayout.html[Grid Layout] accepts a predefined grid (rows/columns) and grants all components within it an equal size based on the dimensions of the largest component. It is an excellent layout for a set of icons in a grid. It can also dynamically calculate the columns/rows based on available space.
+TIP: The main use case for this layout is a grid of icons e.g. like one would see in the iPhone home screen.
+
+If the number of rows * columns is smaller than the number of components added a new row is implicitly added to the grid.
+However, if the number of components is smaller than available cells (won't fill the last row) blank spaces will
+be left in place.
+
+In this example we can see that a 2x2 grid is used to add 5 elements, this results in an additional row that's implicitly
+added turning the grid to a 3x2 grid implicitly and leaving one blank cell.
+
+[source,java]
+----
+Form hi = new Form("Grid Layout 2x2", new GridLayout(2, 2));
+hi.add(new Label("First")).
+    add(new Label("Second")).
+    add(new Label("Third")).
+    add(new Label("Fourth")).
+    add(new Label("Fifth"));
+----
+
+.Grid Layout 2x2
+image::img/developer-guide/grid-layout-2x2.png[Grid Layout 2x2]
+
+When we use a 2x4 size ratio we would see elements getting cropped as we do here. The grid layout uses the grid size first and doesn't pay too much attention to the preferred size of the components it holds.
+
+.Grid Layout 2x4
+image::img/developer-guide/grid-layout-2x4.png[Grid Layout 2x4]
+
+Grid also has an autoFit attribute that can be used to automatically calculate the column count based on
+available space and preferred width. This is really useful for working with UI's where the device orientation
+might change.
+
+There is also a terse syntax for working with a grid that has two versions, one that uses the "auto fit" option and
+another that accepts the column names. Heres a sample of the terse syntax coupled with the auto fit screenshots
+of the same code in two orientations:
+
+[source,java]
+----
+GridLayout.encloseIn(new Label("First"),
+    new Label("Second"),
+    new Label("Third"),
+    new Label("Fourth"),
+    new Label("Fifth")));
+----
+
+.Grid Layout autofit portrait
+image::img/developer-guide/grid-layout-autofit-portrait.png[Grid Layout autofit portrait]
+
+.Grid Layout autofit landscape
+image::img/developer-guide/grid-layout-autofit-landscape.png[Grid Layout autofit landscape]
 
 ==== Table Layout
 
-The table layout is far more elaborate than the grid layout and more akin to the HTML table structure. It is a constraint-based layout, however it includes a default constraint if none are specified (e.g. using
+The https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.html[TableLayout] is a very elaborate **constraint based** layout manager that can arrange elements in rows/columns while defining constraints to control complex behavior such as spanning, alignment/weight etc.
+
+NOTE: The table layout is in the `com.codename1.ui.table` package and not in the layouts package. +
+This is due to the fact that `TableLayout` was originally designed for the https://www.codenameone.com/javadoc/com/codename1/ui/table/Table.html[Table] class.
+
+Despite being constraint based the table layout isn't strict about constraints and will implicitly add a constraint when one is missing.
+
+WARNING: Unlike grid layout table layout won't implicitly add a row if the row/column count is incorrect
+
+[source,java]
+----
+Form hi = new Form("Table Layout 2x2", new TableLayout(2, 2));
+hi.add(new Label("First")).
+    add(new Label("Second")).
+    add(new Label("Third")).
+    add(new Label("Fourth")).
+    add(new Label("Fifth"));
+hi.show();
+----
+
+.2x2 TableLayout with 5 elements, notice that the last element is missing
+image::img/developer-guide/table-layout-2x2.png[2x2 TableLayout with 5 elements, notice that the last element is missing]
+
+Table layout supports the ability to grow the last column which can be enabled using the `setGrowHorizontally` method. You can also use a shortened terse syntax to construct a table layout however since the table layout is a constraint based layout you won't be able to utilize its full power with this syntax.
+
+The default usage of the encloseIn below uses the `setGrowHorizontally` flag.
+
+[source,java]
+----
+Container tl = TableLayout.encloseIn(2, new Label("First"),
+                new Label("Second"),
+                new Label("Third"),
+                new Label("Fourth"),
+                new Label("Fifth")));
+----
+
+.TableLayout.encloseIn() with default behavior of growing the last column
+image::img/developer-guide/table-layout-enclose.png[TableLayout.encloseIn() with default behavior of growing the last column]
+
+===== The Full Potential
+
+Table layout is a beast, to truly appreciate it we need to use the constraint syntax which allows us to span, align and set width/height for the rows & columns.
+
+Table layout works with a https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.Constraint.html[Constraint] instance that can communicate our intentions into the layout manager. Such constraints can include more than one attribute e.g. span and height.
+
+NOTE: Table layout constraints can't be reused for more than one component.
+
+The constraint class supports the following attributes
+
+.Constraint properties
+|====================
+| column          | The column for the table cell. This defaults to -1 which will just place the component in the next available cell
+| row             | Similar to column, defaults to -1 as well
+| width           | The column width in percentages, -1 will use the preferred size. -2 for width will take up the rest of the available space
+| height          | Similar to width but doesn't support the -2 value
+| spanHorizontal  | The cells that should be occupied horizontally defaults to 1 and can't exceed the column count - current offset.
+| spanVertical    | Similar to spanHorizontal with the same limitations
+| horizontalAlign | The horizontal alignment of the content within the cell, defaults to the special case -1 value to take up all the cell space can be either `-1`, `Component.LEFT`, `Component.RIGHT` or `Component.CENTER`
+| verticalAlign   | Similar to horizontalAlign can be one of `-1`, `Component.TOP`, `Component.BOTTOM` or `Component.CENTER`
+|====================
+
+TIP: You only need to set `width`/`height` to one cell in a column/row.
+
+The <<table-layout-constraint-sample,table layout constraint sample>> tries to demonstrate some of the unique things you can do with constraints.
+
+IMPORTANT: Due to the complexity of the code below we annotate lines with numbers and follow up on individual lines.
+
+[[table-layout-constraint-sample]]
+[source,java]
+----
+TableLayout tl = new TableLayout(2, 3); // <1>
+Form hi = new Form("Table Layout Cons", tl);
+hi.setScrollable(false); <2>
+hi.add(tl.createConstraint(). <3>
+            widthPercentage(20),
+                new Label("AAA")).
+
+        add(tl.createConstraint(). <4>
+            horizontalSpan(2).
+            heightPercentage(80).
+            verticalAlign(Component.CENTER).
+            horizontalAlign(Component.CENTER),
+                new Label("Span H")).
+
+        add(new Label("BBB")).
+
+        add(tl.createConstraint().
+            widthPercentage(60).
+            heightPercentage(20),
+                new Label("CCC")).
+
+        add(tl.createConstraint().
+            widthPercentage(20),
+                new Label("DDD"));
+----
+
+<1> dd
+
+.TableLayout constraints can be used to create very el
+image::img/developer-guide/table-layout-constraints.png[TableLayout.encloseIn() with default behavior of growing the last column]
+
+
+
+is far more elaborate than the grid layout and more akin to the HTML table structure. It is a constraint-based layout, however it includes a default constraint if none are specified (e.g. using
 
 [source,java]
 ----
