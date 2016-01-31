@@ -350,6 +350,7 @@ The `{{javascript.googlemaps.key}}` variable will be replaced with the value of 
 
 Native interfaces allow you to interact with the Javascript environment in unlimited ways, but Codename One provide's a simpler method of obtaining some common environment information from the browser via the `Display.getInstance().getProperty()` method.  The following environment variables are currently available:
 
+.Property hints for the JavaScript port
 |===
 |Name	|Description
 

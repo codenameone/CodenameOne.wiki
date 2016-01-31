@@ -116,6 +116,7 @@ you run into issues in event processing we suggest trying this to see if its the
 NOTICE: You should never invoke callSeriallyAndWait on the EDT since this would effectively mean sleeping on the
 EDT. We made that method throw an exception if its invoked from the EDT.
 
+[[invoke-And-Block-section]]
 === Invoke And Block
 
 Invoke and block is the exact opposite of `callSeriallyAndWait()`, it blocks the EDT and opens a separate thread

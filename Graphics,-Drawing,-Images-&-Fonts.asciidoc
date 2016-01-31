@@ -306,6 +306,7 @@ paths and curves and caching the shape drawn in the GPU.
 
 === Device Support
 
+.Device support for shapes & transforms
 [cols="7*"]
 |===
 |API
@@ -516,6 +517,7 @@ NOTE: `scale()` and `rotate()` methods are only available on platforms that supp
 As of this writing, not all devices support transforms (i.e. `scale()` and `rotate()`).  The following is a list of platforms
 and their respective levels of support.
 
+.Transforms Device Support
 [cols="2*"]
 |===
 |Platform

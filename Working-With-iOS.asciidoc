@@ -14,6 +14,7 @@ To make matters worse iPad apps (and iPhone 6+ apps) can be launched in landscap
 resolutions for the horizontal orientation iPad. Overall as of this writing (or until Apple adds more resolutions) we
 need 10 screenshots for a typical iOS app:
 
+.iOS Device Screenshot Resolutions
 |===
 |Resolution	|File Name	|Devices
 
@@ -572,6 +573,7 @@ following web API. Notice that all arguments must be submitted as post!
 
 URL = `https://codename-one.appspot.com/sendPushMessage`
 
+.Arguments for push API
 |===
 | Argument	| Values	| Description
 

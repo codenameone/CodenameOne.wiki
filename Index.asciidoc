@@ -342,7 +342,7 @@ the parent method. This will fail during a device build.
 We also keep two variables by default in a hello world application:
 
 - `theme` - allows us to set the look of the application. A theme object maps to the `theme.res` file where a lot of data can be stored e.g. images, localization etc.
-- `current` - the current application http://codenameone.com/javadoc/com/codename1/ui/Form.html[Form]. A http://codenameone.com/javadoc/com/codename1/ui/Form.html[Form] is the top level class responsible for placing a UI in Codename One. Think of it as you would think about a `Frame` in AWT, `JFrame` in Swing, `Activity` + `View` in Android, `UIController` + `View` in iOS & the `html` tag in HTML. +
+- `current` - the current application http://codenameone.com/javadoc/com/codename1/ui/Form.html[Form]. A `Form` is the top level class responsible for placing a UI in Codename One. Think of it as you would think about a `Frame` in AWT, `JFrame` in Swing, `Activity` + `View` in Android, `UIController` + `View` in iOS & the `html` tag in HTML. +
 This variable is used for the <<suspend-resume-behavior-code-sample>> of the application.
 
 The 4 builtin methods of the Codename One main class include:
@@ -383,7 +383,7 @@ Now all that remains is the content of the `start()` method, we'll break the bod
 Form hi = new Form("Welcome", new BorderLayout(BorderLayout.CENTER_BEHAVIOR_CENTER_ABSOLUTE));
 ----
 
-In this block we create a new https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] named `hi`. We give it the title `"Welcome"` which will be displayed at the top. We also define the layout manager of the form to https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] which allows us to place a component in one of 5 positions. In this case the https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] allows us to place the component in the center of the screen. Normally a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] stretches the center component to take up the whole screen but we want Duke to be completely centered so we ask the layout to use the `CENTER_BEHAVIOR_CENTER_ABSOLUTE` behavior.
+In this block we create a new https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] named `hi`. We give it the title `"Welcome"` which will be displayed at the top. We also define the layout manager of the form to https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] which allows us to place a component in one of 5 positions. In this case the `BorderLayout` allows us to place the component in the center of the screen. Normally a `BorderLayout` stretches the center component to take up the whole screen but we want Duke to be completely centered so we ask the layout to use the `CENTER_BEHAVIOR_CENTER_ABSOLUTE` behavior.
 
 // HTML_ONLY_START
 You can learn more about positioning components with layouts in the https://www.codenameone.com/manual/basics.html#_layout_managers[basics] section.
@@ -426,7 +426,7 @@ https://www.codenameone.com/javadoc/com/codename1/ui/FontImage.html[FontImage] a
 
 Codename One has the https://www.google.com/design/icons/[material design icon font] built into it, this provides a good set of basic icons that all applications can reuse across all platforms. You can also pick a custom icon font and make use of that using one of the many resources available on the web.
 
-The https://www.codenameone.com/javadoc/com/codename1/ui/FontImage.html[FontImage] class allows us to create an https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] object but in this case we chose to use https://www.codenameone.com/javadoc/com/codename1/ui/FontImage.html#setMaterialIcon-com.codename1.ui.Label-char-[setMaterialIcon]. The benefit of using that approach is simple, this method automatically uses the buttons styling (color, font size etc.) for the icon image.
+The `FontImage` class allows us to create an https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] object but in this case we chose to use https://www.codenameone.com/javadoc/com/codename1/ui/FontImage.html#setMaterialIcon-com.codename1.ui.Label-char-[setMaterialIcon]. The benefit of using that approach is simple, this method automatically uses the buttons styling (color, font size etc.) for the icon image.
 
 [source,java]
 ----
@@ -485,11 +485,11 @@ You can read more about the `Component` -> `Container` hierarchy in the  https:/
 The <<component-container-hierarchy>> section discusses this subject further.
 ////
 
-The root https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] is the `hi` https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] onto which we add a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] with a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout]. This means that the elements placed directly into that https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] will be positioned one on top of the other, we need that so the logos for the supported platforms will appear in Dukes hand.
+The root `Container` is the `hi` https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] onto which we add a `Container` with a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout]. This means that the elements placed directly into that `LayeredLayout` will be positioned one on top of the other, we need that so the logos for the supported platforms will appear in Dukes hand.
 
 Then we place two containers, the first is a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[BoxLayout] container on the Y axis. This means the elements within this layout will order themselves vertically in a column. We place the image for Duke within this layout followed by the button.
 
-Next within the https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] we have a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] that is positioned to the right horizontally and to the middle of the available space vertically. This allows us to place the logos in Dukes hand which is roughly in that position. Initially we place the Apple logo within that layout and below we'll cover the code that animates that logo.
+Next within the `LayeredLayout` we have a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] that is positioned to the right horizontally and to the middle of the available space vertically. This allows us to place the logos in Dukes hand which is roughly in that position. Initially we place the Apple logo within that layout and below we'll cover the code that animates that logo.
 
 [[component-inspector-tip]]
 TIP: You can gain insight into the Codename One component hierarchy by running the simulator and selecting the #Simulate->Component Inspector# menu option. This will present the component hierarchy as a <<hello-world-getting-started-hierarchy,navigatable tree>>.
@@ -537,7 +537,7 @@ hi.show();
 
 We'll come back to the body of the https://www.codenameone.com/javadoc/com/codename1/ui/util/UITimer.html[UITimer] <<UITimer-Portion-Of-Get-started-demo,soon>>. But first lets discuss the general concept...
 
-The https://www.codenameone.com/javadoc/com/codename1/ui/util/UITimer.html[UITimer] class allows us to receive a callback within a fixed period of time. Here we schedule the timer to repeat (the `true` argument) every `2200` milliseconds. We need to bind this timer to the parent form, when we navigate to a different form it will no longer be active.
+The `UITimer` class allows us to receive a callback within a fixed period of time. Here we schedule the timer to repeat (the `true` argument) every `2200` milliseconds. We need to bind this timer to the parent form, when we navigate to a different form it will no longer be active.
 
 TIP: Java contains a `Timer` class within the `java.util` package. However it's invoke within a separate thread which can cause issues when dealing with UI. The `UITimer` class can be used to handle UI in a seamless way.
 
@@ -557,8 +557,7 @@ if(apple.getParent() != null) {
 }
 ----
 
-The https://www.codenameone.com/javadoc/com/codename1/ui/util/UITimer.html[UITimer]
-callback just replaces one component with another and uses the https://www.codenameone.com/javadoc/com/codename1/ui/animations/CommonTransitions.html#createFade-int-[fade transition]
+The `UITimer` callback just replaces one component with another and uses the https://www.codenameone.com/javadoc/com/codename1/ui/animations/CommonTransitions.html#createFade-int-[fade transition]
 for the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html#replace-com.codename1.ui.Component-com.codename1.ui.Component-com.codename1.ui.animations.Transition-[replace]
 operation.
 

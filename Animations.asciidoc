@@ -1,4 +1,245 @@
-There are many ways to animate and liven the data within a Codename One application, one which we already discussed is the <<layout-animations,layout animations>> mechanism however there is a great more.
+There are many ways to animate and liven the data within a Codename One application, layout animations are probably chief among them. But first we need to understand some basics such as layout reflows.
+
+[[layout-reflows]]
+==== Layout Reflow
+
+Layout in tools such as HTML is implicit, when you add something into the UI it is automatically placed correctly. Other tools such as Codename One use explicit layout, that means you have to explicitly request the UI to layout itself after making changes!
+
+IMPORTANT: Like many such rules exceptions occur. E.g. if the device is rotated or window size changes a layout will occur automatically.
+
+When adding a component to a UI that is already visible, the component will not show by default.
+
+TIP: When adding a component to a form which isn’t shown on the screen, there is no need to tell the UI to repaint or reflow. This happens implicitly.
+
+The chief advantage of explicit layout is performance.
+
+E.g. imagine adding 100 components to a form. If the form was laid out automatically, layout would have happened 100 times instead of once when adding was finished. In fact layout reflows are often considered the #1 performance issue for HTML/JavaScript applications.
+
+NOTE: Smart layout reflow logic can alleviate some of the pains of the automatic layout reflows however since the process is implicit it's almost impossible to optimize complex usages across browsers/devices. A major JavaScript performance tip is to use absolute positioning which is akin to not using layouts at all!
+
+That is why, when you add components to a form that is already showing, you should invoke revalidate or animate the layout appropriately. This also enables the layout animation behavior explained below.
+
+[[layout-animations]]
+=== Layout Animations
+To understand animations you need to understand a couple of things about Codename One components. When we add a component to a container, it's generally just added but not positioned anywhere. A novice might notice the `setX`/`setY`/`setWidth`/`setHeight` methods on a component and just try to position it absolutely.
+
+This won't work since these methods are meant for the layout manager, which is implicitly invoked when a form is shown (internally in Codename One), and the layout manager uses these methods to position/size the components based on the hints given to it.
+
+If you add components to a form that is currently showing, it is your responsibility to invoke `revalidate`/`layoutContainer` to arrange the newly added components (see <<layout-reflows,Layout Reflows>>).
+
+`animateLayout()` method is a fancy form of revalidate that animates the components into their laid out position. After changing the layout & invoking this method the components move to their new sizes/positions seamlessly.
+
+This sort of behavior creates a special case where setting the size/position makes sense. When we set the size/position in the demo code here we are positioning the components at the animation start position above the frame.
+
+[source,java]
+----
+Form hi = new Form("Layout Animations", new BoxLayout(BoxLayout.Y_AXIS));
+Button fall = new Button("Fall");
+fall.addActionListener((e) -> {
+    for(int iter = 0 ; iter < 10 ; iter++) {
+        Label b = new Label ("Label " + iter);
+        b.setWidth(fall.getWidth());
+        b.setHeight(fall.getHeight());
+        b.setY(-fall.getHeight());
+        hi.add(b);
+    }
+    hi.getContentPane().animateLayout(20000);
+});
+hi.add(fall);
+----
+
+This results in:
+
+image:img/developer-guide/layout-animation-1.png[Frame 1]
+image:img/developer-guide/layout-animation-2.png[Frame 2]
+image:img/developer-guide/layout-animation-3.png[Frame 3]
+image:img/developer-guide/layout-animation-4.png[Frame 4]
+image:img/developer-guide/layout-animation-5.png[Frame 5]
+image:img/developer-guide/layout-animation-6.png[Frame 6]
+image:img/developer-guide/layout-animation-7.png[Frame 7]
+
+There are a couple of things that you should notice about this example:
+
+- We used `hi.getContentPane().animateLayout(20000);` & not `hi.animateLayout(20000);`. You need to animate the "actual" container and `Form` is a special case.
+- We used a button to do the animation rather than doing it on show. Since `show()` implicitly lays out the components it wouldn't have worked correctly.
+
+==== Unlayout Animations
+
+While layout animations are really powerful effects for adding elements into the UI and drawing attention to them. The inverse of removing an element from the UI is often more important. E.g. when we delete or remove an element we want to animate it out.
+
+Layout animations don't really do that since they will try to bring the animated item into place. What we want is the exact opposite of a layout animation and that is the "unlayout animation".
+
+The "unlayout animation" takes a valid laid out state and shifts the components to an invalid state that we defined in advance. E.g. we can fix the example above to flip the "fall" button into a "rise" button when the buttons come into place and this will allow the buttons to float back up to where they came from in the exact reverse order.
+
+WARNING: An unlayout animation always leaves the container in an invalidated state.
+
+[[animateUnlayutSampleCode]]
+[source,java]
+----
+Form hi = new Form("Layout Animations", new BoxLayout(BoxLayout.Y_AXIS));
+Button fall = new Button("Fall");
+fall.addActionListener((e) -> {
+    if(hi.getContentPane().getComponentCount() == 1) {
+        fall.setText("Rise");
+        for(int iter = 0 ; iter < 10 ; iter++) {
+            Label b = new Label ("Label " + iter);
+            b.setWidth(fall.getWidth());
+            b.setHeight(fall.getHeight());
+            b.setY(-fall.getHeight());
+            hi.add(b);
+        }
+        hi.getContentPane().animateLayout(20000);
+    } else {
+        fall.setText("Fall");
+        for(int iter = 1 ; iter < hi.getContentPane().getComponentCount() ; iter++) {
+            Component c = hi.getContentPane().getComponentAt(iter);
+            c.setY(-fall.getHeight());
+        }
+        hi.getContentPane().animateUnlayoutAndWait(20000, 255);
+        hi.removeAll();
+        hi.add(fall);
+        hi.revalidate();
+    }
+});
+hi.add(fall);
+----
+
+You will notice some similarities with the unlayout animation but the differences represent the exact opposite of the layout animation:
+
+- We loop over existing components (not newly created ones)
+- We set the desired end position not the desired starting position
+- After the animation completes we need to actually remove the elements since the UI is now in an invalid position with elements outside of the screen but still physically there!
+- We used the `AndWait` variant of the animate unlayout call. We could have used the async call as well.
+
+==== Synchronicity In Animations
+
+Most animations have two or three variants:
+
+- Standard animation e.g. `animateLayout(int)`
+- And wait variant e.g. `animateLayoutAndWait(int)`
+- Callback variant e.g. `animateUnlayout(int, int, Runnable)`
+
+The standard animation is invoked when we don't care about the completion of the animation. We can do this for a standard animation.
+
+NOTE: The unlayout animations don't have a standard variant. Since they leave the UI in an invalid state we must always do something once the animation completes so a standard variant makes no sense
+
+The `AndWait` variant blocks the calling thread until the animation completes. This is really useful for sequencing animations one after the other e.g this code from the kitchen sink demo:
+
+[source,java]
+----
+arrangeForInterlace(effects);
+effects.animateUnlayoutAndWait(800, 20);
+effects.animateLayoutFade(800, 20);
+----
+
+First the UI goes thru an "unlayout" animation, once that completes the layout itself is performed.
+
+IMPORTANT: The `AndWait` calls needs to be invoked on the Event Dispatch Thread despite being "blocking". This is a common convention in Codename One powered by a unique capability of Codename One: `invokeAndBlock`. +
+You can learn more about `invokeAndBlock` in the
+// HTML_ONLY_START
+https://www.codenameone.com/manual/edt.html[EDT section].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+<<invoke-And-Block-section,EDT section>>.
+////
+
+The callback variant is similar to the `invokeAndBlock` variant but uses a more conventional callback semantic which is more familiar to some developers. It accepts a `Runnable` callback that will be invoked after the fact. E.g. we can change the <<animateUnlayutSampleCode,unlayout call from before>> to use the callback semantics as such:
+
+[source,java]
+----
+hi.getContentPane().animateUnlayout(20000, 255, () -> {
+    hi.removeAll();
+    hi.add(fall);
+    hi.revalidate();
+});
+----
+
+===== Animation Fade & Hierarchy
+
+There are several additional variations on the standard animate methods. Several methods accept a numeric `fade` argument. This is useful to fade out an element in an "unlayout" operation or fade in a regular animation.
+
+The value for the fade argument is a number between 0 and 255 where 0 represents full transparency and 255 represents full opacity.
+
+Some animate layout methods are hierarchy based. They work just like the regular `animateLayout` methods but recurse into the entire https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] hierarchy. These methods work well when you have components in a nested hierarchy that need to animate into place. This is demonstrated in the opening sequence of the kitchen sink demo:
+
+[source,java]
+----
+for(int iter = 0 ; iter < demoComponents.size() ; iter++) {
+    Component cmp = (Component)demoComponents.elementAt(iter);
+    if(iter < componentsPerRow) {
+        cmp.setX(-cmp.getWidth());
+    } else {
+        if(iter < componentsPerRow * 2) {
+            cmp.setX(dw);
+        } else {
+            cmp.setX(-cmp.getWidth());
+        }
+    }
+}
+boxContainer.setShouldCalcPreferredSize(true);
+boxContainer.animateHierarchyFade(3000, 30);
+----
+
+The `demoComponents` `Vector` contains components from separate containers and this code would not work with a simple animate layout.
+
+WARNING: We normally recommend avoiding the hierarchy version. Its slower but more importantly, it's flaky. Since the size/position of the `Container` might be affected by the layout the animation could get clipped and skip. These are very hard to detect issues.
+
+==== Sequencing Animations Via AnimationManager
+
+All the animations go thru a per-form queue: the https://www.codenameone.com/javadoc/com/codename1/ui/AnimationManager.html[AnimationManager].
+This effectively prevents two animations from mutating the UI in parallel so we won't have collisions between two conflicting sides. Things get more interesting when we try to do something like this:
+
+[source,java]
+----
+cnt.add(myButton);
+int componentCount = cnt.getComponentCount();
+cnt.animateLayout(300);
+cnt.removeComponent(myButton);
+if(componentCount == cnt.getComponentCount()) {
+    // this will happen...
+}
+----
+
+The reason this happens is that the second remove gets postponed to the end of the animation so it won't break the animation. This works for remove and add operations on a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] as well as other animations.
+
+The simple *yet problematic* fix would be:
+
+[source,java]
+----
+cnt.add(myButton);
+int componentCount = cnt.getComponentCount();
+cnt.animateLayoutAndWait(300);
+cnt.removeComponent(myButton);
+if(componentCount == cnt.getComponentCount()) {
+    // this probably won't happen...
+}
+----
+
+So why that might still fail?
+
+Events come in constantly during the run of the EDT footnote:[Event Dispatch Thread], so an event might come in that might trigger an animation in your code. Even if you are on the EDT keep in mind that you don't actually block it and an event might come in.
+
+In those cases an animation might start and you might be unaware of that animation and it might still be in action when you expect remove to work.
+
+===== Animation Manager to the Rescue
+
+https://www.codenameone.com/javadoc/com/codename1/ui/AnimationManager.html[AnimationManager] has builtin support to fix this exact issue.
+
+We can flush the animation queue and run synchronously after all the animations finished and before new ones come in by using something like this:
+
+[source,java]
+----
+cnt.add(myButton);
+int componentCount = cnt.getComponentCount();
+cnt.animateLayout(300);
+cnt.getAnimationManager().flushAnimation(() -> {
+    cnt.removeComponent(myButton);
+    if(componentCount == cnt.getComponentCount()) {
+        // this shouldn't happen...
+    }
+}
+----
 
 === Low Level Animations
 

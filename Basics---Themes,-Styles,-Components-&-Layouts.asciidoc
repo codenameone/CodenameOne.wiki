@@ -3,12 +3,9 @@
 
 Every visual element within Codename One is a
 https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component],
-the button on the screen is a
-https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component]
-and so is the
+the button on the screen is a `Component` and so is the
 https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form]
-in which it is placed. This is all represented within the https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component class],
-which is probably the most central class in Codename One.
+in which it is placed. This is all represented within the `Component`, which is probably the most central class in Codename One.
 
 Several style objects determine the appearance of the component,
 every component has 4 style objects associated with it:
@@ -31,7 +28,7 @@ to query information and not to set information.
 
 A theme allows the designer to define the styles externally via a set of UIID’s (User Interface ID’s), the themes are created via the Codename One Designer tool and allow developers to separate the look of the component from the application logic.
 
-=== Creating A Native Theme
+=== Native Theme
 
 By default Codename One applications are created with a theme
 that derives from the builtin OS native theme. You can add
@@ -112,7 +109,7 @@ image::img/developer-guide/get-started-theme-font.png[The font tab for the get s
 image::img/developer-guide/component-hierarchy.png[Codename One Simplified Component Hierarchy]
 
 The component class is the basis of all UI widgets in Codename One, to arrange multiple components together we use the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class which itself “IS A” https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] subclass.
-The https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] is a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] that contains Components effectively allowing us to nest Containers infinitely to build any type of visual hierarchy we want by nesting Containers.
+The `Container` is a `Component` that contains Components effectively allowing us to nest Containers infinitely to build any type of visual hierarchy we want by nesting Containers.
 
 [[component-uml]]
 .Component UML
@@ -121,7 +118,7 @@ image::img/developer-guide/component-uml.png[Component UML]
 [[basics-layout-managers-section,Layout Managers]]
 === Layout Managers
 
-https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] managers are installed on the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class and effectively position the Components within the given container. The https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] class is abstract and allows users to create their own layout managers, however Codename One ships with multiple layout managers allowing for the creation of many layout types.
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] managers are installed on the `Container` class and effectively position the Components within the given container. The `Layout` class is abstract and allows users to create their own layout managers, however Codename One ships with multiple layout managers allowing for the creation of many layout types.
 
 The layout managers are designed to allow developers to build user interfaces that seamlessly adapt to all resolutions and thus don’t state the component size/position but rather the intended layout behavior.
 
@@ -241,7 +238,7 @@ image::img/developer-guide/flow-layout.png[Flow Layout]
 link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[Flow layout] can be
 used to just let the components “flow” horizontally and break a line when reaching the edge of the container.
 It is the default layout manager for containers, but because it is so flexible it is often problematic as it
-can cause the preferred size of the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] to provide false/misleading information, triggering endless <<layout-reflows,layout reflows>>.
+can cause the preferred size of the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] to provide false/misleading information, triggering endless layout reflows.
 
 [source,java]
 ----
@@ -441,6 +438,7 @@ image::img/developer-guide/grid-layout-autofit-portrait.png[Grid Layout autofit 
 .Grid Layout autofit landscape
 image::img/developer-guide/grid-layout-autofit-landscape.png[Grid Layout autofit landscape]
 
+[[table-layout-section]]
 ==== Table Layout
 
 The https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.html[TableLayout] is a very elaborate **constraint based** layout manager that can arrange elements in rows/columns while defining constraints to control complex behavior such as spanning, alignment/weight etc.
@@ -543,8 +541,13 @@ hi.add(tl.createConstraint(). // <3>
 
 <2> This is rather important. To get the look in the <<table-layout-constraints,screenshot>> we need to turn scrolling off so the height constraint doesn't take up available height. Otherwise it will miscalculate available height due to scrolling. You can scroll a table layout but sizing will be different.
 
-<3> We create the constraint and instantly apply width to it. This is a shorthand syntax for:
+<3> We create the constraint and instantly apply width to it. This is a shorthand syntax for the <<full-code-tablelayout-constraint, code block below>>
 
+<4> We can chain constraint creation using a call like this so multiple constraints apply to a single cell. Notice that we don't span and set width on the same axis (horizontal span + width), doing something like that would create confusing behavior.
+
+Here is the full code mentioned in item 3:
+
+[[full-code-tablelayout-constraint]]
 [source,java]
 ----
 TableLayout.Constraint cn = tl.createConstraint();
@@ -552,7 +555,6 @@ cn.setWidthPercentage(20);
 hi.add(cn, new Label("AAA")).
 ----
 
-<4> We can chain constraint creation using a call like this so multiple constraints apply to a single cell. Notice that we don't span and set width on the same axis (horizontal span + width), doing something like that would create confusing behavior.
 
 [[table-layout-constraints]]
 .TableLayout constraints can be used to create very el
@@ -560,170 +562,244 @@ image::img/developer-guide/table-layout-constraints.png[TableLayout.encloseIn() 
 
 ==== Layered Layout
 
-The layered layout just places the components in order one on top of the other and sizes them all to the size of the largest component. This is useful when trying to create an overlay on top of an existing component. E.g. an “x” button to allow removing the component.
+The https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] places the components in order one on top of the other and sizes them all to the size of the largest component. This is useful when trying to create an overlay on top of an existing component. E.g. an “x” button to allow removing the component.
 
-E.g. this code will place a green “online” icon at the bottom right position, on top of an icon for instance, to indicate that a friend is currently online:
+.The X on this button was placed there using the layered layout code below
+image::img/developer-guide/layered-layout.png[The X on this button was placed there using the layered layout code below]
 
-[source,java]
-----
-Label pictureOfFriend = new Label(..);
-Label onlineGreenImage = new Label(greenImage);
-Container layered = new Container(new LayeredLayout());
-layered.addComponent(pictureOfFriend);
-
-// assuming you want bottom right position
-Layout flow = new FlowLayout(Component.RIGHT);
-flow.setValign(Component.BOTTOM);
-Container bottomRight = new Container(flow);
-bottomRight.addComponent(onlineGreenImage);
-layered.addComponent(bottomRight);
-----
-
-Forms have a built in layered layout that you can access via `getLayeredPane()`, this will allow you to overlay elements on top of the content pane.
-
-[[layout-reflows]]
-==== Layout Reflow
-
-When adding a component to a form which isn’t shown on the screen, there is no need to tell the UI to repaint or reflow. This happens implicitly. However, when adding a component to a UI that is already visible, the component will not show by default.
-The reason for this is performance based. E.g. imagine adding 100 components to an already visible form with 100 components within it. If we laid out automatically, layout would have happened 100 times when it can happen only once.
-That is why, when you add components to a form that is already showing, you should invoke revalidate or animate the layout appropriately. This also enables the layout animation behavior explained below.
-
-
-[[layout-animations]]
-=== Layout Animations
-To understand animations you need to understand a couple of things about Codename One components. When we add a component to a container, it's generally just added but not positioned anywhere. A novice might notice the `setX/setY/setWidth/setHeight` methods on a component and just try to position it absolutely.
-
-This won't work since these methods are meant for the layout manager, which is implicitly invoked when a form is shown (internally in Codename One), and the layout manager uses these methods to position the components as it sees fit.
-
-However, if you add components to a form that is already shown, it is your responsibility to invoke revalidate (or layoutContainer) to arrange the newly added components. Codename One doesn't "reflow" implicitly, since that would be hugely expensive; imagine doing the layout calculations for every component added to the container, the cost would be closer to a factorial of the original cost of adding a component.
-
-The animateLayout() is simply a fancy form of revalidate. After changing the layout, when you invoke this method, it will animate the components to their new sizes and positions seamlessly.
-
-The first example in the tipster demo shows an "interlace" effect, in which the components slide into the screen from separate directions. This is the code we used before showing the form:
+The code to generate this UI is slightly complex and contains very little relevant pieces. The only truly relevant piece is this block:
 
 [source,java]
 ----
-      f.revalidate();
-       for(int iter = 0 ; iter < c.getComponentCount() ; iter++) {
-           Component current = c.getComponentAt(iter);
-           if(iter % 2 == 0) {
-               current.setX(-current.getWidth());
-           } else {
-               current.setX(current.getWidth());
-           }
-       }
-       c.setShouldCalcPreferredSize(true);
-       c.animateLayout(1000);
+hi.add(LayeredLayout.encloseIn(settingsLabel,
+        FlowLayout.encloseRight(close)));
 ----
 
+We are doing three distinct things here:
 
-Let's go over this line by line:
+. We are adding a layered layout to the form.
+. We are creating a layered layout and placing two components within. This would be the equivalent of just creating a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] and invoking `add` twice.
+. We use https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] to position the `X` close button in the right position.
+
+NOTE: The layered layout sizes all components to the exact same size one on top of the other. It usually requires that we use another container within; in order to position the components correctly.
+
+This is the full source of the example for completeness:
 
 [source,java]
 ----
-      f.revalidate();
+Form hi = new Form("Layered Layout");
+int w = Math.min(Display.getInstance().getDisplayWidth(), Display.getInstance().getDisplayHeight());
+Button settingsLabel = new Button("");
+Style settingsStyle = settingsLabel.getAllStyles();
+settingsStyle.setFgColor(0xff);
+settingsStyle.setBorder(null);
+settingsStyle.setBgColor(0xff00);
+settingsStyle.setBgTransparency(255);
+settingsStyle.setFont(settingsLabel.getUnselectedStyle().getFont().derive(w / 3, Font.STYLE_PLAIN));
+FontImage.setMaterialIcon(settingsLabel, FontImage.MATERIAL_SETTINGS);
+
+Button close = new Button("");
+close.setUIID("Container");
+close.getAllStyles().setFgColor(0xff0000);
+FontImage.setMaterialIcon(close, FontImage.MATERIAL_CLOSE);
+hi.add(LayeredLayout.encloseIn(settingsLabel,
+        FlowLayout.encloseRight(close)));
 ----
 
-I make sure the layout is valid so I can start from the correct component positions.
+Forms have a built in layered layout that you can access via `getLayeredPane()`, this allows you to overlay elements on top of the content pane.
+
+The layered pane is used internally by components such as https://www.codenameone.com/javadoc/com/codename1/components/InteractionDialog.html[InteractionDialog], https://www.codenameone.com/javadoc/com/codename1/ui/AutoCompleteTextField.html[AutoComplete] etc.
+
+TIP: Codename One also includes a GlassPane that resides on top of the layered pane. Its useful if you just want to "draw" on top of elements but is harder to use than layered pane.
+
+WARNING: Placing native widgets within a layered layout is problematic due to the behavior of peer components. Sample of peer components include the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent], video playback etc. +
+// HTML_ONLY_START
+We discuss peer components in the https://www.codenameone.com/manual/advanced-topics.html[advanced topics] section.
+// HTML_ONLY_END
+////
+//PDF_ONLY
+We discuss peer components in the <<native-peer-components,advanced topics>> section.
+////
+
+==== GridBag Layout
+
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout] was introduced to simplify the process of porting existing Swing/AWT code with a more familiar API. The API for this layout is problematic as it was designed for AWT/Swing where styles were unavailable. As a result it has its own insets API instead of using elements such as padding/margin.
+
+Our recommendation is to <<table-layout-section,use Table>> which is just as powerful but has better Codename One integration.
+
+To demonstrate grid bag layout we ported http://docs.oracle.com/javase/tutorial/uiswing/layout/gridbag.html[the sample from the Java tutorial] to Codename One.
 
 [source,java]
 ----
-          if(iter % 2 == 0) {
-               current.setX(-current.getWidth());
-           } else {
-               current.setX(current.getWidth());
-           }
+Button button;
+hi.setLayout(new GridBagLayout());
+GridBagConstraints c = new GridBagConstraints();
+//natural height, maximum width
+c.fill = GridBagConstraints.HORIZONTAL;
+
+
+button = new Button("Button 1");
+c.weightx = 0.5;
+c.fill = GridBagConstraints.HORIZONTAL;
+c.gridx = 0;
+c.gridy = 0;
+hi.addComponent(c, button);
+
+button = new Button("Button 2");
+c.fill = GridBagConstraints.HORIZONTAL;
+c.weightx = 0.5;
+c.gridx = 1;
+c.gridy = 0;
+hi.addComponent(c, button);
+
+button = new Button("Button 3");
+c.fill = GridBagConstraints.HORIZONTAL;
+c.weightx = 0.5;
+c.gridx = 2;
+c.gridy = 0;
+hi.addComponent(c, button);
+
+button = new Button("Long-Named Button 4");
+c.fill = GridBagConstraints.HORIZONTAL;
+c.ipady = 40;      //make this component tall
+c.weightx = 0.0;
+c.gridwidth = 3;
+c.gridx = 0;
+c.gridy = 1;
+hi.addComponent(c, button);
+
+button = new Button("5");
+c.fill = GridBagConstraints.HORIZONTAL;
+c.ipady = 0;       //reset to default
+c.weighty = 1.0;   //request any extra vertical space
+c.anchor = GridBagConstraints.PAGE_END; //bottom of space
+c.insets = new Insets(10,0,0,0);  //top padding
+c.gridx = 1;       //aligned with button 2
+c.gridwidth = 2;   //2 columns wide
+c.gridy = 2;       //third row
+hi.addComponent(c, button);
 ----
 
-I manually position every component outside of the screen, if they are odd I place them to the right and if they are even I place them to the left.
+Notice that because of the way gridbag works we didn't provide any terse syntax API for it although it should be possible.
+
+.GridbagLayout sample from the Java tutorial running on Codename One
+image::img/developer-guide/gridbag-layout.png[GridbagLayout sample from the Java tutorial running on Codename One]
+
+==== Group Layout
+
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout] is a layout that would be familiar to the users of https://netbeans.org/features/java/swing.html[the NetBeans GUI builder (Matisse)]. Its a layout manager that's really hard to use for manual coding but is remarkably powerful for some really elaborate use cases.
+
+It was originally added during the LWUIT days as part of an internal attempt to port Matisse to LWUIT. It is still useful to this day as developers copy and paste Matisse code into Codename One and produce very elaborate layouts with drag & drop.
+
+Since the layout is based on an older version of group layout some things need to be adapted in the code or you should use the special "compatibility" library for Matisse to get better interaction. We also recommend tweeking Matisse to use import statements instead of full package names, that way if you use `Label` just changing the awt import to a Codename One import will make it use https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label].
+
+Unlike any other layout manager group layout adds the components into the container instead of the standard API. This works nicely for GUI builder code but as you can see from this sample it doesn't make the code very readable:
 
 [source,java]
 ----
-      c.setShouldCalcPreferredSize(true);
+Form hi = new Form("GroupLayout");
+
+Label label1 = new Label();
+Label label2 = new Label();
+Label label3 = new Label();
+Label label4 = new Label();
+Label label5 = new Label();
+Label label6 = new Label();
+Label label7 = new Label();
+
+label1.setText("label1");
+
+label2.setText("label2");
+
+label3.setText("label3");
+
+label4.setText("label4");
+
+label5.setText("label5");
+
+label6.setText("label6");
+
+label7.setText("label7");
+
+GroupLayout layout = new GroupLayout(hi.getContentPane());
+hi.setLayout(layout);
+layout.setHorizontalGroup(
+    layout.createParallelGroup(GroupLayout.LEADING)
+    .add(layout.createSequentialGroup()
+        .addContainerGap()
+        .add(layout.createParallelGroup(GroupLayout.LEADING)
+            .add(layout.createSequentialGroup()
+                .add(label1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(LayoutStyle.RELATED)
+                .add(layout.createParallelGroup(GroupLayout.LEADING)
+                    .add(label4, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                    .add(label3, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                    .add(label2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))
+            .add(label5, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+            .add(layout.createSequentialGroup()
+                .add(label6, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(LayoutStyle.RELATED)
+                .add(label7, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)))
+        .addContainerGap(296, Short.MAX_VALUE))
+);
+layout.setVerticalGroup(
+    layout.createParallelGroup(GroupLayout.LEADING)
+    .add(layout.createSequentialGroup()
+        .addContainerGap()
+        .add(layout.createParallelGroup(GroupLayout.TRAILING)
+            .add(label2, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+            .add(label1, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+        .addPreferredGap(LayoutStyle.RELATED)
+        .add(label3, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+        .addPreferredGap(LayoutStyle.RELATED)
+        .add(label4, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+        .addPreferredGap(LayoutStyle.RELATED)
+        .add(label5, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+        .addPreferredGap(LayoutStyle.RELATED)
+        .add(layout.createParallelGroup(GroupLayout.LEADING)
+            .add(label6, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE)
+            .add(label7, GroupLayout.PREFERRED_SIZE, GroupLayout.DEFAULT_SIZE, GroupLayout.PREFERRED_SIZE))
+        .addContainerGap(150, Short.MAX_VALUE))
+);
 ----
 
-I mark the UI as needing layout. This is crucial, since I validated the UI earlier (by calling revalidate). Changing the X/Y/Width/Height doesn't trigger a validation! Codename One doesn't know I made that change!
-By calling `setShouldCalcPreferredSize` I'm explicitly telling Codename One that I changed something in the UI and I want it to validate, normally this method is implicitly invoked by Codename One.
+.GroupLayout Matisse generated UI running in Codename One
+image::img/developer-guide/group-layout.png[GroupLayout Matisse generated UI running in Codename One]
+
+If you are porting newer Matisse code there are simple changes you can do:
+
+- Change `addComponent` to `add`
+- Change `addGroup` to `add`
+- Remove references to `ComponentPlacement` and reference `LayoutStyle` directly
+
+==== Mig Layout
+
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/mig/MigLayout.html[MigLayout] is a popular cross platform layout manager that was ported to Codename One from Swing.
+
+WARNING: MiG is still considered experimental so proceed with caution! +
+The API was deprecated to serve as a warning of its experimental status.
+
+The best reference for MiG would probably be its http://www.miglayout.com/QuickStart.pdf[quick start guide (PDF link)]. As a reference we ported one of the samples from that PDF to Codename One:
 
 [source,java]
 ----
-      c.animateLayout(1000);
+Form hi = new Form("MigLayout", new MigLayout("fillx,insets 0"));
+
+hi.add(new Label("First")).
+    add("span 2 2", new Label("Second")).  // The component will span 2x2 cells.
+    add("wrap", new Label("Third")).      // Wrap to next row
+    add(new Label("Forth")).
+    add("wrap", new Label("Fifth")).    // Note that it "jumps over" the occupied cells.
+    add(new Label("Sixth")).
+    add(new Label("Seventh"));
+hi.show();
 ----
 
-Perform the animation over the length of a second (1000 milliseconds), this might seem like much, but the animation starts before the form entry transition, so it isn't that much.
+.MiG layout sample ported to Codename One
+image::img/developer-guide/mig-layout.png[MiG layout sample ported to Codename One]
 
-The other animations are even simpler than this one and all follow the same basic rules, place the components wherever you want, either manually or by changing the layout, and use `animateLayout()` to automatically rearrange them to the new position.
+It should be reasonably easy to port MiG code but you should notice the following:
 
-=== Building Your Own Layout Manager
-
-A layout manager contains all the logic for positioning Codename One components, it essentially traverses a Codename One container and positions components absolutely based on internal logic. When we build our own component we need to take padding into consideration, when we build the layout we need to take margin into consideration. Building a layout manager involves two simple methods: `layoutContainer` & `getPreferredSize`.
-
-`layoutContainer` is invoked whenever Codename One decides the container needs rearranging, Codename One tries to avoid calling this method and only invokes it at the last possible moment. Since this method is generally very expensive (imagine the recursion with nested layouts), Codename One just marks a flag indicating layout is "dirty" when something important changes and tries to avoid "reflows".
-
-`getPreferredSize` allows the layout to determine the size desired for the container, this might be a difficult call to make for some layout managers that try to provide both flexibility and simplicity. Most of flow layout bugs stem from the fact that this method is just impossible to implement for flow layout. The size of the final layout won't necessarily match the requested size (it probably won't) but the requested size is taken into consideration, especially when scrolling and also when sizing parent containers.
-
-This is a layout manager that just arranges components in a center column aligned to the middle:
-
-[source,java]
-----
-public class CenterLayout extends Layout {
-public void layoutContainer(Container parent) {
-    int components = parent.getComponentCount();
-    Style parentStyle = parent.getStyle();
-    int centerPos = parent.getLayoutWidth() / 2 + parentStyle.getMargin(Component.LEFT);
-    int y = parentStyle.getMargin(Component.TOP);
-    for(int iter = 0 ; iter < components ; iter++) {
-        Component current = parent.getComponentAt(iter);
-        Dimension d = current.getPreferredSize();
-        current.setSize(d);
-        current.setX(centerPos - d.getWidth() / 2);
-        Style currentStyle = current.getStyle();
-        y += currentStyle.getMargin(Component.TOP);
-        current.setY(y);
-        y += d.getHeight() + currentStyle.getMargin(Component.BOTTOM);
-    }
-}
-
-public Dimension getPreferredSize(Container parent) {
-    int components = parent.getComponentCount();
-    Style parentStyle = parent.getStyle();
-    int height = parentStyle.getMargin(Component.TOP) + parentStyle.getMargin(Component.BOTTOM);
-    int marginX = parentStyle.getMargin(Component.RIGHT) + parentStyle.getMargin(Component.LEFT);
-    int width = marginX;
-    for(int iter = 0 ; iter < components ; iter++) {
-        Component current = parent.getComponentAt(iter);
-        Dimension d = current.getPreferredSize();
-        Style currentStyle = current.getStyle();
-        width = Math.max(d.getWidth() + marginX + currentStyle.getMargin(Component.RIGHT)
-                       + currentStyle.getMargin(Component.LEFT), width);
-        height += currentStyle.getMargin(Component.TOP) + d.getHeight() +
-                currentStyle.getMargin(Component.BOTTOM);
-    }
-    Dimension size = new Dimension(width, height);
-    return size;
-}
-}
-----
-
-Here is a simple example of using it:
-
-[source,java]
-----
-Form f = new Form("Centered");
-f.setLayout(new CenterLayout());
-for(int iter = 1 ; iter < 20 ; iter++) {
-    f.addComponent(new Button("Button: " + iter));
-}
-f.addComponent(new Button("Really Wide Button Text!!!"));
-f.show();
-----
-
-==== Porting a Swing/AWT Layout Manager
-
-The https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout] was ported to Codename One relatively easily considering the complexity of that specific layout manager. These are some tips you should take into account when porting a Swing/AWT layout manager:
-
-1.	Codename One doesn't have Insets, we added some support for them in order to port GridBag but components in Codename One have a Margin they need to consider instead of the insets (the padding is in the preferred size).
-2.	AWT layout managers also synchronize a lot on the AWT thread. This is no longer necessary since Codename One is single threaded, like Swing.
-3.	Components are positioned relatively to container so the layout code can start at 0, 0 (otherwise it will be slightly offset).
-
-Other than those things it’s mostly just fixing method  and import statements, which are slightly different. Pretty trivial stuff and https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout] from project Harmony is now working on Codename One.
+- MiG handles a lot of the spacing/padding/margin issues that are missing in Swing/AWT. With Codename One styles we have the padding & margin which are probably a better way to do a lot of the things that MiG does
+- The `add` method in Codename One can be changed as shown in the sample above.
+- The constraint argument for Coedname One `add` calls appears before the `Component` instance.

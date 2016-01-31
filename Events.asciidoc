@@ -148,6 +148,7 @@ Each of those has advantages and disadvantages, specifically:
 * 'Form' based events can block existing functionality from going on e.g. you can avoid calling super in a form event
 and thus block other events from happening (e.g. block a listener or component event from even triggering).
 
+.Event type map
 [cols="4*"]
 |===
 |   |Listener     |Override https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form]  |Override https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container]

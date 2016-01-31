@@ -9,6 +9,7 @@ compiler flags that you can use to tune the build server's behavior.
 Here is the current list of supported arguments, notice that build hints are added all the time so consult
 the discussion forum if you don't find what you need here:
 
+.Build hints
 |===
 |Name	|Description
 
@@ -1185,6 +1186,7 @@ So the equivalent in the iOS side would be
 ios.plistInject=<key>CFBundleURLTypes</key>     <array>         <dict>             <key>CFBundleURLName</key>             <string>com.yourcompany.myapp</string>         </dict>         <dict>             <key>CFBundleURLSchemes</key>             <array>                 <string>myapp</string>             </array>         </dict>     </array>
 ----
 
+[[native-peer-components]]
 === Native Peer Components
 
 Many Codename One developers don't truly grasp the reason for the separation between peer (native) components and
@@ -2211,3 +2213,78 @@ During the initial development, I generally find it easier to use a regular Code
 . Copy the *relevant* build hints from the original project's `codenameone_settings.properties` file into the library project's `codenameone_library_appended.properties` file.
 
 In the case of the FreshDesk .cn1lib, I modified the original project's build script to generate and build a libary project automatically.  But that is beyond the scope of this tutorial.
+
+
+=== Building Your Own Layout Manager
+
+A layout manager contains all the logic for positioning Codename One components, it essentially traverses a Codename One container and positions components absolutely based on internal logic. When we build our own component we need to take padding into consideration, when we build the layout we need to take margin into consideration. Building a layout manager involves two simple methods: `layoutContainer` & `getPreferredSize`.
+
+`layoutContainer` is invoked whenever Codename One decides the container needs rearranging, Codename One tries to avoid calling this method and only invokes it at the last possible moment. Since this method is generally very expensive (imagine the recursion with nested layouts), Codename One just marks a flag indicating layout is "dirty" when something important changes and tries to avoid "reflows".
+
+`getPreferredSize` allows the layout to determine the size desired for the container, this might be a difficult call to make for some layout managers that try to provide both flexibility and simplicity. Most of flow layout bugs stem from the fact that this method is just impossible to implement for flow layout. The size of the final layout won't necessarily match the requested size (it probably won't) but the requested size is taken into consideration, especially when scrolling and also when sizing parent containers.
+
+This is a layout manager that just arranges components in a center column aligned to the middle:
+
+[source,java]
+----
+public class CenterLayout extends Layout {
+public void layoutContainer(Container parent) {
+    int components = parent.getComponentCount();
+    Style parentStyle = parent.getStyle();
+    int centerPos = parent.getLayoutWidth() / 2 + parentStyle.getMargin(Component.LEFT);
+    int y = parentStyle.getMargin(Component.TOP);
+    for(int iter = 0 ; iter < components ; iter++) {
+        Component current = parent.getComponentAt(iter);
+        Dimension d = current.getPreferredSize();
+        current.setSize(d);
+        current.setX(centerPos - d.getWidth() / 2);
+        Style currentStyle = current.getStyle();
+        y += currentStyle.getMargin(Component.TOP);
+        current.setY(y);
+        y += d.getHeight() + currentStyle.getMargin(Component.BOTTOM);
+    }
+}
+
+public Dimension getPreferredSize(Container parent) {
+    int components = parent.getComponentCount();
+    Style parentStyle = parent.getStyle();
+    int height = parentStyle.getMargin(Component.TOP) + parentStyle.getMargin(Component.BOTTOM);
+    int marginX = parentStyle.getMargin(Component.RIGHT) + parentStyle.getMargin(Component.LEFT);
+    int width = marginX;
+    for(int iter = 0 ; iter < components ; iter++) {
+        Component current = parent.getComponentAt(iter);
+        Dimension d = current.getPreferredSize();
+        Style currentStyle = current.getStyle();
+        width = Math.max(d.getWidth() + marginX + currentStyle.getMargin(Component.RIGHT)
+                       + currentStyle.getMargin(Component.LEFT), width);
+        height += currentStyle.getMargin(Component.TOP) + d.getHeight() +
+                currentStyle.getMargin(Component.BOTTOM);
+    }
+    Dimension size = new Dimension(width, height);
+    return size;
+}
+}
+----
+
+Here is a simple example of using it:
+
+[source,java]
+----
+Form f = new Form("Centered");
+f.setLayout(new CenterLayout());
+for(int iter = 1 ; iter < 20 ; iter++) {
+    f.addComponent(new Button("Button: " + iter));
+}
+f.addComponent(new Button("Really Wide Button Text!!!"));
+f.show();
+----
+
+==== Porting a Swing/AWT Layout Manager
+
+The https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout] was ported to Codename One relatively easily considering the complexity of that specific layout manager. These are some tips you should take into account when porting a Swing/AWT layout manager:
+
+1.	Codename One doesn't have Insets, we added some support for them in order to port GridBag but components in Codename One have a Margin they need to consider instead of the insets (the padding is in the preferred size).
+2.	AWT layout managers also synchronize a lot on the AWT thread. This is no longer necessary since Codename One is single threaded, like Swing.
+3.	Components are positioned relatively to container so the layout code can start at 0, 0 (otherwise it will be slightly offset).
+
+Other than those things it’s mostly just fixing method  and import statements, which are slightly different. Pretty trivial stuff and https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout] from project Harmony is now working on Codename One.

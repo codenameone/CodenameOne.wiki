@@ -189,6 +189,7 @@ To use a constant one can use the UIManager's methods to get the appropriate con
 Internally, Codename One has several built in constants and the list is constantly growing. As we add features to
 Codename One, we will try to keep this list up to date.
 
+.Theme Constants
 |===
 |Constant	|Description/Argument
 
@@ -724,6 +725,7 @@ size to the 128 figure.
 At runtime, you can always find the host device's approximate pixel density using the `Display.getDeviceDensity()`
 method. This will return one of:
 
+.Densities
 |=====
 | Constant | Density | Example Device
 | `Display.DENSITY_VERY_LOW` | ~ 88 ppi |
