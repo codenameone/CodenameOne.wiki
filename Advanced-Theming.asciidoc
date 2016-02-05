@@ -152,23 +152,6 @@ image::img/developer-guide/border-tab-advanced.png[Border tab 2]
 
 There are several border types that can be used to customize the look of the component.
 
-=== Padding/Margin
-
-Padding and margin are concepts derived from the CSS box model. Its slightly different in Codename One, where the border spacing is part of the padding, but other than that they are pretty similar:
-
-[[padding]]
-.Padding & Margin/Box Model
-image::img/developer-guide/padding.png[Padding and Margin]
-
-In the above diagram, we can see the component represented in yellow occupying its preferred size. The padding portion in gray effectively increases the components size. The margin is an area, which effectively belongs to the component, but the component doesn’t draw anything within that area, it is represented in red.
-
-The theme allows us to customize the padding/margin, and specify them for all 4 sides of a component. They can be specified in pixels, millimeters, or screen percentage:
-
-[[padding-tab]]
-.Padding tab
-image::img/developer-guide/padding-tab.png[Padding tab]
-
-Padding is especially important when a border is defined and we need to space the component drawing from the edge of the border. Margin allows us to space components from one another easily and create “whitespace” within the user interface.
 
 === Theme Constants
 
@@ -634,12 +617,24 @@ image::img/developer-guide/native-theme-menu.png[Native Theme Menu Item]
 
 Developers can pick the platform of their liking and see how the theme will appear in that particular platform by selecting it and having the preview update on the fly.
 
-=== How Does A Theme Work
+=== How Does A theme Work?
 
-Codename One themes are effectively a simple hashtable containing key/value pairs. Such a hashtable is passed on to the `setThemeProps()` method of the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager] (or one of its equivalents e.g. `addThemeProps()`) to install a theme.
-When a Codename One component is rendered or laid out, style related data is requested, in which case the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager] generates a https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] object based on the theme hashtable values.
+To truly understand a theme we need to understand what it is. Internally a theme is just a `Hashtable` key/value pair between UIID based keys and their respective values. E.g. the key:
 
-A theme hashtable key is comprised of:
+[source,bash]
+----
+Button.fgColor=ffffff
+----
+
+Will set the foreground color of the https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] UIID to white.
+
+When a Codename One https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] is instantiated it requests a https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] object from the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager] class. The `Style` object is based on the settings within the theme and can be modified thru code or by using the theme.
+
+We can replace the theme dynamically in runtime and refresh the styles assigned to the various components using the https://www.codenameone.com/javadoc/com/codename1/ui/Component.html#refreshTheme--[refreshTheme()] method.
+
+NOTE: It's a common mistake to invoke `refreshTheme()` without actually changing the theme. We see developers doing it when all they need is a `repaint()` or `revalidate()`. Since `refreshTheme()` is **very** expensive we recommend that you don't use it unless you really need to...
+
+A theme `Hashtable` key is comprised of:
 
 `[UIID.][type#]attribute`
 
@@ -739,17 +734,17 @@ method. This will return one of:
 | `Density.DENSITY_4K` | ~ 1250ppi |
 |=====
 
-=== Use Millimetres, Not Pixels, for Dimensions
+=== Use Millimeters, Not Pixels, for Dimensions
 
 When configuring your styles, you should almost never use "Pixels" as the unit for padding, margins, font size,
 and border thickness because the results will be inconsistent on different densities. Instead, you should use
 millimetres for all non-zero units of measurement.
 
-==== Fractions of Millimetres
+==== Fractions of Millimeters
 
-Sometimes millimetres don't give you enough precision for what you want to do.  Currently the designer
+Sometimes millimeters don't give you enough precision for what you want to do.  Currently the designer
 only allows you to specify integer values for most units.  However, you can achieve more precise results when
-working directly in Java.  The `Display.convertToPixels()` method will allow you to convert millimetres (or DIPS)
+working directly in Java.  The `Display.convertToPixels()` method will allow you to convert millimeters (or DIPS)
 to pixels.  It also only takes an integer input, but you can use it to obtain a multiplier that you can then use to
 convert any millimeter value you want into pixels.
 
@@ -773,6 +768,6 @@ myButton.getAllStyles().setPadding(pixels, pixels, pixels, pixels);
 
 If you're using system fonts (the default), then you're limited to only three font sizes: Small, Medium, and Large.
 These will be converted to an appropriate "real" size on the device.  If you need more precision, you can embed a
-TTF font with your app, then you can specify font size in millimetres (or DIPS).  And if you require more precision
-on the font size than millimetres, you can use the same trick above to obtain a fractional millimetres to pixels
+TTF font with your app, then you can specify font size in millimeters (or DIPS).  And if you require more precision
+on the font size than millimeters, you can use the same trick above to obtain a fractional millimeters to pixels
 conversion, and use the `Font.deriveFont()` method to generate a font in the exact "real" size that you desire.

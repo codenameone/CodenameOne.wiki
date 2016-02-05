@@ -38,9 +38,9 @@ myForm.getContentPane().addComponent(...);
 Which makes sense since a form is really just a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] that has a border layout, its north section is occupied by the title area and its south section by the optional menu bar. The center (which stretches) is the content pane. The content pane is where you place all your components.
 
 .Form layout graphic
-image::img/developer-guide/form-layout-graphic.png[Form layout graphic]
+image::img/developer-guide/perspective-form-layers.png[Form layout graphic]
 
-There is one important piece missing from this image, which is the glass pane (more on that soon), but basically you can see that every form has space allocated for the title/menu bar. If you don’t set the title it won’t show up (its size will be zero), but it will still be there. The same isn’t always true for the case of the menu bar, which can vary significantly. Effectively, the section that matters is the content pane, so the form tries to do the “right thing” by pretending to be the content pane. However, this isn’t always seamless and sometimes code needs to just invoke `getContentPane()` in order to work directly with the container.
+You can see that every form has space allocated for the title area. If you don’t set the title it won’t show up (its size will be zero), but it will still be there. The same isn’t always true for the case of the menu bar, which can vary significantly. Effectively, the section that matters is the content pane, so the form tries to do the “right thing” by pretending to be the content pane. However, this isn’t always seamless and sometimes code needs to just invoke `getContentPane()` in order to work directly with the container.
 
 In addition to this the form has a layer on top of the content pane that is added implicitly when you invoke `getLayeredPane()`. This is a container that is placed on top of the content pane and allows you to place a component over another. Notice that you still need to place components using layout managers in order to get them to appear in the right place when using the layered pane.
 
