@@ -1,6 +1,21 @@
 [[theme-basics-section,Codename One Theme Basics]]
 This chapter covers the creation of a simple hello world style theme and its visual customization. It uses the Codename One Designer tool to demonstrate basic concepts in theme creation such as 9-piece borders, selectors and style types.
 
+=== Understanding Codename One Themes
+
+Codename One themes are pluggable CSS like elements that allow developers to determine/switch the look of the application in runtime. A theme can be installed via the link:https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager class] and themes can be layered one on top of the other (like CSS).
+
+By default, Codename One themes derive the native operating system themes, although this behavior is entirely optional.
+
+A theme initializes the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] objects,
+which are then used by the components to render themselves or by the
+https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel] &
+https://www.codenameone.com/javadoc/com/codename1/ui/plaf/DefaultLookAndFeel.html[DefaultLookAndFeel]
+classes to create the appearance of the application.
+
+Codename One themes have some built-in defaults, e.g. borders for buttons and padding/margin/opacity for various components. These are a set of “common sense” defaults that can be overridden within the theme.
+
+
 Codename One themes are effectively a set of UIID's mapped to a https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] object. Codename One applications always have a theme, you can modify it to suit your needs and you can add multiple themes within the main resource file.
 
 You can also add multiple resource files to a project and work with them. In code a theme is initialized using this code in your main class:
@@ -385,12 +400,35 @@ Codename One currently supports 3 font types:
 
 WARNING: If you use a TTF file **MAKE SURE** not to delete the file when there **MIGHT** be a reference to it. This can cause hard to track down issues!
 
+IMPORTANT: Notice that a TTF file must have the ".ttf" extension, otherwise the build server won't be able to recognize the file as a font and set it up accordingly (devices need fonts to be defined in very specific ways). Once you do that, you can use the font from code or from the theme.
+
 .Font Theme Entry
 image::img/developer-guide/theme-entry-fonts.png[Font Theme Entry]
 
 NOTE: System fonts are always defined even if you use a TTF or native font. If the native font/TTF is unavailable in a specific platform the system font will be used instead.
 
-You can size native/TTF fonts either via pixels, millimeters or based on the size of the equivalent system fonts. You should notice that font sizing is very inconsistent between platforms.
+You can size native/TTF fonts either via pixels, millimeters or based on the size of the equivalent system fonts:
+
+1.	*System font size* - the truetype font will have the same size as a small, medium or large system font. This allows the developer to size the font based on the device DPI.
+2.	*Millimeter size* - allows sizing the font in a more DPI aware size.
+3.	*Pixels* - useful for some unique cases, but highly problematic in multi-DPI scenarios.
+
+NOTE: You should notice that font sizing is very inconsistent between platforms.
+
+To use fonts from code, you can use:
+
+[source,java]
+----
+if(Font.isTrueTypeFileSupported()) {
+    Font myFont = Font.createTrueTypeFont(fontName, fontFileName);
+    myFont = myFont.derive(sizeInPixels, Font.STYLE_PLAIN);
+    // do something with the font
+}
+----
+
+Notice that, in code, only pixel sizes are supported, so it’s up to you to decide how to convert that. You also need to derive the font with the proper size, unless you want a 0 sized font which probably isn't very useful.
+
+The font name is the difficult bit, iOS requires the name of the font in order to load the font. This font name doesn't always correlate to the file name making this task rather "tricky". The actual font name is sometimes viewable within a font viewer. It isn't always intuitive, so be sure to test that on the device to make sure you got it right.
 
 IMPORTANT: due to copyright restrictions we cannot distribute Helvetica and thus can't simulate it. In the simulator you will see Roboto and not the device font unless you are running on a Mac.
 

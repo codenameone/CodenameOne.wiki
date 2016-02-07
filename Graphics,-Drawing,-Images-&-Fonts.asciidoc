@@ -50,6 +50,7 @@ public MyForm {
 }
 ----
 
+[[deep-into-images-section]]
 === Images
 
 Codename One has quite a few image types: loaded, RGB (builtin), RGB (Codename One), Mutable,

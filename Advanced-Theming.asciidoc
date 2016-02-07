@@ -1,20 +1,6 @@
-=== Understanding Codename One Themes
+=== Working With UIID's
 
-Codename One themes are pluggable CSS like elements that allow developers to determine/switch the look of the application in runtime. A theme can be installed via the link:https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager class] and themes can be layered one on top of the other (like CSS).
-
-By default, Codename One themes derive the native operating system themes, although this behavior is entirely optional.
-
-A theme initializes the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] objects,
-which are then used by the components to render themselves or by the
-https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel] &
-https://www.codenameone.com/javadoc/com/codename1/ui/plaf/DefaultLookAndFeel.html[DefaultLookAndFeel]
-classes to create the appearance of the application.
-
-Codename One themes have some built-in defaults, e.g. borders for buttons and padding/margin/opacity for various components. These are a set of “common sense” defaults that can be overridden within the theme.
-
-=== Working With UIID
-
-UIID’s (User Interface IDentifier) are "effectively" a unique qualifier given to UI components that allows associating a set of theme definitions with a specific set of components. The class name of the component is commonly the same by default as the UIID, but they are in essence separate entities.
+UIID’s (User Interface IDentifier) are unique qualifiers given to UI components that associate a set of theme definitions with a specific set of components. E.g. we can associate the `Button` UIID with a component and then define the look for the `Button` in the theme.
 
 One of the biggest advantages with UIID’s is the ability to change the UIID of a component. E.g. to create a multiline label, one can use something like:
 
@@ -25,152 +11,96 @@ t.setUIID("Label");
 t.setEditable(false);
 ----
 
-UIID can be customized via the GUI builder and allows for powerful selection of individual components.
+TIP: This is pretty much how components such as https://www.codenameone.com/javadoc/com/codename1/components/SpanLabel.html[SpanLabel] are implemented internally.
+
+UIID's can be customized via the GUI builder and allows for powerful customization of individual components.
+
+NOTE: The class name of the component is commonly the same as the UIID, but they are in essence separate entities.
+
+[[theme-layering-section]]
+=== Theme Layering
+
+There are two use cases in which you would want to use layering:
+
+- You want a **slightly** different theme in one platform
+
+- You want the ability to customize your theme for a specific use case, e.g. let a user select larger fonts
+
+This is actually pretty easy to do and doesn't require re-doing the entire theme. You can do something very similar
+to the cascading effect of CSS where a theme is applied "on top" of another theme. To do that just add a new
+theme using the #Add Theme# button.
+
+IMPORTANT: Make sure to remove the `includeNativeBool` constant in the new theme!
+
+In the new theme define the changes e.g. if you just want a larger default font define only that property for all the relevant UIID's and ignore all other properties!
+
+For a non-gui builder app the theme loading looks like this by default:
+
+[source,java]
+----
+theme = UIManager.initFirstTheme("/theme");
+----
+
+You should fix it to look like this:
+
+[source,java]
+----
+theme = UIManager.initNamedTheme("/theme", "Theme");
+----
+
+NOTE: This assumes the name of your main theme is "Theme" (not the layer theme you just added).
+
+The original code relies on the theme being in the 0 position in the theme name array which might not be the case!
+
+When you want to add the theme layer just use:
+
+[source,java]
+----
+UIManager.getInstance().addThemeProps(theme.getTheme("NameOfLayerTheme"));
+----
+
+The `addThemeProps` call will layer the secondary theme on top of the primary "Theme" and keep the original UIID's defined in the "Theme" intact.
+
+If you apply theme changes to a running application you can use `Form`'s `refreshTheme()` to update the UI instantly and provide visual feedback for the theme changes.
 
 === Override Resources In Platform
 
-Codename One allows you to override a resource for a specific platform
+When we want to adapt the look of an application to different OS conventions one of the common requirements is to use different icons. Sometimes we want to change behavior based on device type e.g. have a different UI structure for a Tablet.
 
-[[override-resource]]
+Codename One allows you to override a resource for a specific platform when doing this you can redefine a resource differently for that specific platform and also add platform specific resources.
+
 .Override resources for specific platform
 image::img/developer-guide/override-resource.png[Override resources for specific platform]
 
-A common case we run into when adapting for platform specific looks is that a specific resource should be different to match the platform conventions. The https://www.codenameone.com/javadoc/java/lang/Override.html[Override] feature allows us to define resources that are specific to a given platform combination. https://www.codenameone.com/javadoc/java/lang/Override.html[Override] resources take precedence over embedded resources thus allowing us to change the look or even behavior (when overriding a GUI builder element) for a specific platform/OS.
+`Overriden` resources take precedence over embedded resources thus allowing us to change the look or even behavior (when overriding a GUI builder element) for a specific platform/OS.
+
+IMPORTANT: Overriding the theme is dangerous as a theme has external dependencies (e.g. image borders). The solution is to use <<theme-layering-section,theme layering>> and override the layer!
 
 To override select the platform where overriding is applicable
 
 [[override-platform]]
-.Override platform
-image::img/developer-guide/override-platform.png[Override platform]
+.Override for platform, allows us to override the checked resources and replace them with another resource
+image::img/developer-guide/override-platform.png[Override for platform, allows us to override the checked resources and replace them with another resource]
 
-Then click the green checkbox to define that this resource is specific to this platform. All resources added at this point will only apply to the given platform. If you change your mind and are no longer interested in a particular override just delete it in the override mode and it will no longer be overridden.
-
-In this case we just select a new image object applicable to this platform
-
-[[override-for-ios]]
-.Override for iOS
-image::img/developer-guide/override-for-ios.png[Override for iOS]
-
-Selecting the `...` button does this easily. We can do the same in the GUI builder although this is a dangerous road to start following since it might end up with a great deal of fragmentation.
-
-=== Style Inheritance
-
-There are multiple defaults defined for elements within Codename One, e.g. a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] defaults to zero padding/margin and full transparency.
-
-By default, every style inherits from these common cross platform defaults. Other than that, a theme may derive from the platform native theme providing further defaults.
-
-In the designer, we can define whether a specific entry derives from the global default or defines its own override:
-
-[[override-style]]
-.Override styles
-image::img/developer-guide/override-style.png[Override styles]
-
-By unchecking the derive flag, we can override the appearance of a specific entry within the style.
-
-[[override-style-derive]]
-.Uncheck the derive flag
-image::img/developer-guide/override-style-derive.png[Uncheck the derive flag]
-
-The Derive entry within the style allows a specific style to derive and extend another style, e.g. a https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] selected style can derive from a https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] unselected style, thus removing the need to redefine style behavior for every state. This is very useful when defining commonalities among entries in a theme.
-
-=== Colors & Transparency
-
-The colors of the style are represented as web style RGB entries, the foreground color is usually used to draw text. The background color applies when a border isn’t defined.
-Transparency is only used to draw the background color when applicable.
-
-[[colors-transparency]]
-.Colors & transparency
-image::img/developer-guide/colors-transparency.png[Colors & transparency]
-
-=== Backgrounds
-
-The background tab is one of the more elaborate entries within the style section. Notice that a background will only apply when no border is defined.
-
-In general, 2 types of background are supported: _Image_ or _Gradient_. You can pick several modes for each. For the gradients you can pick a horizontal, vertical or radial gradient.
-
-In the case of gradients, you need to define all the gradient variables mentioned within the screen to define the source/destination colors, and in the case of a radial, the properties relevant to that.
-
-When using an image background there are basically three options: _Scaled_, _Tiled_ or _Aligned_.
-
-An image can be scaled across the background of the component; this can create a decent effect in some cases but often causes some distortion. You can use scale to fit/fill, both of which create a more compelling scale effect that preserves aspect ratio.
-
-An image can be aligned to a specific location within the component background, in which case the component will be painted based on the transparency setting, and the image will be painted in the appropriate location, based on the alignment.
-Finally, an image can be tiled either completely over the background or tiled as a single row/column aligned to a specific area within the component.
-
-[[gradient-linear-vertical]]
-.Gradient linear vertical
-image::img/developer-guide/gradient-linear-vertical.png[Gradient linear vertical]
-
-
-=== Fonts
-
-[[font-dlg]]
-.Font dialog
-image::img/developer-guide/font-dlg.png[Font dialog]
-
-Codename One supports 2 major font types:footnote:[Historically bitmap fonts were also supported; however, this functionality is deprecated and might be removed in a future revision. We highly recommend you avoid using the bitmap font functionality.] system fonts and truetype fonts (TTF). The system fonts are very limited in selection, but are highly recommended for portability. They use the built in font on the given device, which is often the font the user is used to. A developer has a selection from one of 3 generic sizes (small, medium, or large) and basic style choices (bold/plain/italic).
-
-When a specific truetype font is needed, Codename One allows the developer to place a truetype font within the src directory of the project. This font will be automatically detected by the designer tool and offered as an option. Since truetype fonts are only supported on iOS, Android and Blackberry devices; you should still define a system font, which will be used as a fallback on unsupported platforms.
-
-Notice that the file must have the ".ttf" extension, otherwise the build server won't be able to recognize the file as a font and set it up accordingly (devices need fonts to be defined in very specific ways). Once you do that, you can use the font from code or from the theme.
-
-Truetype fonts allow specifying their sizes using one of 3 approaches:
-
-1.	*System font size scheme* - the truetype font will have the same size as a small, medium or large system font. This allows the developer to size the font based on the device DPI.
-2.	*Millimeter size* - allows sizing the font in a more DPI aware size.
-3.	*Pixels* - useful for some unique cases, but highly problematic in multi-DPI scenarios.
-
-To use fonts from code, just use:
-
-[source,java]
-----
-if(Font.isTrueTypeFileSupported()) {
-    Font myFont = Font.createTrueTypeFont(fontName, fontFileName);
-    myFont = myFont.derive(sizeInPixels, Font.STYLE_PLAIN);
-    // do something with the font
-}
-----
-
-Notice that, in code, only pixel sizes are supported, so it’s up to you to decide how to convert that. You also need to derive the font with the proper size, unless you want a 0 sized font which probably isn't very useful.
-
-The font name is the difficult bit, iOS requires the name of the font, which doesn't always correlate to the file name, in order to load the font, it's sometimes viewable within a font viewer. It isn't always intuitive, so be sure to test that on the device to make sure you got it right.
-
-=== Borders
-
-See the theme basics above about cutting a 9-piece border using the image border class.
-Codename One supports configuring the border according to several configurations:
-
-[[border-tab]]
-.Border tab
-image::img/developer-guide/border-tab.png[Border tab]
-
-When pressing the ‘...’ button you can customize the border using multiple configuration types:
-
-[[border-tab-advanced]]
-.Border tab extended view
-image::img/developer-guide/border-tab-advanced.png[Border tab 2]
-
-There are several border types that can be used to customize the look of the component.
-
+You can then click the green checkbox to define that this resource is specific to this platform. All resources added when the platform is selected will only apply to the selected platform. If you change your mind and are no longer interested in a particular override just delete it in the override mode and it will no longer be overridden.
 
 === Theme Constants
 
 The Codename One Designer has a tab for creating constants which can be used to add global values of various
-types and behavior hints to Codename One and its components. Constants are always strings, they have some
-conventions where a constant ending with Bool is treated as a boolean (true/false) value and a constant ending
-with Int or https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] (for image the string name of the image is stored, but the image instance will be returned).
+types and behavior hints to Codename One and its components. Constants are always strings, there are some
+conventions that allow the UI to adapt to input various types more easily e.g. if a constant ends with the word Bool it is treated as a boolean (true/false) value and will be displayed as a checkbox. Similarly `Int` will display a numeric picker and `Image` will show a combo box to pick an image.
 
-NOTICE: The combo box in the designer for adding a theme constant is editable, you can just type in any value you
+IMPORTANT: The combo box in the designer for adding a theme constant is editable, you can just type in any value you
 want!
 
-To use a constant one can use the UIManager's methods to get the appropriate constant type specifically:
+To use a constant one can use the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager]'s methods to get the appropriate constant type specifically:
 
 * `getThemeConstant`
 * `isThemeConstant`
 * `getThemeImageConstant`
 
 Internally, Codename One has several built in constants and the list is constantly growing. As we add features to
-Codename One, we will try to keep this list up to date.
+Codename One, we try to keep this list up to date but the very nature of theme constants is "adhoc" and some might not make it here.
 
 .Theme Constants
 |===
@@ -601,19 +531,30 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Indicates that tensile drag should be enabled/disabled. This is usually set by platform themes
 |===
 
-One "odd" behavior of constants is that, once they are set by a theme, they don't get "lost" when replacing the theme. E.g. if one would set the `comboImage` constant to a specific value in theme A and then switch to theme B, that doesn't define the `comboImage`, the original theme A `comboImage` might remain. The reason for this is simple, when extracting the constant values, components keep the values in cache locally and just don't track the change in value. Furthermore, since the components allow manually setting values, it's impractical for them to track whether a value was set by a constant or explicitly by the user.
+.Dynamic Theme Swapping & Theme Constants
+****
+Once a theme constant is set by a theme, it isn't removed on a refresh when replacing the theme.
+
+E.g. if one would set the `comboImage` constant to a specific value in theme A and then switch to theme B, that doesn't define the `comboImage`, the original theme A `comboImage` might remain!
+
+The reason for this is simple: when extracting the constant values, components keep the values in cache locally and just don't track the change in value. Furthermore, since the components allow manually setting values, it's impractical for them to track whether a value was set by a constant or explicitly by the user.
 
 The solution for this is to either manually reset undesired values before replacing a theme (e.g. for the case, above by calling the default look and feel method for setting the combo image with a null value), or defining a constant value to replace the existing value.
+****
 
 === Native Theming
-Codename One uses a theme constant called `includeNativeBool`, when that constant is set to `true` Codename One starts by loading the native theme first and then applying all the theme settings. This effectively means your theme "derives" the style of the native theme first, similar to the cascading effect of CSS.
+
+Codename One uses a theme constant called `includeNativeBool`, when that constant is set to `true` Codename One starts by loading the native theme first and then applying all the theme settings. This effectively means your theme "derives" the style of the native theme first, similar to the cascading effect of CSS. Internally this is exactly what the <<theme-layering-section,theme layering>> section covered.
 
 By avoiding this flag you can create themes that look _EXACTLY_ the same on all platforms.
+
+WARNING: If you avoid the native theming you you might be on your own. A few small device oddities such as the iOS status bar
+are abstracted by native theming. Without it you will need to do everything from scratch.
+
 You can simulate different OS platforms by using the native theme menu option
 
-[[native-theme-menu]]
-.Native Theme Menu Item
-image::img/developer-guide/native-theme-menu.png[Native Theme Menu Item]
+.The native theme menu option
+image::img/developer-guide/designer-native-theme-menu.png[The native theme menu option]
 
 Developers can pick the platform of their liking and see how the theme will appear in that particular platform by selecting it and having the preview update on the fly.
 
@@ -621,7 +562,7 @@ Developers can pick the platform of their liking and see how the theme will appe
 
 To truly understand a theme we need to understand what it is. Internally a theme is just a `Hashtable` key/value pair between UIID based keys and their respective values. E.g. the key:
 
-[source,bash]
+[source,java]
 ----
 Button.fgColor=ffffff
 ----
@@ -675,40 +616,52 @@ Display.getInstance().getCurrent().refreshTheme();
 [[understanding-images-and-multi-images]]
 === Understanding Images & Multi-Images
 
-When working with a theme, we often use images for borders or backgrounds. We also use images within the
- GUI for various purposes and most such images will be extracted from the resource file.
+NOTE: This section provides a very high level overview of images. We dive deeper into the various types of images in the
+// HTML_ONLY_START
+https://www.codenameone.com/manual/graphics.html#deep-into-images-section[graphics section].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+<<deep-into-images-section,graphics section>>.
+////
 
-Adding a standard JPEG/PNG image to the resource file is straightforward, and it can be viewed within the
-images section. However, due to the wide difference between device types, an image that would be appropriate
-in size for an iPhone 3gs would not be appropriate in size for a Nexus device or an iPhone 4 (but perhaps, surprisingly,
-it will be just right for iPad 1 & iPad 2).
+When working with a theme, we often use images for borders or backgrounds. We also use images within the GUI for various purposes and most such images will be extracted from the resource file.
 
-The reason for this is DPI or device density, the density of the devices varies significantly and Codename One
-tries to make matters simple by unifying everything into one set of values to indicate density. For simplicity's
-sake, density is expressed in terms of pixels, but it is mapped internally to actual screen measurements where possible.
+Adding a standard JPEG/PNG image to the resource file is straight forward, and the resulting image can be viewed within the images section. However, due to the wide difference between device types, an image that would be appropriate in size for an iPhone 3gs would not be appropriate in size for a Nexus device or an iPhone 4 (but perhaps, surprisingly, it will be just right for iPad 1 & iPad 2).
 
-A multi-image is an image that has multiple varieties for different densities, and thus looks much better on all the
-different resolutions. Since scaling on the device can’t interpolate the data (due to performance considerations),
-scaling on the device becomes impractical. However, a multi-image will just provide the “right” resolution image
-for the given device type.
+[[DPI-explanation-sidebar]]
+.Device Density: DPI/PPI
+****
+DPI (Dots Per Inch) & PPI (Pixels Per Inch) are two shorthand terms used to discuss the variety of device densities. Densities are confusing for first time Codename One developers who struggle with the notion that an iPad might get the same resolution image as a phone.
 
-From the programming perspective this is completely seamless, a developer just accesses one image and has no
-ability to access the images in the different resolutions. Within the designer, however, we can explicitly define
-images for multiple resolutions and perform high quality scaling so the “right” image is available.
+A first generation the iPad 2 device had a 160 PPI (160 pixels per inch density). The much smaller iPhone 4 from the same era had 320 PPI and modern devices already exceed 600+ PPI values. The contrast is staggering especially when compared to the desktop.
+
+Mobile UI's are expected to use all available pixels to their full extent. In that sense when an application runs on a tablet you don't want it to just provide a larger image for the icons but rather have it cram more information into a single form. So we need to rethink image sizing not just in pixels but in millimeters/inches.
+****
+
+The density of the devices varies significantly and Codename One tries to simplify the process by unifying everything into one set of values to indicate density. For simplicity's sake, density is sometimes expressed in terms of pixels, however it is mapped internally to actual screen measurements where possible.
+
+A multi-image is an image that has multiple varieties for different densities, and thus looks sharp in all the
+densities. Since scaling on the device can’t interpolate the data (due to performance considerations), significant scaling on the device becomes impractical. However, a multi-image will just provide the “right” resolution image for the given device type.
+
+From the programming perspective this is mostly seamless, a developer just accesses one image and has no ability to access the images in the different resolutions. Within the designer, however, we can explicitly define images for multiple resolutions and perform high quality scaling so the “right” image is available.
 
 We can use two basic methods to add a multi-image: quick add & standard add.
-Both rely on understanding the source resolution of the image, e.g. you have an icon that you expect to be
-128x128 pixels on iPhone 4, 102x102 on nexus one and 64x64 on iPhone 3gs. You can provide the source image
-as the 128 pixel image and just perform a quick add option while picking the Very High density option.
 
-This will indicate to the algorithm that your source image is designed for very high density and it will scale for
+Both methods rely on understanding the source resolution of the image, e.g. if you have an icon that you expect to be
+128x128 pixels on iPhone 4, 102x102 on nexus one and 64x64 on iPhone 3gs. You can provide the source image
+as the 128 pixel image and just perform a quick add option while picking the #Very High# density option.
+
+This will indicate to the algorithm that your source image is designed for the "very high" density and it will scale for
 the rest of the densities accordingly.
+
+TIP: This relies on the common use case of asking your designer to design for one high end device (e.g. iPhone 6+) then you can just take the resources and add them as "HD" resources and they will automatically adapt to the lower resolutions.
 
 Alternatively, you can use the standard add multi-image dialog and set it like this:
 
 image::img/developer-guide/select-image-resolutions.png[Multi-image resolution dialog]
 
-Notice that I selected square images, essentially eliminating the height option. Setting values to 0 prevents the
+Notice that we selected the square image option, essentially eliminating the height option. Setting values to 0 prevents the
 system from generating a multi-image entry for that resolution, which will mean a device in that category will fall
 on the closest alternative.
 
@@ -734,19 +687,17 @@ method. This will return one of:
 | `Density.DENSITY_4K` | ~ 1250ppi |
 |=====
 
-=== Use Millimeters, Not Pixels, for Dimensions
+=== Use Millimeters for Padding/Margin & Font Sizes
 
 When configuring your styles, you should almost never use "Pixels" as the unit for padding, margins, font size,
 and border thickness because the results will be inconsistent on different densities. Instead, you should use
-millimetres for all non-zero units of measurement.
+millimeters for all non-zero units of measurement.
+
+As we now understand the <<DPI-explanation-sidebar,complexities of DPI>> it should be clear why this is important.
 
 ==== Fractions of Millimeters
 
-Sometimes millimeters don't give you enough precision for what you want to do.  Currently the designer
-only allows you to specify integer values for most units.  However, you can achieve more precise results when
-working directly in Java.  The `Display.convertToPixels()` method will allow you to convert millimeters (or DIPS)
-to pixels.  It also only takes an integer input, but you can use it to obtain a multiplier that you can then use to
-convert any millimeter value you want into pixels.
+Sometimes millimeters don't give you enough precision for what you want to do.  Currently the designer only allows you to specify integer values for most units.  However, you can achieve more precise results when working directly in Java.  The `Display.convertToPixels()` method will allow you to convert millimeters (or DIPS) to pixels.  It also only takes an integer input, but you can use it to obtain a multiplier that you can then use to convert any millimeter value you want into pixels.
 
 E.g.
 
@@ -763,11 +714,3 @@ myButton.getAllStyles().setPaddingUnit(Style.UNIT_TYPE_PIXELS);
 int pixels = (int)(1.5 * pixelsPerMM);
 myButton.getAllStyles().setPadding(pixels, pixels, pixels, pixels);
 ----
-
-=== Font Sizes
-
-If you're using system fonts (the default), then you're limited to only three font sizes: Small, Medium, and Large.
-These will be converted to an appropriate "real" size on the device.  If you need more precision, you can embed a
-TTF font with your app, then you can specify font size in millimeters (or DIPS).  And if you require more precision
-on the font size than millimeters, you can use the same trick above to obtain a fractional millimeters to pixels
-conversion, and use the `Font.deriveFont()` method to generate a font in the exact "real" size that you desire.
