@@ -1,3 +1,4 @@
+[[edt-section]]
 === What Is The EDT
 
 Codename One allows developers to create as many threads as they want; however in order to interact with

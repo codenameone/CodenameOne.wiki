@@ -1,7 +1,7 @@
 There are many ways to animate and liven the data within a Codename One application, layout animations are probably chief among them. But first we need to understand some basics such as layout reflows.
 
 [[layout-reflows]]
-==== Layout Reflow
+=== Layout Reflow
 
 Layout in tools such as HTML is implicit, when you add something into the UI it is automatically placed correctly. Other tools such as Codename One use explicit layout, that means you have to explicitly request the UI to layout itself after making changes!
 

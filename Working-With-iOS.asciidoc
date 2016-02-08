@@ -3,8 +3,10 @@
 iOS apps seem to start almost instantly in comparison to Android apps.+
 There is a trick to that, iOS applications have a file traditionally called Default.png that includes a 320x480 pixel
 image of the first screen of the application. This is an "illusion" of the application instantly coming to life and
-filling up with data, this rather clever but is a source trouble as the platform grows footnote:[In fact Apple provided
-another trick starting with OS 8 but that doesn't apply to games or Codename One and has its own set of problems.].
+filling up with data, this rather clever but is a source trouble as the platform grows footnote:[Apple provided
+another trick with XIB files starting with iOS 8 but that doesn't apply to games or Codename One and has its own set of problems].
+
+TIP: You can disable the screenshot process entirely with the `ios.fastBuild=true` build hint. This will only apply for debug builds so you don't need to worry about accidentally forgetting it in production.
 
 The screenshot process was a pretty clever workaround but as Apple introduced the retina display 640x960 it required
 a higher resolution `Default@2x.png` file, then it added the iPad, iPad Retina and iPhone 5 footnote:[slightly larger screen and different aspect ratio]
@@ -59,16 +61,23 @@ need 10 screenshots for a typical iOS app:
 |iPhone 6 Plus Landscape
 |===
 
+Native iOS developers literally run their applications 10 times with blank data to grab these screenshots every time they change something in the first form of their application!
 
-iOS developers who use this approach literally run their applications 10 times with blank data to grab these
-screenshots every time they change something in the first form of their application!
+With recent versions of iOS Apple introduced a XIB based option instead of the splash screen option but that is only applicable for GUI builder applications in native iOS.
 
-With Codename One this will not be feasible since the fonts and behavior might not match the device.
-Thus Codename One runs the application 10 times in the build server, grabs the right sized screenshots in the
-simulator and then builds the app!
+With Codename One this will not be feasible since the fonts and behavior might not match the device. Thus Codename One runs the application 10 times in the build server, grabs the right sized screenshots in the simulator and then builds the app!
 
 This means the process of the iPhone splash screen is almost seamless to the developer, however like every
 abstraction this too leaks.
+
+The biggest problem developers have with this approach is for apps that use a web browser or native maps in the first screen of their app. This won't work well as those are native widgets. They will look different during the screenshot process.
+
+Another problem is with applications that require a connection immediately on startup, this can fail for the build process.
+
+A solution to both problems is to create a special case for the first launch of the app where no data exists. This will setup the screenshot process correctly and let you proceed with the app as usual.
+
+TIP: You can predefine any of these files within the `native/ios` directory in your project. If the build server sees a file matching that exact name it will not generate a screenshot for that resolution.
+
 
 ==== Size
 

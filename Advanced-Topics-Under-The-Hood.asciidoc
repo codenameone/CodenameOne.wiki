@@ -904,11 +904,8 @@ add it to the classpath.
 
 Notice that Android release apps are obfuscated by default which might cause issues with such libraries if they
 reference API's that are unavailable on Android. You can workaround this by adding a build hint to the proguard
-obfuscation code that blocs the obfuscation of the problematic classes using the build hint:
-[source,java]
-----
-android.proguardKeep=-keep class com.mypackage.ProblemClass { *; }
-----
+obfuscation code that blocs the obfuscation of the problematic classes using the build hint: +
+`android.proguardKeep=-keep class com.mypackage.ProblemClass { *; }``
 
 2.          The second option is to add an Android Library Project. Not all 3rd parties can be packaged as a simple
 jar, some 3rd parties needs to declare Activities add permissions, resources, assets, and/or even add native code
@@ -1726,9 +1723,11 @@ So we have a public API, and we have a native interface.  The idea is that the p
 ----
 public class Mobihelp {
     private static MobihelpNative peer;
+    //...
+}
 ----
 
-We'll initialize this `peer` inside the `init()` method of the `Mobihelp` class.  Notice, though that `init()` is private since we have provided abstractions for the Android and iOS apps separately:
+We'll initialize this `peer` inside the `init()` method of the `Mobihelp` class.  Notice, though that `init()` is `private` since we have provided abstractions for the Android and iOS apps separately:
 
 [source,java]
 ----
@@ -1784,14 +1783,14 @@ Another example, is the `showSupport(ArrayList<String> tags)` method.  The corre
 
 [source,java]
 ----
-    public final static void showSupport(ArrayList<String> tags) {
-        String separator = findUnusedSeparator(tags);
-        StringBuilder sb = new StringBuilder();
-        for (String tag : tags) {
-            sb.append(tag).append(separator);
-        }
-        peer.showSupportWithTags(sb.toString().substring(0, sb.length()-separator.length()), separator);
+public final static void showSupport(ArrayList<String> tags) {
+    String separator = findUnusedSeparator(tags);
+    StringBuilder sb = new StringBuilder();
+    for (String tag : tags) {
+        sb.append(tag).append(separator);
     }
+    peer.showSupportWithTags(sb.toString().substring(0, sb.length()-separator.length()), separator);
+}
 ----
 
 The only other non-trivial wrapper is the `getUnreadCountAsync()` method that we discussed before:
@@ -1962,7 +1961,7 @@ appcompat_v7.aar	mobihelp.andlib
 com			support-v4-19.1.0.jar
 ----
 
-== Step 7 : Injecting Android Manifest and Proguard Config
+==== Step 7 : Injecting Android Manifest and Proguard Config
 
 The final step on the Android side is to inject necessary permissions and services into the project's AndroidManifest.xml file.
 
@@ -2093,12 +2092,12 @@ In addition, if you look at the `proguard-project.txt` file inside the Mobihelp 
 
 We'll want to merge this and then paste them into the build hint `android.proguardKeep` of our project.
 
-==== Troubleshooting Android Stuff
+===== Troubleshooting Android Stuff
 
 If, after doing all this, your project fails to build, you can enable the "Include Source" option of the build server, then download the source project, open it in Eclipse or Android Studio, and debug from there.
 
 
-==== Part 2: Implementing the iOS Native Code
+=== Part 2: Implementing the iOS Native Code
 
 Part 1 of this tutorial focused on the Android native integration.  Now we'll shift our focus to the iOS implementation.
 
@@ -2137,7 +2136,7 @@ As an example, let's look at the `showFeedback()` method:
 }
 ----
 
-===== Using the MobihelpNativeCallback
+==== Using the MobihelpNativeCallback
 
 We described earlier how we created a static method on the `MobihelpNativeCallback` class so that native code could easily fire a callback method.  Now let's take a look at how this looks from the iOS side of the fence.  Here is the implementation of `getUnreadCountAsync()`:
 

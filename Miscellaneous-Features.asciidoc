@@ -1,7 +1,7 @@
 === SMS, Dial (Phone) & E-Mail
 
 SMS calling and emailing seem unrelated yet they are all available in https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] as a one line command specifically
-Display’s `sendSMS`, `sendMessage` & `dia`l all allow you to perform these common tasks usually by launching the
+Display’s `sendSMS`, `sendMessage` & `dial` all allow you to perform these common tasks usually by launching the
 native application that performs the task.
 
 The email messaging API has an additional ability within the https://www.codenameone.com/javadoc/com/codename1/messaging/Message.html[Message] class in `sendMessageViaCloud`. This
@@ -93,7 +93,7 @@ image::img/developer-guide/l10nform.png[Localization tool in the Designer]
 
 To translate an application you need to use the localization section of the Codename One Designer. This section features a handy tool to extract localization called Sync With UI, its a great tool to get you started assuming you used the GUI builder.
 
-Some fields on some components (e.g. Commands of a form) are not added when using 'Sync With UI' button. But you can add it manually on the localization bundle and they will be automatically localized : just use the Property Key used in the localization bundle in the Command name of the form.
+Some fields on some components (e.g. Commands of a form) are not added when using "Sync With UI" button. But you can add it manually on the localization bundle and they will be automatically localized : just use the Property Key used in the localization bundle in the Command name of the form.
 
 You can add additional languages by pressing the Add Locale button.
 
@@ -116,7 +116,7 @@ Once installed a resource bundle takes over the UI and every string set to a lab
 
 [source,java]
 ----
-UIManager.getInstance().localize( "KeyInBundle, "DefaultValue" )
+UIManager.getInstance().localize( "KeyInBundle", "DefaultValue");
 ----
 
 The list of available languages (as an ISO 639 two letter code) in the resource bundle could be retrieved like this:
@@ -469,6 +469,7 @@ You can then get access to the wall by doing something like:
 FaceBookAccess.getInstance().getWallFeed("me", (DefaultListModel) wall.getModel(), null);
 ----
 
+[[lead-component-section]]
 === Lead Component
 
 Codename One has two basic ways to create new components:

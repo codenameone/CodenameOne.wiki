@@ -2,77 +2,230 @@ This chapter covers the components of Codename One. Not all components are cover
 
 === Container
 
-The Codename One container is a base class for many high level components; a container is basically a component that can contain other components. That is all.
+The Codename One container is a base class for many high level components; a container is a component that can contain other components.
 
 Every component has a parent container that can be null if it isn’t within a container at the moment or is a top-level container. A container can have many children.
 
-Components are arranged in containers using layout managers which are just algorithms to determine the flow within a specific container.
+.Component-Container relationship expressed as UML
+image::img/developer-guide/component-uml.png[Component-Container relationship expressed as UML]
 
-You can read more about layout managers in the section below dedicated to layout managers. The default layout of a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] is flow layout, which is useful for simple types of layouts, but problematic with many scenarios. We recommend you read about this in the layout manager section.
+Components are arranged in containers using layout managers which are algorithms that determine the arrangement of components within the container.
 
-=== Composite Components
+You can read more about layout managers in the
+// HTML_ONLY_START
+https://www.codenameone.com/manual/basics.html#component-container-hierarchy[basics section].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+<<component-container-hierarchy,basics section>>.
+////
+
+==== Composite Components
 
 Codename One components share a very generic hierarchy of inheritance e.g. https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] derives from https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] and thus receives all its abilities.
 
-However, some components are composites and derive from the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class. E.g. the Multi-Button is a composite button that derives from https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] but acts as a button externally. Normally this is pretty seamless for the developer, with a few things to keep in mind.
+However, some components are composites and derive from the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class. E.g. the https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] is a composite button that derives from `Container` but acts/looks like a `Button`. Normally this is pretty seamless for the developer, with a few things to keep in mind.
 
-You should not use the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] derived methods on such a composite component.
-You can’t cast it to the type that it relates to e.g. you can’t cast https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] to Button.
+- You should not use the `Container` derived methods on such a composite component (e.g. `add`/`remove` etc.).
+
+- You can’t cast it to the type that it relates to e.g. you can’t cast `MultiButton` to `Button`.
+
+- Events might be more nuanced. E.g. if you rely on https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionEvent.html#getSource--[ActionEvent.getSource()] or https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionEvent.html#getComponent--[ActionEvent.getComponent()] notice that they might not behave the way you would expect. For a `MultiButton` they will return the underlying `Button`. To workaround this we have https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionEvent.html#getActualComponent--[ActionEvent.getActualComponent()].
+
+.Lead Component
+****
+Codename One has a rather unique feature for creating composite components: "lead components". This feature effectively allows components like `MultiButton` to act as if they are a single component while really being comprised of multiple components.
+
+Lead components work by setting a single component within as the "leader" it determines the style state for all the components in the hierarchy so if we have a `Container` that is lead by a `Button` the button will determine if the selected/pressed state is returned for the entire container hierachy.
+
+This creates a case where a single `Component` has multiple nestead `UIID`'s e.g. `MultiButton` has `UIID`'s such as `MultiLine1` that can be customized via API's such as https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html#setUIIDLine1-java.lang.String-[setUIIDLine1].
+
+The lead component also handles the events from a single source so clicking in one of the other components within the hierarchy will send the event to the leading `Button` resulting in action events that behave "oddly" (hence the need for `getActualComponent`);
+
+You can learn more about lead components in
+// HTML_ONLY_START
+https://www.codenameone.com/manual/misc-features.html#lead-component-section[here].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+<<lead-component-section,here>>.
+////
+****
 
 === Form
 
-The top-level container of Codename One, https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] derives container and it is effectively the element we “show”. Only one form can be visible at any given time and we can get the currently visible form using the code:
+https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] is the top-level container of Codename One, `Form` derives from `Container` and is the element we “show”. Only one form can be visible at any given time. We can get the currently visible `Form` using the code:
 
 [source,java]
 ----
 Form currentForm = Display.getInstance().getCurrent();
 ----
 
-A form is a unique container in the sense that it has a title, a content area and optionally a menu/menu bar area. When invoking methods such as `addComponent`/`removeComponent` on a form, you are in fact invoking something that looks like:
+A form is a unique container in the sense that it has a title, a content area and optionally a menu/menu bar area. When invoking methods such as `add`/`remove` on a form, you are in fact invoking something that maps to this:
 
 [source,java]
 ----
-myForm.getContentPane().addComponent(...);
+myForm.getContentPane().add(...);
 ----
 
-Which makes sense since a form is really just a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] that has a border layout, its north section is occupied by the title area and its south section by the optional menu bar. The center (which stretches) is the content pane. The content pane is where you place all your components.
+`Form` is in effect just a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] that has a border layout, its north section is occupied by the title area and its south section by the optional menu bar. The center (which stretches) is the content pane. The content pane is where you place all your components.
 
+[[form-layout-layers-graphic]]
 .Form layout graphic
 image::img/developer-guide/perspective-form-layers.png[Form layout graphic]
 
-You can see that every form has space allocated for the title area. If you don’t set the title it won’t show up (its size will be zero), but it will still be there. The same isn’t always true for the case of the menu bar, which can vary significantly. Effectively, the section that matters is the content pane, so the form tries to do the “right thing” by pretending to be the content pane. However, this isn’t always seamless and sometimes code needs to just invoke `getContentPane()` in order to work directly with the container.
+You can see that every `Form` has space allocated for the title area. If you don’t set the title it won’t show up (its size will be zero), but it will still be there. The same isn’t always true for the case of the menu bar, which can vary significantly. Effectively, the section that matters is the content pane, so the form tries to do the “right thing” by pretending to be the content pane. However, this isn’t always seamless and sometimes code needs to just invoke `getContentPane()` in order to work directly with the container.
 
-In addition to this the form has a layer on top of the content pane that is added implicitly when you invoke `getLayeredPane()`. This is a container that is placed on top of the content pane and allows you to place a component over another. Notice that you still need to place components using layout managers in order to get them to appear in the right place when using the layered pane.
+TIP: A good example for such a case is with layout animations. Animating the form might not produce the right results. When in doubt its pretty easy to just use `getContentPane` instead of working with the `Form` directly.
 
-Forms have an additional layer painted on top of them called the glass pane, this allows developers to overlay UI on top of existing UI and paint as they see fit. This is useful for things that provide notification but don’t want to intrude with application functionality.
+As you can see from <<form-layout-layers-graphic,the graphic>>, `Form` has two layers that reside on top of the content pane/title. The first is the layered pane which allows you to place "always on top" components. Thr layered pane added implicitly when you invoke `getLayeredPane()`.
+
+NOTE: You still need to place components using layout managers in order to get them to appear in the right place when using the layered pane.
+
+The second layer is the glass pane which allows you to draw arbitrary things on top of everything. The order in the image is indeed accurate:
+
+1. `ContentPane` is lowest
+2. `LayeredPane` is second
+3. `GlassPane` is painted last
+
+NOTE: Its important to notice that a layered pane is on top of the `ContentPane` only and doesn't stretch to the title. A `GlassPane` usually stretches all the way but only with a "lightweight" title area e.g. the https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar API].
+
+The `GlassPane` allows developers to overlay UI on top of existing UI and paint as they see fit. This is useful for things that provide notification but don’t want to intrude with application functionality.
+
+IMPORTANT: Both `LayeredPane` & `GlassPane` won't work with "native" peer components such as media, browser, native maps etc.
 
 === Dialog
 
-A dialog is a special kind of form that can occupy only a portion of the screen, it also has the additional
-functionality of the modal `show` method. When showing a dialog we have two basic options: modeless and modal.
-Modal dialogs (the default) block the current EDT thread until the dialog is dismissed (to understand how they do
-it, read about `invokeAndBlock`).
+A https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html[Dialog] is a special kind of `Form` that can occupy only a portion of the screen, it also has the additional
+functionality of the modal `show` method.
 
-Modal dialogs are an extremely useful way to prompt the used since the code has the users response on the
-next line of execution promoting a very linear way of coding.
-The dialog class contains multiple static helper methods to quickly show user notifications, but also allows a
-developer to create a dialog instance, add information to its content pane and show the dialog. When showing a
-dialog in this way, you can either ask Codename One to position the dialog in a specific general location (taken
+When showing a dialog we have two basic options: modeless and modal:
+
+- Modal dialogs (the default) block the current EDT thread until the dialog is dismissed (to understand how they do
+it, read about `invokeAndBlock`). +
+Modal dialogs are an extremely useful way to prompt the user since the code can assume the user responded in the next line of execution. This promotes a linear & intuitive way of writing code.
+
+- Modless dialogs return immediately so a call to show such a dialog can't assume anything in the next line of execution. This is useful for features such as progress indicators where we aren't waiting for user input.
+
+E.g. a modal dialog can be expressed as such:
+
+[source,java]
+----
+if(Dialog.show("Click Yes Or No", "Select one", "Yes", "No")) {
+    // user clicked yes
+} else {
+    // user clicked no
+}
+----
+
+Notice that during the `show` call above the execution of the next line was "paused" until we got a response from the user and once the response was returned we could proceed directly.
+
+IMPORTANT: All usage of `Dialog` must be within the Event Dispatch Thread (the default thread of Codename One). This is especially true for modal dialogs. The `Dialog` class knows how to "block the EDT" without blocking it.
+
+To learn more about `invokeAndBlock` which is the workhorse behind the modal dialog functionality check out
+// HTML_ONLY_START
+https://www.codenameone.com/manual/edt.html[the EDT section].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+<<edt-section,the EDT section>>.
+////
+
+The `Dialog` class contains multiple static helper methods to quickly show user notifications, but also allows a
+developer to create a `Dialog` instance, add information to its content pane and show the dialog.
+
+TIP: Dialogs contain a `ContentPane` just like `Form`.
+
+When showing a dialog in this way, you can either ask Codename One to position the dialog in a specific general location (taken
 from the https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] concept for locations) or position it by spacing it (in pixels) from the 4 edges of the screen.
+
+E.g. you could do something like this to show a simple modal `Dialog`:
+
+[source,java]
+----
+Dialog d = new Dialog("Title");
+d.setLayout(new BorderLayout());
+d.add(BorderLayout.CENTER, new SpanLabel("Dialog Body", "DialogBody"));
+d.showPacked(BorderLayout.SOUTH, true);
+----
+
+.Custom modal Dialog in the south position
+image::img/developer-guide/components-dialog-modal-south.png[Custom Dialog in the south position]
+
+TIP: You can turn the code above to a modless `Dialog` by flipping the boolean `true` argument to `false`.
+
+We can position a `Dialog` absolutely by determining the space from the edges e.g. with this code we can occupy the bottom portion of the screen:
+
+[source,java]
+----
+Dialog d = new Dialog("Title");
+d.setLayout(new BorderLayout());
+d.add(BorderLayout.CENTER, new SpanLabel("Dialog Body", "DialogBody"));
+d.show(hi.getHeight() / 2, 0, 0, 0);
+----
+
+.Custom Dialog positioned absolutely
+image::img/developer-guide/components-dialog-modal-bottom-half.png[Custom Dialog positioned absolutely]
+
+NOTE: `hi` is the name of the parent `Form` in the sample above.
+
+==== Styling Dialogs
+
+It's important to style a `Dialog` using https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html#getDialogStyle--[getDialogStyle()] or
+https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html#setDialogUIID-java.lang.String-[setDialogUIID] methods rather than styling the dialog object directly.
+
+The reason for this is that the `Dialog` is really a `Form` that takes up the whole screen. The `Form` that is visible behind the `Dialog` is rendered as a screenshot. So customizing the actual `UIID` of the `Dialog` won't produce the desired results.
+
+==== Popup Dialog
+
+A popup dialog is a common mobile paradigm showing a `Dialog` that points at a specific component. It's just a standard `Dialog` that is shown in a unique way:
+
+[source,java]
+----
+Dialog d = new Dialog("Title");
+d.setLayout(new BorderLayout());
+d.add(BorderLayout.CENTER, new SpanLabel("Dialog Body", "DialogBody"));
+d.showPopupDialog(showDialog);
+----
+
+.Popup Dialog
+image::img/developer-guide/components-dialog-popup.png[Popup Dialog]
+
+The popup dialog accepts a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] or https://www.codenameone.com/javadoc/com/codename1/ui/geom/Rectangle.html[Rectangle] to point at and handles the rest.
+
+===== Styling The Arrow Of The Popup Dialog
+
+One of the harder aspects of a popup dialog is the construction of the theme elements required for arrow styling. To get that sort of behavior you will need a custom image border and 4 arrows pointing in each direction that will be overlayed with the border.
+
+NOTE: The sizes of the arrow images should be similarly proportioned and fit within the image borders whitepace.
+The block image of the dialog should have empty pixels in the sides to reserve space for the arrow. E.g. if the arrows are all 32x32 pixels then the `PopupDialog` image should have 32 pixels of transparent pixels around it.
+
+You wlll need to define the following theme constants for the arrow to work:
+
+[source,java]
+----
+PopupDialogArrowBool=true
+PopupDialogArrowTopImage=arrow up image
+PopupDialogArrowBottomImage=arrow down image
+PopupDialogArrowLeftImage=arrow left image
+PopupDialogArrowRightImage=arrow right image
+----
+
+Then style the `PopupDialog` UIID with the image for the `Dialog` itself.
 
 === InteractionDialog
 
-.Interaction Dialog
-image::img/developer-guide/not-a-dialog-again-1.png[Interaction Dialog]
 Dialogs in Codename One can be modal or modeless, the former blocks the calling thread and the latter does not.
 However, there is another definition to those terms: A modal dialog blocks access to the rest of the UI while a
 modeless dialog "floats" on top of the UI.
 
 In that sense, all dialogs in Codename One are modal; they block the parent form since they are effectively just forms
-that show the "parent" in their background. The https://www.codenameone.com/javadoc/com/codename1/components/InteractionDialog.html[InteractionDialog] has an API that is very similar to the https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html[Dialog] API
+that show the "parent" in their background. https://www.codenameone.com/javadoc/com/codename1/components/InteractionDialog.html[InteractionDialog] has an API that is very similar to the https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html[Dialog] API
 but, unlike dialog, it never blocks anything. Neither the calling thread nor the UI.
 
-https://www.codenameone.com/javadoc/com/codename1/components/InteractionDialog.html[InteractionDialog] is really just a container that is positioned within the layered pane. Notice that because of that
+NOTE: `InteractionDialog` isn't a `Dialog` since it doesn't share the same inheritance hierarchy. However, it acts and "feels" like a `Dialog` despite the fact that it's just a `Container` in the `LayeredPane`.
+
+`InteractionDialog` is really just a container that is positioned within the layered pane. Notice that because of that
 design, you can have only one such dialog at the moment and, if you add something else to the layered pane, you
 might run into trouble.
 
@@ -82,33 +235,60 @@ Using the interaction dialog is pretty trivial and very similar to dialog:
 ----
 final InteractionDialog dlg = new InteractionDialog("Hello");
 dlg.setLayout(new BorderLayout());
-dlg.addComponent(BorderLayout.CENTER, new Label("Hello Dialog"));
+dlg.add(BorderLayout.CENTER, new Label("Hello Dialog"));
 Button close = new Button("Close");
-close.addActionListener(new ActionListener() {
-    public void actionPerformed(ActionEvent evt) {
-        dlg.dispose();
-    }
-});
+close.addActionListener((ee) -> dlg.dispose());
 dlg.addComponent(BorderLayout.SOUTH, close);
 Dimension pre = dlg.getContentPane().getPreferredSize();
 dlg.show(0, 0, Display.getInstance().getDisplayWidth() - (pre.getWidth() + pre.getWidth() / 6), 0);
 ----
 
+.Interaction Dialog
+image::img/developer-guide/components-interaction-dialog.png[Interaction Dialog]
+
 This will show the dialog on the right hand side of the screen, which is pretty useful for a floating in place dialog.
+
+NOTE: The `InteractionDialog` can only be shown at absolute or popup locations. This is inherent to its use case which is "non-blocking". When using this component you need to be very aware of its location.
 
 === Label
 
-https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] allows drawing text or placing an icon, it is a single line label that might ticker and might end with “...” in some cases where appropriate. Developers can determine the placement of the label relatively to its icon in quite a few powerful ways.
+https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] represents a text, icon or both. `Label` is also the base class of `Button` which in turn is the base class for `RadioButton` & `CheckBox`. Thus the functionality of the `Label` class extends to all of these components.
 
-https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] serves as the base class for button which inherits all its functionality.
+`Label` text can be positioned in one of 4 locations as such:
 
-https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] doesn’t break lines since line break support is expensive in terms of CPU, however https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea] does break lines and a common use case for creating a multi-line label is to set the UIID of text area to “Label” and invoke its `setEditable(false)` method.
+[source,java]
+----
+Label left = new Label("Left", icon);
+left.setTextPosition(Component.LEFT);
+Label right = new Label("Right", icon);
+right.setTextPosition(Component.RIGHT);
+Label bottom = new Label("Bottom", icon);
+bottom.setTextPosition(Component.BOTTOM);
+Label top = new Label("Top", icon);
+top.setTextPosition(Component.TOP);
+hi.add(left).add(right).add(bottom).add(top);
+----
+
+.Label positions
+image::img/developer-guide/components-label-text-position.png[Label positions]
+
+`Label` allows only a single line of text, line breaking is a very expensive operation on mobile devices footnote:[String width is the real expensive part here, the complexity of font kerning and the recursion required to reflow text is a big performance hurdle] and so the `Label` class doesn't support it.
+
+TIP: <<SpanLabel,SpanLabel>> supports multiple lines with a single label, notice that it does carry a performance penalty for this functionality.
+
+Labels support tickering and the ability to end with “...” if there isn't enough space to render the label. Developers can determine the placement of the label relatively to its icon in quite a few powerful ways.
 
 === Button
 
-A button is a subclass of label and so it inherits much of its functionality, specifically icon placement, tickering, etc.
+https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] is a subclass of `Label` and as a result it inherits all of its functionality, specifically icon placement, tickering, etc.
 
-Besides being “pressable”, which is a unique feature to https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] and its subclasses, it also allows for icons based on its state (pressed, hover, etc.).
+Button adds to the mix some additional states such as a pressed `UIID` state and pressed icon.
+
+NOTE: There are additional icon states in `Button` such as rollover and disabled icon.
+
+`Button` also exposes some functionality for subclasses specifically the `setToggle` method call which has no meaning when invoked on a `Button`
+
+
 
 === CheckBox/Radio Button
 
@@ -131,6 +311,7 @@ The https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.htm
 
 https://www.codenameone.com/javadoc/com/codename1/components/SpanButton.html[SpanButton] is a composite component that looks/acts like a button but can break lines rather than crop them when the text is very long.
 
+[[SpanLabel]]
 === Span Label
 
 https://www.codenameone.com/javadoc/com/codename1/components/SpanLabel.html[SpanLabel] is a composite component that looks/acts like a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] but can break lines rather than crop them when the text is very long.
