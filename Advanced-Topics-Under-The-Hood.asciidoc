@@ -583,7 +583,7 @@ The naming conventions for the methods themselves are modeled after XMLVM's nami
 Where `<method-name>` is the name of the method in Java, and the `<param-X-type>`s are a string representing the parameter type.  The general rule for these strings are:
 
 1. Primitive types are mapped to their type name.  (E.g. `int` to "int", `double` to "double", etc...).
-2. https://www.codenameone.com/javadoc/java/lang/ref/Reference.html[Reference] types are mapped to their fully-qualified class name with '.' replaced with underscores.  E.g. `java.lang.String` would be "java_lang_String".
+2. Reference types are mapped to their fully-qualified class name with '.' replaced with underscores.  E.g. `java.lang.String` would be "java_lang_String".
 3. Array parameters are marked by their scalar type name followed by an underscore and "1ARRAY".  E.g. `int[]` would be "int_1ARRAY" and `String[]` would be "java_lang_String_1ARRAY".
 
 **Some examples:**
@@ -1322,7 +1322,7 @@ We'll start by creating our own package (`com.codename1.freshdesk`) and our own 
 
 In a first glance at the http://developer.freshdesk.com/mobihelp/android/api/reference/com/freshdesk/mobihelp/Mobihelp.html[com.freshdesk.mobihelp.Mobihelp API] we see that many of the methods take a parameter of type http://developer.android.com/reference/android/content/Context.html[`android.content.Context`].  This class is part of the core Android SDK, and will not be accessible to any pure Codename One APIs.  Therefore, our public API cannot include any such references.  Luckily, we'll be able to access a suitable context in the native layer, so we'll just omit this parameter from our public API, and inject them in our native implementation.
 
-Hence, the method signature `public static final void setUserFullName (Context context, https://www.codenameone.com/javadoc/java/lang/String.html[String] name)` will simply become `public static final void setUserFullName (String name)` in our public API.
+Hence, the method signature `public static final void setUserFullName (Context context, String name)` will simply become `public static final void setUserFullName (String name)` in our public API.
 
 ====== Non-Primitive Parameters
 
@@ -1332,11 +1332,11 @@ Although our public API isn't constrained by the same rules as our Native Interf
 public static final void showSolutions (Context activityContext, ArrayList<String> tags)
 ----
 
-We've already decided to just omit the `Context` parameter in our API, so that's a non-issue.  But what about the `ArrayList<String>` tags parameter?  Passing this to our public API is no problem, but when we implement the public API, how will we pass this https://www.codenameone.com/javadoc/java/util/ArrayList.html[ArrayList] to our native interface, since native interfaces don't allow us to arrays of strings as parameters?
+We've already decided to just omit the `Context` parameter in our API, so that's a non-issue.  But what about the `ArrayList<String>` tags parameter?  Passing this to our public API is no problem, but when we implement the public API, how will we pass this `ArrayList` to our native interface, since native interfaces don't allow us to arrays of strings as parameters?
 
 I generally use one of three strategies in such cases:
 
-. Encode the parameter as either a single https://www.codenameone.com/javadoc/java/lang/String.html[String] (e.g. using JSON or some other easily parseable format) or a byte[] array (in some known format that can easily be parsed in native code).
+. Encode the parameter as either a single `String` (e.g. using JSON or some other easily parseable format) or a byte[] array (in some known format that can easily be parsed in native code).
 . Store the parameter on the Codename One side and pass some ID or token that can be used on the native side to retrieve the value.
 . If the data structure can be expressed as a finite number of primitive values, then simply design the native interface method to take the individual values as parameters instead of a single object.  E.g. If there is a https://www.codenameone.com/javadoc/com/codename1/facebook/User.html[User] class with properties `name` and `phoneNumber`, the native interface can just have `name` and `phoneNumber parameters rather than a single `user` parameter.
 
@@ -1778,7 +1778,7 @@ public final static void setUserFullName(String name) {
 
 For some other methods, the public API needs to break apart the parameters into a form that the native interface can accept.  E.g. the `init()` method, shown above, takes a `MobihelpConfig` object as a parameter, but it passed the properties of the `config` object individually into the native interface.
 
-Another example, is the `showSupport(ArrayList<String> tags)` method.  The corresponding native interface method that is wraps is `showSupport(String tags, https://www.codenameone.com/javadoc/java/lang/String.html[String] separator)` - i.e it needs to merge all tags into a single delimited string, and pass then to the native interface along with the delimiter used.  The implementation is:
+Another example, is the `showSupport(ArrayList<String> tags)` method.  The corresponding native interface method that is wraps is `showSupport(String tags, `String` separator)` - i.e it needs to merge all tags into a single delimited string, and pass then to the native interface along with the delimiter used.  The implementation is:
 
 [source,java]
 ----

@@ -684,9 +684,9 @@ WARNING: This is a rather complex chapter. If you are just interested in creatin
 
 A Codename One list doesn't contain components, but rather arbitrary data; this seems odd at first but makes perfect sense. If you want a list to contain components, just use a Container.
 
-The advantage of using a https://www.codenameone.com/javadoc/java/util/List.html[List] in this way is that we can display it in many ways (e.g. fixed focus positions, horizontally, etc.), and that we can have more than a million entries without performance overhead. We can also do some pretty nifty things, like filtering the list on the fly or fetching it dynamically from the Internet as the user scrolls down the list.
+The advantage of using a https://www.codenameone.com/javadoc/com/codename1/ui/List.html[List] in this way is that we can display it in many ways (e.g. fixed focus positions, horizontally, etc.), and that we can have more than a million entries without performance overhead. We can also do some pretty nifty things, like filtering the list on the fly or fetching it dynamically from the Internet as the user scrolls down the list.
 To achieve these things the list uses two interfaces: https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] and ListCellRenderer.
-https://www.codenameone.com/javadoc/java/util/List.html[List] model represents the data; its responsibility is to return the arbitrary object within the list at a given offset. Its second responsibility is to notify the list when the data changes, so the list can refresh. Think of it as an array of objects that can notify you when you get changes.
+https://www.codenameone.com/javadoc/com/codename1/ui/List.html[List] model represents the data; its responsibility is to return the arbitrary object within the list at a given offset. Its second responsibility is to notify the list when the data changes, so the list can refresh. Think of it as an array of objects that can notify you when you get changes.
 
 The list renderer is like a rubber stamp that knows how to draw an object from the model, it's called many times per entry in an animated list and must be very fast. Unlike standard LWUIT components, it is only used to draw the entry in the model and immediately discarded, hence it has no memory overhead, but if it takes too long to process a model value it can be a big bottleneck!
 
@@ -757,13 +757,13 @@ We now have a customized list that’s adapted to its renderer.
 
 Let's recap, what is MVC:
 
-#Model# - Represents the data for the component (list), the model can tell us exactly how many items are in it and which item resides at a given offset within the model. This differs from a simple https://www.codenameone.com/javadoc/java/util/Vector.html[Vector] (or array), since all access to the model is controlled (the interface is simpler), and unlike a Vector/Array, the model can notify us of changes that occur within it.
+#Model# - Represents the data for the component (list), the model can tell us exactly how many items are in it and which item resides at a given offset within the model. This differs from a simple `Vector` (or array), since all access to the model is controlled (the interface is simpler), and unlike a `Vector`/Array, the model can notify us of changes that occur within it.
 
 #View# - The view draws the content of the model. It is a "dumb" layer that has no notion of what is displayed and only knows how to draw. It tracks changes in the model (the model sends events) and redraws itself when it changes.
 
 #Controller# - The controller accepts user input and performs changes to the model, which in turn cause the view to refresh.
 
-Codename One's https://www.codenameone.com/javadoc/java/util/List.html[List] component uses the MVC paradigm to separate its implementation. https://www.codenameone.com/javadoc/java/util/List.html[List] itself is the Controller (with a bit of the View mixed in). The https://www.codenameone.com/javadoc/com/codename1/ui/list/ListCellRenderer.html[ListCellRenderer] interface is the View and the https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] is (you guessed it by now) the Model.
+Codename One's https://www.codenameone.com/javadoc/com/codename1/ui/List.html[List] component uses the MVC paradigm to separate its implementation. `List` itself is the Controller (with a bit of the View mixed in). The https://www.codenameone.com/javadoc/com/codename1/ui/list/ListCellRenderer.html[ListCellRenderer] interface is the View and the https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] is (you guessed it by now) the Model.
 
 When the list is painted, it iterates over the visible elements in the model and asks for them, it then draws them using the renderer.
 
@@ -781,11 +781,11 @@ Most of these use cases work best for lists that grow to a larger size, or repre
 
 ==== List Cell Renderer
 
-https://www.codenameone.com/javadoc/java/util/List.html[List] is one of the most important widgets in Codename One, unfortunately it is also one of the most difficult widgets to understand.
+https://www.codenameone.com/javadoc/com/codename1/ui/List.html[List] is one of the most important widgets in Codename One, unfortunately it is also one of the most difficult widgets to understand.
 
-The https://www.codenameone.com/javadoc/java/util/List.html[List] component uses the MVC model inspired from Swing (which was inspired from SmallTalk), we created a data model to encapsulate the data and a renderer to display the data items on the screen.
+The `List` component uses the MVC model inspired from Swing (which was inspired from SmallTalk), we created a data model to encapsulate the data and a renderer to display the data items on the screen.
 
-Let's have a closer look at the https://www.codenameone.com/javadoc/java/util/List.html[List] Renderer; the Renderer is a simple interface with 2 methods:
+Let's have a closer look at the `List` Renderer; the Renderer is a simple interface with 2 methods:
 
 [source,java]
 ----
@@ -813,7 +813,7 @@ public Component getListFocusComponent(List list){
 }
 ----
 
-This will compile and work, but won't give you much, notice that you won't see the https://www.codenameone.com/javadoc/java/util/List.html[List] selection move on the List, this is just because the renderer returns a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] with the same style regardless if it's being selected or not.
+This will compile and work, but won't give you much, notice that you won't see the `List` selection move on the List, this is just because the renderer returns a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] with the same style regardless if it's being selected or not.
 
 Now Let's try to make it a bit more useful.
 
@@ -834,11 +834,11 @@ if (isSelected) {
 }
 ----
 
-In this renderer we set the `Label.setFocus(true)` if it's selected, calling to this method doesn't really give the focus to the Label, it simply indicates to the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel] to draw the https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] with `fgSelectionColor` and `bgSelectionColor` instead of `fgColor` and `bgColor`.
+In this renderer we set the `Label.setFocus(true)` if it's selected, calling to this method doesn't really give the focus to the Label, it simply indicates to the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel] to draw the `Label` with `fgSelectionColor` and `bgSelectionColor` instead of `fgColor` and `bgColor`.
 
 Then we call to `Label.getStyle().setBgTransparency(100)` to give the selection semi transparency, and `0` for full transparency if not selected.
 
-OK, that's a bit more functional, but not very efficient, that's because we create a new https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] each time the method is called.
+OK, that's a bit more functional, but not very efficient, that's because we create a new `Label` each time the method is called.
 
 To make it more device friendly, keep a reference to the https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] or extend the Widget.
 
@@ -902,20 +902,20 @@ class ContactsRenderer extends Container implements ListCellRenderer {
 }
 ----
 
-In this renderer we want to render a https://www.codenameone.com/javadoc/com/codename1/contacts/Contact.html[Contact] https://www.codenameone.com/javadoc/java/lang/Object.html[Object] to the Screen, we build the https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] in the constructor and in the getListCellRendererComponent we simply update the Labels' texts according to the https://www.codenameone.com/javadoc/com/codename1/contacts/Contact.html[Contact] Object.
+In this renderer we want to render a `Contact` object to the Screen, we build the `Component` in the constructor and in the getListCellRendererComponent we simply update the Labels' texts according to the `Contact` object.
 
-Notice that in this renderer we return a focus https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] with semi transparency, as mentioned before, the focus component can be modified within this method.
+Notice that in this renderer we return a focus `Label` with semi transparency, as mentioned before, the focus component can be modified within this method.
 
-For example, I can modify the focus https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] to have an icon.
+For example, I can modify the focus `Component` to have an icon.
 
 [source,java]
 ----
-   focus.getStyle().setBgTransparency(100);
+focus.getStyle().setBgTransparency(100);
 try {
-  focus.setIcon(Image.createImage("/duke.png"));
-  focus.setAlignment(Component.RIGHT);
+    focus.setIcon(Image.createImage("/duke.png"));
+    focus.setAlignment(Component.RIGHT);
 } catch (IOException ex) {
-     ex.printStackTrace();
+    ex.printStackTrace();
 }
 ----
 
@@ -925,11 +925,11 @@ Codename One is really powerful and flexible, we took the power and flexibility 
 
 As part of the GUI builder work, we needed a way to customize rendering for a List, but the renderer/model approach seemed impossible to adapt to a GUI builder (it seems the Swing GUI builders had a similar issue). Our solution was to introduce the GenericListCellRenderer, which while introducing limitations and implementation requirements still manages to make life easier, both in the GUI builder and outside of it.
 
-https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] is a renderer designed to be as simple to use as a Component-Container hierarchy, we effectively crammed most of the common renderer use cases into one class. To enable that, we need to know the content of the objects within the model, so the https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] assumes the model contains only https://www.codenameone.com/javadoc/java/util/Hashtable.html[Hashtable] objects. Since Hashtable's can contain arbitrary data the list model is still quite generic, and allows storing application specific data, furthermore a https://www.codenameone.com/javadoc/java/util/Hashtable.html[Hashtable] can still be derived and extended to provide domain specific business logic.
+https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] is a renderer designed to be as simple to use as a Component-Container hierarchy, we effectively crammed most of the common renderer use cases into one class. To enable that, we need to know the content of the objects within the model, so the `GenericListCellRenderer` assumes the model contains only `Hashtable` objects. Since Hashtable's can contain arbitrary data the list model is still quite generic, and allows storing application specific data, furthermore a `Hashtable` can still be derived and extended to provide domain specific business logic.
 
-The https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] accepts two container instances (more later on why at least two, and not one), which it maps to individual https://www.codenameone.com/javadoc/java/util/Hashtable.html[Hashtable] entries within the model, by finding the appropriate components within the given container hierarchy. Components are mapped to the https://www.codenameone.com/javadoc/java/util/Hashtable.html[Hashtable] entries based on the name property of the component (`getName`/`setName`) and the key/value within the Hashtable, e.g.:
+The `GenericListCellRenderer` accepts two container instances (more later on why at least two, and not one), which it maps to individual `Hashtable` entries within the model, by finding the appropriate components within the given container hierarchy. Components are mapped to the `Hashtable` entries based on the name property of the component (`getName`/`setName`) and the key/value within the Hashtable, e.g.:
 
-For a model that contains a https://www.codenameone.com/javadoc/java/util/Hashtable.html[Hashtable] entry like this:
+For a model that contains a `Hashtable` entry like this:
 
 ----
 "Foo": "Bar"
@@ -940,19 +940,19 @@ For a model that contains a https://www.codenameone.com/javadoc/java/util/Hashta
 
 A renderer will loop over the component hierarchy in the container, searching for components whose name matches Foo, X, Not, and Number, and assigning the appropriate value to them. Notice that you can also use image objects as values, and they will be assigned to labels as expected. However, you can't assign both an image and a text to a single label, since the key will be taken. That isn't a big problem, since two labels can be used quite easily in such a renderer.
 
-To make matters even more attractive the renderer seamlessly supports list tickering when appropriate, and if a https://www.codenameone.com/javadoc/com/codename1/ui/CheckBox.html[CheckBox] appears within the renderer, it will toggle a boolean flag within the https://www.codenameone.com/javadoc/java/util/Hashtable.html[Hashtable] seamlessly.
+To make matters even more attractive the renderer seamlessly supports list tickering when appropriate, and if a https://www.codenameone.com/javadoc/com/codename1/ui/CheckBox.html[CheckBox] appears within the renderer, it will toggle a boolean flag within the `Hashtable` seamlessly.
 
-One issue that crops up with this approach is that, if a value is missing from the hashtable, it is treated as empty and the component is reset, this can pose an issue if we hardcode an image or text within the renderer and we don't want them replaced (e.g. an arrow graphic). The solution for this is to name the component with Fixed in the end of the name, e.g. `HardcodedIconFixed`.
+One issue that crops up with this approach is that, if a value is missing from the `Hashtable`, it is treated as empty and the component is reset, this can pose an issue if we hardcode an image or text within the renderer and we don't want them replaced (e.g. an arrow graphic). The solution for this is to name the component with Fixed in the end of the name, e.g. `HardcodedIconFixed`.
 
 Naming a component within the renderer with $number will automatically set it as a counter component for the offset of the component within the list.
 
-Styling the https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] is slightly different, the renderer uses the UIID of the container passed to the generic list cell renderer, and the background focus uses that same UIID with the word "Focus" appended.
+Styling the `GenericListCellRenderer` is slightly different, the renderer uses the UIID of the container passed to the generic list cell renderer, and the background focus uses that same UIID with the word "Focus" appended.
 
 It is important to notice that the generic list cell renderer will grant focus to the child components of the selected entry if they are focusable, thus changing the style of said entries. E.g. a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] might have a child label that has one style when the parent container is unselected and another when it's selected (focused), this can be easily achieved by defining the label as focusable. Notice that the component will never receive direct focus, since it is still part of a renderer.
 
-Last but not least, the generic list cell renderer accepts two or four instances of a Container, rather than the obvious choice of accepting only one instance. This allows the renderer to treat the selected entry differently, which is especially important to tickering, although it's also useful for fisheye. Since it might not be practical to seamlessly clone the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] for the renderer's needs, Codename One expects the developer to provide two separate instances, they can be identical in all respects, but they must be separate instances for tickering to work. The renderer also allows for a fisheye effect, where the selected entry is actually different from the unselected entry in its structure, it also allows for a pinstripe effect, where odd/even rows have different styles (this is accomplished by providing 4 instances of the containers selected/unselected for odd/even).
+Last but not least, the generic list cell renderer accepts two or four instances of a Container, rather than the obvious choice of accepting only one instance. This allows the renderer to treat the selected entry differently, which is especially important to tickering, although it's also useful for fisheye. Since it might not be practical to seamlessly clone the `Container` for the renderer's needs, Codename One expects the developer to provide two separate instances, they can be identical in all respects, but they must be separate instances for tickering to work. The renderer also allows for a fisheye effect, where the selected entry is actually different from the unselected entry in its structure, it also allows for a pinstripe effect, where odd/even rows have different styles (this is accomplished by providing 4 instances of the containers selected/unselected for odd/even).
 
-The best way to learn about the generic list cell renderer and the hashtable model is by playing with them in the GUI builder, however, they can be used in code without any dependency on the GUI builder and can be quite useful at that.
+The best way to learn about the generic list cell renderer and the `Hashtable` model is by playing with them in the GUI builder, however, they can be used in code without any dependency on the GUI builder and can be quite useful at that.
 
 Here is a simple example of a list with checkboxes that gets updated automatically:
 
@@ -1427,7 +1427,7 @@ locations:
 -    `addCommandToLeftBar` - places the command on the left side of the title
 
 
-Normally you can just set a title with a https://www.codenameone.com/javadoc/java/lang/String.html[String] but if you would want the component to be a text field or a multi
+Normally you can just set a title with a `String` but if you would want the component to be a text field or a multi
 line label you can use `setTitleComponent(Component)` which allows you to install any component into the
 title area.
 
@@ -1526,7 +1526,7 @@ try {
 ----
 
 Notice that the path is relative to the html directory and starts with / but inside the HTML files you should use
-relative (not absolute) paths. Also notice that an https://www.codenameone.com/javadoc/java/io/IOException.html[IOException] can be thrown due to the process of untarring.
+relative (not absolute) paths. Also notice that an `IOException` can be thrown due to the process of untarring.
 Its unlikely to happen but is entirely possible.
 
 === Auto Complete
@@ -1536,7 +1536,7 @@ image::img/developer-guide/autocomplete.png[Autocomplete Text Field]
 
 The https://www.codenameone.com/javadoc/com/codename1/ui/AutoCompleteTextField.html[AutoCompleteTextField] allows us to write text into a text field and select a completion entry from the list in a similar way to a search engine.
 
-This is really easy to incorporate into your code, just replace your usage of https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] with https://www.codenameone.com/javadoc/com/codename1/ui/AutoCompleteTextField.html[AutoCompleteTextField] and define the data that the autocomplete should work from. There is a default implementation that accepts a https://www.codenameone.com/javadoc/java/lang/String.html[String] array or a https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] for completion strings, this can work well for a "small" set of thousands (or tens of thousands) of entries.
+This is really easy to incorporate into your code, just replace your usage of https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] with https://www.codenameone.com/javadoc/com/codename1/ui/AutoCompleteTextField.html[AutoCompleteTextField] and define the data that the autocomplete should work from. There is a default implementation that accepts a `String` array or a https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] for completion strings, this can work well for a "small" set of thousands (or tens of thousands) of entries.
 
 However, if you wish to query a database or a web service you will need to derive the class and perform more advanced filtering by overriding the filter method and the getSuggestionModel method. You might also need to invoke updateFilterList() if your filter algorithm is asynchronous.
 

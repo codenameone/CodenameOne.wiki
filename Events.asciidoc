@@ -136,9 +136,9 @@ Low level events can be implemented in one of 3 ways:
 
 * Use one of the add listener methods in https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form]
 
-* https://www.codenameone.com/javadoc/java/lang/Override.html[Override] one of the event callbacks on https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form]
+* Override one of the event callbacks on `Form`
 
-* https://www.codenameone.com/javadoc/java/lang/Override.html[Override] one of the event callbacks on a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component]. Notice that in order for this to work the component must
+* Override one of the event callbacks on a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component]. Notice that in order for this to work the component must
 be focusable.
 
 Each of those has advantages and disadvantages, specifically:
@@ -151,9 +151,8 @@ and thus block other events from happening (e.g. block a listener or component e
 .Event type map
 [cols="4*"]
 |===
-|   |Listener     |Override https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form]  |Override https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container]
-
-|Coordinate https://www.codenameone.com/javadoc/java/lang/System.html[System]
+|   |Listener     |Override Form  |Override Container
+|Coordinate System
 |Form
 |Form
 |Component
@@ -171,8 +170,7 @@ There are two basic types of low level events: Key and Pointer.
 Key events are only relevant to physical keys and will not trigger on virtual keyboard keys, to track those use
 a https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] with a `DataChangeListener` as mentioned above.
 
-The pointer events (touch events) can be intercepted by overriding one or more of these methods in https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] or
-https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form]. Notice that unless you want to block functionality you should probably invoke `super` when overriding:
+The pointer events (touch events) can be intercepted by overriding one or more of these methods in `Component` or `Form`. Notice that unless you want to block functionality you should probably invoke `super` when overriding:
 
 [source,java]
 ----

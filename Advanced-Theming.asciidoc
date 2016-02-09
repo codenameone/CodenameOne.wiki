@@ -216,7 +216,7 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Indicates that the on/off switch in iOS shouldn't draw text on top of the switch, which is the case for iOS 7+ but not for prior versions
 
 |fixedSelectionInt
-|Number corresponding to the fixed selection constants in https://www.codenameone.com/javadoc/java/util/List.html[List]
+|Number corresponding to the fixed selection constants in https://www.codenameone.com/javadoc/com/codename1/ui/List.html[List]
 
 |formTransitionIn
 |Default transition for form
@@ -522,10 +522,10 @@ SoftKey, Touch, Bar, Title, Right, Native
 |Picture of a folder for the https://www.codenameone.com/javadoc/com/codename1/ui/tree/Tree.html[Tree] class
 
 |treeFolderOpenImage
-|Picture of a folder expanded for the https://www.codenameone.com/javadoc/com/codename1/ui/tree/Tree.html[Tree] class
+|Picture of a folder expanded for the `Tree` class
 
 |treeNodeImage
-|Picture of a file node for the https://www.codenameone.com/javadoc/com/codename1/ui/tree/Tree.html[Tree] class
+|Picture of a file node for the `Tree` class
 
 |tensileDragBool
 |Indicates that tensile drag should be enabled/disabled. This is usually set by platform themes
@@ -579,7 +579,7 @@ A theme `Hashtable` key is comprised of:
 
 `[UIID.][type#]attribute`
 
-The _UIID_, corresponds to the component’s UIID e.g. https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button], https://www.codenameone.com/javadoc/com/codename1/ui/CheckBox.html[CheckBox] etc. It is optional and may be omitted to address the global default style.
+The _UIID_, corresponds to the component’s UIID e.g. `Button`, https://www.codenameone.com/javadoc/com/codename1/ui/CheckBox.html[CheckBox] etc. It is optional and may be omitted to address the global default style.
 
 The type is omitted for the default unselected type, and may be one of _sel_ (selected type), _dis_ (disabled type) or _press_ (pressed type). The attribute should be one of:
 
@@ -588,14 +588,14 @@ The type is omitted for the default unselected type, and may be one of _sel_ (se
 *	`fgColor` - represents the foreground color, if applicable.
 *	border - an instance of the border class, used to display the border for the component.
 *	`bgImage` - an https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] object used in the background of a component.
-*	transparency - a https://www.codenameone.com/javadoc/java/lang/String.html[String] containing a number between 0-255 representing the alpha value for the background. This only applies to the bgColor.
-*	`margin` - the margin of the component as a https://www.codenameone.com/javadoc/java/lang/String.html[String] containing 4 comma separated numbers for top,bottom,left,right.
+*	transparency - a `String` containing a number between 0-255 representing the alpha value for the background. This only applies to the bgColor.
+*	`margin` - the margin of the component as a `String` containing 4 comma separated numbers for top,bottom,left,right.
 *	`padding` - the padding of the component, it has an identical format to the margin attribute.
 *	`font` - A https://www.codenameone.com/javadoc/com/codename1/ui/Font.html[Font] object instance.
-*	`alignment` - an https://www.codenameone.com/javadoc/java/lang/Integer.html[Integer] object containing the LEFT/RIGHT/CENTER constant values defined in Component.
-*	`textDecoration` - an https://www.codenameone.com/javadoc/java/lang/Integer.html[Integer] value containing one of the TEXT_DECORATION_* constant values defined in Style.
-*	`backgroundType` - a https://www.codenameone.com/javadoc/java/lang/Byte.html[Byte] object containing one of the constants for the background type defined in https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] under BACKGROUND_*.
-*	`backgroundGradient` - contains an https://www.codenameone.com/javadoc/java/lang/Object.html[Object] array containing 2 integers for the colors of the gradient. If the gradient is radial it contains 3 floating points defining the x, y & size of the gradient.
+*	`alignment` - an `Integer` object containing the LEFT/RIGHT/CENTER constant values defined in Component.
+*	`textDecoration` - an `Integer` value containing one of the TEXT_DECORATION_* constant values defined in Style.
+*	`backgroundType` - a `Byte` object containing one of the constants for the background type defined in https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] under BACKGROUND_*.
+*	`backgroundGradient` - contains an `Object` array containing 2 integers for the colors of the gradient. If the gradient is radial it contains 3 floating points defining the x, y & size of the gradient.
 
 So to set the foreground color of a selected button to red, a theme will define a property like:
 
