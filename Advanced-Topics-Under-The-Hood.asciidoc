@@ -900,8 +900,7 @@ If you need to integrate such a library into your native calls you have the foll
 
 1.          The first option (and the easiest one) is to just place a Jar file in the native/android directory. This will link
 your binary with the jar file. Just place the jar under the native/android and the build server will pick it up and will
-add it to the classpath.
-
+add it to the classpath. +
 Notice that Android release apps are obfuscated by default which might cause issues with such libraries if they
 reference API's that are unavailable on Android. You can workaround this by adding a build hint to the proguard
 obfuscation code that blocs the obfuscation of the problematic classes using the build hint: +

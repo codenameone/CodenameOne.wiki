@@ -11,13 +11,12 @@ image::img/developer-guide/component-uml.png[Component-Container relationship ex
 
 Components are arranged in containers using layout managers which are algorithms that determine the arrangement of components within the container.
 
-You can read more about layout managers in the
 // HTML_ONLY_START
-https://www.codenameone.com/manual/basics.html#component-container-hierarchy[basics section].
+You can read more about layout managers in the https://www.codenameone.com/manual/basics.html#component-container-hierarchy[basics section].
 // HTML_ONLY_END
 ////
 //PDF_ONLY
-<<component-container-hierarchy,basics section>>.
+You can read more about layout managers in the <<component-container-hierarchy,basics section>>.
 ////
 
 ==== Composite Components
@@ -32,6 +31,7 @@ However, some components are composites and derive from the https://www.codename
 
 - Events might be more nuanced. E.g. if you rely on https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionEvent.html#getSource--[ActionEvent.getSource()] or https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionEvent.html#getComponent--[ActionEvent.getComponent()] notice that they might not behave the way you would expect. For a `MultiButton` they will return the underlying `Button`. To workaround this we have https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionEvent.html#getActualComponent--[ActionEvent.getActualComponent()].
 
+[[lead-component-sidebar]]
 .Lead Component
 ****
 Codename One has a rather unique feature for creating composite components: "lead components". This feature effectively allows components like `MultiButton` to act as if they are a single component while really being comprised of multiple components.
@@ -42,13 +42,12 @@ This creates a case where a single `Component` has multiple nestead `UIID`'s e.g
 
 The lead component also handles the events from a single source so clicking in one of the other components within the hierarchy will send the event to the leading `Button` resulting in action events that behave "oddly" (hence the need for `getActualComponent`);
 
-You can learn more about lead components in
 // HTML_ONLY_START
-https://www.codenameone.com/manual/misc-features.html#lead-component-section[here].
+You can learn more about lead components in https://www.codenameone.com/manual/misc-features.html#lead-component-section[here].
 // HTML_ONLY_END
 ////
 //PDF_ONLY
-<<lead-component-section,here>>.
+You can learn more about lead components in <<lead-component-section,here>>.
 ////
 ****
 
@@ -122,13 +121,12 @@ Notice that during the `show` call above the execution of the next line was "pau
 
 IMPORTANT: All usage of `Dialog` must be within the Event Dispatch Thread (the default thread of Codename One). This is especially true for modal dialogs. The `Dialog` class knows how to "block the EDT" without blocking it.
 
-To learn more about `invokeAndBlock` which is the workhorse behind the modal dialog functionality check out
 // HTML_ONLY_START
-https://www.codenameone.com/manual/edt.html[the EDT section].
+To learn more about `invokeAndBlock` which is the workhorse behind the modal dialog functionality check out https://www.codenameone.com/manual/edt.html[the EDT section].
 // HTML_ONLY_END
 ////
 //PDF_ONLY
-<<edt-section,the EDT section>>.
+To learn more about `invokeAndBlock` which is the workhorse behind the modal dialog functionality check out <<edt-section,the EDT section>>.
 ////
 
 The `Dialog` class contains multiple static helper methods to quickly show user notifications, but also allows a
@@ -278,69 +276,113 @@ TIP: <<SpanLabel,SpanLabel>> supports multiple lines with a single label, notice
 
 Labels support tickering and the ability to end with “...” if there isn't enough space to render the label. Developers can determine the placement of the label relatively to its icon in quite a few powerful ways.
 
-=== Button
+=== TextField & TextArea
 
-https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] is a subclass of `Label` and as a result it inherits all of its functionality, specifically icon placement, tickering, etc.
+The https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] class derives from the https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea] class, and both are used for text input in
+Codename One.
 
-Button adds to the mix some additional states such as a pressed `UIID` state and pressed icon.
+`TextArea` defaults to multi-line input and `TextField` defaults to single line input but both can be used in both cases. The main differences between `TextField` and `TextArea` are:
 
-NOTE: There are additional icon states in `Button` such as rollover and disabled icon.
+- Blinking cursor is rendered on `TextField` only
+- https://www.codenameone.com/javadoc/com/codename1/ui/events/DataChangedListener.html[DataChangeListener] is only available in `TextField`. This is crucial for character by character input event tracking.
+- Different `UIID`
 
-`Button` also exposes some functionality for subclasses specifically the `setToggle` method call which has no meaning when invoked on a `Button`
+NOTE: The semantic difference between `TextField` & `TextArea` dates back to the ancestor of Codename One: LWUIT. Feature phones don’t have “proper” in-place editing capabilities & thus `TextField` was introduced to allow such input.
+
+Because it lacks the blinking cursor capability `TextArea` is often used as a multi-line label and is used internally in `SpanLabel`, `SpanButton` etc.
 
 
+TIP: A common use case is to have an important text component in edit mode immediately as we enter a `Form`. Codename One forms support this exact use case thru the https://www.codenameone.com/javadoc/com/codename1/ui/Form.html#setEditOnShow-com.codename1.ui.TextArea-[Form.setEditOnShow(TextArea)] method.
 
-=== CheckBox/Radio Button
 
-https://www.codenameone.com/javadoc/com/codename1/ui/CheckBox.html[CheckBox] & Radio https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] are both subclasses of button that allow for either a toggle state or exclusive selection state. Both of these components can be displayed as toggle buttons (see the toggle button section below), or just use the default check mark/filled circle appearance based on the type/OS.
-
-=== Multi-Button
-
-.MultiButton
-image::img/developer-guide/multi-button.png[MultiButton]
-
-A multi button is a special component that allows button like functionality (it’s a composite component) with more advanced features. It supports up to 4 lines of text (it doesn’t automatically wrap the text), an emblem (usually navigational arrow, or check box) and an icon.
-
-It can be used as a button, a label, a checkbox or a radio button and allows creating richer UI’s.
-
-The https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] is meant to provide developers with the ability to replicate some of the UI paradigms that are common to the UITableView iOS UI's. The https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] doesn't include anything radically special, it's just a standard container with a Lead https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] based UI.
-
-The https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] is mostly designed for use with the GUI builder, although using it from code is similar. A common source of confusion is the difference between the icon and the emblem, since both may have an icon image associated with them. The icon is an image representing the entry while the emblem is an optional visual representation of the action that will be undertaken when the element is pressed. Both may be used simultaneously or individually of one another.
-
-=== Span Button
-
-https://www.codenameone.com/javadoc/com/codename1/components/SpanButton.html[SpanButton] is a composite component that looks/acts like a button but can break lines rather than crop them when the text is very long.
-
-[[SpanLabel]]
-=== Span Label
-
-https://www.codenameone.com/javadoc/com/codename1/components/SpanLabel.html[SpanLabel] is a composite component that looks/acts like a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] but can break lines rather than crop them when the text is very long.
-
-=== On Off Switch
-
-The https://www.codenameone.com/javadoc/com/codename1/components/OnOffSwitch.html[OnOffSwitch] allows you to write an application where the user can swipe a switch between two states (on/off). This is a common UI paradigm in Android and iOS, although it's implemented in a radically different way in both platforms.
-
-This is a rather elaborate component because of its very unique design on iOS, but we we're able to accommodate most of the small behaviors of the component into our version, and it seamlessly adapts between the Android style and the iOS style.
-
-=== TextField/TextArea
-
-The https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] class derives from the https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea] class, and both are the mechanisms for user text input in
-Codename One. The semantic difference between the two classes dates back to the roots of Codename One; in
-LWUIT, where feature phones don’t have “proper” in-place editing capabilities.
-
-Text field allowed input on various device types without opening the native full screen editing facilities. This is
-not used in any smartphone platform other than Symbian. On those platforms https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] and https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea] are
-practically identical. Both provide multi-line editing capabilities.
-
-One small difference in text field is the blinking cursor animation, which doesn’t appear in the text area
-implementation when it isn’t edited.
-
-A common alternative use case of text area is as a multi-line label, to understand more about that please read
-the label section above.
-
-https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] & https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea] support constraints for various types of input such as NUMERIC, EMAIL, etc. Those usually
-affect the virtual keyboard used, but might not limit input in some platforms. E.g. on iOS even with NUMERIC
+`TextField` & `TextArea` support constraints for various types of input such as `NUMERIC`, `EMAIL`, `URL`, etc. Those usually
+affect the virtual keyboard used, but might not limit input in some platforms. E.g. on iOS even with `NUMERIC`
 constraint you would still be able to input characters.
+
+TIP: If you need to prevent specific types of input check out the <<validation-section,validation section>>.
+
+The following sample shows off simple text field usage:
+
+[[text-component-sample-code]]
+[source,java]
+----
+TableLayout tl;
+int spanButton = 2;
+if(Display.getInstance().isTablet()) {
+    tl = new TableLayout(7, 2);
+} else {
+    tl = new TableLayout(14, 1);
+    spanButton = 1;
+}
+tl.setGrowHorizontally(true);
+hi.setLayout(tl);
+
+TextField firstName = new TextField("", "First Name", 20, TextArea.ANY);
+TextField surname = new TextField("", "Surname", 20, TextArea.ANY);
+TextField email = new TextField("", "E-Mail", 20, TextArea.EMAILADDR);
+TextField url = new TextField("", "URL", 20, TextArea.URL);
+TextField phone = new TextField("", "Phone", 20, TextArea.PHONENUMBER);
+
+TextField num1 = new TextField("", "1234", 4, TextArea.NUMERIC);
+TextField num2 = new TextField("", "1234", 4, TextArea.NUMERIC);
+TextField num3 = new TextField("", "1234", 4, TextArea.NUMERIC);
+TextField num4 = new TextField("", "1234", 4, TextArea.NUMERIC);
+
+Button submit = new Button("Submit");
+TableLayout.Constraint cn = tl.createConstraint();
+cn.setHorizontalSpan(spanButton);
+cn.setHorizontalAlign(Component.RIGHT);
+hi.add("First Name").add(firstName).
+        add("Surname").add(surname).
+        add("E-Mail").add(email).
+        add("URL").add(url).
+        add("Phone").add(phone).
+        add("Credit Card").
+                add(GridLayout.encloseIn(4, num1, num2, num3, num4)).
+        add(cn, submit);
+----
+
+.Simple text component sample
+image::img/developer-guide/components-text-component.png[Simple text component sample]
+
+==== Masking
+
+A common use case when working with text components is the ability to "mask" input e.g. in the credit card number above we would want 4 digits for each text field and don't want the user to tap #Next# 3 times.
+
+Masking allows us to accept partial input in one field and implicitly move to the next, this can be used to all types of complex input thanks to the text component API. E.g with the code above we can mask the credit card input so the cursor jumps to the next field implicitly using this code:
+
+[source,java]
+----
+automoveToNext(num1, num2);
+automoveToNext(num2, num3);
+automoveToNext(num3, num4);
+----
+
+Then implement the method `automoveToNext` as:
+
+[source,java]
+----
+private void automoveToNext(final TextField current, final TextField next) {
+    current.addDataChangeListener((type, index) -> {
+        if(current.getText().length() == 5) {
+            current.stopEditing();
+            String val = current.getText();
+            current.setText(val.substring(0, 4));
+            next.setText(val.substring(4));
+            next.startEditing();
+        }
+    });
+}
+----
+
+
+==== The Virtual Keyboard
+
+A common misconception for developers is assuming the virtual keyboard represents "keys". E.g. developers often override the "keyEvent" callbacks which are invoked for physical keyboard typing and expect those to occur with a virtual keyboard.
+
+This isn't the case since a virtual keyboard is a very different beast. With a virtual keyboard characters typed might produce a completely different output due to autocorrect. Some keyboards don't even have "keys" in the traditional sense or don't type them in the traditional sense (e.g. swiping).
+
+TIP: The constraint property for the `TextField`/`TextArea` is crucial for a virtual keyboard.
 
 By default, the virtual keyboard on Android has a "Done" button, you can customize it to be a search icon, a send icon,
 or a go icon using a hint such as this:
@@ -352,6 +394,260 @@ sendTextField.putClientProperty("sendButton", Boolean.TRUE);
 goTextField.putClientProperty("goButton", Boolean.TRUE);
 ----
 
+This will adapt the icon for the action on the keys.
+
+TIP: When working with a virtual keyboard it's important that the parent `Container` for the `TextField`/`TextArea` is scrollable. Otherwise the component won't be reachable or the UI might be distorted when the keyboard appears.
+
+=== Button
+
+https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] is a subclass of `Label` and as a result it inherits all of its functionality, specifically icon placement, tickering, etc.
+
+Button adds to the mix some additional states such as a pressed `UIID` state and pressed icon.
+
+NOTE: There are additional icon states in `Button` such as rollover and disabled icon.
+
+`Button` also exposes some functionality for subclasses specifically the `setToggle` method call which has no meaning when invoked on a `Button` but has a lot of implications for `CheckBox` & `RadioButton`.
+
+`Button` event handling can be performed via an https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionListener.html[ActionListener] or via a https://www.codenameone.com/javadoc/com/codename1/ui/Command.html[Command].
+
+IMPORTANT: Changes in a `Command` won't be reflected into the `Button` after the command was set to the `Button`.
+
+=== CheckBox/RadioButton
+
+https://www.codenameone.com/javadoc/com/codename1/ui/CheckBox.html[CheckBox] &  https://www.codenameone.com/javadoc/com/codename1/ui/RadioButton.html[RadioButton] are subclasses of button that allow for either a toggle state or exclusive selection state.
+
+Both `CheckBox` & `RadioButton` have a selected state that allows us to determine their selection.
+
+TIP: `RadioButton` doesn't allow us to "deselect" it, the only way to "deselect" a `RadioButton` is by selecting another `RadioButton`.
+
+The `CheckBox` can be added to a `Container` like any other `Component` but the `RadioButton` must be associated with a `ButtonGroup` otherwise if we have more than one set of `RadioButton's` in the form we might have an issue.
+
+Notice in the sample below that we associate all the radio buttons with a group but don't do anything with the group as the radio buttons keep the reference internally. We also show the opposite side functionality and icon behavior:
+
+[source,java]
+----
+CheckBox cb1 = new CheckBox("CheckBox No Icon");
+cb1.setSelected(true);
+CheckBox cb2 = new CheckBox("CheckBox With Icon", icon);
+CheckBox cb3 = new CheckBox("CheckBox Opposite True", icon);
+CheckBox cb4 = new CheckBox("CheckBox Opposite False", icon);
+cb3.setOppositeSide(true);
+cb4.setOppositeSide(false);
+RadioButton rb1 = new RadioButton("Radio 1");
+RadioButton rb2 = new RadioButton("Radio 2");
+RadioButton rb3 = new RadioButton("Radio 3", icon);
+new ButtonGroup(rb1, rb2, rb3);
+rb2.setSelected(true);
+hi.add(cb1).add(cb2).add(cb3).add(cb4).add(rb1).add(rb2).add(rb3);
+----
+
+.RadioButton & CheckBox usage
+image::img/developer-guide/components-radiobutton-checkbox.png[RadioButton & CheckBox usage]
+
+Both of these components can be displayed as toggle buttons (see the toggle button section below), or just use the default check mark/filled circle appearance based on the type/OS.
+
+==== Toggle Button
+
+A toggle button is a button that is pressed and stays pressed. When a toggle button is pressed again it's released from the pressed state. Hence the button has a selected state to indicate if it's pressed or not exactly like the `CheckBox`/`RadioButton` components in Codename One.
+
+To turn any `CheckBox` or `RadioButton` to a toggle button just use the `setToggle(true)` method. Alternatively you can use the static `createToggle` method on both `CheckBox` and `RadioButton` to create a toggle button directly.
+
+IMPORTANT: Invoking `setToggle(true)` implicitly converts the `UIID` to `ToggleButton` unless it was changed by the user from its original default value.
+
+We can easily convert the sample above to use toggle buttons as such:
+
+[source,java]
+----
+CheckBox cb1 = CheckBox.createToggle("CheckBox No Icon");
+cb1.setSelected(true);
+CheckBox cb2 = CheckBox.createToggle("CheckBox With Icon", icon);
+CheckBox cb3 = CheckBox.createToggle("CheckBox Opposite True", icon);
+CheckBox cb4 = CheckBox.createToggle("CheckBox Opposite False", icon);
+cb3.setOppositeSide(true);
+cb4.setOppositeSide(false);
+ButtonGroup bg = new ButtonGroup();
+RadioButton rb1 = RadioButton.createToggle("Radio 1", bg);
+RadioButton rb2 = RadioButton.createToggle("Radio 2", bg);
+RadioButton rb3 = RadioButton.createToggle("Radio 3", icon, bg);
+rb2.setSelected(true);
+hi.add(cb1).add(cb2).add(cb3).add(cb4).add(rb1).add(rb2).add(rb3);
+----
+
+.Toggle button converted sample
+image::img/developer-guide/components-toggle-buttons.png[Toggle button converted sample]
+
+That's half the story though, to get the full effect of some cool toggle button UI's we can use a https://www.codenameone.com/javadoc/com/codename1/ui/ComponentGroup.html[ComponentGroup]. This allows us to create a button bar effect with the toggle buttons.
+
+E.g. lets enclose the `CheckBox` components in a vertical `ComponentGroup` and the `RadioButton's` in a horizontal group. We can do this by changing the last line of the code above as such:
+
+[source,java]
+----
+hi.add(ComponentGroup.enclose(cb1, cb2, cb3, cb4)).
+        add(ComponentGroup.encloseHorizontal(rb1, rb2, rb3));
+----
+
+.Toggle button converted sample wrapped in ComponentGroup
+image::img/developer-guide/components-toggle-buttons-component-group.png[Toggle button converted sample wrapped in ComponentGroup]
+
+=== ComponentGroup
+
+https://www.codenameone.com/javadoc/com/codename1/ui/ComponentGroup.html[ComponentGroup] is a special container that can be either horizontal or vertical (https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[BoxLayout] `X_AXIS` or `Y_AXIS` respectively).
+
+`ComponentGroup` "restyles" the elements within the group to have a `UIID` that allows us to create a "round border" effect that groups elements together.
+
+The following code adds 4 component groups to a `Container` to demonstrate the various `UIID` changes:
+
+[source,java]
+----
+hi.add("Three Labels").
+        add(ComponentGroup.enclose(new Label("GroupElementFirst UIID"), new Label("GroupElement UIID"), new Label("GroupElementLast UIID"))).
+        add("One Label").
+        add(ComponentGroup.enclose(new Label("GroupElementOnly UIID"))).
+        add("Three Buttons").
+        add(ComponentGroup.enclose(new Button("ButtonGroupFirst UIID"), new Button("ButtonGroup UIID"), new Button("ButtonGroupLast UIID"))).
+        add("One Button").
+        add(ComponentGroup.enclose(new Button("ButtonGroupOnly UIID")));
+----
+
+.ComponentGroup adapts the UIID's of the components added so we can style them
+image::img/developer-guide/components-componentgroup.png[ComponentGroup adapts the UIID's of the components added so we can style them]
+
+Notice the following about the code above and the resulting image:
+
+- Buttons have a different UIID than other element types. Their styling is slightly different in such UI's so you need to pay attention to that.
+
+- When an element is placed alone within a `ComponentGroup` its a special case `UIID`.
+
+IMPORTANT: By default, `ComponentGroup` does *nothing*. You need to explicitly activate it in the theme by setting a theme property to true. Specifically you need to set `ComponentGroupBool` to `true` for `ComponentGroup` to do something otherwise its just a box layout container! The `ComponentGroupBool` flag is true by default in the iOS native theme.
+
+When `ComponentGroupBool` is set to true, the component group will modify the styles of all components placed within it to match the element UIID given to it (GroupElement by default) with special caveats to the first/last/only elements. E.g.
+
+1. If I have one element within a component group it will have the UIID: `GroupElementOnly`
+2. If I have two elements within a component group they will have the UIID's `GroupElementFirst`, `GroupElementLast`
+3. If I have three elements within a component group they will have the UIID's `GroupElementFirst`, `GroupElement`, `GroupElementLast`
+4. If I have four elements within a component group they will have the UIID's `GroupElementFirst`, `GroupElement`, `GroupElement`, `GroupElementLast`
+
+This allows you to define special styles for the edges.
+
+You can customize the `UIID` set by the component group by calling `setElementUIID` in the component group e.g. `setElementUIID("ToggleButton")` for three elements result in the following `UIID's`:
+
+`ToggleButtonFirst`, `ToggleButton`, `ToggleButtonLast`
+
+=== Multi-Button
+
+https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] is a <<lead-component-sidebar,composite component (lead component)>> that acts like a versatile https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button]. It supports up to 4 lines of text (it doesn’t automatically wrap the text), an emblem (usually navigational arrow, or check box) and an icon.
+
+`MultiButton` can be used as a button, a `CheckBox` or a `RadioButton` for creating rich UI’s.
+
+NOTE: The `MultiButton` was inspired by the aesthetics of the `UITableView` iOS component.
+
+A common source of confusion in the `MultiButton` is the difference between the icon and the emblem, since both may have an icon image associated with them. The icon is an image representing the entry while the emblem is an optional visual representation of the action that will be undertaken when the element is pressed. Both may be used simultaneously or individually of one another.
+
+[source,java]
+----
+MultiButton twoLinesNoIcon = new MultiButton("MultiButton");
+twoLinesNoIcon.setTextLine2("Line 2");
+MultiButton oneLineIconEmblem = new MultiButton("Icon + Emblem");
+oneLineIconEmblem.setIcon(icon);
+oneLineIconEmblem.setEmblem(emblem);
+MultiButton twoLinesIconEmblem = new MultiButton("Icon + Emblem");
+twoLinesIconEmblem.setIcon(icon);
+twoLinesIconEmblem.setEmblem(emblem);
+twoLinesIconEmblem.setTextLine2("Line 2");
+
+MultiButton twoLinesIconEmblemHorizontal = new MultiButton("Icon + Emblem");
+twoLinesIconEmblemHorizontal.setIcon(icon);
+twoLinesIconEmblemHorizontal.setEmblem(emblem);
+twoLinesIconEmblemHorizontal.setTextLine2("Line 2 Horizontal");
+twoLinesIconEmblemHorizontal.setHorizontalLayout(true);
+
+MultiButton twoLinesIconCheckBox = new MultiButton("CheckBox");
+twoLinesIconCheckBox.setIcon(icon);
+twoLinesIconCheckBox.setCheckBox(true);
+twoLinesIconCheckBox.setTextLine2("Line 2");
+
+MultiButton fourLinesIcon = new MultiButton("With Icon");
+fourLinesIcon.setIcon(icon);
+fourLinesIcon.setTextLine2("Line 2");
+fourLinesIcon.setTextLine3("Line 3");
+fourLinesIcon.setTextLine4("Line 4");
+
+hi.add(oneLineIconEmblem).
+        add(twoLinesNoIcon).
+        add(twoLinesIconEmblem).
+        add(twoLinesIconEmblemHorizontal).
+        add(twoLinesIconCheckBox).
+        add(fourLinesIcon);
+----
+
+.Multiple usage scenarios for the MultiButton
+image::img/developer-guide/components-multibutton.png[Multiple usage scenarios for the MultiButton]
+
+==== Styling The MultiButton
+
+Since the `MultiButton` is a composite component setting its `UIID` will only impact the top level UI.
+
+To customize everything you need to customize the UIID's for `MultiLine1`, `MultiLine2`, `MultiLine3`, `MultiLine4` & `Emblem`.
+
+You can customize the individual `UIID's` thru the API directly using the `setIconUIID`, `setUIIDLine1`, `setUIIDLine2`, `setUIIDLine3`, `setUIIDLine4` & `setEmblemUIID`.
+
+
+=== Span Button
+
+https://www.codenameone.com/javadoc/com/codename1/components/SpanButton.html[SpanButton] is a <<lead-component-sidebar,composite component (lead component)>> that looks/acts like a `Button` but can break lines rather than crop them when the text is very long.
+
+Unlike the `MultiButton` it uses the `TextArea` internally to break lines seamlessly. The `SpanButton` is far simpler than the `MultiButton` and as a result isn't as configurable.
+
+[source,java]
+----
+SpanButton sb = new SpanButton("SpanButton is a composite component (lead component) that looks/acts like a Button but can break lines rather than crop them when the text is very long.");
+sb.setIcon(icon);
+hi.add(sb);
+----
+
+.The SpanButton Component
+image::img/developer-guide/components-spanbutton.png[The SpanButton Component]
+
+TIP: `SpanButton` is slower than both `Button` and `MultiButton`. We recommend using it only when there is a genuine need for its functionality.
+
+[[SpanLabel]]
+=== Span Label
+
+https://www.codenameone.com/javadoc/com/codename1/components/SpanLabel.html[SpanLabel] is a <<lead-component-sidebar,composite component (lead component)>> that looks/acts like a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] but can break lines rather than crop them when the text is very long.
+
+`SpanLabel` uses the `TextArea` internally to break lines seamlessly and so doesn't provide all the elaborate configuration options of `Label`.
+
+One of the features of label that moved into `SpanLabel` to some extent is the ability to position the icon. However, unlike a `Label` the icon position is determined by the layout manager of the composite so `setIconPosition` accepts a `BorderLayout` constraint.
+
+[source,java]
+----
+SpanLabel d = new SpanLabel("Default SpanLabel that can seamlessly line break when the text is really long.");
+d.setIcon(icon);
+SpanLabel l = new SpanLabel("NORTH Positioned Icon SpanLabel that can seamlessly line break when the text is really long.");
+l.setIcon(icon);
+l.setIconPosition(BorderLayout.NORTH);
+SpanLabel r = new SpanLabel("SOUTH Positioned Icon SpanLabel that can seamlessly line break when the text is really long.");
+r.setIcon(icon);
+r.setIconPosition(BorderLayout.SOUTH);
+SpanLabel c = new SpanLabel("EAST Positioned Icon SpanLabel that can seamlessly line break when the text is really long.");
+c.setIcon(icon);
+c.setIconPosition(BorderLayout.EAST);
+hi.add(d).add(l).add(r).add(c);
+----
+
+.The SpanLabel Component
+image::img/developer-guide/components-spanlabel.png[The SpanLabel Component]
+
+
+TIP: `SpanLabel` is significantly slower than `Label`. We recommend using it only when there is a genuine need for its functionality.
+
+=== OnOffSwitch
+
+The https://www.codenameone.com/javadoc/com/codename1/components/OnOffSwitch.html[OnOffSwitch] allows you to write an application where the user can swipe a switch between two states (on/off). This is a common UI paradigm in Android and iOS, although it's implemented in a radically different way in both platforms.
+
+This is a rather elaborate component because of its very unique design on iOS, but we we're able to accommodate most of the small behaviors of the component into our version, and it seamlessly adapts between the Android style and the iOS style.
+
+[[validation-section]]
 ==== Validation
 
 .Validation & Regular Expressions
@@ -363,170 +659,24 @@ It's also possible to define components that would be enabled/disabled based on 
 that represents validation requirements. You can define a constraint in Java or use some of the builtin
 constraints such as https://www.codenameone.com/javadoc/com/codename1/ui/validation/LengthConstraint.html[LengthConstraint], https://www.codenameone.com/javadoc/com/codename1/ui/validation/RegexConstraint.html[RegexConstraint], etc.
 
-The sample code below also demonstrates simple masking, which isn't a part of validation but is a common concept
-that could be useful. Masking allows us to define input with a given structure. E.g. credit card comprising of 16 digits
-split into groups of 4. This is common for date entry and many other types of input, here the
-https://www.codenameone.com/javadoc/com/codename1/ui/events/DataChangedListener.html[DataChangedListener] is used to stop the current editing & move to the next field based on constraints.
-
-This sample below has a couple of interesting tricks, the UI changes between tablet and phone form factor. It
-demonstrates masking and various types of validation. It also demonstrates disabling the submit button to show
-that validation failed and prevent the user from proceeding.
+This sample below continues from the place where the <<text-component-sample-code,TextField sample above>> stopped by adding validation to that code.
 
 [source,java]
 ----
-public void start() {
-    if(current != null){
-        current.show();
-        return;
-    }
-    Form val = new Form("Validation");
-    TableLayout tl;
-    int spanButton = 2;
-    if(Display.getInstance().isTablet()) {
-        tl = new TableLayout(7, 2);
-    } else {
-        tl = new TableLayout(14, 1);
-        spanButton = 1;
-    }
-    tl.setGrowHorizontally(true);
-    val.setLayout(tl);
+Validator v = new Validator();
+v.addConstraint(firstName, new LengthConstraint(2)).
+        addConstraint(surname, new LengthConstraint(2)).
+        addConstraint(url, RegexConstraint.validURL()).
+        addConstraint(email, RegexConstraint.validEmail()).
+        addConstraint(phone, new RegexConstraint(phoneRegex, "Must be valid phone number")).
+        addConstraint(num1, new LengthConstraint(4)).
+        addConstraint(num2, new LengthConstraint(4)).
+        addConstraint(num3, new LengthConstraint(4)).
+        addConstraint(num4, new LengthConstraint(4));
 
-    val.addComponent(new Label("First Name"));
-    TextField firstName = new TextField();
-    val.addComponent(firstName);
-
-    val.addComponent(new Label("Surname"));
-    TextField surname = new TextField();
-    val.addComponent(surname);
-
-    val.addComponent(new Label("E-Mail"));
-    TextField email = new TextField();
-    email.setConstraint(TextArea.EMAILADDR);
-    val.addComponent(email);
-
-    val.addComponent(new Label("URL"));
-    TextField url = new TextField();
-    url.setConstraint(TextArea.URL);
-    val.addComponent(url);
-
-    val.addComponent(new Label("Phone"));
-    TextField phone = new TextField();
-    phone.setConstraint(TextArea.PHONENUMBER);
-    val.addComponent(phone);
-
-    val.addComponent(new Label("Credit Card"));
-
-    Container creditCardContainer = new Container(new GridLayout(1, 4));
-    final TextField num1 = new TextField(4);
-    final TextField num2 = new TextField(4);
-    final TextField num3 = new TextField(4);
-    final TextField num4 = new TextField(4);
-    num1.setConstraint(TextArea.NUMERIC);
-    num2.setConstraint(TextArea.NUMERIC);
-    num3.setConstraint(TextArea.NUMERIC);
-    num4.setConstraint(TextArea.NUMERIC);
-    creditCardContainer.addComponent(num1);
-    creditCardContainer.addComponent(num2);
-    creditCardContainer.addComponent(num3);
-    creditCardContainer.addComponent(num4);
-    val.addComponent(creditCardContainer);
-
-    Button submit = new Button("Submit");
-    TableLayout.Constraint cn = tl.createConstraint();
-    cn.setHorizontalSpan(spanButton);
-    cn.setHorizontalAlign(Component.RIGHT);
-    val.addComponent(cn, submit);
-
-    Validator v = new Validator();
-    v.addConstraint(firstName, new LengthConstraint(2)).
-            addConstraint(surname, new LengthConstraint(2)).
-            addConstraint(url, RegexConstraint.validURL()).
-            addConstraint(email, RegexConstraint.validEmail()).
-            addConstraint(phone, new RegexConstraint(phoneRegex, "Must be valid phone number")).
-            addConstraint(num1, new LengthConstraint(4)).
-            addConstraint(num2, new LengthConstraint(4)).
-            addConstraint(num3, new LengthConstraint(4)).
-            addConstraint(num4, new LengthConstraint(4));
-
-    automoveToNext(num1, num2);
-    automoveToNext(num2, num3);
-    automoveToNext(num3, num4);
-
-    v.addSubmitButtons(submit);
-
-    val.show();
-}
-
-private void automoveToNext(final TextField current, final TextField next) {
-    current.addDataChangeListener(new DataChangedListener() {
-        public void dataChanged(int type, int index) {
-            if(current.getText().length() == 5) {
-                Display.getInstance().stopEditing(current);
-                String val = current.getText();
-                current.setText(val.substring(0, 4));
-                next.setText(val.substring(4));
-                Display.getInstance().editString(next, 5, current.getConstraint(), next.getText());
-            }
-        }
-    });
-}
+v.addSubmitButtons(submit);
 ----
 
-=== Toggle Button
-
-.Toggle Button
-image::img/developer-guide/toggle-button.png[Toggle Button]
-
-A toggle button is a button that is pressed and then stays pressed, when pressed again it's released. Hence the button has a selected state to indicate if it's pressed or not. Just like the radio button or checkbox components in Codename One. So Codename One's new toggle buttons are really any button (checkbox & radio buttons derive from Button) that has the `setToggle()` method invoked with true. It thus paints itself with the toggle button style, unless explicitly defined otherwise (note that the UIID will be implicitly changed to "ToggleButton").
-
-The cool thing about this is that you can effectively take your knowledge about checkboxes & radio buttons and apply it to toggle buttons.
-
-That's half the story though, to get the full effect of some cool toggle button UI's we would like to assign the buttons on the edges with a rounded feel like some platforms choose to do. That's pretty easy, you can just assign a different UIID to the first/last buttons and be over with it.
-
-But what if you want your code to be generic? After all you might add/remove a button in runtime based on application state and you would like it to have the right style.
-
-To solve this we introduced the https://www.codenameone.com/javadoc/com/codename1/ui/ComponentGroup.html[ComponentGroup].
-
-The https://www.codenameone.com/javadoc/com/codename1/ui/ComponentGroup.html[ComponentGroup] is a special container that can be either horizontal or vertical (Box X or Y respectively). By default, https://www.codenameone.com/javadoc/com/codename1/ui/ComponentGroup.html[ComponentGroup] does nothing else. You need to explicitly activate it in the theme by setting a theme property to true (you need to set `ComponentGroupBool` to `true`). The `ComponentGroupBool` flag is true by default in the iOS themes.
-
-When `ComponentGroupBool` is set to true, the component group will modify the styles of all components placed within it to match the element UIID given to it (GroupElement by default) with special caveats to the first/last/only elements. E.g.
-
-1. If I have one element within a component group it will have the UIID: `GroupElementOnly`
-2. If I have two elements within a component group they will have the UIID's `GroupElementFirst`, `GroupElementLast`
-3. If I have three elements within a component group they will have the UIID's `GroupElementFirst`, `GroupElement`, `GroupElementLast`
-4. If I have four elements within a component group they will have the UIID's `GroupElementFirst`, `GroupElement`, `GroupElement`, `GroupElementLast`
-
-You get the picture... This allows you to define special styles for the sides (don't forget to use the derive attribute to generalize your theme), and provide toggle buttons that include special effects simply by placing them into this group.
-
-You can customize the UIID set by the component group by calling `setElementUIID` in the component group e.g. `setElementUIID("ToggleButton")` for the picture above will result in:
-
-ToggleButtonFirst, ToggleButton, ToggleButtonLast
-
-This is a short sample:
-
-[source,java]
-----
-ComponentGroup buttons = new ComponentGroup();
-buttons.setElementUIID("ToggleButton");
-buttons.setHorizontal(true);
-RadioButton plain = new RadioButton("Plain");
-RadioButton underline = new RadioButton("Underline");
-RadioButton strikeout = new RadioButton("Strikethru");
-ButtonGroup bg = new ButtonGroup();
-initRb(bg, buttons, listener, plain);
-initRb(bg, buttons, listener, underline);
-initRb(bg, buttons, listener, strikeout);
-Container centerFlow = new Container(new FlowLayout(Component.CENTER));
-f.addComponent(centerFlow);
-centerFlow.addComponent(buttons);
-
-private void initRb(ButtonGroup bg, Container buttons, ActionListener listener, RadioButton rb) {
-   bg.add(rb);
-   rb.setToggle(true);
-   buttons.addComponent(rb);
-   rb.addActionListener(listener);
-}
-----
 
 === List, ContainerList, Renderers & Models
 

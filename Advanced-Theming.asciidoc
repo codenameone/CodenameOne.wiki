@@ -616,13 +616,12 @@ Display.getInstance().getCurrent().refreshTheme();
 [[understanding-images-and-multi-images]]
 === Understanding Images & Multi-Images
 
-NOTE: This section provides a very high level overview of images. We dive deeper into the various types of images in the
 // HTML_ONLY_START
-https://www.codenameone.com/manual/graphics.html#deep-into-images-section[graphics section].
+NOTE: This section provides a very high level overview of images. We dive deeper into the various types of images in the https://www.codenameone.com/manual/graphics.html#deep-into-images-section[graphics section].
 // HTML_ONLY_END
 ////
 //PDF_ONLY
-<<deep-into-images-section,graphics section>>.
+NOTE: This section provides a very high level overview of images. We dive deeper into the various types of images in the <<deep-into-images-section,graphics section>>.
 ////
 
 When working with a theme, we often use images for borders or backgrounds. We also use images within the GUI for various purposes and most such images will be extracted from the resource file.

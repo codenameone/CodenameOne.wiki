@@ -612,12 +612,13 @@ The layered pane is used internally by components such as https://www.codenameon
 
 TIP: Codename One also includes a GlassPane that resides on top of the layered pane. Its useful if you just want to "draw" on top of elements but is harder to use than layered pane.
 
-WARNING: Placing native widgets within a layered layout is problematic due to the behavior of peer components. Sample of peer components include the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent], video playback etc. +
 // HTML_ONLY_START
+WARNING: Placing native widgets within a layered layout is problematic due to the behavior of peer components. Sample of peer components include the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent], video playback etc. +
 We discuss peer components in the https://www.codenameone.com/manual/advanced-topics.html[advanced topics] section.
 // HTML_ONLY_END
 ////
 //PDF_ONLY
+WARNING: Placing native widgets within a layered layout is problematic due to the behavior of peer components. Sample of peer components include the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent], video playback etc. +
 We discuss peer components in the <<native-peer-components,advanced topics>> section.
 ////
 

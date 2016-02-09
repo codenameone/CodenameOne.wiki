@@ -405,7 +405,8 @@ We create the images for the logos that fade in Dukes hand. We use the https://w
 .Multi Images
 ****
 We could load a PNG directly from file but using the resource file carries an advantage as we can use multi images. Multi-images are a set of images adapted to device density footnote:[density indicates the amount of pixels for a given square inch of screen space e.g. an older iOS device would have 160ppi (pixels per inch) whereas iPhone 6+ has 540 ppi!]. +
-A high resolution image is used during development and the Codename One designer adapts it to the various DPI's. This simplifies the process of dealing with multiple device densities. +
+A high resolution image is used during development and the Codename One designer adapts it to the various DPI's. This simplifies the process of dealing with multiple device densities.
+
 // HTML_ONLY_START
 You can learn more about multi-images in the  https://www.codenameone.com/manual/advanced-theming.html#_understanding_images_multi_images[advanced theming] section.
 // HTML_ONLY_END
@@ -593,13 +594,12 @@ NOTE: To generate an iOS certificate you will need an Apple
 developer account which needs to be purchased from Apple and has
 a waiting period for approval (less than a week).
 
-Certificates and provisioning are a big & complex subject that we cover in depth in the
 // HTML_ONLY_START
-https://www.codenameone.com/manual/signing.html[signing section].
+Certificates and provisioning are a big & complex subject that we cover in depth in the https://www.codenameone.com/manual/signing.html[signing section].
 // HTML_ONLY_END
 ////
 //PDF_ONLY
-<<signing-section-top-heading,signing section>>.
+Certificates and provisioning are a big & complex subject that we cover in depth in the <<signing-section-top-heading,signing section>>.
 ////
 
 TIP: You can reuse both Android and iOS certificates for all your applications. However, for iOS you will need to create provisioning profiles for every application.

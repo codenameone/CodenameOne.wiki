@@ -134,13 +134,15 @@ effects.animateLayoutFade(800, 20);
 
 First the UI goes thru an "unlayout" animation, once that completes the layout itself is performed.
 
+// HTML_ONLY_START
 IMPORTANT: The `AndWait` calls needs to be invoked on the Event Dispatch Thread despite being "blocking". This is a common convention in Codename One powered by a unique capability of Codename One: `invokeAndBlock`. +
 You can learn more about `invokeAndBlock` in the
-// HTML_ONLY_START
 https://www.codenameone.com/manual/edt.html[EDT section].
 // HTML_ONLY_END
 ////
 //PDF_ONLY
+IMPORTANT: The `AndWait` calls needs to be invoked on the Event Dispatch Thread despite being "blocking". This is a common convention in Codename One powered by a unique capability of Codename One: `invokeAndBlock`. +
+You can learn more about `invokeAndBlock` in the
 <<invoke-And-Block-section,EDT section>>.
 ////
 

@@ -4,7 +4,7 @@ While Codename One can simplify allot of the grunt work in creating cross platfo
 The good news is that this is usually a "one time issue" and once its done the work becomes easier (except for the case of iOS where a provisioning profile should be maintained).
 
 [[certificate-wizard]]
-== iOS Signing Wizard
+=== iOS Signing Wizard
 
 Codename One features a wizard to generate certificates/provisioning for iOS without requiring a Mac or
 deep understanding of the signing process for iOS. There is still support for manually generating the P12/provisioning
@@ -19,7 +19,7 @@ image::img/developer-guide/ios-cert-wizard-1-signing.png[Netbeans iOS Signing pr
 If you already have valid certificates and profiles, you can just enter their locations here.  If you don't, then you
 can use the new wizard by clicking the "Generate" button in the lower part of the form.
 
-=== Logging into the Wizard
+==== Logging into the Wizard
 
 After clicking "Generate" you'll be shown a login form.  https://www.codenameone.com/javadoc/com/codename1/io/Log.html[Log] into this form using your *iTunes Connect* user ID and
 password.  **NOT YOUR CODENAME ONE LOGIN**.
@@ -27,7 +27,7 @@ password.  **NOT YOUR CODENAME ONE LOGIN**.
 .Wizard login form
 image::img/developer-guide/ios-cert-wizard-2-login.png[Wizard login form]
 
-=== Selecting Devices
+==== Selecting Devices
 
 Once you are logged in you will be shown a list of all of the devices that you currently have registered on your
 Apple developer account.
@@ -43,7 +43,7 @@ image::img/developer-guide/ios-cert-wizard-4-devices-selected.png[After selectin
 If you don't have any devices registered yet, you can click the "Add New Device" button, which will prompt you
 to enter the UDID for your device.
 
-===  Decisions & Edge Cases
+====  Decisions & Edge Cases
 
 After you click "Next" on the device form, the wizard checks to see if you already have a valid certificate.  If your
 project already has a valid certificate and it matches the one that is currently active in your apple developer
@@ -58,7 +58,7 @@ image::img/developer-guide/ios-cert-wizard-4.2-overwrite-cert.png[Prompt to over
 
 The same "decisions" need to be made twice:  Once for the development certificate, and once for the Apptore certificate.
 
-=== App IDs and Provisioning Profiles
+==== App IDs and Provisioning Profiles
 
 The next form in the wizard asks for your app's bundle ID.  This should have been prefilled, but you can change
 the app ID to a wildcard ID if you prefer.
@@ -66,7 +66,7 @@ the app ID to a wildcard ID if you prefer.
 .Enter the app bundle ID
 image::img/developer-guide/ios-cert-wizard-5-bundle-id.png[Enter the app bundle ID]
 
-=== Installing Files Locally
+==== Installing Files Locally
 
 Once the wizard is finished generating your provisioning profiles, you should click "Install Locally", which will
 open a file dialog for you to navigate to a folder in which to store the generated files.
@@ -80,7 +80,7 @@ image::img/developer-guide/ios-cert-wizard-7-select-directory.png[Select directo
 .Final Done Message
 image::img/developer-guide/ios-cert-wizard-8-complete.png[Final Done Message]
 
-=== Building Your App
+==== Building Your App
 
 After selecting your local install location, and closing the wizard, you should see the fields of the "iOS Signing"
 properties panel filled in correctly.  You should now be able to send iOS debug or Appstore builds without the usual hassles.
@@ -88,7 +88,7 @@ properties panel filled in correctly.  You should now be able to send iOS debug 
 .Filled in signing panel after wizard complete
 image::img/developer-guide/ios-cert-wizard-9-signing-panel.png[Filled in signing panel after wizard complete]
 
-== Advanced iOS Signing
+=== Advanced iOS Signing
 
 iOS signing has two distinct modes: App Store signing which is only valid for distribution via iTunes (you won't be able to run the resulting application without submitting it to Apple) and development mode signing.
 
