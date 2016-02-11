@@ -18,3 +18,51 @@ Sure, you can change it and everything will be just fine, however if you make ch
 
 To solve it, you need to write your code within the State machine class, which is a subclass of the state machine base class, and just override the appropriate methods. Then, when the UI changes, the GUI builder just safely overwrites the base class, since you didn't change anything there.
 
+==== Using Lists In The GUI Builder
+
+The Codename One GUI builder provides several simplifications to the concepts outlined below, you can build all portions of the list through the GUI builder, or build portions of them using code if you so desire.
+
+This is a step-by-step guide with explanations on how to achieve this. Again, you might prefer using the https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList] component mentioned below, which is even easier to use.
+
+Start by creating a new GUI form, set its scrollable Y to false, and set its layout to border layout.
+
+.Set border layout
+image::img/developer-guide/gb-create-list-1.png[Set border layout]
+
+Next, drag a list into the center of the layout and you should now have a functioning basic list with 3 items.
+
+.Drag list onto form
+image::img/developer-guide/gb-create-list-2.png[Drag list onto form]
+
+Next, we will create the Renderer, which indicates how an individual item in the list appears, start by pressing the Add New GUI Element button and select the “Blank Container” option!  Fill the name as “MyRenderer” or anything like that.
+
+.Set list renderer
+image::img/developer-guide/gb-create-list3.png[Set list renderer]
+
+Within the renderer you can drag any component you would like to appear, labels, checkboxes, etc. You can nest them in containers and layouts as you desire. Give them names that are representative of what you are trying to accomplish, e.g. firstName, selected, etc.
+
+.Add to renderer
+image::img/developer-guide/gb-create-list-4.png[Add to renderer]
+
+You can now go back to the list, select it and click the Renderer property in order to select the render container you created previously, resulting in something like this.
+
+.Preview list
+image::img/developer-guide/gb-create-list5.png[Preview list]
+
+You’ll notice that the data doesn’t match the original content of the list, that is because the list contains strings instead of Hashtables. To fix this we must edit the list data.
+
+You can place your own data in the list using the GUI builder, which is generally desired regardless of what you end up doing, since this allows you to preview your design in the GUI builder.
+
+If you wish to populate your list from code, just click the events tab and press the https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] button, you can fill up the model with an array of Hashtables, as we will explain soon enough (you can read more about the list model below).
+
+To populate the list via the GUI builder, click the properties of the list, and within them, click the ListItems entry. The entries within can be Strings or Hashtables, however in order to be customizable in the rendering stage, we will need them all to be Hashtables. Remove all the current entries and add a new entry:
+
+.Add to list
+image::img/developer-guide/gb-create-list-6.png[Add to list]
+
+After adding two entries as such:
+
+.Add items to list
+image::img/developer-guide/gb-create-list-7.png[Add items to list]
+
+We now have a customized list that’s adapted to its renderer.

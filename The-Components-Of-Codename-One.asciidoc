@@ -638,7 +638,6 @@ hi.add(d).add(l).add(r).add(c);
 .The SpanLabel Component
 image::img/developer-guide/components-spanlabel.png[The SpanLabel Component]
 
-
 TIP: `SpanLabel` is significantly slower than `Label`. We recommend using it only when there is a genuine need for its functionality.
 
 === OnOffSwitch
@@ -646,6 +645,21 @@ TIP: `SpanLabel` is significantly slower than `Label`. We recommend using it onl
 The https://www.codenameone.com/javadoc/com/codename1/components/OnOffSwitch.html[OnOffSwitch] allows you to write an application where the user can swipe a switch between two states (on/off). This is a common UI paradigm in Android and iOS, although it's implemented in a radically different way in both platforms.
 
 This is a rather elaborate component because of its very unique design on iOS, but we we're able to accommodate most of the small behaviors of the component into our version, and it seamlessly adapts between the Android style and the iOS style.
+
+The image below was generated based on the default use of the `OnOffSwitch`:
+
+[source,java]
+----
+OnOffSwitch onOff = new OnOffSwitch();
+hi.add(onOff);
+----
+
+.The OnOffSwitch component as it appears on/off on iOS (top) and on Android (bottom)
+image::img/developer-guide/components-onoffswitch.png[The OnOffSwitch component as it appears on/off on iOS (top) and on Android (bottom)]
+
+As you can understand the difference between the way iOS and Android render this component has triggered two very different implementations within a single component. The Android implementation just uses standard buttons and is the default for non-iOS platforms.
+
+TIP: You can force the Android or iOS mode by using the theme constant `onOffIOSModeBool`.
 
 [[validation-section]]
 ==== Validation
@@ -677,129 +691,416 @@ v.addConstraint(firstName, new LengthConstraint(2)).
 v.addSubmitButtons(submit);
 ----
 
+=== Infinite Progress
 
-=== List, ContainerList, Renderers & Models
+The https://www.codenameone.com/javadoc/com/codename1/components/InfiniteProgress.html[InfiniteProgress] indicator spins an image infinitely to indicate that a background process is still working.
 
-WARNING: This is a rather complex chapter. If you are just interested in creating a simple list, we suggest you skip ahead to the https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList] section.
+TIP: This style of animation is often nicknamed "washing machine" as it spins endlessly.
 
-A Codename One list doesn't contain components, but rather arbitrary data; this seems odd at first but makes perfect sense. If you want a list to contain components, just use a Container.
-
-The advantage of using a https://www.codenameone.com/javadoc/com/codename1/ui/List.html[List] in this way is that we can display it in many ways (e.g. fixed focus positions, horizontally, etc.), and that we can have more than a million entries without performance overhead. We can also do some pretty nifty things, like filtering the list on the fly or fetching it dynamically from the Internet as the user scrolls down the list.
-To achieve these things the list uses two interfaces: https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] and ListCellRenderer.
-https://www.codenameone.com/javadoc/com/codename1/ui/List.html[List] model represents the data; its responsibility is to return the arbitrary object within the list at a given offset. Its second responsibility is to notify the list when the data changes, so the list can refresh. Think of it as an array of objects that can notify you when you get changes.
-
-The list renderer is like a rubber stamp that knows how to draw an object from the model, it's called many times per entry in an animated list and must be very fast. Unlike standard LWUIT components, it is only used to draw the entry in the model and immediately discarded, hence it has no memory overhead, but if it takes too long to process a model value it can be a big bottleneck!
-
-This is all very generic, but a bit too much for most, doing a list "properly" requires some understanding. The main source of confusion for developers is the stateless nature of the list and the transfer of state to the model (e.g. a checkbox list needs to listen to action events on the list and update the model, in order for the renderer to display that state). Once you understand that it’s easy.
-
-==== Important - Lists & Layout Managers
-Usually when working with lists, you want the list to handle the scrolling (otherwise it will perform badly). This means you should place the list in a non-scrollable container (no parent can be scrollable), notice that the content pane is scrollable by default, so you should disable that.
-
-It is also recommended to place the list in the CENTER location of a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] to produce the most effective results. e.g.:
+`InfiniteProgress` can be used in one of two ways either by embedding the component into the UI thru something like this:
 
 [source,java]
 ----
-form.setScrollable(false);
-form.setLayout(new BorderLayout());
-form.addComponent(BorderLayout.CENTER, myList);
+myContainer.add(new InfiniteProgress());
 ----
 
-==== Using Lists In The GUI Builder
+`InfiniteProgress` can also appear over the entire screen, thus blocking all input. This tints the background while the infinite progress rotates:
 
-The Codename One GUI builder provides several simplifications to the concepts outlined below, you can build all portions of the list through the GUI builder, or build portions of them using code if you so desire.
+[source,java]
+----
+Dialog ip = new InfiniteProgress().showInifiniteBlocking();
 
-This is a step-by-step guide with explanations on how to achieve this. Again, you might prefer using the https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList] component mentioned below, which is even easier to use.
+// do some long operation here using invokeAndBlock or do something in a separate thread and callback later
+// when you are done just call
 
-Start by creating a new GUI form, set its scrollable Y to false, and set its layout to border layout.
+ip.dispose();
+----
 
-.Set border layout
-image::img/developer-guide/gb-create-list-1.png[Set border layout]
+.Infinite progress
+image::img/developer-guide/infinite-progress.png[Infinite progress]
 
-Next, drag a list into the center of the layout and you should now have a functioning basic list with 3 items.
+The image used in the `InfiniteProgress` animation is defined by the native theme. You can override that definition either by defining the theme constant `infiniteImage` or by invoking the https://www.codenameone.com/javadoc/com/codename1/components/InfiniteProgress.html#setAnimation-com.codename1.ui.Image-[setAnimation] method.
 
-.Drag list onto form
-image::img/developer-guide/gb-create-list-2.png[Drag list onto form]
+NOTE: Despite the name of the method `setAnimation` expects a static image that will be rotated internally. Don't use an animated image.
 
-Next, we will create the Renderer, which indicates how an individual item in the list appears, start by pressing the Add New GUI Element button and select the “Blank Container” option!  Fill the name as “MyRenderer” or anything like that.
 
-.Set list renderer
-image::img/developer-guide/gb-create-list3.png[Set list renderer]
+=== InfiniteScrollAdapter & InfiniteContainer
 
-Within the renderer you can drag any component you would like to appear, labels, checkboxes, etc. You can nest them in containers and layouts as you desire. Give them names that are representative of what you are trying to accomplish, e.g. firstName, selected, etc.
+https://www.codenameone.com/javadoc/com/codename1/components/InfiniteScrollAdapter.html[InfiniteScrollAdapter] & https://www.codenameone.com/javadoc/com/codename1/ui/InfiniteContainer.html[InfiniteContainer] allow us to create a scrolling effect that "never" ends with the typical `Container`/`Component` paradigm.
 
-.Add to renderer
-image::img/developer-guide/gb-create-list-4.png[Add to renderer]
+The motivation behind these classes is simple, say we have a lot of data to fetch from storage or from the internet. We can fetch the data in batches and show progress indication while we do this.
 
-You can now go back to the list, select it and click the Renderer property in order to select the render container you created previously, resulting in something like this.
+Infinite scroll fetches the next batch of data dynamically as we reach the end of the `Container`. `InfiniteScrollAdapter` & `InfiniteContainer` represent two similar ways to accomplish that task relatively easily.
 
-.Preview list
-image::img/developer-guide/gb-create-list5.png[Preview list]
+Let start by exploring how we can achieve this UI that fetches data from a webservice:
 
-You’ll notice that the data doesn’t match the original content of the list, that is because the list contains strings instead of Hashtables. To fix this we must edit the list data.
 
-You can place your own data in the list using the GUI builder, which is generally desired regardless of what you end up doing, since this allows you to preview your design in the GUI builder.
+.InfiniteScrollAdapter demo code fetching property cross data
+image::img/developer-guide/components-infinitescrolladapter.png[InfiniteScrollAdapter demo code fetching property cross data]
 
-If you wish to populate your list from code, just click the events tab and press the https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] button, you can fill up the model with an array of Hashtables, as we will explain soon enough (you can read more about the list model below).
+The first step is creating the webservice call, we won't go into too much detail here as webservices & IO are discussed later in the guide:
 
-To populate the list via the GUI builder, click the properties of the list, and within them, click the ListItems entry. The entries within can be Strings or Hashtables, however in order to be customizable in the rendering stage, we will need them all to be Hashtables. Remove all the current entries and add a new entry:
+[source,java]
+----
+int pageNumber = 1;
+java.util.List<Map<String, Object>> fetchPropertyData(String text) {
+    try {
+        ConnectionRequest r = new ConnectionRequest();
+        r.setPost(false);
+        r.setUrl("http://api.nestoria.co.uk/api");
+        r.addArgument("pretty", "0");
+        r.addArgument("action", "search_listings");
+        r.addArgument("encoding", "json");
+        r.addArgument("listing_type", "buy");
+        r.addArgument("page", "" + pageNumber);
+        pageNumber++;
+        r.addArgument("country", "uk");
+        r.addArgument("place_name", text);
+        NetworkManager.getInstance().addToQueueAndWait(r);
+        Map<String,Object> result = new JSONParser().parseJSON(new InputStreamReader(new ByteArrayInputStream(r.getResponseData()), "UTF-8"));
+        Map<String, Object> response = (Map<String, Object>)result.get("response");
+        return (java.util.List<Map<String, Object>>)response.get("listings");
+    } catch(Exception err) {
+        Log.e(err);
+        return null;
+    }
+}
+----
 
-.Add to list
-image::img/developer-guide/gb-create-list-6.png[Add to list]
+IMPORTANT: The demo code here doesn't do any error handling! This is a very bad practice and it is taken here to keep the code short and readable. Proper error handling is used in the Property Cross demo.
 
-After adding two entries as such:
+The `fetchPropertyData` is a very simplistic tool that just fetches the next page of listings for the nestoria webservice. Notice that this method is synchronous and will block the calling thread (legally) until the network operation completes.
 
-.Add items to list
-image::img/developer-guide/gb-create-list-7.png[Add items to list]
+Now that we have a webservice lets proceed to create the UI. Check out the code annotations below:
 
-We now have a customized list that’s adapted to its renderer.
+[source,java]
+----
+Form hi = new Form("InfiniteScrollAdapter", new BoxLayout(BoxLayout.Y_AXIS));
+
+Style s = UIManager.getInstance().getComponentStyle("MultiLine1");
+FontImage p = FontImage.createMaterial(FontImage.MATERIAL_PORTRAIT, s);
+EncodedImage placeholder = EncodedImage.createFromImage(p.scaled(p.getWidth() * 3, p.getHeight() * 3), false); // <1>
+
+InfiniteScrollAdapter.createInfiniteScroll(hi.getContentPane(), () -> { // <2>
+    java.util.List<Map<String, Object>> data = fetchPropertyData("Leeds"); // <3>
+    MultiButton[] cmps = new MultiButton[data.size()];
+    for(int iter = 0 ; iter < cmps.length ; iter++) {
+        Map<String, Object> currentListing = data.get(iter);
+        if(currentListing == null) { // <4>
+            InfiniteScrollAdapter.addMoreComponents(hi.getContentPane(), new Component[0], false);
+            return;
+        }
+        String thumb_url = (String)currentListing.get("thumb_url");
+        String guid = (String)currentListing.get("guid");
+        String summary = (String)currentListing.get("summary");
+        cmps[iter] = new MultiButton(summary);
+        cmps[iter].setIcon(URLImage.createToStorage(placeholder, guid, thumb_url));
+    }
+    InfiniteScrollAdapter.addMoreComponents(hi.getContentPane(), cmps, true); // <5>
+}, true); // <6>
+----
+
+<1> Placeholder is essential for the https://www.codenameone.com/javadoc/com/codename1/ui/URLImage.html[URLImage] class which we will discuss at a different place.
+
+<2> The `InfiniteScrollAdapter` accepts a runnable which is invoked every time we reach the edge of the scrolling. We used a closure instead of the typical run() method override.
+
+<3> This is a blocking call, after the method completes we'll have all the data we need. Notice that this method doesn't block the EDT illegally.
+
+<4> If there is no more data we call the `addMoreComponents` method with a false argument. This indicates that there is no additional data to fetch.
+
+<5> Here we add the actual components to the end of the form. Notice that we *must not* invoke the `add`/`remove` method of `Container`. Those might conflict with the work of the  `InfiniteScrollAdapter`.
+
+<6> We pass true to indicate that the data isn't "prefilled" so the method should be invoked immediately when the `Form` is first shown
+
+IMPORTANT: Do not violate the EDT in the callback. It is invoked on the event dispatch thread and it is crucial
+
+==== The InfiniteContainer
+
+https://www.codenameone.com/javadoc/com/codename1/ui/InfiniteContainer.html[InfiniteContainer] was introduced to simplify and remove some of the boilerplate of the `InfiniteScrollAdapter`. It takes a more traditional approach of inheriting the Container class to provide its functionality.
+
+Unlike the `InfiniteScrollAdapter` the `InfiniteContainer` accepts an index and amount to fetch. This is useful for tracking your position but also important since the `InfiniteContainer` also implements #Pull To Refresh# as part of its functionality.
+
+Converting the code above to an `InfiniteContainer` is pretty simple we just moved all the code into the callback `fetchComponents` method and returned the array of `Component's` as a response.
+
+Unlike the `InfiniteScrollAdapter` we can't use the `ContentPane` directly so we have to use a `BorderLayout` and place the `InfiniteContainer` there:
+
+[source,java]
+----
+Form hi = new Form("InfiniteContainer", new BorderLayout());
+
+Style s = UIManager.getInstance().getComponentStyle("MultiLine1");
+FontImage p = FontImage.createMaterial(FontImage.MATERIAL_PORTRAIT, s);
+EncodedImage placeholder = EncodedImage.createFromImage(p.scaled(p.getWidth() * 3, p.getHeight() * 3), false);
+
+InfiniteContainer ic = new InfiniteContainer() {
+    @Override
+    public Component[] fetchComponents(int index, int amount) {
+        java.util.List<Map<String, Object>> data = fetchPropertyData("Leeds");
+        MultiButton[] cmps = new MultiButton[data.size()];
+        for(int iter = 0 ; iter < cmps.length ; iter++) {
+            Map<String, Object> currentListing = data.get(iter);
+            if(currentListing == null) {
+                return null;
+            }
+            String thumb_url = (String)currentListing.get("thumb_url");
+            String guid = (String)currentListing.get("guid");
+            String summary = (String)currentListing.get("summary");
+            cmps[iter] = new MultiButton(summary);
+            cmps[iter].setIcon(URLImage.createToStorage(placeholder, guid, thumb_url));
+        }
+        return cmps;
+    }
+};
+hi.add(BorderLayout.CENTER, ic);
+----
+
+=== List, MultiList, Renderers & Models
+
+==== InfiniteContainer/InfiniteScrollAdapter vs. List/ContainerList
+
+Our recommendation is to always go with `Container`, `InfiniteContainer` or `InfiniteScrollAdapter`.
+
+We recommend avoiding `List` or its subclasses/related classes specifically `ContainerList` & `MultiList`.
+
+NOTE: We recommend replacing `ComboBox` with `Picker` but that's a completely different discussion.
+
+A `Container` with ~5000 nested containers within it can perform on par with a `List` and probably exceed its performance when used correctly.
+
+Larger sets of data are rarely manageable on phones or tablets so the benefits for lists are dubious.
+
+In terms of API we found that even experienced developers experienced a great deal of pain when wrangling the Swing styled lists and their stateless approach.
+
+Since animation, swiping and other capabilities that are so common in mobile are so hard to accomplish with lists we see no actual reason to use them.
+
+==== Why Isn't List Deprecated?
+
+We deprecated `ContainerList` which performs really badly and has some inherent complexity issues. `List` has some unique use cases and is still used all over Codename One.
+
+`MultiList` is a reasonable version of `List` that is far easier to use without most of the pains related to renderer configuration.
+
+There are cases where using `List` or `MultiList` is justified, they are just rarer than usual hence our recommendation.
+
+==== MVC In Lists
+
+A Codename One https://www.codenameone.com/javadoc/com/codename1/ui/List.html[List] doesn't contain components, but rather arbitrary data; this seems odd at first but makes sense. If you want a list to contain components, just use a Container.
+
+The advantage of using a `List` in this way is that we can display it in many ways (e.g. fixed focus positions, horizontally, etc.), and that we can have more than a million entries without performance overhead. We can also do some pretty nifty things, like filtering the list on the fly or fetching it dynamically from the Internet as the user scrolls down the list.
+To achieve these things the list uses two interfaces: https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] and ListCellRenderer.
+https://www.codenameone.com/javadoc/com/codename1/ui/List.html[List] model represents the data; its responsibility is to return the arbitrary object within the list at a given offset. Its second responsibility is to notify the list when the data changes, so the list can refresh.
+
+TIP: Think of the model as an array of objects that can notify you when it changes.
+
+The list renderer is like a rubber stamp that knows how to draw an object from the model, it's called many times per entry in an animated list and must be very fast. Unlike standard Codename One components, it is only used to draw the entry in the model and is immediately discarded, hence it has no memory overhead, but if it takes too long to process a model value it can be a big bottleneck!
+
+TIP: Think of the render as a translation layer that takes the "data" from the model and translates it to a visual representation.
+
+This is all very generic, but a bit too much for most, doing a list "properly" requires some understanding. The main source of confusion for developers is the stateless nature of the list and the transfer of state to the model (e.g. a checkbox list needs to listen to action events on the list and update the model, in order for the renderer to display that state). Once you understand that it’s easy.
 
 ==== Understanding MVC
 
 Let's recap, what is MVC:
 
-#Model# - Represents the data for the component (list), the model can tell us exactly how many items are in it and which item resides at a given offset within the model. This differs from a simple `Vector` (or array), since all access to the model is controlled (the interface is simpler), and unlike a `Vector`/Array, the model can notify us of changes that occur within it.
+- #Model# - Represents the data for the component (list), the model can tell us exactly how many items are in it and which item resides at a given offset within the model. This differs from a simple `Vector` (or array), since all access to the model is controlled (the interface is simpler), and unlike a `Vector`/Array, the model can notify us of changes that occur within it.
+- #View# - The view draws the content of the model. It is a "dumb" layer that has no notion of what is displayed and only knows how to draw. It tracks changes in the model (the model sends events) and redraws itself when it changes.
+- #Controller# - The controller accepts user input and performs changes to the model, which in turn cause the view to refresh.
 
-#View# - The view draws the content of the model. It is a "dumb" layer that has no notion of what is displayed and only knows how to draw. It tracks changes in the model (the model sends events) and redraws itself when it changes.
+.Typical MVC Diagram footnote:[Image by RegisFrey - Own work, Public Domain, https://commons.wikimedia.org/w/index.php?curid=10298177]
+image::img/developer-guide/mvc.png[Image by RegisFrey - Own work, Public Domain, https://commons.wikimedia.org/w/index.php?curid=10298177]
 
-#Controller# - The controller accepts user input and performs changes to the model, which in turn cause the view to refresh.
 
-Codename One's https://www.codenameone.com/javadoc/com/codename1/ui/List.html[List] component uses the MVC paradigm to separate its implementation. `List` itself is the Controller (with a bit of the View mixed in). The https://www.codenameone.com/javadoc/com/codename1/ui/list/ListCellRenderer.html[ListCellRenderer] interface is the View and the https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] is (you guessed it by now) the Model.
+Codename One's https://www.codenameone.com/javadoc/com/codename1/ui/List.html[List] component uses the MVC paradigm in its implementation. `List` itself is the #Controller# (with a bit of the #View# mixed in). The https://www.codenameone.com/javadoc/com/codename1/ui/list/ListCellRenderer.html[ListCellRenderer] interface is the rest of the #View# and the https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] is (you guessed it by now) the #Model#.
 
-When the list is painted, it iterates over the visible elements in the model and asks for them, it then draws them using the renderer.
+When the list is painted, it iterates over the visible elements in the model and asks the model for the data, it then draws them using the renderer. Notice that because of this both the model and the renderer must be REALLY fast and that's hard.
 
-Why is this useful?
+===== Why is this useful?
 
-Since the model is a lightweight interface, it can be implemented by you and replaced in runtime if so desired, this allows several very cool use cases:
+Since the model is a lightweight interface, it can be implemented by you and replaced in runtime if so desired, this allows several  use cases:
 
-1. A list can contain thousands of entries but only load the portion visible to the user. Since the model will only be queried for the elements that are visible to the user, it won't need to load into memory a very large data set until the user starts scrolling down (at which point other elements may be offloaded from memory).
-2. A list can cache efficiently. E.g. a list can mirror data from the server into local RAM without actually downloading all the data. Data can also be mirrored from RMS for better performance and discarded for better memory utilization.
-3. No need for state copying. Since renderers allow us to display any object type, the list model interface can be implemented by the application's data structures (e.g. persistence/network engine), which would return internal application data structures saving you the need of copying application state into a list specific data structure.
-4. Using the proxy pattern (as explained in a previous post) we can layer logic such as filtering, sorting, caching, etc. on top of existing models without changing the model source code.
+1. A list can contain thousands of entries but only load the portion visible to the user. Since the model will only be queried for the elements that are visible to the user, it won't need to load the large data set into memory until the user starts scrolling down (at which point other elements may be offloaded from memory).
+
+2. A list can cache efficiently. E.g. a list can mirror data from the server into local RAM without actually downloading all the data. Data can also be mirrored from storage for better performance and discarded for better memory utilization.
+
+3. The is no need for state copying. Since renderers allow us to display any object type, the list model interface can be implemented by the application's data structures (e.g. persistence/network engine), which would return internal application data structures saving you the need of copying application state into a list specific data structure. Note that this advantage only applies with a custom renderer which is pretty difficult to get right.
+
+4. Using the proxy pattern we can layer logic such as filtering, sorting, caching, etc. on top of existing models without changing the model source code.
+
 5. We can reuse generic models for several views, e.g. a model that fetches data from the server can be initialized with different arguments, to fetch different data for different views. View objects in different Forms can display the same model instance in different view instances, thus they would update automatically when we change one global model.
 
 Most of these use cases work best for lists that grow to a larger size, or represent complex data, which is what the list object is designed to do.
 
+
+==== Important - Lists & Layout Managers
+Usually when working with lists, you want the list to handle the scrolling (otherwise it will perform badly). This means you should place the list in a non-scrollable container (no parent can be scrollable), notice that the content pane is scrollable by default, so you should disable that.
+
+It is also recommended to place the list in the `CENTER` location of a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] to produce the most effective results. e.g.:
+
+[source,java]
+----
+form.setScrollable(false);
+form.setLayout(new BorderLayout());
+form.add(BorderLayout.CENTER, myList);
+----
+
+==== MultiList & DefaultListModel
+
+So after this long start lets show the first sample of creating a list using the https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList].
+
+The `MultiList` is a preconfigured list that contains a ready made renderer with defaults that make sense for the most common use cases. It still retains most of the power available to the `List` component but reduces the complexity of one of the hardest things to grasp for most developers: rendering.
+
+The full power of the `ListModel` is still available and allows you to create a million entry list with just a few lines of code. However the objects that the model returns should always be in the form of `Map` objects and not an arbitrary object like the standard `List` allows.
+
+Here is a simple example of a `MultiList` containing a highly popular subject matter:
+
+[source,java]
+----
+Form hi = new Form("MultiList", new BorderLayout());
+
+ArrayList<Map<String, Object>> data = new ArrayList<>();
+
+data.add(createListEntry("A Game of Thrones", "1996"));
+data.add(createListEntry("A Clash Of Kings", "1998"));
+data.add(createListEntry("A Storm Of Swords", "2000"));
+data.add(createListEntry("A Feast For Crows", "2005"));
+data.add(createListEntry("A Dance With Dragons", "2011"));
+data.add(createListEntry("The Winds of Winter", "2016 (please, please, please)"));
+data.add(createListEntry("A Dream of Spring", "Ugh"));
+
+DefaultListModel<Map<String, Object>> model = new DefaultListModel<>(data);
+MultiList ml = new MultiList(model);
+hi.add(BorderLayout.CENTER, ml);
+----
+
+.Basic usage of the MultiList & DefaultListModel]
+image::img/developer-guide/components-multilist.png[Basic usage of the MultiList & DefaultListModel]
+
+`createListEntry` is relatively trivial:
+
+[source,java]
+----
+private Map<String, Object> createListEntry(String name, String date) {
+    Map<String, Object> entry = new HashMap<>();
+    entry.put("Line1", name);
+    entry.put("Line2", date);
+    return entry;
+}
+----
+
+There is one major piece missing here and that is the cover images for the books. A simple approach would be to just place the image objects into the entries using the "icon" property as such:
+
+[source,java]
+----
+private Map<String, Object> createListEntry(String name, String date, Image cover) {
+    Map<String, Object> entry = new HashMap<>();
+    entry.put("Line1", name);
+    entry.put("Line2", date);
+    entry.put("icon", cover);
+    return entry;
+}
+----
+
+.With cover images in place
+image::img/developer-guide/graphics-urlimage-multilist.png[With cover images in place]
+
+TIP: Since the `MultiList` uses the `GenericListCellRenderer` internally we can use https://www.codenameone.com/javadoc/com/codename1/ui/URLImage.html[URLImage] to dynamically fetch the data. This is discussed in the graphics section of this guide.
+
+===== Going Further With the ListModel
+
+Lets assume that http://www.georgerrmartin.com/[GRRM] was really prolific and wrote 1 million books. The default list model won't make much sense in that case but we would still be able to render everything in a list model.
+
+We'll fake it a bit but notice that 1M components won't be created even if we somehow scroll all the way down...
+
+The https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] interface can be implemented by anyone in this case we just did a really stupid simple implementation:
+
+[source,java]
+----
+class GRMMModel implements ListModel<Map<String,Object>> {
+    @Override
+    public Map<String, Object> getItemAt(int index) {
+        int idx = index % 7;
+        switch(idx) {
+            case 0:
+                return createListEntry("A Game of Thrones " + index, "1996");
+            case 1:
+                return createListEntry("A Clash Of Kings " + index, "1998");
+            case 2:
+                return createListEntry("A Storm Of Swords " + index, "2000");
+            case 3:
+                return createListEntry("A Feast For Crows " + index, "2005");
+            case 4:
+                return createListEntry("A Dance With Dragons " + index, "2011");
+            case 5:
+                return createListEntry("The Winds of Winter " + index, "2016 (please, please, please)");
+            default:
+                return createListEntry("A Dream of Spring " + index, "Ugh");
+        }
+    }
+
+    @Override
+    public int getSize() {
+        return 1000000;
+    }
+
+    @Override
+    public int getSelectedIndex() {
+        return 0;
+    }
+
+    @Override
+    public void setSelectedIndex(int index) {
+    }
+
+    @Override
+    public void addDataChangedListener(DataChangedListener l) {
+    }
+
+    @Override
+    public void removeDataChangedListener(DataChangedListener l) {
+    }
+
+    @Override
+    public void addSelectionListener(SelectionListener l) {
+    }
+
+    @Override
+    public void removeSelectionListener(SelectionListener l) {
+    }
+
+    @Override
+    public void addItem(Map<String, Object> item) {
+    }
+
+    @Override
+    public void removeItem(int index) {
+    }
+}
+----
+
+We can now replace the existing model by removing all the model related logic and changing the constructor call as such:
+
+[source,java]
+----
+MultiList ml = new MultiList(new GRMMModel());
+----
+
+.It took ages to scroll this far... This goes to a million...
+image::img/developer-guide/components-millionbooks.png[It took ages to scroll this far... This goes to a million...]
+
+
 ==== List Cell Renderer
 
-https://www.codenameone.com/javadoc/com/codename1/ui/List.html[List] is one of the most important widgets in Codename One, unfortunately it is also one of the most difficult widgets to understand.
-
-The `List` component uses the MVC model inspired from Swing (which was inspired from SmallTalk), we created a data model to encapsulate the data and a renderer to display the data items on the screen.
-
-Let's have a closer look at the `List` Renderer; the Renderer is a simple interface with 2 methods:
+The Renderer is a simple interface with 2 methods:
 
 [source,java]
 ----
 public interface ListCellRenderer {
-//This method is called by the List for each item, when the List paints itself.
-public Component getListCellRendererComponent(List list, Object value, int index, boolean isSelected);
+   //This method is called by the List for each item, when the List paints itself.
+   public Component getListCellRendererComponent(List list, Object value, int index, boolean isSelected);
 
-//This method returns the List animated focus which is animated when list selection changes
-public Component getListFocusComponent(List list);
-
+   //This method returns the List animated focus which is animated when list selection changes
+   public Component getListFocusComponent(List list);
 }
 ----
 
-Let's try to implement our own renderer.
 The most simple/naive implementation may choose to implement the renderer as follows:
 
 [source,java]
@@ -813,7 +1114,7 @@ public Component getListFocusComponent(List list){
 }
 ----
 
-This will compile and work, but won't give you much, notice that you won't see the `List` selection move on the List, this is just because the renderer returns a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] with the same style regardless if it's being selected or not.
+This will compile and work, but won't give you much, notice that you won't see the `List` selection move on the List, this is just because the renderer returns a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] with the same style regardless if it's selected or not.
 
 Now Let's try to make it a bit more useful.
 
@@ -823,10 +1124,10 @@ public Component getListCellRendererComponent(List list, Object value, int index
       Label l = new Label(value.toString());
 if (isSelected) {
              l.setFocus(true);
-             l.getStyle().setBgTransparency(100);
+             l.getAllStyles().setBgTransparency(100);
          } else {
              l.setFocus(false);
-             l.getStyle().setBgTransparency(0);
+             l.getAllStyles().setBgTransparency(0);
         }
         return l;
 }   public Component getListFocusComponent(List list){
@@ -834,30 +1135,29 @@ if (isSelected) {
 }
 ----
 
-In this renderer we set the `Label.setFocus(true)` if it's selected, calling to this method doesn't really give the focus to the Label, it simply indicates to the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel] to draw the `Label` with `fgSelectionColor` and `bgSelectionColor` instead of `fgColor` and `bgColor`.
+In this renderer we set the `Label.setFocus(true)` if it's selected, calling to this method doesn't really give the focus to the Label, it simply renders the label as selected.
 
-Then we call to `Label.getStyle().setBgTransparency(100)` to give the selection semi transparency, and `0` for full transparency if not selected.
+Then we invoke `Label.getAllStyles().setBgTransparency(100)` to give the selection semi transparency, and `0` for full transparency if not selected.
 
-OK, that's a bit more functional, but not very efficient, that's because we create a new `Label` each time the method is called.
+That is still not very efficient because we create a new `Label` each time the method is invoked.
 
-To make it more device friendly, keep a reference to the https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] or extend the Widget.
+To make the code tighter, keep a reference to the `Component` or extend it as https://www.codenameone.com/javadoc/com/codename1/ui/list/DefaultListCellRenderer.html[DefaultListCellRenderer] does.
 
 [source,java]
 ----
 class MyRenderer extends Label implements ListCellRenderer {
-
-public Component getListCellRendererComponent(List list, Object value, int index, boolean isSelected){
-setText(value.toString());
-if (isSelected) {
-  setFocus(true);
-  getStyle().setBgTransparency(100);
-} else {
-setFocus(false);
-  getStyle().setBgTransparency(0);
-}
-return this;
-}
-}
+    public Component getListCellRendererComponent(List list, Object value, int index, boolean isSelected){
+        setText(value.toString());
+        if (isSelected) {
+            setFocus(true);
+            getAllStyles().setBgTransparency(100);
+        } else {
+            setFocus(false);
+            getAllStyles().setBgTransparency(0);
+        }
+        return this;
+        }
+    }
 }
 ----
 
@@ -877,9 +1177,9 @@ class ContactsRenderer extends Container implements ListCellRenderer {
      setLayout(new BorderLayout());
      addComponent(BorderLayout.WEST, pic);
      Container cnt = new Container(new BoxLayout(BoxLayout.Y_AXIS));
-     name.getStyle().setBgTransparency(0);
-     name.getStyle().setFont(Font.createSystemFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, Font.SIZE_MEDIUM));
-     email.getStyle().setBgTransparency(0);
+     name.getAllStyles().setBgTransparency(0);
+     name.getAllStyles().setFont(Font.createSystemFont(Font.FACE_SYSTEM, Font.STYLE_BOLD, Font.SIZE_MEDIUM));
+     email.getAllStyles().setBgTransparency(0);
      cnt.addComponent(name);
      cnt.addComponent(email);
      addComponent(BorderLayout.CENTER, cnt);
@@ -910,7 +1210,7 @@ For example, I can modify the focus `Component` to have an icon.
 
 [source,java]
 ----
-focus.getStyle().setBgTransparency(100);
+focus.getAllStyles().setBgTransparency(100);
 try {
     focus.setIcon(Image.createImage("/duke.png"));
     focus.setAlignment(Component.RIGHT);
@@ -921,15 +1221,13 @@ try {
 
 ==== Generic List Cell Renderer
 
-Codename One is really powerful and flexible, we took the power and flexibility of Swing and went even further (styles, painters), and one such power is the cell renderer. This is a concept we derived from Swing, which is both remarkably powerful and pretty hard for newbies to figure out, frankly it’s pretty hard for everyone...
+As part of the GUI builder work, we needed a way to customize rendering for a List, but the renderer/model approach seemed impossible to adapt to a GUI builder (it seems the Swing GUI builders had a similar issue). Our solution was to introduce the `GenericListCellRenderer`, which while introducing limitations and implementation requirements still manages to make life easier, both in the GUI builder and outside of it.
 
-As part of the GUI builder work, we needed a way to customize rendering for a List, but the renderer/model approach seemed impossible to adapt to a GUI builder (it seems the Swing GUI builders had a similar issue). Our solution was to introduce the GenericListCellRenderer, which while introducing limitations and implementation requirements still manages to make life easier, both in the GUI builder and outside of it.
+https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] is a renderer designed to be as simple to use as a `Component`-`Container` hierarchy, we effectively crammed most of the common renderer use cases into one class. To enable that, we need to know the content of the objects within the model, so the `GenericListCellRenderer` assumes the model contains only `Map` objects. Since `Maps` can contain arbitrary data the list model is still quite generic and allows storing application specific data. Furthermore a `Map` can still be derived and extended to provide domain specific business logic.
 
-https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] is a renderer designed to be as simple to use as a Component-Container hierarchy, we effectively crammed most of the common renderer use cases into one class. To enable that, we need to know the content of the objects within the model, so the `GenericListCellRenderer` assumes the model contains only `Hashtable` objects. Since Hashtable's can contain arbitrary data the list model is still quite generic, and allows storing application specific data, furthermore a `Hashtable` can still be derived and extended to provide domain specific business logic.
+The `GenericListCellRenderer` accepts two container instances (more later on why at least two, and not one), which it maps to individual `Map` entries within the model, by finding the appropriate components within the given container hierarchy. Components are mapped to the `Map` entries based on the name property of the component (`getName`/`setName`) and the key/value within the `Map`, e.g.:
 
-The `GenericListCellRenderer` accepts two container instances (more later on why at least two, and not one), which it maps to individual `Hashtable` entries within the model, by finding the appropriate components within the given container hierarchy. Components are mapped to the `Hashtable` entries based on the name property of the component (`getName`/`setName`) and the key/value within the Hashtable, e.g.:
-
-For a model that contains a `Hashtable` entry like this:
+For a model that contains a `Map` entry like this:
 
 ----
 "Foo": "Bar"
@@ -938,70 +1236,76 @@ For a model that contains a `Hashtable` entry like this:
 "Number": Integer(1)
 ----
 
-A renderer will loop over the component hierarchy in the container, searching for components whose name matches Foo, X, Not, and Number, and assigning the appropriate value to them. Notice that you can also use image objects as values, and they will be assigned to labels as expected. However, you can't assign both an image and a text to a single label, since the key will be taken. That isn't a big problem, since two labels can be used quite easily in such a renderer.
+A renderer will loop over the component hierarchy in the container, searching for components whose name matches Foo, X, Not, and Number, and assigning the appropriate value to them.
 
-To make matters even more attractive the renderer seamlessly supports list tickering when appropriate, and if a https://www.codenameone.com/javadoc/com/codename1/ui/CheckBox.html[CheckBox] appears within the renderer, it will toggle a boolean flag within the `Hashtable` seamlessly.
+TIP: You can also use image objects as values, and they will be assigned to labels as expected. However, you can't assign both an image and a text to a single label, since the key will be taken. That isn't a big problem, since two labels can be used quite easily in such a renderer.
 
-One issue that crops up with this approach is that, if a value is missing from the `Hashtable`, it is treated as empty and the component is reset, this can pose an issue if we hardcode an image or text within the renderer and we don't want them replaced (e.g. an arrow graphic). The solution for this is to name the component with Fixed in the end of the name, e.g. `HardcodedIconFixed`.
+To make matters even more attractive the renderer seamlessly supports list tickering when appropriate, and if a https://www.codenameone.com/javadoc/com/codename1/ui/CheckBox.html[CheckBox] appears within the renderer, it will toggle a boolean flag within the `Map` seamlessly.
+
+One issue that crops up with this approach is that, if a value is missing from the `Map`, it is treated as empty and the component is reset.
+
+This can pose an issue if we hardcode an image or text within the renderer and we don't want them replaced (e.g. an arrow graphic on a `Label` within the renderer). The solution for this is to name the component with Fixed in the end of the name, e.g. `HardcodedIconFixed`.
 
 Naming a component within the renderer with $number will automatically set it as a counter component for the offset of the component within the list.
 
-Styling the `GenericListCellRenderer` is slightly different, the renderer uses the UIID of the container passed to the generic list cell renderer, and the background focus uses that same UIID with the word "Focus" appended.
+Styling the `GenericListCellRenderer` is slightly different, the renderer uses the `UIID` of the `Container` passed to the generic list cell renderer, and the background focus uses that same `UIID` with the word "Focus" appended to it.
 
-It is important to notice that the generic list cell renderer will grant focus to the child components of the selected entry if they are focusable, thus changing the style of said entries. E.g. a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] might have a child label that has one style when the parent container is unselected and another when it's selected (focused), this can be easily achieved by defining the label as focusable. Notice that the component will never receive direct focus, since it is still part of a renderer.
+It is important to notice that the generic list cell renderer will grant focus to the child components of the selected entry if they are focusable, thus changing the style of said entries. E.g. a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] might have a child `Label` that has one style when the parent container is unselected and another when it's selected (focused), this can be easily achieved by defining the label as focusable. Notice that the component will never receive direct focus, since it is still part of a renderer.
 
-Last but not least, the generic list cell renderer accepts two or four instances of a Container, rather than the obvious choice of accepting only one instance. This allows the renderer to treat the selected entry differently, which is especially important to tickering, although it's also useful for fisheye. Since it might not be practical to seamlessly clone the `Container` for the renderer's needs, Codename One expects the developer to provide two separate instances, they can be identical in all respects, but they must be separate instances for tickering to work. The renderer also allows for a fisheye effect, where the selected entry is actually different from the unselected entry in its structure, it also allows for a pinstripe effect, where odd/even rows have different styles (this is accomplished by providing 4 instances of the containers selected/unselected for odd/even).
+Last but not least, the generic list cell renderer accepts two or four instances of a Container, rather than the obvious choice of accepting only one instance. This allows the renderer to treat the selected entry differently, which is especially important to tickering, although it's also useful for the fisheye effect footnote:[Fisheye is an effect where the selection stays in place as the list moves around it]. Since it might not be practical to seamlessly clone the `Container` for the renderer's needs, Codename One expects the developer to provide two separate instances, they can be identical in all respects, but they must be separate instances for tickering to work. The renderer also allows for a fisheye effect, where the selected entry is actually different from the unselected entry in its structure, it also allows for a pinstripe effect, where odd/even rows have different styles (this is accomplished by providing 4 instances of the containers selected/unselected for odd/even).
 
-The best way to learn about the generic list cell renderer and the `Hashtable` model is by playing with them in the GUI builder, however, they can be used in code without any dependency on the GUI builder and can be quite useful at that.
+The best way to learn about the generic list cell renderer and the `Map` model is by playing with them in the old GUI builder. Notice they can be used in code without any dependency on the GUI builder and can be quite useful at that.
 
 Here is a simple example of a list with checkboxes that gets updated automatically:
 
 [source,java]
 ----
-List list = new List(createGenericListCellRendererModelData());
+com.codename1.ui.List list = new com.codename1.ui.List(createGenericListCellRendererModelData());
 list.setRenderer(new GenericListCellRenderer(createGenericRendererContainer(), createGenericRendererContainer()));
 
 
 private Container createGenericRendererContainer() {
-    Container c = new Container(new BorderLayout());
-    c.setUIID("ListRenderer");
     Label name = new Label();
     name.setFocusable(true);
     name.setName("Name");
-    c.addComponent(BorderLayout.CENTER, name);
     Label surname = new Label();
     surname.setFocusable(true);
     surname.setName("Surname");
-    c.addComponent(BorderLayout.SOUTH, surname);
     CheckBox selected = new CheckBox();
     selected.setName("Selected");
     selected.setFocusable(true);
-    c.addComponent(BorderLayout.WEST, selected);
+    Container c = BorderLayout.center(name).
+            add(BorderLayout.SOUTH, surname).
+            add(BorderLayout.WEST, selected);
+    c.setUIID("ListRenderer");
     return c;
 }
 
-private Hashtable[] createGenericListCellRendererModelData() {
-    Hashtable[] data = new Hashtable[5];
-    data[0] = new Hashtable();
+private Object[] createGenericListCellRendererModelData() {
+    Map<String,Object>[] data = new HashMap[5];
+    data[0] = new HashMap<>();
     data[0].put("Name", "Shai");
     data[0].put("Surname", "Almog");
     data[0].put("Selected", Boolean.TRUE);
-    data[1] = new Hashtable();
+    data[1] = new HashMap<>();
     data[1].put("Name", "Chen");
     data[1].put("Surname", "Fishbein");
     data[1].put("Selected", Boolean.TRUE);
-    data[2] = new Hashtable();
+    data[2] = new HashMap<>();
     data[2].put("Name", "Ofir");
     data[2].put("Surname", "Leitner");
-    data[3] = new Hashtable();
+    data[3] = new HashMap<>();
     data[3].put("Name", "Yaniv");
     data[3].put("Surname", "Vakarat");
-    data[4] = new Hashtable();
+    data[4] = new HashMap<>();
     data[4].put("Name", "Meirav");
     data[4].put("Surname", "Nachmanovitch");
     return data;
 }
 ----
+
+.GenericListCellRenderer demo code
+image::img/developer-guide/components-generic-list-cell-renderer.png[GenericListCellRenderer demo code]
 
 ===== Custom UIID Of Entry in GenenricListCellRenderer/MultiList
 
@@ -1010,7 +1314,7 @@ within the list renderer has a different UIID style based on data. E.g. this can
 list as red, for instance, in the case of a list of monetary transactions.
 
 This can be achieved with a custom renderer, but that is a pretty difficult task. +
-https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] (https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList] uses https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] internally) has another option.
+`GenericListCellRenderer` (`MultiList` uses `GenericListCellRenderer` internally) has another option.
 
 Normally, to build the model for a renderer of this type, we use something like:
 
@@ -1036,170 +1340,21 @@ map.put("componentName_uiid", "blue");
 
 Otherwise the component will stay red for the next entry (since the renderer acts like a rubber stamp).
 
-==== The List Model
-
-Swing's approach to MVC is one of the hardest concepts for people to fully grasp, which is a real shame as it is probably the most important and powerful feature in Swing. Codename One copied Swing's approach to MVC almost entirely, but on a smaller scale.
-
-To show off the power of the list model, we create a list with one million entries... What I am trying to prove here is that a list and a model have a very low overhead when used properly. Most of the overhead for rendering a list is in the renderer and the model implementation, both of which you can optimize to your heart's content. This is a very small price to pay for something as flexible, powerful, and customizable as the Codename One list!
-
-[source,java]
-----
-class Contact {
- private String name;
- private String email;
- private Image pic;
-
- public Contact(String name, String email, Image pic) {
-     this.name = name;
-     this.email = email;
-     this.pic = pic;
- }
-
- public String getName() {
-     return name;
- }
-
- public String getEmail() {
-     return email;
- }
-
- public Image getPic() {
-     return pic;
- }
-}
-
-class ContactsRenderer extends Container implements ListCellRenderer {
-
- private Label name = new Label("");
- private Label email = new Label("");
- private Label pic = new Label("");
-
- private Label focus = new Label("");
-
- public ContactsRenderer() {
-     setLayout(new BorderLayout());
-     addComponent(BorderLayout.WEST, pic);
-     Container cnt = new Container(new BoxLayout(BoxLayout.Y_AXIS));
-     name.getStyle().setBgTransparency(0);
-     email.getStyle().setBgTransparency(0);
-     cnt.addComponent(name);
-     cnt.addComponent(email);
-     addComponent(BorderLayout.CENTER, cnt);
- }
-
- public Component getListCellRendererComponent(List list, Object value, int index, boolean isSelected) {
-     Contact person = (Contact) value;
-     name.setText(index + ": " + person.getName());
-     email.setText(person.getEmail());
-     pic.setIcon(person.getPic());
-     return this;
- }
-
- public Component getListFocusComponent(List list) {
-     return focus;
- }
-}
-String[][] CONTACTS_INFO = {
- {"Nir V.","Nir.V@Sun.COM"},
- {"Tidhar G.","Tidhar.G@Sun.COM"},
- {"Iddo A.","Iddo.A@Sun.COM"},
- {"Ari S.","Ari.S@Sun.COM"},
- {"Chen F.","Chen.F@Sun.COM"},
- {"Yoav B.","Yoav.B@Sun.COM"},
- {"Moshe S.","Moshe.S@Sun.COM"},
- {"Keren S.","Keren.S@Sun.COM"},
- {"Amit H.","Amit.H@Sun.COM"},
- {"Arkady N.","Arcadi.N@Sun.COM"},
- {"Shai A.","Shai.A@Sun.COM"},
- {"Elina K.","Elina.K@Sun.COM"},
- {"Yaniv V.","Yaniv.V@Sun.COM"},
- {"Nadav B.","Nadav.B@Sun.COM"},
- {"Martin L.","Martin.L@Sun.COM"},
- {"Tamir S.","Tamir.S@Sun.COM"},
- {"Nir S.","Nir.S@Sun.COM"},
- {"Eran K.","Eran.K@Sun.COM"}
- };
-
-int contactWidth= 36;
-int contactHeight= 48;
-int cols = 4;
-Resources images = Resources.open("/images.res");
-Image contacts = images.getImage("people.jpg");
-Image[] persons = new Image[CONTACTS_INFO.length];
-for(int i = 0; i < persons.length ; i++){
- persons[i] = contacts.subImage((i%cols)*contactWidth, (i/cols)*contactHeight, contactWidth, contactHeight, true);
-}
-
-final Contact[] contactArray = new Contact[persons.length];
-for (int i = 0; i < contactArray.length; i++) {
- int pos = i % CONTACTS_INFO.length;
- contactArray[i] = new Contact(CONTACTS_INFO[pos][0], CONTACTS_INFO[pos][1], persons[pos]);
-}
-
-Form millionList = new Form("Million");
-millionList.setScrollable(false);
-List l = new List(new ListModel() {
- private int selection;
- public Object getItemAt(int index) {
-     return contactArray[index % contactArray.length];
- }
-
- public int getSize() {
-     return 1000000;
- }
-
- public int getSelectedIndex() {
-     return selection;
- }
-
- public void setSelectedIndex(int index) {
-     selection = index;
- }
-
- public void addDataChangedListener(DataChangedListener l) {
- }
-
- public void removeDataChangedListener(DataChangedListener l) {
- }
-
- public void addSelectionListener(SelectionListener l) {
- }
-
- public void removeSelectionListener(SelectionListener l) {
- }
-
- public void addItem(Object item) {
- }
-
- public void removeItem(int index) {
- }
-});
-l.setListCellRenderer(new ContactsRenderer());
-l.setFixedSelection(List.FIXED_NONE_CYCLIC);
-millionList.setLayout(new BorderLayout());
-millionList.addComponent(BorderLayout.CENTER, l);
-millionList.show();
-----
-
-=== MultiList
-
-The https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList] is a preconfigured list that contains a ready made renderer with defaults that make sense for the most common use cases. It still retains most of the power available to the list component but reduces the complexity of one of the hardest things to grasp for most developers: rendering.
-
-It still has the full power of the model and allows you to create a million entry list with just a few lines of code, however the objects that the model returns should always be in the form of Hashtables and not any arbitrary object like the standard list allows.
-You can create a MutiList by just dropping it into place in the GUI builder and just editing the list data property (see the instructions above for creating a list in the GUI builder, you won’t need the renderer portion).
-
 === Slider
-A slider is an empty component that can be filled horizontally or vertically to allow indicating progress/volume etc. It can be editable to allow the user to determine its value or none editable to just relay that information to the user.
+
+A https://www.codenameone.com/javadoc/com/codename1/ui/Slider.html[Slider] is an empty component that can be filled horizontally or vertically to allow indicating progress, setting volume etc. It can be editable to allow the user to determine its value or none editable to just relay that information to the user.
 It can have a thumb on top to show its current position.
 
 .Slider
 image::img/developer-guide/slider.png[Slider]
 
-The interesting part about the slider is that it has two separate style UIID’s, https://www.codenameone.com/javadoc/com/codename1/ui/Slider.html[Slider] & SliderFull. The https://www.codenameone.com/javadoc/com/codename1/ui/Slider.html[Slider] UIID is always painted and SliderFull is rendered on top based on the amount the slider should be filled.
+The interesting part about the slider is that it has two separate style `UIID’s`, `Slider` & `SliderFull`. The `Slider` `UIID` is always painted and `SliderFull` is rendered on top based on the amount the `Slider` should be filled.
 
 === Table
 
-Unlike list the table is a composite component, which means it is really a subclass of a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] and is effectively built from multiple components. The general thought process is that https://www.codenameone.com/javadoc/com/codename1/ui/table/Table.html[Table] is an elaborate component and should include complex editing, while the list is more of a selection component designed for scalability.
+https://www.codenameone.com/javadoc/com/codename1/ui/table/Table.html[Table] is a composite component (but it isn't a <<lead-component-sidebar,lead component>>), this means it is a subclass of https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container]. It's effectively built from multiple components.
+
+The general thought process is that `Table` is an elaborate component and should include complex editing.
 
 Here is a minor sample of using the standard table component; it should be pretty self-explanatory:
 
@@ -1278,20 +1433,12 @@ Will result in this:
 .Tree
 image::img/developer-guide/tree.png[Tree]
 
-=== Share Button
+=== ShareButton
 
 The share button allows you to help your users market your application by sharing it with their friends easily. When they press the button they will be faced with either the native sharing capability of the platform (as is available on Android & iOS) or a builtin set of sharing features such as facebook, email, SMS etc. You can customize the button to add additional sharing options.
 
 .Share button
 image::img/developer-guide/share-btn.png[Share button]
-
-=== Infinite Progress
-
-The infinite progress indicator spins an image infinitely; it is automatically associated with a default image for infinite progress from the native theme. This can be used in several ways e.g. you can place this component into a layout to indicate work underway.
-A useful function in the infinite progress component is the showInifiniteBlocking() method which modelessly shows a translucent dialog with the infinite progress indicator in it.
-
-.Infinite progress
-image::img/developer-guide/infinite-progress.png[Infinite progress]
 
 === Tabs
 
@@ -1576,7 +1723,7 @@ by just determining the components placed on top and bottom (the revealed compon
 SwipeableContainer swip = new SwipeableContainer(bottom, top);
 ----
 
-=== Embedded Container
+=== EmbeddedContainer
 
 https://www.codenameone.com/javadoc/com/codename1/ui/util/EmbeddedContainer.html[EmbeddedContainer] solves a problem that exists only within the GUI builder and the class makes no sense outside of the context of the GUI builder.
 The necessity for https://www.codenameone.com/javadoc/com/codename1/ui/util/EmbeddedContainer.html[EmbeddedContainer] came about due to iPhone inspired designs that relied on tabs (iPhone style tabs at the bottom of the screen) where different features of the application are within a different tab.
@@ -1591,7 +1738,8 @@ Navigation replaces the content of the embedded container; it finds the embedded
 
 The nice part about using the https://www.codenameone.com/javadoc/com/codename1/ui/util/EmbeddedContainer.html[EmbeddedContainer] is that the resulting UI can be very easily refactored to provide a more traditional form based UI without duplicating effort and can be easily adapted to a more tablet oriented UI (with a side bar) again without much effort.
 
-=== The Map Component
+=== MapComponent
+
 The https://www.codenameone.com/javadoc/com/codename1/maps/MapComponent.html[MapComponent] uses the OpenStreetMap webservice by default to display a navigatable map.
 
 The code was contributed by Roman Kamyk and was originally used for a LWUIT application.

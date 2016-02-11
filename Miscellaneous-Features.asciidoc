@@ -722,47 +722,6 @@ Last but not least we also have some helpful theme constants within the side men
 
 Pull to refresh is the common UI paradigm that Twitter popularized where the user can pull down the form/container to receive an update. Adding this to Codename One couldn’t be simpler! Just invoke `addPullToRefresh(Runnable)` on a scrollable container (or form) and the runnable method will be invoked when the refresh operation occurs.
 
-=== Infinite Scroll Adapter
-
-Pull to refresh is only half the story although it is a really nice feature useful for pulling new updates. Codename One has the ability to have infinite (or really large lists) but making a container with arbitrary components grow infinitely is normally a bit of a hassle.
-
-.Infinite Scroll Adapter
-image::img/developer-guide/infinite-scroll.png[Infinite Scroll Adapter]
-
-In some of the newer web UI's such as Tumblr and Twitter the data is fetched dynamically when you reach a fixed location in the form, this is a simpler approach than the one demonstrated by the list model but in some regards its more practical. A user can't just start jumping around and fetching the entire list, this works better with most REST API's and is pretty powerful on its own.
-
-For this purpose we created the https://www.codenameone.com/javadoc/com/codename1/components/InfiniteScrollAdapter.html[InfiniteScrollAdapter], which is a really simple class that binds to a container and gives you the ability to add components to it. The API is remarkably simple you just invoke the static method `InfiniteScrollAdapter.createInfiniteScroll()` with an empty container then wait for it to invoke the runnable you submit to it.
-The https://www.codenameone.com/javadoc/java/lang/Runnable.html[Runnable] will be invoked on the EDT so be sure not to block it (unless you use an AndWait or `invokeAndBlock` method), in it you can fetch data and once you are done add any set of components you like using the `addMoreComponents()` method. Notice that you shouldn't just add/remove components on your own since this will mess up the container.
-
-Here is a simple example that adds buttons and sleeps to simulated slow network activity:
-
-[source,java]
-----
-final Form test = new Form("Infinite");
-
-test.setLayout(new BoxLayout(BoxLayout.Y_AXIS));
-InfiniteScrollAdapter.createInfiniteScroll(test.getContentPane(), new Runnable() {
-    private int counter = 1;
-    public void run() {
-        // simulate network latency
-        Display.getInstance().invokeAndBlock(new Runnable() {
-            public void run() {
-                try {
-                    Thread.sleep(2000);
-                } catch(InterruptedException e) {}
-            }
-        });
-
-        Component[] buttons = new Component[20];
-        for(int iter = 0 ; iter < buttons.length ; iter++) {
-            buttons[iter] = new Button("Button: " + counter);
-            counter++;
-        }
-        InfiniteScrollAdapter.addMoreComponents(test.getContentPane(), buttons, true);
-    }
-});
-test.show();
-----
 
 === Running 3rd Party Apps Using Display's execute
 
