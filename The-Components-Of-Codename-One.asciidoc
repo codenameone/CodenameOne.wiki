@@ -36,9 +36,9 @@ However, some components are composites and derive from the https://www.codename
 ****
 Codename One has a rather unique feature for creating composite components: "lead components". This feature effectively allows components like `MultiButton` to act as if they are a single component while really being comprised of multiple components.
 
-Lead components work by setting a single component within as the "leader" it determines the style state for all the components in the hierarchy so if we have a `Container` that is lead by a `Button` the button will determine if the selected/pressed state is returned for the entire container hierachy.
+Lead components work by setting a single component within as the "leader" it determines the style state for all the components in the hierarchy so if we have a `Container` that is lead by a `Button` the button will determine if the selected/pressed state is returned for the entire container hierarchy.
 
-This creates a case where a single `Component` has multiple nestead `UIID`'s e.g. `MultiButton` has `UIID`'s such as `MultiLine1` that can be customized via API's such as https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html#setUIIDLine1-java.lang.String-[setUIIDLine1].
+This creates a case where a single `Component` has multiple nested `UIID`'s e.g. `MultiButton` has `UIID`'s such as `MultiLine1` that can be customized via API's such as https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html#setUIIDLine1-java.lang.String-[setUIIDLine1].
 
 The lead component also handles the events from a single source so clicking in one of the other components within the hierarchy will send the event to the leading `Button` resulting in action events that behave "oddly" (hence the need for `getActualComponent`);
 
@@ -77,7 +77,7 @@ You can see that every `Form` has space allocated for the title area. If you don
 
 TIP: A good example for such a case is with layout animations. Animating the form might not produce the right results. When in doubt its pretty easy to just use `getContentPane` instead of working with the `Form` directly.
 
-As you can see from <<form-layout-layers-graphic,the graphic>>, `Form` has two layers that reside on top of the content pane/title. The first is the layered pane which allows you to place "always on top" components. Thr layered pane added implicitly when you invoke `getLayeredPane()`.
+As you can see from <<form-layout-layers-graphic,the graphic>>, `Form` has two layers that reside on top of the content pane/title. The first is the layered pane which allows you to place "always on top" components. The layered pane added implicitly when you invoke `getLayeredPane()`.
 
 NOTE: You still need to place components using layout managers in order to get them to appear in the right place when using the layered pane.
 
@@ -193,12 +193,12 @@ The popup dialog accepts a https://www.codenameone.com/javadoc/com/codename1/ui/
 
 ===== Styling The Arrow Of The Popup Dialog
 
-One of the harder aspects of a popup dialog is the construction of the theme elements required for arrow styling. To get that sort of behavior you will need a custom image border and 4 arrows pointing in each direction that will be overlayed with the border.
+One of the harder aspects of a popup dialog is the construction of the theme elements required for arrow styling. To get that sort of behavior you will need a custom image border and 4 arrows pointing in each direction that will be overlaid with the border.
 
-NOTE: The sizes of the arrow images should be similarly proportioned and fit within the image borders whitepace.
+NOTE: The sizes of the arrow images should be similarly proportioned and fit within the image borders whitespace.
 The block image of the dialog should have empty pixels in the sides to reserve space for the arrow. E.g. if the arrows are all 32x32 pixels then the `PopupDialog` image should have 32 pixels of transparent pixels around it.
 
-You wlll need to define the following theme constants for the arrow to work:
+You will need to define the following theme constants for the arrow to work:
 
 [source,java]
 ----
@@ -664,11 +664,8 @@ TIP: You can force the Android or iOS mode by using the theme constant `onOffIOS
 [[validation-section]]
 ==== Validation
 
-.Validation & Regular Expressions
-image::img/developer-guide/validation-regex-masking-1.png[Validation & Regular Expressions,float="right"]
-
 Validation is an inherent part of text input, and the https://www.codenameone.com/javadoc/com/codename1/ui/validation/Validator.html[Validator] class allows just that. You can enable validation
-thru the https://www.codenameone.com/javadoc/com/codename1/ui/validation/Validator.html[Validator] class to add constraints for a specific component.
+thru the `Validator` class to add constraints for a specific component.
 It's also possible to define components that would be enabled/disabled based on validation state and the way in which validation errors are rendered (change the components `UIID`, paint an emblem on top, etc.). A https://www.codenameone.com/javadoc/com/codename1/ui/validation/Constraint.html[Constraint] is an interface
 that represents validation requirements. You can define a constraint in Java or use some of the builtin
 constraints such as https://www.codenameone.com/javadoc/com/codename1/ui/validation/LengthConstraint.html[LengthConstraint], https://www.codenameone.com/javadoc/com/codename1/ui/validation/RegexConstraint.html[RegexConstraint], etc.
@@ -690,6 +687,9 @@ v.addConstraint(firstName, new LengthConstraint(2)).
 
 v.addSubmitButtons(submit);
 ----
+
+.Validation & Regular Expressions
+image::img/developer-guide/validation-regex-masking-1.png[Validation & Regular Expressions]
 
 === Infinite Progress
 
@@ -1350,43 +1350,131 @@ image::img/developer-guide/slider.png[Slider]
 
 The interesting part about the slider is that it has two separate style `UIID’s`, `Slider` & `SliderFull`. The `Slider` `UIID` is always painted and `SliderFull` is rendered on top based on the amount the `Slider` should be filled.
 
+[[table-section]]
 === Table
 
 https://www.codenameone.com/javadoc/com/codename1/ui/table/Table.html[Table] is a composite component (but it isn't a <<lead-component-sidebar,lead component>>), this means it is a subclass of https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container]. It's effectively built from multiple components.
 
-The general thought process is that `Table` is an elaborate component and should include complex editing.
+TIP: `Table` is heavily based on the https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.html[TableLayout] class. It's important to be familiar with that layout manager when working with `Table`.
 
-Here is a minor sample of using the standard table component; it should be pretty self-explanatory:
+Here is a trivial sample of using the standard table component:
 
 [source,java]
 ----
-final Form f = new Form("Table Test");
+Form hi = new Form("Table", new BorderLayout());
 TableModel model = new DefaultTableModel(new String[] {"Col 1", "Col 2", "Col 3"}, new Object[][] {
-{"Row 1", "Row A", "Row X"},
-{"Row 2", "Row B", "Row Y"},
-{"Row 3", "Row C", "Row Z"},
-{"Row 4", "Row D", "Row K"},
-}) {
-public boolean isCellEditable(int row, int col) {
-    return col != 0;
-}
-};
+    {"Row 1", "Row A", "Row X"},
+    {"Row 2", "Row B", "Row Y"},
+    {"Row 3", "Row C", "Row Z"},
+    {"Row 4", "Row D", "Row K"},
+    }) {
+        public boolean isCellEditable(int row, int col) {
+            return col != 0;
+        }
+    };
 Table table = new Table(model);
-table.setScrollableX(true);
-f.setLayout(new BorderLayout());
-f.addComponent(BorderLayout.CENTER, table);
-f.show();
+hi.add(BorderLayout.CENTER, table);
+hi.show();
 ----
 
-However, the more "interesting" aspect of the table is the table layout and its ability to create rather unique layouts relatively easily similarly to HTML's tables. You can use the layout constraints (also exposed in the table class) to create spanning and elaborate UI's.
+.Simple Table usage
+image::img/developer-guide/components-table.png[Simple Table usage]
 
-In order to customize the table cell behavior you can now derive the table to create a "renderer like" widget, however unlike the list this component is "kept" and used as is. This means you can bind listeners to this component and work with it as you would with any other component in Codename One.
+NOTE: In the sample above the title area and first column aren't editable. The other two columns are editable.
+
+The more "interesting" capabilities of the `Table` class can be utilized via the `TableLayout`. You can use the layout constraints (also exposed in the table class) to create spanning and elaborate UI's.
+
+E.g.:
+
+[source,java]
+----
+Form hi = new Form("Table", new BorderLayout());
+TableModel model = new DefaultTableModel(new String[] {"Col 1", "Col 2", "Col 3"}, new Object[][] {
+    {"Row 1", "Row A", "Row X"},
+    {"Row 2", "Row B can now stretch", null},
+    {"Row 3", "Row C", "Row Z"},
+    {"Row 4", "Row D", "Row K"},
+    }) {
+        public boolean isCellEditable(int row, int col) {
+            return col != 0;
+        }
+    };
+Table table = new Table(model) {
+    @Override
+    protected TableLayout.Constraint createCellConstraint(Object value, int row, int column) {
+        TableLayout.Constraint con =  super.createCellConstraint(value, row, column);
+        if(row == 1 && column == 1) {
+            con.setHorizontalSpan(2);
+        }
+        con.setWidthPercentage(33);
+        return con;
+    }
+};
+hi.add(BorderLayout.CENTER, table);
+----
+
+.Table with spanning & fixed widths to 33%
+image::img/developer-guide/components-table-with-spanning.png[Table with spanning & fixed widths to 33%]
+
+In order to customize the table cell behavior you can derive the `Table` to create a "renderer like" widget, however unlike the list this component is "kept" and used as is. This means you can bind listeners to this component and work with it as you would with any other component in Codename One.
+
+So lets fix the example above to include far more capabilities:
+[source,java]
+----
+Table table = new Table(model) {
+    @Override
+    protected Component createCell(Object value, int row, int column, boolean editable) { // <1>
+        Component cell;
+        if(row == 1 && column == 1) {  // <2>
+            Picker p = new Picker();
+            p.setType(Display.PICKER_TYPE_STRINGS);
+            p.setStrings("Row B can now stretch", "This is a good value", "So Is This", "Better than text field");
+            p.setSelectedString((String)value);  // <3>
+            p.setUIID("TableCell");
+            p.addActionListener((e) -> getModel().setValueAt(row, column, p.getSelectedString()));  // <4>
+            cell = p;
+        } else {
+            cell = super.createCell(value, row, column, editable);
+        }
+        if(row > -1 && row % 2 == 0) {  // <5>
+            // pinstripe effect
+            cell.getAllStyles().setBgColor(0xeeeeee);
+            cell.getAllStyles().setBgTransparency(255);
+        }
+        return cell;
+    }
+
+    @Override
+    protected TableLayout.Constraint createCellConstraint(Object value, int row, int column) {
+        TableLayout.Constraint con =  super.createCellConstraint(value, row, column);
+        if(row == 1 && column == 1) {
+            con.setHorizontalSpan(2);
+        }
+        con.setWidthPercentage(33);
+        return con;
+    }
+};
+----
+
+<1> The `createCell` method is invoked once per component but is similar conceptually to the `List` renderer. Notice that it doesn't return a "rubber stamp" though, it returns a full component.
+<2> We only apply the picker to one cell for simplicities sake.
+<3> We need to set the value of the component manually, this is crucial since the `Table` doesn't "see" this.
+<4> We need to track the event and update the model in this case as the `Table` isn't aware of the data change.
+<5> We set the "pinstripe" effect by coloring even rows. Notice that unlike renderers we only need to apply the coloring once as the `Components` are stateful.
+
+.Table with customize cells using the pinstripe effect
+image::img/developer-guide/components-table-pinstripe.png[Table with customize cells using the pinstripe effect]
+
+.Picker table cell during edit
+image::img/developer-guide/components-table-pinstripe-edit.png[Picker table cell during edit]
+
 
 === Tree
 
-A tree allows displaying hierarchical data such as folders and files in a collapsible/expandable UI. Like the https://www.codenameone.com/javadoc/com/codename1/ui/table/Table.html[Table] it is a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] derived component that works against a model to construct its user interface on the fly.
+https://www.codenameone.com/javadoc/com/codename1/ui/tree/Tree.html[Tree] allows displaying hierarchical data such as folders and files in a collapsible/expandable UI. Like the <<table-section,Table>> it is a composite component (but it isn't a <<lead-component-sidebar,lead component>>).
+Like the `Table` it works in consort with a model to construct its user interface on the fly but doesn't use a stateless renderer (as `List` does).
 
-In order for the tree to have content you need to create a tree model e.g. this:
+The data of the `Tree` arrives from a model model e.g. this:
 
 [source,java]
 ----
@@ -1433,21 +1521,196 @@ Will result in this:
 .Tree
 image::img/developer-guide/tree.png[Tree]
 
+NOTE: Since `Tree` is hierarchy based we can't have a simple model like we have for the `Table` as deep hierarchy is harder to represent with arrays.
+
+A more practical "real world" example would be working with XML data. We can use something like this to show an XML `Tree`:
+
+[source,java]
+----
+Form hi = new Form("XML Tree", new BorderLayout());
+InputStream is = Display.getInstance().getResourceAsStream(getClass(), "/build.xml");
+try(Reader r = new InputStreamReader(is, "UTF-8")) {
+    Element e = new XMLParser().parse(r);
+    Tree xmlTree = new Tree(new XMLTreeModel(e)) {
+        @Override
+        protected String childToDisplayLabel(Object child) {
+            if(child instanceof Element) {
+                return ((Element)child).getTagName();
+            }
+            return child.toString();
+        }
+    };
+    hi.add(BorderLayout.CENTER, xmlTree);
+} catch(IOException err) {
+    Log.e(err);
+}
+----
+
+NOTE: The `try(Stream)` syntax is a try with resources clogic that implicitly closes the stream.
+
+.XML Tree
+image::img/developer-guide/components-tree-xml.png[XML Tree]
+
+The model for the XML hierarchy is implemented as such:
+
+[source,java]
+----
+class XMLTreeModel implements TreeModel {
+    private Element root;
+    public XMLTreeModel(Element e) {
+        root = e;
+    }
+
+    public Vector getChildren(Object parent) {
+        if(parent == null) {
+            Vector c = new Vector();
+            c.addElement(root);
+            return c;
+        }
+        Vector result = new Vector();
+        Element e = (Element)parent;
+        for(int iter = 0 ; iter < e.getNumChildren() ; iter++) {
+            result.addElement(e.getChildAt(iter));
+        }
+        return result;
+    }
+
+    public boolean isLeaf(Object node) {
+        Element e = (Element)node;
+        return e.getNumChildren() == 0;
+    }
+}
+----
+
+
 === ShareButton
 
-The share button allows you to help your users market your application by sharing it with their friends easily. When they press the button they will be faced with either the native sharing capability of the platform (as is available on Android & iOS) or a builtin set of sharing features such as facebook, email, SMS etc. You can customize the button to add additional sharing options.
+https://www.codenameone.com/javadoc/com/codename1/components/ShareButton.html[ShareButton] is a button you can add into the UI to let a user share an image or block of text.
 
-.Share button
-image::img/developer-guide/share-btn.png[Share button]
+The `ShareButton` uses a set of predefined share options on the simulator. On Android & iOS the `ShareButton` is mapped to the OS native sharing functionality and can share the image/text with the services configured on the device (e.g. Twitter, Facebook etc.).
+
+TIP: Sharing text is trivial but to share an image we need to save it to the https://www.codenameone.com/javadoc/com/codename1/io/FileSystemStorage.html[FileSystemStorage]. Notice that saving to Storage *won't work*!
+
+In the sample code below we take a screenshot which is saved to https://www.codenameone.com/javadoc/com/codename1/io/FileSystemStorage.html[FileSystemStorage] for sharing:
+
+[source,java]
+----
+Form hi = new Form("ShareButton");
+ShareButton sb = new ShareButton();
+sb.setText("Share Screenshot");
+hi.add(sb);
+
+Image screenshot = Image.createImage(hi.getWidth(), hi.getHeight());
+hi.revalidate();
+hi.setVisible(true);
+hi.paintComponent(screenshot.getGraphics(), true);
+
+String imageFile = FileSystemStorage.getInstance().getAppHomePath() + "screenshot.png";
+try(OutputStream os = FileSystemStorage.getInstance().openOutputStream(imageFile)) {
+    ImageIO.getImageIO().save(screenshot, os, ImageIO.FORMAT_PNG, 1);
+} catch(IOException err) {
+    Log.e(err);
+}
+sb.setImageToShare(imageFile, "image/png");
+----
+
+.The share button running on the simulator
+image::img/developer-guide/components-sharebutton.png[The share button running on the simulator]
+
+IMPORTANT: `ShareButton` behaves very differently on the device...
+
+.The share button running on the Android device and screenshot sent into twitter
+image::img/developer-guide/components-sharebutton-android.png[The share button running on the Android device and screenshot sent into twitter]
+
+
+IMPORTANT: The `ShareButton` features some share service classes to allow plugging in additional share services. However, this functionality is only relevant to devices where native sharing isn't supported. So this code isn't used on iOS/Android...
 
 === Tabs
 
-The https://www.codenameone.com/javadoc/com/codename1/ui/Tabs.html[Tabs] component allows arranging components into groups within containers, its a container type that allows leafing through its children using labeled buttons. The tabs can be placed in multiple different ways (top, bottom, left or right) with the default being determined by the platform. This class also allows swiping between components to leaf between said tabs (for this purpose the tabs themselves can also be hidden).
+The https://www.codenameone.com/javadoc/com/codename1/ui/Tabs.html[Tabs] `Container` arranges components into groups within "tabbed" containers. `Tabs` is a container type that allows leafing through its children using labeled toggle buttons. The tabs can be placed in multiple different ways (top, bottom, left or right) with the default being determined by the platform. This class also allows swiping between components to leaf between said tabs (for this purpose the tabs themselves can also be hidden).
 
-.Tabs
-image::img/developer-guide/tabs.png[Tabs]
+Since `Tabs` are a `Container` its a common mistake to try and add a `Tab` using the `add` method. That method won't work since a `Tab` can have both an `Image` and text String associated with it.
+
+[source,java]
+----
+Form hi = new Form("Tabs", new BorderLayout());
+
+Tabs t = new Tabs();
+Style s = UIManager.getInstance().getComponentStyle("Tab");
+FontImage icon1 = FontImage.createMaterial(FontImage.MATERIAL_QUESTION_ANSWER, s);
+
+Container container1 = BoxLayout.encloseY(new Label("Label1"), new Label("Label2"));
+t.addTab("Tab1", icon1, container1);
+t.addTab("Tab2", new SpanLabel("Some text directly in the tab"));
+
+hi.add(BorderLayout.CENTER, t);
+----
+
+.Simple usage of Tabs
+image::img/developer-guide/components-tabs.png[Simple usage of Tabs]
+
+A common usage for `Tabs` is the the swipe to proceed effect which is very common in iOS applications. In the code below we use https://www.codenameone.com/javadoc/com/codename1/ui/RadioButton.html[RadioButton] and https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] with hidden tabs to produce that effect:
+
+[source,java]
+----
+Form hi = new Form("Swipe Tabs", new LayeredLayout());
+Tabs t = new Tabs();
+t.hideTabs();
+
+Style s = UIManager.getInstance().getComponentStyle("Button");
+FontImage radioEmptyImage = FontImage.createMaterial(FontImage.MATERIAL_RADIO_BUTTON_UNCHECKED, s);
+FontImage radioFullImage = FontImage.createMaterial(FontImage.MATERIAL_RADIO_BUTTON_CHECKED, s);
+((DefaultLookAndFeel)UIManager.getInstance().getLookAndFeel()).setRadioButtonImages(radioFullImage, radioEmptyImage, radioFullImage, radioEmptyImage);
+
+Container container1 = BoxLayout.encloseY(new Label("Swipe the tab to see more"),
+        new Label("You can put anything here"));
+t.addTab("Tab1", container1);
+t.addTab("Tab2", new SpanLabel("Some text directly in the tab"));
+
+RadioButton firstTab = new RadioButton("");
+RadioButton secondTab = new RadioButton("");
+firstTab.setUIID("Container");
+secondTab.setUIID("Container");
+new ButtonGroup(firstTab, secondTab);
+firstTab.setSelected(true);
+Container tabsFlow = FlowLayout.encloseCenter(firstTab, secondTab);
+
+hi.add(t);
+hi.add(BorderLayout.south(tabsFlow));
+
+t.addSelectionListener((i1, i2) -> {
+    switch(i2) {
+        case 0:
+            if(!firstTab.isSelected()) {
+                firstTab.setSelected(true);
+            }
+            break;
+        case 1:
+            if(!secondTab.isSelected()) {
+                secondTab.setSelected(true);
+            }
+            break;
+     }
+});
+----
+
+.Swipeable Tabs with an iOS carousel effect page 1
+image::img/developer-guide/components-tabs-swipe1.png[Swipeable Tabs with an iOS carousel effect page 1]
+
+.Swipeable Tabs with an iOS carousel effect page 2
+image::img/developer-guide/components-tabs-swipe2.png[Swipeable Tabs with an iOS carousel effect page 2]
+
+NOTE: Notice that we used `setRadioButtonImages` to explicitly set the radio button images to the look we want for the carousel.
 
 === MediaPlayer
+
+// HTML_ONLY_START
+IMPORTANT: Media is a *peer component*, understanding this is crucial if your application depends on such a component. You can learn about peer components and their issues https://www.codenameone.com/manual/advanced-topics.html#native-peer-components[here].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+IMPORTANT: Media is a *peer component*, understanding this is crucial if your application depends on such a component. You can learn about peer components and their issues <<native-peer-components,here>>. 
+////
 
 The media player allows you to control video playback e.g. to show a video one can simply use something like this:
 
@@ -1462,7 +1725,7 @@ try {
 player.addComponent(BorderLayout.CENTER, mp);
 ----
 
-In order to run the media/video in the simulator you will need to run a version of Java 7 update 6 or newer. We rely on features that were integrated into that version in order to provide proper video codec support.
+IMPORTANT: Video playback in the simulator will only work with JavaFX enabled. This is the default for Java 8 or newer so we recommend using that.
 
 === ImageViewer
 
@@ -1645,6 +1908,8 @@ web.setURL("jar:///page.html");
 ----
 
 In order to see the native web browser in the simulator you will need to run using Java 7 update 6 or newer.
+
+IMPORTANT: On Android a native indicator might show up when the web page is loading. This can be disabled using the `Display.getInstance().setProperty("WebLoadingHidden", "true");` call. You only need to invoke this once.
 
 ==== BrowserComponent Hierarchy
 
