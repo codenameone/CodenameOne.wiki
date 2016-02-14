@@ -384,6 +384,8 @@ In the case of RTL footnote:[RTL = Right To Left or Bidi = bi-directional. A com
 .Border Layout in RTL mode
 image::img/developer-guide/border-layout-RTL.png[Border Layout in RTL mode]
 
+IMPORTANT: The preferred size of the center component doesn't matter in border layout but the preferred size of the sides is. E.g. If you place an very large component in the `SOUTH` it will take up the entire screen and won't leave room for anything.
+
 ==== Grid Layout
 
 https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridLayout.html[GridLayout] accepts a predefined grid (rows/columns) and grants all components within it an equal size based on the dimensions of the largest component.

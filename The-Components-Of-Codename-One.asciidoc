@@ -248,6 +248,7 @@ This will show the dialog on the right hand side of the screen, which is pretty 
 
 NOTE: The `InteractionDialog` can only be shown at absolute or popup locations. This is inherent to its use case which is "non-blocking". When using this component you need to be very aware of its location.
 
+[[label-section]]
 === Label
 
 https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] represents a text, icon or both. `Label` is also the base class of `Button` which in turn is the base class for `RadioButton` & `CheckBox`. Thus the functionality of the `Label` class extends to all of these components.
@@ -398,6 +399,7 @@ This will adapt the icon for the action on the keys.
 
 TIP: When working with a virtual keyboard it's important that the parent `Container` for the `TextField`/`TextArea` is scrollable. Otherwise the component won't be reachable or the UI might be distorted when the keyboard appears.
 
+[[button-section]]
 === Button
 
 https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] is a subclass of `Label` and as a result it inherits all of its functionality, specifically icon placement, tickering, etc.
@@ -411,6 +413,35 @@ NOTE: There are additional icon states in `Button` such as rollover and disabled
 `Button` event handling can be performed via an https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionListener.html[ActionListener] or via a https://www.codenameone.com/javadoc/com/codename1/ui/Command.html[Command].
 
 IMPORTANT: Changes in a `Command` won't be reflected into the `Button` after the command was set to the `Button`.
+
+Here is a trivial hello world style `Button`:
+
+[source,java]
+----
+Form hi = new Form("Button");
+Button b = new Button("My Button");
+hi.add(b);
+b.addActionListener((e) -> Log.p("Clicked"));
+----
+
+.Simple button in the iOS styling, notice iOS doesn't have borders on buttons...
+image::img/developer-guide/components-button.png[Simple button in the iOS styling, notice iOS doesn't have borders on buttons...]
+
+Such a button can be styled to look like a link using code like this or simply by making these settings in the theme and using code such as `btn.setUIID("Hyperlink")`.
+
+[source,java]
+----
+Form hi = new Form("Button");
+Button b = new Button("Link Button");
+b.getAllStyles().setBorder(Border.createEmpty());
+b.getAllStyles().setTextDecoration(Style.TEXT_DECORATION_UNDERLINE);
+hi.add(b);
+b.addActionListener((e) -> Log.p("Clicked"));
+----
+
+
+.Button styled to look like a link
+image::img/developer-guide/components-link-button.png[Button styled to look like a link]
 
 === CheckBox/RadioButton
 
@@ -1468,6 +1499,49 @@ image::img/developer-guide/components-table-pinstripe.png[Table with customize c
 .Picker table cell during edit
 image::img/developer-guide/components-table-pinstripe-edit.png[Picker table cell during edit]
 
+To line wrap table cells we can just override the `createCell` method and return a https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea] instead of a https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] since the `TextArea` defaults to the multi-line behavior this should work seamlessly. E.g.:
+
+[source,java]
+----
+Form hi = new Form("Table", new BorderLayout());
+TableModel model = new DefaultTableModel(new String[] {"Col 1", "Col 2", "Col 3"}, new Object[][] {
+    {"Row 1", "Row A", "Row X"},
+    {"Row 2", "Row B can now stretch very long line that should span multiple rows as much as possible", "Row Y"},
+    {"Row 3", "Row C", "Row Z"},
+    {"Row 4", "Row D", "Row K"},
+    }) {
+        public boolean isCellEditable(int row, int col) {
+            return col != 0;
+        }
+    };
+Table table = new Table(model) {
+    @Override
+    protected Component createCell(Object value, int row, int column, boolean editable) {
+        TextArea ta = new TextArea((String)value);
+        ta.setUIID("TableCell");
+        return ta;
+    }
+
+    @Override
+    protected TableLayout.Constraint createCellConstraint(Object value, int row, int column) {
+        TableLayout.Constraint con =  super.createCellConstraint(value, row, column);
+        con.setWidthPercentage(33);
+        return con;
+    }
+};
+hi.add(BorderLayout.CENTER, table);
+hi.show();
+----
+
+TIP: Notice that we don't really need to do anything else as binding to the `TextArea` is builtin to the `Table`.
+
+IMPORTANT: We must set the column width constraint when we want multi-line to work. Otherwise the preferred size of the column might be too wide and the remaining columns might not have space left.
+
+.Multiline table cell in portrait mode
+image::img/developer-guide/components-table-multiline-portrait.png[Multiline table cell in portrait mode]
+
+.Multiline table cell in landscape mode. Notice the cell row count adapts seamlessly
+image::img/developer-guide/components-table-multiline-landscape.png[Multiline table cell in landscape mode. Notice the cell row count adapts seamlessly]
 
 === Tree
 
@@ -1702,87 +1776,150 @@ image::img/developer-guide/components-tabs-swipe2.png[Swipeable Tabs with an iOS
 
 NOTE: Notice that we used `setRadioButtonImages` to explicitly set the radio button images to the look we want for the carousel.
 
-=== MediaPlayer
+=== MediaManager & MediaPlayer
 
 // HTML_ONLY_START
-IMPORTANT: Media is a *peer component*, understanding this is crucial if your application depends on such a component. You can learn about peer components and their issues https://www.codenameone.com/manual/advanced-topics.html#native-peer-components[here].
+IMPORTANT: `MediaPlayer` is a *peer component*, understanding this is crucial if your application depends on such a component. You can learn about peer components and their issues https://www.codenameone.com/manual/advanced-topics.html#native-peer-components[here].
 // HTML_ONLY_END
 ////
 //PDF_ONLY
-IMPORTANT: Media is a *peer component*, understanding this is crucial if your application depends on such a component. You can learn about peer components and their issues <<native-peer-components,here>>. 
+IMPORTANT: `MediaPlayer` is a *peer component*, understanding this is crucial if your application depends on such a component. You can learn about peer components and their issues <<native-peer-components,here>>.
 ////
 
-The media player allows you to control video playback e.g. to show a video one can simply use something like this:
+The https://www.codenameone.com/javadoc/com/codename1/components/MediaPlayer.html[MediaPlayer] allows you to control video playback. To use the `MediaPlayer` we need to first load the `Media` object from the https://www.codenameone.com/javadoc/com/codename1/media/MediaManager.html[MediaManager].
+
+The `MediaManager` is the core class responsible for media interaction in Codename One.
+
+TIP: You should also check out the https://www.codenameone.com/javadoc/com/codename1/capture/Capture.html[Capture] class for things that aren't covered by the `MediaManager`.
+
+In the demo code below we use the gallery functionality to pick a video from the device's video gallery.
 
 [source,java]
 ----
-final MediaPlayer mp = new MediaPlayer();
-try {
-    mp.setDataSource(myMediaFile);
-} catch (IOException ex) {
-    ex.printStackTrace();
-}
-player.addComponent(BorderLayout.CENTER, mp);
+final Form hi = new Form("MediaPlayer", new BorderLayout());
+hi.setToolbar(new Toolbar());
+Style s = UIManager.getInstance().getComponentStyle("Title");
+FontImage icon = FontImage.createMaterial(FontImage.MATERIAL_VIDEO_LIBRARY, s);
+hi.getToolbar().addCommandToRightBar(new Command("", icon) {
+    @Override
+    public void actionPerformed(ActionEvent evt) {
+        Display.getInstance().openGallery((e) -> {
+            if(e != null && e.getSource() != null) {
+                String file = (String)e.getSource();
+                try {
+                    Media video = MediaManager.createMedia(file, true);
+                    hi.removeAll();
+                    hi.add(BorderLayout.CENTER, new MediaPlayer(video));
+                    hi.revalidate();
+                } catch(IOException err) {
+                    Log.e(err);
+                }
+            }
+        }, Display.GALLERY_VIDEO);
+    }
+});
+hi.show();
 ----
+
+.Video playback running on the simulator
+image::img/developer-guide/components-mediaplayer.png[Video playback running on the simulator]
+
+
+.Video playback running on an Android device. Notice the native playback controls that appear when the video is tapped
+image::img/developer-guide/components-mediaplayer-android.png[Video playback running on an Android device. Notice the native playback controls that appear when the video is tapped]
 
 IMPORTANT: Video playback in the simulator will only work with JavaFX enabled. This is the default for Java 8 or newer so we recommend using that.
 
 === ImageViewer
 
-The image viewer allows you to inspect, zoom and pan into an image. It also allows swiping between images if
+The https://www.codenameone.com/javadoc/com/codename1/components/ImageViewer.html[ImageViewer] allows us to inspect, zoom and pan into an image. It also allows swiping between images if
 you have a set of images (using an image list model).
 
-Here is a simple example of using the ImageViewer:
+IMPORTANT: The `ImageViewer` is a complex rich component designed for user interaction. If you just want to display an image use https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] if you want the image to scale seamlessly use https://www.codenameone.com/javadoc/com/codename1/components/ScaleImageLabel.html[ScaleImageLabel].
+
+You can use the `ImageViewer` as a tool to view a single image which allows you to zoom in/out to that image as such:
 
 [source,java]
 ----
-ImageViewer imv = new ImageViewer();
-DefaultListModel<Image> images = new DefaultListModel<Image>(new Image[] {
-EncodedImage.create("/a.jpg"), EncodedImage.create("/b.jpg"), EncodedImage.create("/c.jpg")
-});
-imv.setImage(images.getItemAt(0));
-imv.setImageList(images);
-imv.setSwipePlaceholder(Image.createImage(5, 5));
+Form hi = new Form("ImageViewer", new BorderLayout());
+ImageViewer iv = new ImageViewer(duke);
+hi.add(BorderLayout.CENTER, iv);
 ----
 
-Notice that we use a list to allow swiping between images (unnecessary if you have only one image), we also
-create a placeholder image to show while the image is still loading. Notice that encoded images aren't always
-fully loaded and so when you swipe if the images are really large you might see delays!
+TIP: You can simulate pinch to zoom on the simulator by dragging the right button away from the top left corner to zoom in and towards the top left corner to zoom out. On Mac touchpads you can drag two fingers to achieve that.
 
-You can dynamically download images directly into the https://www.codenameone.com/javadoc/com/codename1/components/ImageViewer.html[ImageViewer] with a custom list model like this:
+
+.ImageViewer as the demo loads with the image from the default icon
+image::img/developer-guide/components-imageviewer.png[ImageViewer as the demo loads with the image from the default icon]
+
+.ImageViewer zoomed in
+image::img/developer-guide/components-imageviewer-zoomed-in.png[ImageViewer zoomed in]
+
+We can work with a list of images to produce a swiping effect for the image viewer where you can swipe from one image to the next and also zoom in/out on a specific image:
 
 [source,java]
 ----
+Form hi = new Form("ImageViewer", new BorderLayout());
+
+Image red = Image.createImage(100, 100, 0xffff0000);
+Image green = Image.createImage(100, 100, 0xff00ff00);
+Image blue = Image.createImage(100, 100, 0xff0000ff);
+Image gray = Image.createImage(100, 100, 0xffcccccc);
+
+ImageViewer iv = new ImageViewer(red);
+iv.setImageList(new DefaultListModel<>(red, green, blue, gray));
+hi.add(BorderLayout.CENTER, iv);
+----
+
+.An ImageViewer with multiple elements is indistinguishable from a single ImageViewer with the exception of swipe
+image::img/developer-guide/components-imageviewer-multi.png[An ImageViewer with multiple elements is indistinguishable from a single ImageViewer with the exception of swipe]
+
+Notice that we use a https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] to allow swiping between images.
+
+TIP: `EncodedImage's` aren't always fully loaded and so when you swipe if the images are really large you might see delays!
+
+You can dynamically download images directly into the `ImageViewer` with a custom list model like this:
+
+[source,java]
+----
+Form hi = new Form("ImageViewer", new BorderLayout());
+final EncodedImage placeholder = EncodedImage.createFromImage(
+        FontImage.createMaterial(FontImage.MATERIAL_SYNC, s).
+                scaled(300, 300), false);
+
 class ImageList implements ListModel<Image> {
     private int selection;
-    private long[] imageIds;
-    private EncodedImage[] images;
+    private String[] imageURLs = {
+        "http://awoiaf.westeros.org/images/thumb/9/93/AGameOfThrones.jpg/300px-AGameOfThrones.jpg",
+        "http://awoiaf.westeros.org/images/thumb/3/39/AClashOfKings.jpg/300px-AClashOfKings.jpg",
+        "http://awoiaf.westeros.org/images/thumb/2/24/AStormOfSwords.jpg/300px-AStormOfSwords.jpg",
+        "http://awoiaf.westeros.org/images/thumb/a/a3/AFeastForCrows.jpg/300px-AFeastForCrows.jpg",
+        "http://awoiaf.westeros.org/images/7/79/ADanceWithDragons.jpg"
+    };
+    private Image[] images;
     private EventDispatcher listeners = new EventDispatcher();
 
-    public ImageList(long[] images) {
-        this.imageIds = images;
-        this.images = new EncodedImage[images.length];
+    public ImageList() {
+        this.images = new EncodedImage[imageURLs.length];
     }
 
     public Image getItemAt(final int index) {
         if(images[index] == null) {
             images[index] = placeholder;
-            Util.downloadUrlToStorageInBackground(createImageURL(imageIds[index]), new ActionListener() {
-                public void actionPerformed(ActionEvent evt) {
+            Util.downloadUrlToStorageInBackground(imageURLs[index], "list" + index, (e) -> {
                     try {
-                        images[index] = EncodedImage.create(Storage.getInstance().createInputStream("FullImage_" + imageIds[index]));
+                        images[index] = EncodedImage.create(Storage.getInstance().createInputStream("list" + index));
                         listeners.fireDataChangeEvent(index, DataChangedListener.CHANGED);
                     } catch(IOException err) {
                         err.printStackTrace();
                     }
-                }
             });
         }
         return images[index];
     }
 
     public int getSize() {
-        return imageIds.length;
+        return imageURLs.length;
     }
 
     public int getSelectedIndex() {
@@ -1812,49 +1949,115 @@ class ImageList implements ListModel<Image> {
 
     public void removeItem(int index) {
     }
-}
+};
+
+ImageList imodel = new ImageList();
+
+ImageViewer iv = new ImageViewer(imodel.getItemAt(0));
+iv.setImageList(imodel);
+hi.add(BorderLayout.CENTER, iv);
 ----
+
+.Dynamically fetching an image URL from the internet footnote:[Image was fetched from http://awoiaf.westeros.org/index.php/Portal:Books]
+image::img/developer-guide/components-imageviewer-dynamic.png[Dynamically fetching an image URL from the internet]
+
+This fetches the images in the URL asynchronously and fires a data change event when the data arrives to automatically refresh the `ImageViewer` when that happens.
+
+
+=== ScaleImageLabel & ScaleImageButton
+
+https://www.codenameone.com/javadoc/com/codename1/components/ScaleImageLabel.html[ScaleImageLabel] & https://www.codenameone.com/javadoc/com/codename1/components/ScaleImageButton.html[ScaleImageButton] allow us to position an image that will grow/shrink to fit available space. In that sense they differ from <<label-section,Label>> & <<button-section,Button>> which keeps the image at the same size.
+
+TIP: The default UIID of `ScaleImageLabel` is "`Label`", however the default UIID of `ScaleImageButton` is "`ScaleImageButton`". The reasoning for the difference is that the "`Button`" UIID includes a border and a lot of legacy.
+
+You can use `ScaleImageLabel`/`ScaleImageButton` interchangeably. The only major difference between these components is the buttons ability to handle click events/focus.
+
+Here is a simple example that also shows the difference between  the `scale to fill` and `scale to fit` modes:
+
+[source,java]
+----
+TableLayout tl = new TableLayout(2, 2);
+Form hi = new Form("ScaleImageButton/Label", tl);
+Style s = UIManager.getInstance().getComponentStyle("Button");
+Image icon = FontImage.createMaterial(FontImage.MATERIAL_WARNING, s);
+ScaleImageLabel fillLabel = new ScaleImageLabel(icon);
+fillLabel.setBackgroundType(Style.BACKGROUND_IMAGE_SCALED_FILL);
+ScaleImageButton fillButton = new ScaleImageButton(icon);
+fillButton.setBackgroundType(Style.BACKGROUND_IMAGE_SCALED_FILL);
+hi.add(tl.createConstraint().widthPercentage(20), new ScaleImageButton(icon)).
+        add(tl.createConstraint().widthPercentage(80), new ScaleImageLabel(icon)).
+        add(fillLabel).
+        add(fillButton);
+hi.show();
+----
+
+
+.ScaleImageLabel/Button, the top row includes scale to fit versions (the default) whereas the bottom row includes the scale to fill versions
+image::img/developer-guide/components-scaleimage.png[ScaleImageLabel/Button, the top row includes scale to fit versions (the default) whereas the bottom row includes the scale to fill versions]
+
+
+WARNING: When styling these components keep in mind that changing attributes such as background behavior might cause an issue with their functionality or might not work.
 
 === Toolbar
 
-.Toolbar
-image::img/developer-guide/toolbar-1.png[Toolbar,float="right"]
 The https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] API provides deep customization of the title bar area with more flexibility e.g. placing a https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField]
-for search or buttons in arbitrary title area positions. Thehttps://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] API replicates some of the native functionality
-available on Android/iOS and integrates with features such as the side menu to provide very fine grained control
-over the title area behavior.
+for search or buttons in arbitrary title area positions. The `Toolbar` API replicates some of the native functionality
+available on Android/iOS and integrates with features such as the side menu to provide very fine grained control over the title area behavior.
 
-You can set a https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] to a specific form by using invoking `myForm.setToolbar(toolbar)` .
+The `Toolbar` needs to be installed into the `Form` in order for it to work. You can setup the Toolbar in one of these three ways:
 
-At that point we can add commands to the side menu with most of the existing side menu features (such as
-`SideComponent`), however to add a command to the `SideMenu` we will need to use
-`toolbar. addCommandToSideMenu()` instead of the standard add command. We can add commands to 4
-locations:
+. `form.setToolbar(new Toolbar());` - allows you to activate the `Toolbar` to a specific `Form` and not for the entire application
+. `Toolbar.setGlobalToolbar(true);` -  enables the `Toolbar` for all the forms in the app
+. Theme constant `globalToobarBool` - this is equivalent to `Toolbar.setGlobalToolbar(true);`
 
--    `addCommandToSideMenu` - adds to the sidemenu
--    `addCommandToOverflowMenu` - adds the command to an Android style ... menu on the top right hand side
--    `addCommandToRightBar` - places the command on the right side of the title
--    `addCommandToLeftBar` - places the command on the left side of the title
+The basic functionality of the `Toolbar` includes the ability to add a command to the following 4 places:
 
+- Left side of the title - `addCommandToLeftBar`
+- Right side of the title - `addCommandToRightBar`
+- Side menu bar (the drawer that opens when you click the icon on the top left or swipe the screen from left to right) - `addCommandToSideMenu`
+- Overflow menu (the menu that opens when you tap the 3 vertical dots in the top right corner) - `addCommandToOverflowMenu`
+
+
+The code below provides a brief overview of these options:
+
+
+[source,java]
+----
+Toolbar.setGlobalToolbar(true);
+
+Form hi = new Form("Toolbar", new BoxLayout(BoxLayout.Y_AXIS));
+hi.getToolbar().addCommandToLeftBar("Left", icon, (e) -> Log.p("Clicked"));
+hi.getToolbar().addCommandToRightBar("Right", icon, (e) -> Log.p("Clicked"));
+hi.getToolbar().addCommandToOverflowMenu("Overflow", icon, (e) -> Log.p("Clicked"));
+hi.getToolbar().addCommandToSideMenu("Sidemenu", icon, (e) -> Log.p("Clicked"));
+hi.show();
+----
+
+
+.The Toolbar
+image::img/developer-guide/components-toolbar.png[The Toolbar]
+
+
+.The default sidemenu of the Toolbar
+image::img/developer-guide/components-toolbar-sidemenu.png[The default sidemenu of the Toolbar]
+
+.The overflow menu of the Toolbar
+image::img/developer-guide/components-toolbar-overflow-menu.png[The overflow menu of the Toolbar]
 
 Normally you can just set a title with a `String` but if you would want the component to be a text field or a multi
 line label you can use `setTitleComponent(Component)` which allows you to install any component into the
 title area.
 
-At this time the GUI builder doesn't include https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] specific functionality, to use the https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] in a GUI builder
-application one can override the `showForm` method to set the toolbar on every form e.g. this can be used in the
-state machine class:
-
-[source,java]
-----
-@Override
-protected void beforeShow(Form f) {
-    f.setToolBar(new Toolbar());
-    super.beforeShow(f);
-}
-----
 
 === WebBrowser & BrowserComponent
+
+// HTML_ONLY_START
+IMPORTANT: `BrowserComponent` is a *peer component*, understanding this is crucial if your application depends on such a component. You can learn about peer components and their issues https://www.codenameone.com/manual/advanced-topics.html#native-peer-components[here].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+IMPORTANT: `BrowserComponent` is a *peer component*, understanding this is crucial if your application depends on such a component. You can learn about peer components and their issues <<native-peer-components,here>>.
+////
 
 The web browser component shows the native device web browser when supported by the device and the
 https://www.codenameone.com/javadoc/com/codename1/ui/html/HTMLComponent.html[HTMLComponent] when the web browser isn’t supported on the given device. If you only intend to target smartphones

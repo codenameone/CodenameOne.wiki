@@ -230,6 +230,9 @@ SoftKey, Touch, Bar, Title, Right, Native
 |formTransitionOutImage
 |Default transition https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] for form, causes a https://www.codenameone.com/javadoc/com/codename1/ui/animations/Timeline.html[Timeline] transition effect
 
+|globalToobarBool
+|Indicates that the Toolbar API should be on/off by default for all forms
+
 |hideBackCommandBool
 |Hides the back command from the side menu when possible
 
