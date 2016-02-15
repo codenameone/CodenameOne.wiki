@@ -231,7 +231,7 @@ Using the interaction dialog is pretty trivial and very similar to dialog:
 
 [source,java]
 ----
-final InteractionDialog dlg = new InteractionDialog("Hello");
+InteractionDialog dlg = new InteractionDialog("Hello");
 dlg.setLayout(new BorderLayout());
 dlg.add(BorderLayout.CENTER, new Label("Hello Dialog"));
 Button close = new Button("Close");
@@ -285,7 +285,7 @@ Codename One.
 `TextArea` defaults to multi-line input and `TextField` defaults to single line input but both can be used in both cases. The main differences between `TextField` and `TextArea` are:
 
 - Blinking cursor is rendered on `TextField` only
-- https://www.codenameone.com/javadoc/com/codename1/ui/events/DataChangedListener.html[DataChangeListener] is only available in `TextField`. This is crucial for character by character input event tracking.
+- https://www.codenameone.com/javadoc/com/codename1/ui/events/DataChangedListener.html[DataChangeListener] is only available in `TextField`. This is crucial for character by character input event tracking
 - Different `UIID`
 
 NOTE: The semantic difference between `TextField` & `TextArea` dates back to the ancestor of Codename One: LWUIT. Feature phones don’t have “proper” in-place editing capabilities & thus `TextField` was introduced to allow such input.
@@ -564,7 +564,7 @@ You can customize the `UIID` set by the component group by calling `setElementUI
 
 `ToggleButtonFirst`, `ToggleButton`, `ToggleButtonLast`
 
-=== Multi-Button
+=== MultiButton
 
 https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] is a <<lead-component-sidebar,composite component (lead component)>> that acts like a versatile https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button]. It supports up to 4 lines of text (it doesn’t automatically wrap the text), an emblem (usually navigational arrow, or check box) and an icon.
 
@@ -623,7 +623,7 @@ To customize everything you need to customize the UIID's for `MultiLine1`, `Mult
 You can customize the individual `UIID's` thru the API directly using the `setIconUIID`, `setUIIDLine1`, `setUIIDLine2`, `setUIIDLine3`, `setUIIDLine4` & `setEmblemUIID`.
 
 
-=== Span Button
+=== SpanButton
 
 https://www.codenameone.com/javadoc/com/codename1/components/SpanButton.html[SpanButton] is a <<lead-component-sidebar,composite component (lead component)>> that looks/acts like a `Button` but can break lines rather than crop them when the text is very long.
 
@@ -642,7 +642,7 @@ image::img/developer-guide/components-spanbutton.png[The SpanButton Component]
 TIP: `SpanButton` is slower than both `Button` and `MultiButton`. We recommend using it only when there is a genuine need for its functionality.
 
 [[SpanLabel]]
-=== Span Label
+=== SpanLabel
 
 https://www.codenameone.com/javadoc/com/codename1/components/SpanLabel.html[SpanLabel] is a <<lead-component-sidebar,composite component (lead component)>> that looks/acts like a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] but can break lines rather than crop them when the text is very long.
 
@@ -722,7 +722,7 @@ v.addSubmitButtons(submit);
 .Validation & Regular Expressions
 image::img/developer-guide/validation-regex-masking-1.png[Validation & Regular Expressions]
 
-=== Infinite Progress
+=== InfiniteProgress
 
 The https://www.codenameone.com/javadoc/com/codename1/components/InfiniteProgress.html[InfiniteProgress] indicator spins an image infinitely to indicate that a background process is still working.
 
@@ -1370,6 +1370,55 @@ map.put("componentName_uiid", "blue");
 ----
 
 Otherwise the component will stay red for the next entry (since the renderer acts like a rubber stamp).
+
+===== ComboBox
+
+The https://www.codenameone.com/javadoc/com/codename1/ui/ComboBox.html[ComboBox] is a specialization of `List` that displays a single selected entry. When clicking that entry a popup is presented allowing the user to pick an entry from the full list of entries.
+
+TIP: The `ComboBox` UI paradigm isn't as common on OS's such as iOS where there is no native equivalent to it. We recommend using either the https://www.codenameone.com/javadoc/com/codename1/ui/spinner/Picker.html[Picker] class or the https://www.codenameone.com/javadoc/com/codename1/ui/AutoCompleteTextField.html[AutoCompleteTextField].
+
+`ComboBox` is notoriously hard to style properly as it relies on a complex dynamic of popup renderer and instantly visible renderer. The `UIID` for the `ComboBox`  is `ComboBox`
+however if you set it to something else all the other `UIID's` will also change their prefix. E.g. the `ComboBoxPopup`
+`UIID` will become `MyNewUIIDPopup`.
+
+The combo box defines the following UIID's by default:
+
+- `ComboBox`
+- `ComboBoxItem`
+- `ComboBoxFocus`
+- `PopupContentPane`
+- `PopupItem`
+- `PopupFocus`
+
+The `ComboBox` also defines theme constants that allow some native themes to manipulate its behavior e.g.:
+
+- `popupTitleBool` - shows the "label for" value as the title of the popup dialog
+- `popupCancelBodyBool` - Adds a cancel button into the popup dialog
+- `centeredPopupBool` - shows the popup dialog in the center of the screen instead of under the popup
+- `otherPopupRendererBool` - Uses a different list cell render for the popup than the one used for the `ComboBox`
+itself. When this is `false` `PopupItem` & `PopupFocus`  become irrelevant. Notice that the Android native theme defines this to `true`.
+
+Since a `ComboBox` is really a `List` you can use everything we learned about a `List`  to build a `ComboBox` including models, `GenericListCellRenderer` etc.
+
+E.g. the demo below uses the GRRM demo data from above to build a `ComboBox`:
+
+[source,java]
+----
+Form hi = new Form("ComboBox", new BoxLayout(BoxLayout.Y_AXIS));
+ComboBox<Map<String, Object>> combo = new ComboBox<> (
+        createListEntry("A Game of Thrones", "1996"),
+        createListEntry("A Clash Of Kings", "1998"),
+        createListEntry("A Storm Of Swords", "2000"),
+        createListEntry("A Feast For Crows", "2005"),
+        createListEntry("A Dance With Dragons", "2011"),
+        createListEntry("The Winds of Winter", "2016 (please, please, please)"),
+        createListEntry("A Dream of Spring", "Ugh"));
+
+combo.setRenderer(new GenericListCellRenderer<>(new MultiButton(), new MultiButton()));
+----
+
+.GRRM ComboBox
+image::img/developer-guide/components-combobox.png[GRRM ComboBox]
 
 === Slider
 
@@ -2062,6 +2111,20 @@ IMPORTANT: `BrowserComponent` is a *peer component*, understanding this is cruci
 The web browser component shows the native device web browser when supported by the device and the
 https://www.codenameone.com/javadoc/com/codename1/ui/html/HTMLComponent.html[HTMLComponent] when the web browser isn’t supported on the given device. If you only intend to target smartphones
 you can use the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent] directly instead of the WebBrowser.
+
+The `BrowserComponent` can point at an arbitrary URL to load it:
+
+[source,java]
+----
+Form hi = new Form("Browser", new BorderLayout());
+BrowserComponent browser = new BrowserComponent();
+browser.setURL("https://www.codenameone.com/");
+hi.add(BorderLayout.CENTER, browser);
+----
+
+.Browser Component showing the Codename One website on the simulator
+image::img/developer-guide/components-browsercomponent.png[Browser Component showing the Codename One website on the simulator]
+
 To create a simple web browser component we can do something like this (assuming page.html is present in the jar):
 
 [source,java]
@@ -2144,43 +2207,99 @@ Notice that the path is relative to the html directory and starts with / but ins
 relative (not absolute) paths. Also notice that an `IOException` can be thrown due to the process of untarring.
 Its unlikely to happen but is entirely possible.
 
-=== Auto Complete
-
-.Autocomplete Text Field
-image::img/developer-guide/autocomplete.png[Autocomplete Text Field]
+=== AutoCompleteTextField
 
 The https://www.codenameone.com/javadoc/com/codename1/ui/AutoCompleteTextField.html[AutoCompleteTextField] allows us to write text into a text field and select a completion entry from the list in a similar way to a search engine.
 
-This is really easy to incorporate into your code, just replace your usage of https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] with https://www.codenameone.com/javadoc/com/codename1/ui/AutoCompleteTextField.html[AutoCompleteTextField] and define the data that the autocomplete should work from. There is a default implementation that accepts a `String` array or a https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] for completion strings, this can work well for a "small" set of thousands (or tens of thousands) of entries.
+This is really easy to incorporate into your code, just replace your usage of https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] with `AutoCompleteTextField` and define the data that the autocomplete should work from. There is a default implementation that accepts a `String` array or a https://www.codenameone.com/javadoc/com/codename1/ui/list/ListModel.html[ListModel] for completion strings, this can work well for a "small" set of thousands (or tens of thousands) of entries.
 
-However, if you wish to query a database or a web service you will need to derive the class and perform more advanced filtering by overriding the filter method and the getSuggestionModel method. You might also need to invoke updateFilterList() if your filter algorithm is asynchronous.
-
-Here is a sample of a simple auto-complete that doesn't use the advanced features:
+E.g. This is a trivial use case that can work well for smaller sample sizes:
 
 [source,java]
 ----
-Form test = new Form("Complete");
-test.setLayout(new BoxLayout(BoxLayout.Y_AXIS));
-AutoCompleteTextField at = new AutoCompleteTextField(new String[] {"Common", "Code", "Codename One", "Correct", "Correlation", "Co-location", "Corporate"} );
-test.addComponent(at);
-test.show();
+Form hi = new Form("Auto Complete", new BoxLayout(BoxLayout.Y_AXIS));
+AutoCompleteTextField ac = new AutoCompleteTextField("Short", "Shock", "Sholder", "Shrek");
+ac.setMinimumElementsShownInPopup(5);
+hi.add(ac);
+----
+
+.Autocomplete Text Field
+image::img/developer-guide/components-autocomplete.png[Autocomplete Text Field]
+
+
+However, if you wish to query a database or a web service you will need to derive the class and perform more advanced filtering by overriding the filter method and the getSuggestionModel method. You might also need to invoke `updateFilterList()` if your filter algorithm is asynchronous.
+
+
+[[picker-section]]
+=== Picker
+
+https://www.codenameone.com/javadoc/com/codename1/ui/spinner/Picker.html[Picker] occupies the limbo between native widget and lightweight widget. Picker is more like `TextField`/`TextArea` in the sense that it's a Codename One widget that calls the native code only during editing.
+
+The reasoning for this is the highly native UX and functionality related to this widget type which should be quite obvious from the screenshots below.
+
+At this time there are 4 types of pickers:
+
+- Time
+- Date & Time
+- Date
+- Strings
+
+If a platform doesn't support native pickers an internal fallback implementation is used. This is the implementation we always use in the simulator so assume different behavior when building for the device.
+
+TIP: While Android supports Date, Time native pickers it doesn't support the Date & Time native picker UX and will fallback in that case.
+
+The sample below includes al picker types:
+
+[source,java]
+----
+Form hi = new Form("Picker", new BoxLayout(BoxLayout.Y_AXIS));
+Picker datePicker = new Picker();
+datePicker.setType(Display.PICKER_TYPE_DATE);
+Picker dateTimePicker = new Picker();
+dateTimePicker.setType(Display.PICKER_TYPE_DATE_AND_TIME);
+Picker timePicker = new Picker();
+timePicker.setType(Display.PICKER_TYPE_TIME);
+Picker stringPicker = new Picker();
+stringPicker.setType(Display.PICKER_TYPE_STRINGS);
+
+datePicker.setDate(new Date());
+dateTimePicker.setDate(new Date());
+timePicker.setTime(10 * 60); // 10:00AM = Minutes since midnight
+stringPicker.setStrings("A Game of Thrones", "A Clash Of Kings", "A Storm Of Swords", "A Feast For Crows",
+        "A Dance With Dragons", "The Winds of Winter", "A Dream of Spring");
+stringPicker.setSelectedString("A Game of Thrones");
+
+hi.add(datePicker).add(dateTimePicker).add(timePicker).add(stringPicker);
+hi.show();
 ----
 
 
-=== Spinner & Picker
+.The various picker components
+image::img/developer-guide/components-picker.png[The various picker components]
 
-.Spinner
-image::img/developer-guide/spinner.png[Spinner]
+.The date & time picker on the simulator
+image::img/developer-guide/components-picker-date-time-on-simulator.png[The date & time picker on the simulator]
 
-`Spinner` is a form of list that allows picking specific platform values from a spinning wheel in a similar way to the iOS date control. We are in the process of de-emphasizing Spinner, which varies too much between platforms in favor of the new https://www.codenameone.com/javadoc/com/codename1/ui/spinner/Picker.html[Picker] component that uses a native interface to pick an entry.
 
-A https://www.codenameone.com/javadoc/com/codename1/ui/spinner/Picker.html[Picker] acts very much like a text field which will popup a Spinner dialog when tapped, this should work nicely on all platforms since the https://www.codenameone.com/javadoc/com/codename1/ui/spinner/Picker.html[Picker] will popup the native dialog/spinner when available.
+.The date picker component on the Android device
+image::img/developer-guide/components-picker-date-android.png[The date picker component on the Android device]
 
-=== SideSwipeContainer
+.Date & time picker on Android. Notice it didn't use a builtin widget since there is none
+image::img/developer-guide/components-picker-date-time-android.png[Date & time picker on Android. Notice it didn't use a builtin widget since there is none]
+
+
+.String picker on the native Android device
+image::img/developer-guide/components-picker-strings-android.png[String picker on the native Android device]
+
+
+.Time picker on the Android device
+image::img/developer-guide/components-picker-time-android.png[Time picker on the Android device]
+
+=== SwipeableContainer
 
 .Side Swipe Container
 image::img/developer-guide/side-swipe-1.png[Side Swipe Container,float=right]
-The `SideSwipeContainer` allows us to place a component such as a https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] on top of additional "options"
+The https://www.codenameone.com/javadoc/com/codename1/ui/SwipeableContainer.html[SwipeableContainer] allows us to place a component such as a https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] on top of additional "options"
 that can be "exposed" by swiping the component to the side.
 
 This is very common in touch interfaces to expose features such as delete, edit etc. Its trivial to use this component
@@ -2493,3 +2612,23 @@ public Form createPieChartForm() {
 
 }
 ----
+
+=== Calendar
+
+The https://www.codenameone.com/javadoc/com/codename1/ui/Calendar.html[Calendar] class allows us to display a traditional calendar picker and optionally highlight days in various ways.
+
+NOTE: We normally recommend developers use the <<picker-section,Picker UI>> rather than use the calendar to pick a date. It looks better on the devices.
+
+Simple usage of the `Calendar` class looks something like this:
+
+[source,java]
+----
+Form hi = new Form("Calendar", new BorderLayout());
+Calendar cld = new Calendar();
+cld.addActionListener((e) -> Log.p("You picked: " + new Date(cld.getSelectedDay())));
+hi.add(BorderLayout.CENTER, cld);
+----
+
+
+.The Calendar component
+image::img/developer-guide/components-calendar.png[The Calendar component]
