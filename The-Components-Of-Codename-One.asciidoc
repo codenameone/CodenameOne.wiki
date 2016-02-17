@@ -346,6 +346,8 @@ hi.add("First Name").add(firstName).
 .Simple text component sample
 image::img/developer-guide/components-text-component.png[Simple text component sample]
 
+TIP: The <<Advanced-search-code,Toolbar section>> contains a very elaborate `TextField` search sample with `DataChangeListener` and rather unique styling.
+
 ==== Masking
 
 A common use case when working with text components is the ability to "mask" input e.g. in the credit card number above we would want 4 digits for each text field and don't want the user to tap #Next# 3 times.
@@ -2096,6 +2098,78 @@ image::img/developer-guide/components-toolbar-overflow-menu.png[The overflow men
 Normally you can just set a title with a `String` but if you would want the component to be a text field or a multi
 line label you can use `setTitleComponent(Component)` which allows you to install any component into the
 title area.
+
+The customization of the title area allows for some pretty powerful UI effects e.g. the code below allows searching dynamically within a set of entries and uses some very neat tricks:
+
+[[Advanced-search-code]]
+[source,java]
+----
+Toolbar.setGlobalToolbar(true);
+Style s = UIManager.getInstance().getComponentStyle("Title");
+
+Form hi = new Form("Toolbar", new BoxLayout(BoxLayout.Y_AXIS));
+TextField searchField = new TextField("", "Toolbar Search"); <1>
+searchField.getHintLabel().setUIID("Title");
+searchField.setUIID("Title");
+searchField.getAllStyles().setAlignment(Component.LEFT);
+hi.getToolbar().setTitleComponent(searchField);
+FontImage searchIcon = FontImage.createMaterial(FontImage.MATERIAL_SEARCH, s);
+searchField.addDataChangeListener((i1, i2) -> { <2>
+    String t = searchField.getText();
+    if(t.length() < 1) {
+        for(Component cmp : hi.getContentPane()) {
+            cmp.setHidden(false);
+            cmp.setVisible(true);
+        }
+    } else {
+        t = t.toLowerCase();
+        for(Component cmp : hi.getContentPane()) {
+            String val = null;
+            if(cmp instanceof Label) {
+                val = ((Label)cmp).getText();
+            } else {
+                if(cmp instanceof TextArea) {
+                    val = ((TextArea)cmp).getText();
+                } else {
+                    val = (String)cmp.getPropertyValue("text");
+                }
+            }
+            boolean show = val != null && val.toLowerCase().indexOf(t) > -1;
+            cmp.setHidden(!show); <3>
+            cmp.setVisible(show);
+        }
+    }
+    hi.getContentPane().animateLayout(250);
+});
+hi.getToolbar().addCommandToRightBar("", searchIcon, (e) -> {
+    searchField.startEditingAsync(); <4>
+});
+
+hi.add("A Game of Thrones").
+        add("A Clash Of Kings").
+        add("A Storm Of Swords").
+        add("A Feast For Crows").
+        add("A Dance With Dragons").
+        add("The Winds of Winter").
+        add("A Dream of Spring");
+hi.show();
+----
+
+<1> We use a `TextField` the whole time and just style it to make it (and its hint) look like a regular title. An alternative way is to replace the title component dynamically.
+
+<2> We use the `DataChangeListener` to update the search results as we type them.
+
+<3> Hidden & Visible use the opposite flag values to say similar things (e.g. when hidden is set to false you would want to set visible to true). +
+Visible indicates whether a component can be seen. It will still occupy the physical space on the screen even when it isn't visible. Hidden will remove the space occupied by the component from the screen, but some code might still try to paint it. Normally, visible is redundant but we use it with hidden for good measure.
+
+<4> The search button is totally unnecesary here. We can just click the `TextField`! +
+However, that isn't intuitive to most users so we added the button to start editing.
+
+.Search field within the toolbar
+image::img/developer-guide/components-toolbar-search.png[Search field within the toolbar]
+
+.Search field after typing a couple of letters
+image::img/developer-guide/components-toolbar-search-ongoing.png[Search field after typing a couple of letters]
 
 
 === WebBrowser & BrowserComponent
