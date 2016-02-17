@@ -179,7 +179,10 @@ the discussion forum if you don't find what you need here:
 |The URL to the proxy servlet that should be used for making network requests.  If this is omitted, the .war version of the app will be set to use the bundled proxy servlet, and the .zip version of the app will be set to use no proxy.  If `javascript.inject_proxy` is `false`, this build-hint will be ignored.
 
 |javascript.sourceFilesCopied
-|true/false (defaults to `false`).  Settting this flag to `true` will cause available java source files to be included in the resulting .zip and .war files.  These may be used by Chrome during debugging.
+|true/false (defaults to `false`).  Setting this flag to `true` will cause available java source files to be included in the resulting .zip and .war files.  These may be used by Chrome during debugging.
+
+|javascript.stopOnErrors
+|true/false (defaults to `true`).  Cause javascript build to fail if there are warnings during the build.  In some cases build warnings won't affect the running of the app.  E.g. if the Javascript port is missing a method that the app depends on, but it isn't used in most of the app.  Or if there is multithreaded code detected in static initializers, but that code-path isn't used by the app.  Setting this to `false` may allow you to get past some build errors, but it might just result in runtime errors later on, which are much more difficult to debug.  *This build hint is only available in Codename One 3.4 and later.
 
 |javascript.teavm.version
 | (Optional)  The version of TeaVM to use for the build.  *Use caution*, only use this property if you know what you are doing!
