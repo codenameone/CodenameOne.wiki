@@ -2162,7 +2162,7 @@ hi.show();
 <3> Hidden & Visible use the opposite flag values to say similar things (e.g. when hidden is set to false you would want to set visible to true). +
 Visible indicates whether a component can be seen. It will still occupy the physical space on the screen even when it isn't visible. Hidden will remove the space occupied by the component from the screen, but some code might still try to paint it. Normally, visible is redundant but we use it with hidden for good measure.
 
-<4> The search button is totally unnecesary here. We can just click the `TextField`! +
+<4> The search button is totally unnecessary here. We can just click the `TextField`! +
 However, that isn't intuitive to most users so we added the button to start editing.
 
 .Search field within the toolbar
@@ -2171,8 +2171,59 @@ image::img/developer-guide/components-toolbar-search.png[Search field within the
 .Search field after typing a couple of letters
 image::img/developer-guide/components-toolbar-search-ongoing.png[Search field after typing a couple of letters]
 
+==== Title Animations
 
-=== WebBrowser & BrowserComponent
+Modern UI's often animate the title upon scrolling to balance the highly functional smaller title advantage with the gorgeous large image based title. This is pretty easy to do with the Toolbar API thru the Title animation API.
+
+The code below shows off an attractive title based on a book by GRRM on top of text footnote:[The text below is from A Wiki of Ice & Fire: http://awoiaf.westeros.org/index.php/A_Game_of_Thrones] that is scrollable. As the text is scrolled the title fades out.
+
+[source,java]
+----
+Toolbar.setGlobalToolbar(true);
+
+Form hi = new Form("Toolbar", new BoxLayout(BoxLayout.Y_AXIS));
+EncodedImage placeholder = EncodedImage.createFromImage(Image.createImage(hi.getWidth(), hi.getWidth() / 5, 0xffff0000), true);
+URLImage background = URLImage.createToStorage(placeholder, "400px-AGameOfThrones.jpg",
+        "http://awoiaf.westeros.org/images/thumb/9/93/AGameOfThrones.jpg/400px-AGameOfThrones.jpg");
+background.fetch();
+Style stitle = hi.getToolbar().getTitleComponent().getUnselectedStyle();
+stitle.setBgImage(background);
+stitle.setBackgroundType(Style.BACKGROUND_IMAGE_SCALED_FILL);
+stitle.setPaddingUnit(Style.UNIT_TYPE_DIPS, Style.UNIT_TYPE_DIPS, Style.UNIT_TYPE_DIPS, Style.UNIT_TYPE_DIPS);
+stitle.setPaddingTop(15);
+SpanButton credit = new SpanButton("This excerpt is from A Wiki Of Ice And Fire. Please check it out by clicking here!");
+credit.addActionListener((e) -> Display.getInstance().execute("http://awoiaf.westeros.org/index.php/A_Game_of_Thrones"));
+hi.add(new SpanLabel("A Game of Thrones is the first of seven planned novels in A Song of Ice and Fire, an epic fantasy series by American author George R. R. Martin. It was first published on 6 August 1996. The novel was nominated for the 1998 Nebula Award and the 1997 World Fantasy Award,[1] and won the 1997 Locus Award.[2] The novella Blood of the Dragon, comprising the Daenerys Targaryen chapters from the novel, won the 1997 Hugo Award for Best Novella. ")).
+        add(new Label("Plot introduction", "Heading")).
+        add(new SpanLabel("A Game of Thrones is set in the Seven Kingdoms of Westeros, a land reminiscent of Medieval Europe. In Westeros the seasons last for years, sometimes decades, at a time.\n\n" +
+            "Fifteen years prior to the novel, the Seven Kingdoms were torn apart by a civil war, known alternately as \"Robert's Rebellion\" and the \"War of the Usurper.\" Prince Rhaegar Targaryen kidnapped Lyanna Stark, arousing the ire of her family and of her betrothed, Lord Robert Baratheon (the war's titular rebel). The Mad King, Aerys II Targaryen, had Lyanna's father and eldest brother executed when they demanded her safe return. Her second brother, Eddard, joined his boyhood friend Robert Baratheon and Jon Arryn, with whom they had been fostered as children, in declaring war against the ruling Targaryen dynasty, securing the allegiances of House Tully and House Arryn through a network of dynastic marriages (Lord Eddard to Catelyn Tully and Lord Arryn to Lysa Tully). The powerful House Tyrell continued to support the King, but House Lannister and House Martell both stalled due to insults against their houses by the Targaryens. The civil war climaxed with the Battle of the Trident, when Prince Rhaegar was killed in battle by Robert Baratheon. The Lannisters finally agreed to support King Aerys, but then brutally... ")).
+        add(credit);
+
+ComponentAnimation title = hi.getToolbar().getTitleComponent().createStyleAnimation("Title", 200);
+hi.getAnimationManager().onTitleScrollAnimation(title);
+hi.show();
+----
+
+.The Toolbar starts with the large URLImage fetched from the web
+image::img/developer-guide/components-toolbar-animation-1.png[The Toolbar starts with the large URLImage fetched from the web]
+
+.As we scroll down the image fades and the title shrinks in size returning to the default UIID look
+image::img/developer-guide/components-toolbar-animation-2.png[As we scroll down the image fades and the title shrinks in size returning to the default UIID look]
+
+.As scrolling continues the title reaches standard size
+image::img/developer-guide/components-toolbar-animation-3.png[As scrolling continues the title reaches standard size]
+
+Almost all of the code above just creates the "look" of the application. The key piece of code above is this:
+
+[source,java]
+----
+ComponentAnimation title = hi.getToolbar().getTitleComponent().createStyleAnimation("Title", 200);
+hi.getAnimationManager().onTitleScrollAnimation(title);
+----
+
+In the first line we create a style animation that will translate the style from the current settings to the destination UIID (the first argument) within 200 pixels of scrolling. We then bind this animation to the title scrolling animation event.
+
+=== BrowserComponent & WebBrowser
 
 // HTML_ONLY_START
 IMPORTANT: `BrowserComponent` is a *peer component*, understanding this is crucial if your application depends on such a component. You can learn about peer components and their issues https://www.codenameone.com/manual/advanced-topics.html#native-peer-components[here].
@@ -2182,9 +2233,9 @@ IMPORTANT: `BrowserComponent` is a *peer component*, understanding this is cruci
 IMPORTANT: `BrowserComponent` is a *peer component*, understanding this is crucial if your application depends on such a component. You can learn about peer components and their issues <<native-peer-components,here>>.
 ////
 
-The web browser component shows the native device web browser when supported by the device and the
+The https://www.codenameone.com/javadoc/com/codename1/components/WebBrowser.html[WebBrowser] component shows the native device web browser when supported by the device and the
 https://www.codenameone.com/javadoc/com/codename1/ui/html/HTMLComponent.html[HTMLComponent] when the web browser isn’t supported on the given device. If you only intend to target smartphones
-you can use the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent] directly instead of the WebBrowser.
+you should use the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent] directly instead of the `WebBrowser`.
 
 The `BrowserComponent` can point at an arbitrary URL to load it:
 
@@ -2199,17 +2250,38 @@ hi.add(BorderLayout.CENTER, browser);
 .Browser Component showing the Codename One website on the simulator
 image::img/developer-guide/components-browsercomponent.png[Browser Component showing the Codename One website on the simulator]
 
-To create a simple web browser component we can do something like this (assuming page.html is present in the jar):
+NOTE: The scrollbars only appear in the simulator, device versions of the browser component act differently and support touch scrolling.
+
+You can use `WebBrowser` and `BrowserComponent` interchangeably for most basic usage. However, if you need access to JavaScript or native browser functionality then there is really no use in going thru the `WebBrowser` abstraction.
+
+The `BrowserComponent` has full support for executing local web pages from within the jar. The basic support uses the `jar:///` URL as such:
 
 [source,java]
 ----
-WebBrowser wb = new WebBrowser();
+BrowserComponent wb = new BrowserComponent();
 wb.setURL("jar:///Page.html");
 ----
 
-However, on devices where more elaborate HTML rendering exists we can also do things such as communicate
-with the HTML code using JavaScript calls (notice that opening an alert in an embedded native browser might
-not work). E.g. we can create HTML like this:
+However, this is pretty limited as the entire HTML file must contain all the necessary dependencies!
+
+That is a restriction that's hard to live with in rich HTML applications or Cordova/PhoneGap apps. To support hierarchies just place your entire HTML under the `src/html` directory (the html package under the root) and the hierarchy will be preserved on the device if you use that and call the API:
+
+[source,java]
+----
+try {
+    browserComponent.setURLHierarchy("/htmlFile.html");
+} catch(IOException err) {
+    ...
+}
+----
+
+The build servers essentially package the entire html package into a tar file and extract it on the device into a folder hierarchy. It also tracks versioning so it will keep the files and update them when you send a new build. That way hierarchies work in a portable way without failing on device oddities.
+
+==== JavaScript
+
+TIP: The JavaScript bridge is sometimes confused with the JavaScript Port. The JavaScript bridge allows us to communicate with JavaScript from Java (and visa versa). The JavaScript port allows you to compile the Codename One application into a JavaScript application that runs in a standard web browser without code changes (think GWT without source changes and with thread support).
+
+On devices where more elaborate HTML rendering exists we can also do things such as communicate with the HTML code using JavaScript calls (notice that opening an alert in an embedded native browser might not work). E.g. we can create HTML like this:
 
 [source,html]
 ----
