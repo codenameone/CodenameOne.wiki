@@ -59,7 +59,10 @@ If your Javascript build fails, you should download the error log and see what t
 
 1. "[ERROR] Method XXX.<clinit>()V is claimed to be synchronous, but it is has invocations of asynchronous methods"
 +
-This error will occur if you have static initializers that use multithreaded code (e.g. wait/notify/sleep, etc...). See <<static_initializers>> for information about troubleshooting this error. 
+This error will occur if you have static initializers that use multithreaded code (e.g. wait/notify/sleep, etc...). See <<static_initializers>> for information about troubleshooting this error.  In some cases TeaVM may give a false-positive here (i.e. it *thinks* you are doing some multithreaded stuff, but you're really not), then you can force the build to "succeed" by adding the `javascript.stopOnErrors=false` build hint.
+2. "Method XXX was not found"
++
+TeaVM uses its own Java runtime library.  It is mostly complete, but you may occasionally run into methods that haven't been implemented.  If you run into errors saying that certain classes or methods were not found, please post them to the https://github.com/codenameone/CodenameOne/issues[Codename One issue tracker].  You can also work around these by changing your own code to not use such functions.  If this missing method doesn't fall on a critical path on your app, you can also force the app to still build despite this error by adding the `javascript.stopOnErrors=false` build hint.
 
 === ZIP, WAR, or Preview.  What's the difference?
 
