@@ -1,3 +1,57 @@
+=== Limitations of the Javascript Port
+
+==== No Multithreaded Code inside Static Initializers
+
+Codename One's Javascript port currently uses TeaVM to compile your application directly to Javascript so that it can run inside modern web browsers without the need for any plugins (i.e. NOT as an applet).  One of the revolutionary features that TeaVM provides is the ability to run multi-threaded code (i.e. it has full support for Object.wait(), Object.notify(), Object.notifyAll(), and the `synchronized` keyword).  The one caveat to be aware of is that **you cannot use any threading primitives inside static initializers**.  This is due to technical limitations in the browser environment and the way that TeaVM compiles class definitions into Javascript.  The workaround for this issue is to do lazy initialization in cases where you need to use multithreaded code.
+
+**Example**
+
+The following code will result in a build error when deploying a Javascript build:
+
+Class1.java
+
+[source,java]
+----
+import com.codename1.io.Log;
+class Class1 {
+    public static int getValue() {
+        Log.p("Hello world");
+        return 1;
+    }
+}
+----
+
+Class2.java 
+
+[source,java]
+----
+class Class2 {
+    public static int value = Class1.getValue();
+
+}
+----
+
+This fails because `Class2` calls Class1.getValue() in its static initializer, and `getValue()` calls `Log.p()`, which, underneath the covers, writes to Storage - which involves some synchronous network access in the Javascript port (i.e. it uses `wait()` and `notify()` under the hood.
+
+If we simply remove the call to `Log.p()` from `getValue()`, as follows:
+
+[source,java]
+----
+    public static int getValue() {
+        return 1;
+    }
+----
+
+Then everything would be fine.
+
+**But How do we Know if A method includes `wait()`/`notify` somewhere along the line?**
+
+When you try to build your app as a Javascript app, it will tell you because the build will fail (if code in your static initializers uses wait()/notify() somewhere along the line).
+
+**How to Work Around this Issue**
+
+Use lazy initialization wherever you can.  You don't need to worry about this for setting static variables to literal values.  E.g.:  `static int someVal = 20;`  will always be fine.  But `static int someVal = OtherClass.calculateSomeVal();` may or may not be fine, because you don't know whether `calculateSomeVal()` uses a `wait/notify`.  So instead of initializing `someVal` in the static initializer, create a static accessor that lazily initializes it.  Or initialize it inside your app's `init()` method.  Or initialize it inside the class constructor.
+
 === ZIP, WAR, or Preview.  What's the difference?
 
 The *Javascript* build target will result in up to three different bundles being generated:
