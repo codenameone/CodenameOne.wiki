@@ -1,3 +1,18 @@
+This section covers the Codename One Javascript port, which allows you to compile your app as native javascript and run it inside a browser.  This is different than the BrowserComponent and other methods of displaying HTML/Javascript inside a Codename One app.
+
+=== Topics
+
+. <<limitations>>
+. <<troubleshooting>>
+. <<zip_war_preview>>
+. <<javascript-proxy-settings>>
+. <<splash_screen>>
+. <<debugging>>
+. <<third_party_libs>>
+. <<environment_variables>>
+. <<native_theme>>
+
+[id="limitations", reftext="Limitations of the Javascript Port"]
 === Limitations of the Javascript Port
 
 [id="static_initializers",reftext="Static Initializers"]
@@ -53,6 +68,7 @@ When you try to build your app as a Javascript app, it will tell you because the
 
 Use lazy initialization wherever you can.  You don't need to worry about this for setting static variables to literal values.  E.g.:  `static int someVal = 20;`  will always be fine.  But `static int someVal = OtherClass.calculateSomeVal();` may or may not be fine, because you don't know whether `calculateSomeVal()` uses a `wait/notify`.  So instead of initializing `someVal` in the static initializer, create a static accessor that lazily initializes it.  Or initialize it inside your app's `init()` method.  Or initialize it inside the class constructor.
 
+[id="troubleshooting", reftext="Troubleshooting Build Errors"]
 === Troubleshooting Build Errors
 
 If your Javascript build fails, you should download the error log and see what the problem is.  The most common errors are:
@@ -64,6 +80,7 @@ This error will occur if you have static initializers that use multithreaded cod
 +
 TeaVM uses its own Java runtime library.  It is mostly complete, but you may occasionally run into methods that haven't been implemented.  If you run into errors saying that certain classes or methods were not found, please post them to the https://github.com/codenameone/CodenameOne/issues[Codename One issue tracker].  You can also work around these by changing your own code to not use such functions.  If this missing method doesn't fall on a critical path on your app, you can also force the app to still build despite this error by adding the `javascript.stopOnErrors=false` build hint.
 
+[id="zip_war_preview", reftext="Deployment Formats"]
 === ZIP, WAR, or Preview.  What's the difference?
 
 The *Javascript* build target will result in up to three different bundles being generated:
@@ -208,6 +225,7 @@ Display.getInstance().setProperty(
 
 The method you choose will depend on the workflow that you prefer.  Options #1 and #3 will almost always result in fewer changes than #2 because you only have to set them up once, and the builds will retain the settings each time you build your project.
 
+[id="splash_screen", reftext="Customizing the Splash Screen"]
 === Customizing the Splash Screen
 
 Since your application may include many resource files, videos, etc.., the the build-server will generate a splash screen for your app to display while it is loading.  This basically shows a progress indicator with your app's icon.
@@ -224,6 +242,7 @@ You can customize this splash screen by simply modifying the HTML source inside 
 </div>
 ----
 
+[id="debugging", reftext="Debugging in Chrome"]
 === Debugging
 
 If you run into problems with your app that only occur in the Javascript version, you may need to do a little bit of debugging.  There are many debugging tools for Javascript, but the preferred tool for debugging Codename One apps is Chrome's debugger.
@@ -239,6 +258,7 @@ If your application crashes and you don't have a clue where to begin, follow the
 image::img/developer-guide/chrome-debugger.png[Debugging using Chrome tools]
 
 
+[id="third_party_libs", reftext="Including Third-Party Javascript Libraries"]
 === Including Third-Party Javascript Libraries
 
 Codename One allows you to interact directly with Javascript using native interfaces. Native interfaces are placed inside your project's `native/javascript` directory using a prescribed naming convention.  If you want to, additionally, include third-party Javascript libraries in your application you should also place these libraries inside the `native/javascript` directory but you must specify which files should be treated as "libraries" and which files are treated as "resources".  You can do this by adding a file with extension `.cn1mf.json` file either the root of your `native/javascript` directory or the root level of the project's `src` directory.
@@ -412,6 +432,7 @@ The `{{javascript.googlemaps.key}}` variable will be replaced with the value of 
 <script src="//maps.googleapis.com/maps/api/js?v=3.exp&key=XYZ"></script>
 ----
 
+[id="environment_variables", reftext="Browser Environment Variables"]
 === Browser Environment Variables
 
 Native interfaces allow you to interact with the Javascript environment in unlimited ways, but Codename One provide's a simpler method of obtaining some common environment information from the browser via the `Display.getInstance().getProperty()` method.  The following environment variables are currently available:
@@ -473,6 +494,7 @@ For example: "MacIntel", "Win32", "FreeBSD i386", "WebTV OS"
 | Specifies the deployment type of the app.  This will be "file" for the single-file preview, "directory" for the zip distribution, and "war" for the war distribution.
 |===
 
+[id="native_theme", reftext="Changing the Native Theme"]
 === Changing the Native Theme
 
 Since a web application could potentially be run on any platform, it isn't feasible to bundle all possible themes into the application (at least it wouldn't be efficient for most use cases).  By default we have bundled the iOS7 theme for javascript applications.  This means that the app will look like iOS7 on all devices: desktop, iOS, Android, WinPhone, etc...
