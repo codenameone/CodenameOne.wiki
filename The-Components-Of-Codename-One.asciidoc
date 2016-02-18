@@ -2252,6 +2252,8 @@ image::img/developer-guide/components-browsercomponent.png[Browser Component sho
 
 NOTE: The scrollbars only appear in the simulator, device versions of the browser component act differently and support touch scrolling.
 
+IMPORTANT: A `BrowserComponent` should be in the center of a BorderLayout. Otherwise its preferred size might be zero before the HTML finishes loading/layout in the native layer and layout might be incorrect as a result.
+
 You can use `WebBrowser` and `BrowserComponent` interchangeably for most basic usage. However, if you need access to JavaScript or native browser functionality then there is really no use in going thru the `WebBrowser` abstraction.
 
 The `BrowserComponent` has full support for executing local web pages from within the jar. The basic support uses the `jar:///` URL as such:
@@ -2262,83 +2264,19 @@ BrowserComponent wb = new BrowserComponent();
 wb.setURL("jar:///Page.html");
 ----
 
-However, this is pretty limited as the entire HTML file must contain all the necessary dependencies!
-
-That is a restriction that's hard to live with in rich HTML applications or Cordova/PhoneGap apps. To support hierarchies just place your entire HTML under the `src/html` directory (the html package under the root) and the hierarchy will be preserved on the device if you use that and call the API:
-
-[source,java]
-----
-try {
-    browserComponent.setURLHierarchy("/htmlFile.html");
-} catch(IOException err) {
-    ...
-}
-----
-
-The build servers essentially package the entire html package into a tar file and extract it on the device into a folder hierarchy. It also tracks versioning so it will keep the files and update them when you send a new build. That way hierarchies work in a portable way without failing on device oddities.
-
-==== JavaScript
-
-TIP: The JavaScript bridge is sometimes confused with the JavaScript Port. The JavaScript bridge allows us to communicate with JavaScript from Java (and visa versa). The JavaScript port allows you to compile the Codename One application into a JavaScript application that runs in a standard web browser without code changes (think GWT without source changes and with thread support).
-
-On devices where more elaborate HTML rendering exists we can also do things such as communicate with the HTML code using JavaScript calls (notice that opening an alert in an embedded native browser might not work). E.g. we can create HTML like this:
-
-[source,html]
-----
-<html lang="en">
-    <head>
-        <meta charset="utf-8">
-        <title>Test</title>
-        <script>
-          function  fnc(message) {
-         document.write(message);
-            };
-        </script>
-    </head>
-    <body >
-        <p>Demo</p>
-    </body>
-</html>
-----
-
-And then communicate with the function from code like this:
-
-[source,java]
-----
-WebBrowser web = new WebBrowser(){
-    @Override
-    public void onLoad(String url) {
-        Component c = getInternal();
-        if(c instanceof BrowserComponent) {
-            BrowserComponent b = (BrowserComponent)c;
-            b.execute("fnc('<p>Hello World</p>')");
-        }
-    }
-};
-f.addComponent(BorderLayout.CENTER, web);
-web.setURL("jar:///page.html");
-----
-
-In order to see the native web browser in the simulator you will need to run using Java 7 update 6 or newer.
-
 IMPORTANT: On Android a native indicator might show up when the web page is loading. This can be disabled using the `Display.getInstance().setProperty("WebLoadingHidden", "true");` call. You only need to invoke this once.
 
 ==== BrowserComponent Hierarchy
 
-When Codename One packages applications into native apps it hides a lot of details to make the process
-simpler. One of the things hidden is the fact that we aren't dealing with a JAR anymore, so
-getResource/getResourceAsStream become a problem since they support hierarchies and a concept of package
-relativity.
+When Codename One packages applications into native apps it hides a lot of details to make the process simpler. One of the things hidden is the fact that we aren't dealing with a JAR anymore, so
+`getResource`/`getResourceAsStream` are problematic... Both of these API's support hierarchies and a concept of package
+relativity both of which might not be supported on all OS's.
 
-Codename One has its own getResourceAsSteam in the https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class and that works just fine, but it requires that all
-files be in the src root directory and still has some issues (e.g. if a file has 2 extensions).
+Codename One has its own getResourceAsSteam in the https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class and that works just fine, but it requires that all files be in the src root directory.
 
-For web developers this isn't enough since hierarchies are used often to represent the various dependencies and
-so are relative links/references. To work with such hierarchies just place all of your resources in a hierarchy
-under the html package in the project root. The build server will tar the entire content of that package and add an
-html.tar file into the native package. This tar will then be extracted on the device when you actually need the
-resources and only with new builds (not on every launch). So assuming the resources are under the html root
-package they can be displayed with code like this:
+TIP: That's why we recommend that you place files inside res files. A resource file allows you to add arbitrary data files and you can have as many resource files as you need.
+
+For web developers this isn't enough since hierarchies are used often to represent the various dependencies, this means that many links & references are relative. To work with such hierarchies just place all of your resources in a hierarchy under the html package in the project root. The build server will `tar` the entire content of that package and add an `html.tar` file into the native package. This `tar` is seamlessly extracted on the device when you actually need the resources and only with new application versions (not on every launch). So assuming the resources are under the html root package they can be displayed with code like this:
 
 [source,java]
 ----
@@ -2349,9 +2287,102 @@ try {
 }
 ----
 
-Notice that the path is relative to the html directory and starts with / but inside the HTML files you should use
-relative (not absolute) paths. Also notice that an `IOException` can be thrown due to the process of untarring.
-Its unlikely to happen but is entirely possible.
+Notice that the path is relative to the html directory and starts with `/` but inside the HTML files you should use
+relative (not absolute) paths.
+
+Also notice that an `IOException` can be thrown due to the process of untarring. Its unlikely to happen but is entirely possible.
+
+==== NavigationCallback
+
+At the core of the `BrowserComponent` we have the https://www.codenameone.com/javadoc/com/codename1/ui/events/BrowserNavigationCallback.html[BrowserNavigationCallback]. It might not seem like the most important interface within the browser but it is the "glue" that allows the JavaScript code to communicate back into the Java layer.
+
+You can bind a `BrowserNavigationCallback` by invoking `setBrowserNavigationCallback` on the `BrowserComponent`. At that point with every navigation within the browser the callback will get invoked.
+
+IMPORTANT: The `shouldNavigate` method from the `BrowserNavigationCallback` is invoked in a native thread and **NOT ON THE EDT**! +
+It is crucial that this method returns immediately and that it won't do any changes on the UI.
+
+The `shouldNavigate` indicates to the native code whether navigation should proceed or not. E.g. if a user clicks a specific link we might choose to do something in the Java code so we can just return false and block the navigation. We can invoke https://www.codenameone.com/javadoc/com/codename1/ui/Display.html#callSerially-java.lang.Runnable-[callSerially] to do the actual task in the Java side.
+
+[source,java]
+----
+Form hi = new Form("BrowserComponent", new BorderLayout());
+BrowserComponent bc = new BrowserComponent();
+bc.setPage( "<html lang=\"en\">\n" +
+            "    <head>\n" +
+            "        <meta charset=\"utf-8\">\n" +
+            "        <script>\n" +
+            "          function  fnc(message) {\n" +
+            "         document.write(message);\n" +
+            "            };\n" +
+            "        </script>\n" +
+            "    </head>\n" +
+            "    <body >\n" +
+            "        <p><a href=\"http://click\">Demo</a></p>\n" +
+            "    </body>\n" +
+            "</html>", null);
+hi.add(BorderLayout.CENTER, bc);
+bc.setBrowserNavigationCallback((url) -> {
+    if(url.startsWith("http://click")) {
+        Display.getInstance().callSerially(() -> bc.execute("fnc('<p>You clicked!</p>')"));
+        return false;
+    }
+    return true;
+});
+----
+
+
+.Before the link is clicked for the "shouldNavigate" call
+image::img/developer-guide/components-browsercomponent-callback-before.png[Before the link is clicked for the "shouldNavigate" call]
+
+.After the link is clicked for the "shouldNavigate" call
+image::img/developer-guide/components-browsercomponent-callback-after.png[After the link is clicked for the "shouldNavigate" call]
+
+NOTE: The JavaScript Bridge is implemented on top of the `BrowserNavigationCallback`.
+
+==== JavaScript
+
+TIP: The JavaScript bridge is sometimes confused with the JavaScript Port. The JavaScript bridge allows us to communicate with JavaScript from Java (and visa versa). The JavaScript port allows you to compile the Codename One application into a JavaScript application that runs in a standard web browser without code changes (think GWT without source changes and with thread support).+
+We discuss the JavaScript port further later in the guide.
+
+`BrowserComponent` can communicate with the HTML code using JavaScript calls. E.g. we can create HTML like this:
+
+[source,java]
+----
+Form hi = new Form("BrowserComponent", new BorderLayout());
+BrowserComponent bc = new BrowserComponent();
+bc.setPage( "<html lang=\"en\">\n" +
+            "    <head>\n" +
+            "        <meta charset=\"utf-8\">\n" +
+            "        <script>\n" +
+            "          function  fnc(message) {\n" +
+            "         document.write(message);\n" +
+            "            };\n" +
+            "        </script>\n" +
+            "    </head>\n" +
+            "    <body >\n" +
+            "        <p>Demo</p>\n" +
+            "    </body>\n" +
+            "</html>", null);
+TextField tf = new TextField();
+hi.add(BorderLayout.CENTER, bc).
+        add(BorderLayout.SOUTH, tf);
+bc.addWebEventListener("onLoad", (e) ->  bc.execute("fnc('<p>Hello World</p>')"));
+tf.addActionListener((e) -> bc.execute("fnc('<p>" + tf.getText() +"</p>')"));
+hi.show();
+----
+
+.JavaScript code was invoked to append text into the browser image above
+image::img/developer-guide/components-browsercomponent-javascript.png[JavaScript code was invoked to append text into the browser image above]
+
+NOTE: Notice that opening an alert in an embedded native browser might not work
+
+We use the `execute` method above to execute custom JavaScript code. We also have an `executeAndReturnString` method that allows us to receive a response value from the JavaScript side.
+
+Coupled with `shouldNavigate` we can effectively do everything which is exactly what the JavaScript Bridge tries to do.
+
+===== The JavaScript Bridge
+
+While it's possible to just build everything on top of `execute` and `shouldNavigate`, both of these methods have their limits. That is why we introduced the javascript package, it allows you to communicate with JavaScript using intuitive code/syntax.
 
 === AutoCompleteTextField
 
