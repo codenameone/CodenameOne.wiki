@@ -1,4 +1,4 @@
-This section covers the Codename One Javascript port, which allows you to compile your app as native javascript and run it inside a browser.  This is different than the BrowserComponent and other methods of displaying HTML/Javascript inside a Codename One app.
+This section covers the Codename One Javascript port, which allows you to compile your app as native javascript and run it inside a browser.  This is different from the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent] and other methods of displaying HTML/Javascript inside a Codename One app.
 
 === Topics
 
@@ -37,7 +37,7 @@ class Class1 {
 }
 ----
 
-Class2.java 
+Class2.java
 
 [source,java]
 ----
