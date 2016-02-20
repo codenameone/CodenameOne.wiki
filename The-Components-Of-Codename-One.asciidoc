@@ -1373,7 +1373,25 @@ map.put("componentName_uiid", "blue");
 
 Otherwise the component will stay red for the next entry (since the renderer acts like a rubber stamp).
 
-===== ComboBox
+===== Rendering Prototype
+
+Because of the rendering architecture of a `List` its pretty hard to calculate the right preferred size for such a component. The default behavior includes querying a few entries from the model then constructing their renderers to get a "sample" of the preferred size value.
+
+As you might guess this triggers a performance penalty that is paid with every reflow of the UI. The solution is to use `setRenderingPrototype`.
+
+`setRenderingPrototype` accepts a "fake" value that represents a reasonably large amount of data and it will be used to calculate the preferred size. E.g. for a multiList that should render 2 lines of text with 20 characters and a 5mm square icon I can do something like this:
+
+[source,java]
+----
+Map<String, Object> proto = new HashMap<>();
+map.put("Line1", "WWWWWWWWWWWWWWWWWWWW");
+map.put("Line2", "WWWWWWWWWWWWWWWWWWWW");
+int mm5 = Display.getInstance().convertToPixels(5, true);
+map.put("icon", Image.create(mm5, mm5));
+myMultiList.setRenderingPrototype(map);
+----
+
+==== ComboBox
 
 The https://www.codenameone.com/javadoc/com/codename1/ui/ComboBox.html[ComboBox] is a specialization of `List` that displays a single selected entry. When clicking that entry a popup is presented allowing the user to pick an entry from the full list of entries.
 
@@ -2383,6 +2401,116 @@ Coupled with `shouldNavigate` we can effectively do everything which is exactly 
 ===== The JavaScript Bridge
 
 While it's possible to just build everything on top of `execute` and `shouldNavigate`, both of these methods have their limits. That is why we introduced the javascript package, it allows you to communicate with JavaScript using intuitive code/syntax.
+
+The https://www.codenameone.com/javadoc/com/codename1/javascript/JavascriptContext.html[JavascriptContext] class lays the foundation by enabling you to call JavaScript code directly from Java.  It provides automatic type conversion between Java and JavaScript types as follows:
+
+.Java to JavaScript
+[cols="2*",options="header"]
+|====
+| Java Type                    | Javascript Type
+| `String`                     | `String`
+| `Double/Integer/Float/Long`  | `Number`
+| `Boolean`                    | `Boolean`
+| `JSObject`                   | `Object`
+| `null`                       | `null`
+| `Other`                      | Not Allowed
+|====
+
+
+.JavaScript to Java
+[cols="2*",options="header"]
+|====
+| Javascript Type             | Java Type
+| `String`                    | `String`
+| `Number`                    | `Double`
+| `Boolean`                   | `Boolean`
+| `Object`                    | `JSObject`
+| `Function`                  | `JSObject`
+| `Array`                     | `JSObject`
+| `null`                      | `null`
+| `undefined`                 | `null`
+|====
+
+NOTE: This conversion table is more verbose than necessary, since JavaScript functions and arrays are, in fact Objects themselves, so those rows are redundant. All JavaScript objects are converted to https://www.codenameone.com/javadoc/com/codename1/javascript/JSObject.html[JSObject].
+
+We can access JavaScript variables easily from the context by using code like this:
+
+[source,java]
+----
+Form hi = new Form("BrowserComponent", new BorderLayout());
+BrowserComponent bc = new BrowserComponent();
+bc.setPage( "<html lang=\"en\">\n" +
+            "    <head>\n" +
+            "        <meta charset=\"utf-8\">\n" +
+            "    </head>\n" +
+            "    <body >\n" +
+            "        <p>This will appear twice...</p>\n" +
+            "    </body>\n" +
+            "</html>", null);
+hi.add(BorderLayout.CENTER, bc);
+bc.addWebEventListener("onLoad", (e) -> {
+    // Create a Javascript context for this BrowserComponent
+    JavascriptContext ctx = new JavascriptContext(bc);
+
+    String pageContent = (String)ctx.get("document.body.innerHTML");
+    hi.add(BorderLayout.SOUTH, pageContent);
+    hi.revalidate();
+});
+hi.show();
+----
+
+.The contents was copied from the DOM and placed in the south position of the form
+image::img/developer-guide/components-browsercomponent-context.png[The contents was copied from the DOM and placed in the south position of the form]
+
+Notice that when you work with numeric values or anything related to the types mentioned above your code must be aware of the typing. E.g. in this case the type is `Double` and not `String`:
+
+[source,java]
+----
+Double outerWidth = (Double)ctx.get("window.outerWidth");
+----
+
+You can also query the context for objects and modify their value e.g.
+
+[source,java]
+----
+Form hi = new Form("BrowserComponent", new BorderLayout());
+BrowserComponent bc = new BrowserComponent();
+bc.setPage( "<html lang=\"en\">\n" +
+            "    <head>\n" +
+            "        <meta charset=\"utf-8\">\n" +
+            "    </head>\n" +
+            "    <body >\n" +
+            "        <p>Please Wait...</p>\n" +
+            "    </body>\n" +
+            "</html>", null);
+hi.add(BorderLayout.CENTER, bc);
+bc.addWebEventListener("onLoad", (e) -> {
+    // Create a Javascript context for this BrowserComponent
+    JavascriptContext ctx = new JavascriptContext(bc);
+
+    JSObject jo = (JSObject)ctx.get("window");
+    jo.set("location", "https://www.codenameone.com/");
+});
+----
+
+This code effectively navigates to the Codename One home page by fetching the DOM's window object and setting its `location` property to https://www.codenameone.com/[https://www.codenameone.com/].
+
+==== Cordova/PhoneGap Integration
+
+PhoneGap was one of the first web app packager tools in the market. It's a tool that is effectively a browser component within a native wrapper coupled with native access API's. Cordova is the open source extension of this popular project.
+
+Codename One supports embedding PhoneGap/Cordova applications directly into Codename One applications. This is relatively easy to do with the `BrowserComponent` and JavaScript integration. The main aspect that this integration requires is support for Cordova plugins & its JavaScript API's.
+
+The effort to integrate Cordova/PhoneGap support into Codename One is handled within an open source github project https://github.com/codenameone/CN1Cordova[here]. The chief benefits of picking Codename One rather than using Cordova directly are:
+
+- Build Cloud
+- Better Native Code Support
+- Better Protection Of IP
+- IDE Integration Java - JavaScript - HTML
+- Easy, Doesn't Require A Mac, Automates Certificates/Signing
+- Migration To Java
+
+This is discussed further in the https://www.codenameone.com/blog/phonegap-cordova-compatibility-for-codename-one.html[original announcement].
 
 === AutoCompleteTextField
 
