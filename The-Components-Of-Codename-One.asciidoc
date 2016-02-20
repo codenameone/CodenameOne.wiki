@@ -2955,5 +2955,4 @@ status.clear();
 ----
 
 .Status Message with Progress Bar
-image::https://cloud.githubusercontent.com/assets/2677562/13191694/5db26e12-d71a-11e5-8b21-3058e240910d.png[Status Message with Progress Bar]
-
+image::img/developer-guide/components-statusbar.png[Status Message with Progress Bar]
