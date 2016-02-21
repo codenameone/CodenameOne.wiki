@@ -286,6 +286,7 @@ Codename One.
 
 - Blinking cursor is rendered on `TextField` only
 - https://www.codenameone.com/javadoc/com/codename1/ui/events/DataChangedListener.html[DataChangeListener] is only available in `TextField`. This is crucial for character by character input event tracking
+- https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html#setDoneListener-com.codename1.ui.events.ActionListener-[Done listener] is only available in the `TextField`
 - Different `UIID`
 
 NOTE: The semantic difference between `TextField` & `TextArea` dates back to the ancestor of Codename One: LWUIT. Feature phones don’t have “proper” in-place editing capabilities & thus `TextField` was introduced to allow such input.
@@ -387,6 +388,10 @@ This isn't the case since a virtual keyboard is a very different beast. With a v
 
 TIP: The constraint property for the `TextField`/`TextArea` is crucial for a virtual keyboard.
 
+TIP: When working with a virtual keyboard it's important that the parent `Container` for the `TextField`/`TextArea` is scrollable. Otherwise the component won't be reachable or the UI might be distorted when the keyboard appears.
+
+===== Action Button Client Property
+
 By default, the virtual keyboard on Android has a "Done" button, you can customize it to be a search icon, a send icon,
 or a go icon using a hint such as this:
 
@@ -399,7 +404,28 @@ goTextField.putClientProperty("goButton", Boolean.TRUE);
 
 This will adapt the icon for the action on the keys.
 
-TIP: When working with a virtual keyboard it's important that the parent `Container` for the `TextField`/`TextArea` is scrollable. Otherwise the component won't be reachable or the UI might be distorted when the keyboard appears.
+===== Next & Done on iOS
+
+We try to hide a lot of the platform differences in Codename One, input is **very** different between OS's. A common reliance is the ability to send the "Done" event when the user presses the #Done# button. Unfortunately this button doesn't always exist e.g. if there is an #Enter# button (due to multiline input) or if there is a #Next# button in that place.
+
+To make the behavior more uniform we slightly customized the iOS keyboard as such:
+
+.Next virtual keyboard with toolbar
+image::img/developer-guide/components-textfield-vkb-next.png[Next virtual keyboard with toolbar]
+
+.Done virtual keyboard without toolbar
+image::img/developer-guide/components-textfield-vkb-done.png[Done virtual keyboard without toolbar]
+
+NOTE: This works with 3rd party keyboards too...
+
+However, this behavior might not be desired so to block that we can do:
+
+[source,java]
+----
+tf.putClientProperty("iosHideToolbar", Boolean.TRUE);
+----
+
+This will hide the toolbar for that given field.
 
 [[button-section]]
 === Button
@@ -1449,6 +1475,54 @@ It can have a thumb on top to show its current position.
 image::img/developer-guide/slider.png[Slider]
 
 The interesting part about the slider is that it has two separate style `UIID’s`, `Slider` & `SliderFull`. The `Slider` `UIID` is always painted and `SliderFull` is rendered on top based on the amount the `Slider` should be filled.
+
+`Slider` is highly customizable e.g. a slider can be used to replicate a 5 star rating widget as such. Notice that this slider will only work when its given its preferred size otherwise additional stars will appear. That's why we place it within a `FlowLayout`:
+
+[source,java]
+----
+Form hi = new Form("Star Slider", new BoxLayout(BoxLayout.Y_AXIS));
+hi.add(FlowLayout.encloseCenter(createStarRankSlider()));
+hi.show();
+----
+
+The slider itself is initialized in the code below. Notice that you can achieve almost the same result using a theme by setting the `Slider` & `SliderFull` UIID's (both in selected & unselected states).
+
+In fact doing this in the theme might be superior as you could use one image that contains 5 stars already and that way you won't need the preferred size hack below:
+
+[[slider-stars-demo]]
+[source,java]
+----
+private void initStarRankStyle(Style s, Image star) {
+    s.setBackgroundType(Style.BACKGROUND_IMAGE_TILE_BOTH);
+    s.setBgImage(star);
+    s.setBgTransparency(0);
+}
+
+private Slider createStarRankSlider() {
+    Slider starRank = new Slider();
+    starRank.setEditable(true);
+    starRank.setMinValue(0);
+    starRank.setMaxValue(10);
+    Font fnt = Font.createTrueTypeFont("native:mainLight", "native:mainLight").
+            derive(Display.getInstance().convertToPixels(5, true), Font.STYLE_PLAIN);
+    Style s = new Style(0xffff33, 0, fnt, (byte)0);
+    Image fullStar = FontImage.createMaterial(FontImage.MATERIAL_STAR, s).toImage();
+    s.setOpacity(100);
+    s.setFgColor(0);
+    Image emptyStar = FontImage.createMaterial(FontImage.MATERIAL_STAR, s).toImage();
+    initStarRankStyle(starRank.getSliderEmptySelectedStyle(), emptyStar);
+    initStarRankStyle(starRank.getSliderEmptyUnselectedStyle(), emptyStar);
+    initStarRankStyle(starRank.getSliderFullSelectedStyle(), fullStar);
+    initStarRankStyle(starRank.getSliderFullUnselectedStyle(), fullStar);
+    starRank.setPreferredSize(new Dimension(fullStar.getWidth() * 5, fullStar.getHeight()));
+    return starRank;
+}
+----
+
+.Star Slider set to 5 (its between 0 - 10)
+image::img/developer-guide/components-slider.png[Star Slider set to 5 (its between 0 - 10)]
+
+TIP: This slider goes all the way to 0 stars which is less common. You can use a `Label` to represent the first star and have the slider work between 0 - 8 values to provide 4 additional stars.
 
 [[table-section]]
 === Table
@@ -2602,35 +2676,61 @@ image::img/developer-guide/components-picker-time-android.png[Time picker on the
 
 === SwipeableContainer
 
-.Side Swipe Container
-image::img/developer-guide/side-swipe-1.png[Side Swipe Container,float=right]
 The https://www.codenameone.com/javadoc/com/codename1/ui/SwipeableContainer.html[SwipeableContainer] allows us to place a component such as a https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] on top of additional "options"
-that can be "exposed" by swiping the component to the side.
+that can be exposed by swiping the component to the side.
 
-This is very common in touch interfaces to expose features such as delete, edit etc. Its trivial to use this component
-by just determining the components placed on top and bottom (the revealed component).
+This swipe gesture is commonly used in touch interfaces to expose features such as delete, edit etc. It's trivial to use this component by just determining the components placed on top and bottom (the revealed component).
 
 [source,java]
 ----
 SwipeableContainer swip = new SwipeableContainer(bottom, top);
 ----
 
+We can combine some of the demos above including the <<slider-stars-demo,Slider stars demo>> to rank GRRM's books in an interactive way:
+
+[source,java]
+----
+Form hi = new Form("Swipe", new BoxLayout(BoxLayout.Y_AXIS));
+hi.add(createRankWidget("A Game of Thrones", "1996")).
+    add(createRankWidget("A Clash Of Kings", "1998")).
+    add(createRankWidget("A Storm Of Swords", "2000")).
+    add(createRankWidget("A Feast For Crows", "2005")).
+    add(createRankWidget("A Dance With Dragons", "2011")).
+    add(createRankWidget("The Winds of Winter", "TBD")).
+    add(createRankWidget("A Dream of Spring", "TBD"));
+hi.show();
+
+public SwipeableContainer createRankWidget(String title, String year) {
+    MultiButton button = new MultiButton(title);
+    button.setTextLine2(year);
+    return new SwipeableContainer(FlowLayout.encloseCenterMiddle(createStarRankSlider()),
+            button);
+}
+----
+
+.SwipableContainer showing a common use case of ranking on swipe
+image::img/developer-guide/components-swipablecontainer.png[SwipableContainer showing a common use case of ranking on swipe]
+
+
+
 === EmbeddedContainer
 
 https://www.codenameone.com/javadoc/com/codename1/ui/util/EmbeddedContainer.html[EmbeddedContainer] solves a problem that exists only within the GUI builder and the class makes no sense outside of the context of the GUI builder.
-The necessity for https://www.codenameone.com/javadoc/com/codename1/ui/util/EmbeddedContainer.html[EmbeddedContainer] came about due to iPhone inspired designs that relied on tabs (iPhone style tabs at the bottom of the screen) where different features of the application are within a different tab.
+The necessity for `EmbeddedContainer` came about due to iPhone inspired designs that relied on tabs (iPhone style tabs at the bottom of the screen) where different features of the application are within a different tab.
 
 This didn't mesh well with the GUI builder navigation logic and so we needed to rethink some of it. We wanted to reuse GUI as much as possible while still enjoying the advantage of navigation being completely managed for me.
 
-Android does this with Activities and the iPhone itself has a view controller, we don't like both approaches and think they both suck. The problem is that you have what is effectively two incompatible hierarchies to mix and match which is why Android needed to "invent" fragments and Apple can't mix view controllers within a single application.
+Android does this with Activities and the iPhone itself has a view controller, both approaches are problematic for Codename One. The problem is that you have what is effectively two incompatible hierarchies to mix and match.
 
-The Component/Container hierarchy is powerful enough to represent such a UI but we needed a "marker" to indicate to the https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder] where a "root" component exists so navigation occurs only within the given "root". Here https://www.codenameone.com/javadoc/com/codename1/ui/util/EmbeddedContainer.html[EmbeddedContainer] comes into play, its a simple container that can only contain another GUI from the GUI builder. Nothing else. So we can place it in any form of UI and effectively have the UI change appropriately and navigation would default to "sensible values".
+The Component/Container hierarchy is powerful enough to represent such a UI but we needed a "marker" to indicate to the https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder] where a "root" component exists so navigation occurs only within the given "root". Here `EmbeddedContainer` comes into play, its a simple container that can only contain another GUI from the GUI builder. Nothing else. So we can place it in any form of UI and effectively have the UI change appropriately and navigation would default to "sensible values".
 
-Navigation replaces the content of the embedded container; it finds the embedded container based on the component that broadcast the event. If you want to navigate manually just use the showContainer() method which accepts a component, you can give any component that is under the https://www.codenameone.com/javadoc/com/codename1/ui/util/EmbeddedContainer.html[EmbeddedContainer] you want to replace and Codename One will be smart enough to replace only that component.
+Navigation replaces the content of the embedded container; it finds the embedded container based on the component that broadcast the event. If you want to navigate manually just use the showContainer() method which accepts a component, you can give any component that is under the `EmbeddedContainer` you want to replace and Codename One will be smart enough to replace only that component.
 
-The nice part about using the https://www.codenameone.com/javadoc/com/codename1/ui/util/EmbeddedContainer.html[EmbeddedContainer] is that the resulting UI can be very easily refactored to provide a more traditional form based UI without duplicating effort and can be easily adapted to a more tablet oriented UI (with a side bar) again without much effort.
+The nice part about using the `EmbeddedContainer` is that the resulting UI can be very easily refactored to provide a more traditional form based UI without duplicating effort and can be easily adapted to a more tablet oriented UI (with a side bar) again without much effort.
 
 === MapComponent
+
+IMPORTANT: The MapComponent uses a somewhat outdated tiling API which is not as rich as modern native maps. We recommend using the https://github.com/codenameone/codenameone-google-maps/[GoogleMap's Native cn1lib] to integrate native mapping functionality into the Codename One app.
 
 The https://www.codenameone.com/javadoc/com/codename1/maps/MapComponent.html[MapComponent] uses the OpenStreetMap webservice by default to display a navigatable map.
 
@@ -2643,33 +2743,32 @@ The screenshot above was produced using the following code:
 
 [source,java]
 ----
+Form map = new Form("Map");
+map.setLayout(new BorderLayout());
+map.setScrollable(false);
+final MapComponent mc = new MapComponent();
 
-      Form map = new Form("Map");
-       map.setLayout(new BorderLayout());
-       map.setScrollable(false);
-       final MapComponent mc = new MapComponent();
+try {
+   //get the current location from the Location API
+   Location loc = LocationManager.getLocationManager().getCurrentLocation();
 
-       try {
-           //get the current location from the Location API
-           Location loc = LocationManager.getLocationManager().getCurrentLocation();
+  Coord lastLocation = new Coord(loc.getLatitude(), loc.getLongtitude());
+   Image i = Image.createImage("/blue_pin.png");
+   PointsLayer pl = new PointsLayer();
+   pl.setPointIcon(i);
+   PointLayer p = new PointLayer(lastLocation, "You Are Here", i);
+   p.setDisplayName(true);
+   pl.addPoint(p);
+   mc.addLayer(pl);
+} catch (IOException ex) {
+   ex.printStackTrace();
+}
+mc.zoomToLayers();
 
-          Coord lastLocation = new Coord(loc.getLatitude(), loc.getLongtitude());
-           Image i = Image.createImage("/blue_pin.png");
-           PointsLayer pl = new PointsLayer();
-           pl.setPointIcon(i);
-           PointLayer p = new PointLayer(lastLocation, "You Are Here", i);
-           p.setDisplayName(true);
-           pl.addPoint(p);
-           mc.addLayer(pl);
-       } catch (IOException ex) {
-           ex.printStackTrace();
-       }
-       mc.zoomToLayers();
-
-       map.addComponent(BorderLayout.CENTER, mc);
-       map.addCommand(new BackCommand());
-       map.setBackCommand(new BackCommand());
-       map.show();
+map.addComponent(BorderLayout.CENTER, mc);
+map.addCommand(new BackCommand());
+map.setBackCommand(new BackCommand());
+map.show();
 ----
 
 The example below shows how to integrate the https://www.codenameone.com/javadoc/com/codename1/maps/MapComponent.html[MapComponent] with the Google https://www.codenameone.com/javadoc/com/codename1/location/Location.html[Location] API.
