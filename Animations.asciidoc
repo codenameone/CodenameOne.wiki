@@ -17,13 +17,13 @@ E.g. imagine adding 100 components to a form. If the form was laid out automatic
 
 NOTE: Smart layout reflow logic can alleviate some of the pains of the automatic layout reflows however since the process is implicit it's almost impossible to optimize complex usages across browsers/devices. A major JavaScript performance tip is to use absolute positioning which is akin to not using layouts at all!
 
-That is why, when you add components to a form that is already showing, you should invoke revalidate or animate the layout appropriately. This also enables the layout animation behavior explained below.
+That is why, when you add components to a form that is already showing, you should invoke `revalidate()` or animate the layout appropriately. This also enables the layout animation behavior explained below.
 
 [[layout-animations]]
 === Layout Animations
 To understand animations you need to understand a couple of things about Codename One components. When we add a component to a container, it's generally just added but not positioned anywhere. A novice might notice the `setX`/`setY`/`setWidth`/`setHeight` methods on a component and just try to position it absolutely.
 
-This won't work since these methods are meant for the layout manager, which is implicitly invoked when a form is shown (internally in Codename One), and the layout manager uses these methods to position/size the components based on the hints given to it.
+This won't work since these methods are meant for the layout manager, which is implicitly invoked when a form is shown (internally in Codename One). The layout manager uses these methods to position/size the components based on the hints given to it.
 
 If you add components to a form that is currently showing, it is your responsibility to invoke `revalidate`/`layoutContainer` to arrange the newly added components (see <<layout-reflows,Layout Reflows>>).
 
@@ -34,7 +34,7 @@ This sort of behavior creates a special case where setting the size/position mak
 [source,java]
 ----
 Form hi = new Form("Layout Animations", new BoxLayout(BoxLayout.Y_AXIS));
-Button fall = new Button("Fall");
+Button fall = new Button("Fall"); // <1>
 fall.addActionListener((e) -> {
     for(int iter = 0 ; iter < 10 ; iter++) {
         Label b = new Label ("Label " + iter);
@@ -43,10 +43,16 @@ fall.addActionListener((e) -> {
         b.setY(-fall.getHeight());
         hi.add(b);
     }
-    hi.getContentPane().animateLayout(20000);
+    hi.getContentPane().animateLayout(20000); // <2>
 });
 hi.add(fall);
 ----
+
+There are a couple of things that you should notice about this example:
+
+<1> We used a button to do the animation rather than doing it on show. Since `show()` implicitly lays out the components it wouldn't have worked correctly.
+<2> We used `hi.getContentPane().animateLayout(20000);` & not `hi.animateLayout(20000);`. You need to animate the "actual" container and `Form` is a special case.
+
 
 This results in:
 
@@ -58,10 +64,6 @@ image:img/developer-guide/layout-animation-5.png[Frame 5]
 image:img/developer-guide/layout-animation-6.png[Frame 6]
 image:img/developer-guide/layout-animation-7.png[Frame 7]
 
-There are a couple of things that you should notice about this example:
-
-- We used `hi.getContentPane().animateLayout(20000);` & not `hi.animateLayout(20000);`. You need to animate the "actual" container and `Form` is a special case.
-- We used a button to do the animation rather than doing it on show. Since `show()` implicitly lays out the components it wouldn't have worked correctly.
 
 ==== Unlayout Animations
 
@@ -91,12 +93,12 @@ fall.addActionListener((e) -> {
         hi.getContentPane().animateLayout(20000);
     } else {
         fall.setText("Fall");
-        for(int iter = 1 ; iter < hi.getContentPane().getComponentCount() ; iter++) {
+        for(int iter = 1 ; iter < hi.getContentPane().getComponentCount() ; iter++) { // <1>
             Component c = hi.getContentPane().getComponentAt(iter);
-            c.setY(-fall.getHeight());
+            c.setY(-fall.getHeight()); // <2>
         }
-        hi.getContentPane().animateUnlayoutAndWait(20000, 255);
-        hi.removeAll();
+        hi.getContentPane().animateUnlayoutAndWait(20000, 255); // <3>
+        hi.removeAll(); // <4>
         hi.add(fall);
         hi.revalidate();
     }
@@ -106,10 +108,10 @@ hi.add(fall);
 
 You will notice some similarities with the unlayout animation but the differences represent the exact opposite of the layout animation:
 
-- We loop over existing components (not newly created ones)
-- We set the desired end position not the desired starting position
-- After the animation completes we need to actually remove the elements since the UI is now in an invalid position with elements outside of the screen but still physically there!
-- We used the `AndWait` variant of the animate unlayout call. We could have used the async call as well.
+<1> We loop over existing components (not newly created ones)
+<2> We set the desired end position not the desired starting position
+<3> We used the `AndWait` variant of the animate unlayout call. We could have used the async call as well.
+<4> After the animation completes we need to actually remove the elements since the UI is now in an invalid position with elements outside of the screen but still physically there!
 
 ==== Synchronicity In Animations
 
@@ -185,7 +187,7 @@ boxContainer.animateHierarchyFade(3000, 30);
 
 The `demoComponents` `Vector` contains components from separate containers and this code would not work with a simple animate layout.
 
-WARNING: We normally recommend avoiding the hierarchy version. Its slower but more importantly, it's flaky. Since the size/position of the `Container` might be affected by the layout the animation could get clipped and skip. These are very hard to detect issues.
+WARNING: We normally recommend avoiding the hierarchy version. Its slower but more importantly, it's flaky. Since the size/position of the `Container` might be affected by the layout the animation could get clipped and skip. These are very hard issues to debug.
 
 ==== Sequencing Animations Via AnimationManager
 
@@ -240,18 +242,24 @@ cnt.getAnimationManager().flushAnimation(() -> {
     if(componentCount == cnt.getComponentCount()) {
         // this shouldn't happen...
     }
-}
+});
 ----
 
 === Low Level Animations
 
-To understand the flow of animations in Codename One we can start by discussing the underlying low-level animations and the motivations behind them. The Codename One event dispatch thread has a special animation “pulse” allowing an animation to update its state and draw itself. Code can make use of this pulse to implement repetitive polling tasks that have very little to do with drawing.
+The Codename One event dispatch thread has a special animation “pulse” allowing an animation to update its state and draw itself. Code can make use of this pulse to implement repetitive polling tasks that have very little to do with drawing.
 
 This is helpful since the callback will always occur on the event dispatch thread.
 
 Every component in Codename One contains an `animate()` method that returns a boolean value, you can also implement the https://www.codenameone.com/javadoc/com/codename1/ui/animations/Animation.html[Animation] interface in an arbitrary component to implement your own animation. In order to receive animation events you need to register yourself within the parent form, it is the responsibility of the parent for to call `animate()`.
 
-If the `animate` method returns true then the animation will be painted. It is important to deregister animations when they aren’t needed to conserve battery life. However, if you derive from a component, which has its own animation logic you might damage its animation behavior by deregistering it, so tread gently with the low level API’s.
+If the `animate` method returns true then the animation will be painted (the `paint` method of the `Animation` interface would be invoked).
+
+TIP: It is important to deregister animations when they aren’t needed to conserve battery life.
+
+If you derive from a component, which has its own animation logic you might damage its animation behavior by deregistering it, so tread gently with the low level API’s.
+
+E.g. you can add additional animation logic using code like this:
 
 [source,java]
 ----
@@ -267,6 +275,20 @@ public boolean animate() {
    return super.animate();
 }
 ----
+
+==== Why Not Just Write Code In Paint?
+
+Animations are comprised of two parts, the logic (deciding the position etc) and the painting. The paint method should be dedicated to painting only, not to the actual moving of the components.
+
+The separation of concerns allows us to avoid redundant painting e.g. if animate didn't trigger a change just return `false` to avoid the overhead related to animations.
+
+// HTML_ONLY_START
+We discuss low level animations in more details within the https://www.codenameone.com/manual/graphics.html#clock-animation-section[animation section of the clock demo].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+We discuss low level animations in more details within the <<clock-animation-section,animation section of the clock demo>>.
+////
 
 === Transitions
 

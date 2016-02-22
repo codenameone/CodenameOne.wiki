@@ -174,6 +174,69 @@ https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html#setDialogUIID-j
 
 The reason for this is that the `Dialog` is really a `Form` that takes up the whole screen. The `Form` that is visible behind the `Dialog` is rendered as a screenshot. So customizing the actual `UIID` of the `Dialog` won't produce the desired results.
 
+==== Tint & Blurring
+
+By default a `Dialog` uses a platform specific tint color when it is showing e.g. notice the background in the image below is tinted:
+
+[source,java]
+----
+Form hi = new Form("Tint Dialog", new BoxLayout(BoxLayout.Y_AXIS));
+Button showDialog = new Button("Tint");
+showDialog.addActionListener((e) -> Dialog.show("Tint", "Is On....", "OK", null));
+hi.add(showDialog);
+hi.show();
+----
+
+.Dialog with tinted background
+image::img/developer-guide/components-dialog-tint.png[Dialog with tinted background]
+
+The tint color can be manipulated on the parent form, you can set it to any AARRGGBB value to set any color using the `setTintColor` method. Notice that this is invoked on the parent form and not on the `Dialog`!
+
+IMPORTANT: This is an AARRGGBB value and not an RRGGBB value! This means that 0 will be transparent.
+
+You can also manipulate this default value globally using the theme constant `tintColor`. The sample below tints the background in green:
+
+[source,java]
+----
+Form hi = new Form("Tint Dialog", new BoxLayout(BoxLayout.Y_AXIS));
+hi.setTintColor(0x7700ff00);
+Button showDialog = new Button("Tint");
+showDialog.addActionListener((e) -> Dialog.show("Tint", "Is On....", "OK", null));
+hi.add(showDialog);
+hi.show();
+----
+
+.Dialog with green tinted background
+image::img/developer-guide/components-dialog-green-tint.png[Dialog with green tinted background]
+
+We can apply Gaussian blur to the background of a dialog to highlight the foreground further and produce a very attractive effect. We can use the `setDefaultBlurBackgroundRadius` to apply this globally, we can use the theme constant `dialogBlurRadiusInt` to do the same or we can do this on a per `Dialog` basis using `setBlurBackgroundRadius`.
+
+NOTE: Not all device types support blur you can test if your device supports it using `Display.getInstnace().isGaussianBlurSupported()`. If blur isn't supported the blur setting will be ignored.
+
+[source,java]
+----
+Form hi = new Form("Blur Dialog", new BoxLayout(BoxLayout.Y_AXIS));
+Dialog.setDefaultBlurBackgroundRadius(8);
+Button showDialog = new Button("Blur");
+showDialog.addActionListener((e) -> Dialog.show("Blur", "Is On....", "OK", null));
+hi.add(showDialog);
+hi.show();
+----
+
+.The blur effect coupled with the OS default tint
+image::img/developer-guide/components-dialog-blur.png[The blur effect coupled with the OS default tint]
+
+It might be a bit hard to notice the blur effect with the tinting so here is the same code with tinting disabled:
+
+[source,java]
+----
+hi.setTintColor(0);
+----
+
+.The blur effect is more pronounced when the tint is disabled
+image::img/developer-guide/components-dialog-blur-no-tint.png[The blur effect is more pronounced when the tint is disabled]
+
+
 ==== Popup Dialog
 
 A popup dialog is a common mobile paradigm showing a `Dialog` that points at a specific component. It's just a standard `Dialog` that is shown in a unique way:

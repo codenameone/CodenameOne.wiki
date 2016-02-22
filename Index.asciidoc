@@ -635,3 +635,43 @@ emailing the install link to your account (using the #e-mail Link#
 button).
 
 You can download the binaries in order to upload them to the appstores.
+
+=== Application Lifecycle
+
+Now that we have a basic understanding of Codename One it's probably a good point to explain a core idea about the code above. Every Codename One application has a main class which serves as its "entry point". This class has the following 4 methods:
+
+[source,java]
+----
+public void init(Object context) {}
+public void start() {}
+public void stop() {}
+public void destroy() {}
+----
+
+These provide a set of simplified hooks into the application state in the operating system.
+
+NOTE: Android developers are used to Activity which provides a similar set of methods and far more functionality. However, since Activities are unique to Android their functionality cannot be reproduced in a portable way.
+
+Applications are always launched with a call to `init(Object)`, for historical reasons a native context object is passed but it's often null and when it isn't we don't really need it anyway.
+
+IMPORTANT: All Codename One callback methods are invoked on the event dispatch thread (EDT) which is the main thread of Codename One. Doing things like sleep loops or long running tasks within them is strictly prohibited.
+
+`init(Object)` is a great place to initialize everything that needs to always be there. E.g. your application theme, crash protection etc.
+
+`start()` is invoked immediately after `init(Object)` and every time an app is restored from background (more on that below).
+
+`stop()` is invoked when the app is sent to background or minimized.
+
+`destroy()` might be invoked when an app is killed by the OS. There is no guarantee that destroy will be invoked!
+
+==== Suspend/Resume
+
+Suspend happens when an app is minimized e.g. when a user presses the home button, when an incoming call takes over the phone etc.
+
+These operations suspend the app and send it into suspended state. If the user chooses to return to a running app the app isn't started from scratch, it's resumed.
+
+The behavior of the app during its suspended state is very OS specific but all OS's place heavy restrictions on background operations. When an app is minimized its expected that it will quit all non-essential work (e.g. networking operations).
+
+This means you should stop all of the "expensive" operations such as networking, GPS etc. when the `stop()` method is invoked and potentially restore them when `start()` is invoked.
+
+You can simulate suspend/resume in the simulator menu, this won't simulate the OS killing of your app but will allow you to debug the logic in the `start()`/`stop()` methods.

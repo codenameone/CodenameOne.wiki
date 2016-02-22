@@ -121,6 +121,9 @@ Codename One, we try to keep this list up to date but the very nature of theme c
 |dialogButtonCommandsBool
 |Place commands in the dialogs as buttons
 
+|dialogBlurRadiusInt
+|Sets the default Gaussian blur radius for the background of the dialogs. The default value is -1 indicating no blur
+
 |dialogPosition
 |Place the dialog in an arbitrary border layout position (e.g. North, South, Center, etc.)
 

@@ -934,6 +934,7 @@ At this point, we have a complete clock as shown below:
 .The final result - fully rendered watch face
 image::img/developer-guide/final.png[The final result - fully rendered watch face]
 
+[[clock-animation-section]]
 ==== Animating the Clock
 
 The current clock component is cool, but it is static.  It just displays the time at the point the clock was created.
