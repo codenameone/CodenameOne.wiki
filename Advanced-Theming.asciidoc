@@ -84,6 +84,7 @@ image::img/developer-guide/override-platform.png[Override for platform, allows u
 
 You can then click the green checkbox to define that this resource is specific to this platform. All resources added when the platform is selected will only apply to the selected platform. If you change your mind and are no longer interested in a particular override just delete it in the override mode and it will no longer be overridden.
 
+[[theme-constants-section]]
 === Theme Constants
 
 The Codename One Designer has a tab for creating constants which can be used to add global values of various

@@ -1557,6 +1557,7 @@ In fact doing this in the theme might be superior as you could use one image tha
 ----
 private void initStarRankStyle(Style s, Image star) {
     s.setBackgroundType(Style.BACKGROUND_IMAGE_TILE_BOTH);
+    s.setBorder(Border.createEmpty());
     s.setBgImage(star);
     s.setBgTransparency(0);
 }
@@ -1566,7 +1567,7 @@ private Slider createStarRankSlider() {
     starRank.setEditable(true);
     starRank.setMinValue(0);
     starRank.setMaxValue(10);
-    Font fnt = Font.createTrueTypeFont("native:mainLight", "native:mainLight").
+    Font fnt = Font.createTrueTypeFont("native:MainLight", "native:MainLight").
             derive(Display.getInstance().convertToPixels(5, true), Font.STYLE_PLAIN);
     Style s = new Style(0xffff33, 0, fnt, (byte)0);
     Image fullStar = FontImage.createMaterial(FontImage.MATERIAL_STAR, s).toImage();
