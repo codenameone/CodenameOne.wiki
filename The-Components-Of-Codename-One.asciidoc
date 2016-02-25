@@ -3157,3 +3157,29 @@ status.clear();
 
 .ToastBar with a multiline message
 image::img/developer-guide/components-statusbar-multiline.png[ToastBar with a multiline message]
+
+=== SignatureComponent
+image::img/developer-guide/components-signature2.png[The Signature Component]
+
+The https://www.codenameone.com/javadoc/com/codename1/components/SignatureComponent.html[SignatureComponent] provides a widget that allows users to draw their signature in the app.
+
+Simple usage of the `SignatureComponent` class looks like:
+
+[source,java]
+----
+Form hi = new Form("Signature Component");
+hi.setLayout(new BoxLayout(BoxLayout.Y_AXIS));
+hi.add("Enter Your Name:");
+hi.add(new TextField());
+hi.add("Signature:");
+SignatureComponent sig = new SignatureComponent();
+sig.addActionListener((evt)-> {
+    System.out.println("The signature was changed");
+    Image img = sig.getSignatureImage();
+    // Now we can do whatever we want with the image of this signature.
+});
+hi.addComponent(sig);
+hi.show();
+----
+
+
