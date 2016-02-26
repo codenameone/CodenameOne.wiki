@@ -1581,6 +1581,11 @@ private Slider createStarRankSlider() {
     starRank.setPreferredSize(new Dimension(fullStar.getWidth() * 5, fullStar.getHeight()));
     return starRank;
 }
+private void showStarPickingForm() {
+  Form hi = new Form("Star Slider", new BoxLayout(BoxLayout.Y_AXIS));
+  hi.add(FlowLayout.encloseCenter(createStarRankSlider()));
+  hi.show();
+}
 ----
 
 .Star Slider set to 5 (its between 0 - 10)

@@ -459,6 +459,7 @@ IMPORTANT: This transition looks very different on devices as it uses native per
 .Fade transition is probably the simplest one around
 image::img/developer-guide/transition-flip.jpg[Fade transition is probably the simplest one around]
 
+// TODO: I need to rewrite this section...
 
 ==== Morph Transitions
 
@@ -496,13 +497,14 @@ f.setTransitionOutAnimator(MorphTransition.create(3000).morph(currentDemo.getDis
 demoForm.show();
 ----
 
+// Commented out this section as its pretty old and I'm not sure the subject matter is relevant to most developers
+////
 ==== Building Your Own Transition
 
 In addition we can implement our own transitions, e.g. the following code demonstrates an explosion transition
 in which an explosion animation is displayed on every component as the explode one by one while we move
 from one screen to the next.
 
-[[explode-transition]]
 .Explode transition
 image::img/developer-guide/explode-transition.png[Explode transition]
 
@@ -642,10 +644,11 @@ public class ExplosionTransition extends Transition {
     }
 }
 ----
+////
 
 ==== SwipeBackSupport
 
-iOS7 allows swiping back one form to the previous form, Codenmae One has an API to enable back swipe transition:
+iOS7+ allows swiping back one form to the previous form, Codenmae One has an API to enable back swipe transition:
 
 [source,java]
 ----
@@ -664,3 +667,10 @@ public interface LazyValue<T> {
 This effectively allows us to pass a form and only create it as necessary (e.g. for a GUI builder app we don't
 have the actual previous form instance), notice that the arguments aren't used for this case but will be used in
 other cases.
+
+The code below should work for the transition sample above. Notice that this API was designed to work with "Slide Fade" transition and might have issues with other transition types:
+
+[source,java]
+----
+SwipeBackSupport.bindBack(dest, (args) -> hi);
+----

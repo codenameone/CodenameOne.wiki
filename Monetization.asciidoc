@@ -1,5 +1,6 @@
 Codename One tries to make the lives of software developers easier by integrating several forms of built-in monetization solutions such as ad network support, in-app-purchase etc.
-The Codename One integration is only applicable when developing the application, the actual integration is a matter of runtime relationship with the service provider.footnote:[To Clarify: all payment and financial transactions go through the monetization provider and not through Codename One. E.g. Ad network revenue is the property of the developer and Codename One doesn’t take any cut from the developers!] .
+
+A lot of the monetization options are available as 3rd party https://www.codenameone.com/cn1libs.html[cn1lib's] that you can install thru the Codename One website.
 
 === Google Play Ads
 
