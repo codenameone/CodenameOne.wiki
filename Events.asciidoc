@@ -5,9 +5,7 @@ working with the higher level events is far more potable since it might map to d
 
 === High Level Events
 
-The most common high level event is the https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionListener.html[ActionListener] which allows binding a generic action event to pretty
-much anything. This is so ubiquitous in Codename One that it is even used for networking (as a base class) and
-for some of the low level event options.
+The most common high level event is the https://www.codenameone.com/javadoc/com/codename1/ui/events/ActionListener.html[ActionListener] which allows binding a generic action event to pretty much anything. This is so ubiquitous in Codename One that it is even used for networking (as a base class) and for some of the low level event options.
 
 E.g. we can bind an event callback for a https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] by using:
 
@@ -21,8 +19,16 @@ b.addActionListener(new ActionListener() {
 });
 ----
 
-Notice that the click will work whether the button was touched using a mouse, finger or keypad shortcut seamlessly
-with an action listener. Many components work with action events e.g. buttons, text components, slider etc.
+Or thanks to the Java 8 lambdas we can write it as:
+[source,java]
+----
+Button b = new Button("Click Me");
+b.addActionListener((ev) ->
+    // button was clicked, you can do anything you want here...
+});
+----
+
+Notice that the click will work whether the button was touched using a mouse, finger or keypad shortcut seamlessly with an action listener. Many components work with action events e.g. buttons, text components, slider etc.
 
 There are quite a few types of high level event types that are more specific to requirements.
 

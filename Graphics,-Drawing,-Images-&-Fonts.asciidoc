@@ -108,45 +108,27 @@ many user interfaces
 
 [source,java]
 ----
-public class ValidationPane implements Painter {
- private Vector components = new Vector();
- private static Image error;
- public ValidationPane(Form parentForm) {
-     try {
-         if(error == null) {
-             error = Image.createImage("/error.png");
-         }
-     } catch (IOException ex) {
-         ex.printStackTrace();
-     }
-PainterChain.installGlassPane(parentForm, this);
- }
-
- public void paint(Graphics g, Rectangle rect) {
-     for(int iter = 0 ; iter < components.size() ; iter++) {
-         Component c = (Component) components.elementAt(iter);
-         if(c == null) {
-             components.removeElementAt(iter);
-             continue;
-         }
-         Object p = c.getClientProperty(VALIDATION_PROP);
-         int x = c.getAbsoluteX();
-         int y = c.getAbsoluteY();
-         x -= error.getWidth() / 2;
-         y += c.getHeight() - error.getHeight() / 2;
-         g.drawImage(error, x, y);
-     }
- }
-
- public void addInvalid(Component c) {
-     components.addElement(c);
- }
-
- public void removeInvalid(Component c) {
-     components.removeElement(c);
- }
-}
+Form hi = new Form("Glass Pane", new BoxLayout(BoxLayout.Y_AXIS));
+Style s = UIManager.getInstance().getComponentStyle("Label");
+s.setFgColor(0xff0000);
+s.setBgTransparency(0);
+Image warningImage = FontImage.createMaterial(FontImage.MATERIAL_WARNING, s).toImage();
+TextField tf1 = new TextField("My Field");
+tf1.getAllStyles().setMarginUnit(Style.UNIT_TYPE_DIPS);
+tf1.getAllStyles().setMargin(5, 5, 5, 5);
+hi.add(tf1);
+hi.setGlassPane((g, rect) -> {
+    int x = tf1.getAbsoluteX() + tf1.getWidth();
+    int y = tf1.getAbsoluteY();
+    x -= warningImage.getWidth() / 2;
+    y += (tf1.getHeight() / 2 - warningImage.getHeight() / 2);
+    g.drawImage(warningImage, x, y);
+});
+hi.show();
 ----
+
+.The glass pane draws the warning sign on the border of the component partially peeking out
+image::img/developer-guide/graphics-glasspane.png[The glass pane draws the warning sign on the border of the component partially peeking out]
 
 === Shapes & Transforms
 
@@ -155,45 +137,14 @@ paths and curves and caching the shape drawn in the GPU.
 
 === Device Support
 
-.Device support for shapes & transforms
-[cols="7*"]
-|===
-|API
-|Simulator
-|Android
-|iOS
-|JME
-|Windows Phone
-|BlackBerry
+Shapes and transforms are available on most smartphone platforms with some caveats for the current Windows Phone port.
 
-| Shapes
-| Yes
-| Yes
-| Yes
-| -
-| -
-| -
-
-| 2D Transforms
-| Yes
-| Yes
-| Yes
-| -
-| -
-| -
-
-| 3D Transforms
-| -
-| Yes
-| Yes
-| -
-| -
-| -
-|===
+Notice that perspective transform is missing from the desktop/simulator port. Unfortunately there is no real equivalent to perspective transform in JavaSE that we could use.
 
 === A 2D Drawing App
 
 We can demonstrate shape drawing with a simple example of a drawing app, that allows the user to tap the screen to draw a contour picture.
+
 The app works by simply keeping a link:https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath]
 in memory, and continually adding points as bezier curves.  Whenever a point is added, the path is redrawn to the screen.
 
@@ -282,7 +233,7 @@ image::img/developer-guide/lineto-example.png[lineTo example]
 Our previous implementation of addPoint() used lines for each segment of the drawing.  Let's make an adjustment
 to allow for smoother edges by using quadratic curves instead of lines.
 
-Codename One's https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath] class includes two methods for drawing curves:
+Codename One's `GeneralPath` class includes two methods for drawing curves:
 
 1. link:https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html#quadTo(float,%20float,%20float,%20float)[`quadTo()`] :
         Appends a quadratic bezier curve.  It takes 2 points: a control point, and an end point.
@@ -381,6 +332,9 @@ and their respective levels of support.
 | Android
 | Yes
 
+| JavaScript
+| Yes
+
 | J2ME
 | No
 
@@ -388,7 +342,7 @@ and their respective levels of support.
 | No
 
 | Windows Phone
-| No
+| No (pending)
 |===
 
 
@@ -403,7 +357,7 @@ public void paint(Graphics g){
         // Do something that requires rotation and scaling
 
     } else {
-        // Fallback behaviour here
+        // Fallback behavior here
     }
 }
 ----
@@ -413,7 +367,7 @@ public void paint(Graphics g){
 In the following sections, I will implement an analog clock component.  This will demonstrate three key concepts
 in Codename One's graphics:
 
-1. Using the https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath] class for drawing arbitrary shapes.
+1. Using the `GeneralPath` class for drawing arbitrary shapes.
 2. Using `Graphics.translate()` to translate our drawing position by an offset.
 3. Using `Graphics.rotate()` to rotate our drawing position.
 
@@ -623,8 +577,7 @@ secondHand.moveTo((float)cX, (float)cY);
 secondHand.lineTo((float)cX, (float)(cY-(r-medTickLen)));
 ----
 
-And we will translate it down slightly so that it overlaps the center.  This translation will be performed on the
-https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath] object directly rather than through the https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] context:
+And we will translate it down slightly so that it overlaps the center.  This translation will be performed on the `GeneralPath` object directly rather than through the `Graphics` context:
 
 [source,java]
 ----
@@ -635,7 +588,7 @@ Shape translatedSecondHand = secondHand.createTransformedShape(
 
 *Rotating the Second Hand:*:
 
-The rotation of the second hand will be performed in the https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] context via the `rotate(angle, px, py)` method.
+The rotation of the second hand will be performed in the `Graphics` context via the `rotate(angle, px, py)` method.
 This requires us to calculate the angle.  The `px` and `py` arguments constitute the pivot point of the rotation,
 which, in our case will be the clock center.
 
@@ -671,7 +624,7 @@ The mechanism for drawing the hour and minute hands is largely the same as for t
 couple of added complexities though:
 
 1. We'll make these hands trapezoidal, and almost triangular rather than just using a simple line.  Therefore the
-https://www.codenameone.com/javadoc/com/codename1/ui/geom/GeneralPath.html[GeneralPath] construction will be slightly more complex.
+`GeneralPath` construction will be slightly more complex.
 2. Calculation of the angles will be slightly more complex because they need to take into account multiple
 parameters.  E.g. The hour hand angle is informed by both the hour of the day and the minute of the hour.
 
@@ -854,7 +807,7 @@ time, you will only be concerned with relative coordinates.
 
 ==== Relative Coordinates
 
-Usually, when you are drawing onto a https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] context, you are doing so within the context of a Component's
+Usually, when you are drawing onto a `Graphics` context, you are doing so within the context of a Component's
 `paint()` method (or one of its variants).  In this case, you generally don't care what the exact screen coordinates
 are of your drawing.  You are only concerned with their relative location within the coordinate.  You can leave
 the positioning (and even sizing) of the coordinate up to Codename One.  Thank you for reading.
@@ -884,7 +837,7 @@ and not just _5_.
 
 ==== Transforms and Rotations
 
-Unlike the https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] `drawXXX` primitives, methods for setting transformations, including `scale(x,y)` and
+Unlike the `Graphics` `drawXXX` primitives, methods for setting transformations, including `scale(x,y)` and
 `rotate(angle)`, are always applied in terms of screen coordinates.  This can be confusing at first, because you
 may be unsure whether to provide a relative coordinate or an absolute coordinate for a given method.
 
@@ -921,7 +874,7 @@ our first attempt might look something like:
 TIP: When performing rotations and transformations inside a `paint()` method, always remember to revert your
 transformations at the end of the method so that it doesn't pollute the rendering pipeline for subsequent components.
 
-The behaviour of this rotation will vary based on where the component is rendered on the screen.  To
+The behavior of this rotation will vary based on where the component is rendered on the screen.  To
 demonstrate this, let's try to place five of these components on a form inside a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] and see how it looks:
 
 [source,java]
@@ -1016,119 +969,241 @@ This is because the `drawXXX()` methods for this component take coordinates rela
 === Images
 
 Codename One has quite a few image types: loaded, RGB (builtin), RGB (Codename One), Mutable,
-https://www.codenameone.com/javadoc/com/codename1/ui/EncodedImage.html[EncodedImage],SVG, Multi-Image & Timeline. There are also https://www.codenameone.com/javadoc/com/codename1/components/FileEncodedImage.html[FileEncodedImage], https://www.codenameone.com/javadoc/com/codename1/components/FileEncodedImageAsync.html[FileEncodedImageAsync],
+EncodedImage, SVG, MultiImage, FontImage & Timeline. There are also URLImage, FileEncodedImage, FileEncodedImageAsync,
 `StorageEncodedImage`/Async that will be covered in the IO section.
 
-Here are the pros/cons and logic behind every image type and how it’s created:
-
-* *Loaded Image* - this is the basic image you get when loading an image from the jar or network using
-`Image.createImage(String)`/`Image.createImage(InputStream)`/`Image.createImage(byte[], int, int)`.
-+
-In some platforms (e.g. MIDP) calling `getGraphics()` on an image like this will throw an exception (its immutable
-in MIDP terms), this is true for almost all other images as well.  This restriction might not apply for all platforms.
-+
-The image is encoded based on device logic and should be reasonably efficient.
-+
-* *RGB Image* (internal) - close cousin of the loaded image. This image is created using the method
-    `Image.createImage(int[], int, int)` and receives ARGB data forming the image. It is usually (although not always)
-    a high color image. Its more efficient than the Codename One RGB image but can't be modified, at least not
-    on the pixel level.
-* *RGBImage (Codename One)* - constructed via the https://www.codenameone.com/javadoc/com/codename1/ui/RGBImage.html[RGBImage] constructors this image is effectively an
-    ARGB array that can be drawn by Codename One. On many platforms this is quite inefficient but for some
-    pixel level manipulations there is just no other way.
-* *EncodedImage* - created via the encoded image static methods, the encoded image is effectively a loaded
-    image that is "hidden". When creating an encoded image only the PNG (or jpeg etc.) is loaded to an array in
-    RAM. Normally such images are very small relatively so they can be kept in memory without much effect.
-    When image information is needed (e.g. pixels, dimension etc.) the image is decoded into RAM and kept in a
-    weak/sort reference.
-+
-This allows the image to be cached for performance and allows the garbage collector to reclaim it when the
-memory becomes scarce.
-+
-Encoded image is not final and can be derived to produce complex image fetching strategies such as lazily
-loading an image from the filesystem (read more about it in the IO section).
-* *SVG* - SVG's can be loaded directly via Image.createSVG() if Image.isSVGSupported() returns true. When
-    adding SVG's via the Codename One Designer fallback images are produced for devices that do not support
-    SVG. The fallback images are effectively multi-images.
-* *Multi-Image* - The multi-image is seamless to developers it is strictly a design time feature, during runtime
-    an https://www.codenameone.com/javadoc/com/codename1/ui/EncodedImage.html[EncodedImage] is returned whenever a multi-image is used. In the Codename One Designer one can add
-    several images based on the DPI of the device (one of several predefined ranges). When loading the resource
-    file irrelevant images are skipped thus saving the additional memory.
-+
-Multi-images are ideal for icons or small artifacts that are hard to scale properly. They are not meant to replace
-things such as 9-image borders etc. since adapting them to every resolution or to device rotation isn't practical.
-+
-9-image borders use multi-images by default internally to keep their appearance more refined on the different DPI’s.
-* *FontImage* - font image's allow using an icon font as if it was an image. You can specify the character, color and
-size and then treat the https://www.codenameone.com/javadoc/com/codename1/ui/FontImage.html[FontImage] as if its a regular image. The huge benefits are that the font image can adapt
-to platform conventions in terms of color and easily scale to adapt to DPI.
-* *Timeline* - Timeline's allow rudimentary animation and enable GIF importing using the Codename One Designer.
-    Effectively a timeline is a set of images that can be moved rotated, scaled & blended to provide interesting
-    animation effects. It can be created manually using the https://www.codenameone.com/javadoc/com/codename1/ui/animations/Timeline.html[Timeline] class.
-
 All image types are mostly seamless to use and will just work with `drawImage` and various image related image
-API's for the most part with caveats on performance etc. For animation images the code must invoke images
-`animate()` method  (this is done automatically by Codename One when placing the image as a background or
-as an icon! You only need to do it if you invoke `drawImage` in code rather than use a builtin component).
+API's for the most part with caveats on performance etc.
 
-All images might also be animated in theory e.g. my link:http://codenameone.blogspot.com/2010/05/animated-gifs-everywhere.html[gif implementation]
-returned animated gifs from the standard Loaded https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] methods and this worked pretty seamlessly (since
-Icons's and backgrounds just work). To find out if an image is animated you need to use the `isAnimation()`
-method, currently SVG images are animated in MIDP but most of our ports don't support GIF animations by
-default (although it should be easy to add to some of them).
+TIP: For animation images the code must invoke the `animate()` method on the image (this is done automatically by Codename One when placing the image as a background or as an icon! +
+You only need to do it if you invoke `drawImage` in code rather than use a builtin component).
 
-Performance and memory wise you should read the above carefully and be aware of the image types you use.
-The Codename One designer tries to conserve memory and be "clever" by using only encoded images, while
-these are great for low memory they are not as efficient as loaded images in terms of speed. Also when scaled
-these images have much larger overhead since they need to be converted to RGB, scaled and then a new
-image is created. Keeping all these things in mind when optimizing a specific UI is very important.
+Performance and memory wise you should read the section below carefully and be aware of the image types you use.
+The Codename One designer tries to conserve memory and be "clever" by using only `EncodedImage`. While these are great for low memory you need to understand the complexities of image locking and be aware that you might pay a penalty if you don't.
 
-==== Understanding Encoded Images & Image Locking
+Here are the pros/cons and logic behind every image type. This covers the logic of how it’s created:
 
-To understand locking we first need to understand https://www.codenameone.com/javadoc/com/codename1/ui/EncodedImage.html[EncodedImage]. https://www.codenameone.com/javadoc/com/codename1/ui/EncodedImage.html[EncodedImage] stores the data of the
-image in RAM (png or JPEG data), which is normally pretty small, unlike the full-decoded image, which can
-take up to width X height X 4. When a user tries to draw an encoded image we check a https://www.codenameone.com/javadoc/java/lang/ref/WeakReference.html[WeakReference] cache
-and if the image is cached then we show it otherwise we load the image, cache it then draw.
+[[loaded-image-section]]
+==== Loaded Image
 
-Naturally loading the image is more expensive so we want the images that are on the current form to remain in
-cache (otherwise GC will thrash a lot). That's where lock() kicks in, when `lock()` is active we keep a hard reference
-to the actual native image so it won't get GC'd. This REALLY improves performance!
-Internally we invoke this automatically for bg images, icons etc. which results in a huge performance boost. This
-makes sense since these images are currently showing so they will be in RAM anyway. However, if you use a
-complex renderer or custom drawing UI you should `lock()` your images where possible!
+This is the basic image you get when loading an image from the jar or network using
+https://www.codenameone.com/javadoc/com/codename1/ui/Image.html#createImage-java.lang.String-[Image.createImage(String)], https://www.codenameone.com/javadoc/com/codename1/ui/Image.html#createImage-java.io.InputStream-[Image.createImage(InputStream)] & https://www.codenameone.com/javadoc/com/codename1/ui/Image.html#createImage-byte:A-int-int-[Image.createImage(byte[], int, int)]...
 
-To verify that locking might be a problem you can launch the performance monitor tool, if you get log messages
-that indicate that an unlocked image was drawn you might have a problem.
+TIP: Some other API's might return this image type but those API's do so explicitly!
 
-==== Image Masking
+In some platforms calling `getGraphics()` on an image like this will throw an exception as it's immutable). This is true for almost all other images as well.
 
-https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] masking allows us to manipulate images by changing the opacity of an image according to a mask image.
-The mask image can be hardcoded or generated dynamically, it is then converted to a Mask object that can be
-applied to any image. Notice that the masking process is computationally intensive, it should be done once
-and cached/saved.
+This restriction might not apply for all platforms.
 
-The code below can convert an image to be rounded:
+The image is stored in RAM based on device logic and should be reasonably efficient in terms of drawing speed. However, it usually takes up a lot of RAM.
+
+To calculate the amount of RAM taken by a loaded image we use the following formula:
+
+----
+Image Width * Image Height * 4 = Size In RAM in Bytes
+----
+
+E.g. a 50x100 image will take up 20,000 bytes of RAM.
+
+The logic behind this is simple, every pixel contains 3 color channels and an alpha component hence 3 bytes for color and one for alpha.
+
+NOTE: This isn't the case for all images but it's very common and we prefer calculating for the worst case scenario. Even with JPEG's that don't include an alpha channel some OS's might reuire that additional byte.
+
+==== The RGB Image's
+
+There are two types of RGB constructed images that are very different from one another but since they are both technically "RGB image's" we are bundling them under the same subsection.
+
+===== Internal
+
+This is a close cousin of the loaded image. This image is created using the method https://www.codenameone.com/javadoc/com/codename1/ui/Image.html#createImage-int:A-int-int-[Image.createImage(int[], int, int)] and receives the AARRGGBB data to form the image. It's more efficient than the Codename One RGB image but can't be modified, at least not on the pixel level.
+
+The goal of this image type is to provide an easy way to render RGB data that isn't modified efficiently at platform native speeds. It's technically a <<loaded-image-section,standard "Loaded Image">> internally.
+
+===== RGBImage class
+
+https://www.codenameone.com/javadoc/com/codename1/ui/RGBImage.html[RGBImage] is effectively an AARRGGBB array that can be drawn by Codename One.
+
+On most platforms this is quite inefficient but for some pixel level manipulations there is just no other way.
+
+An `RGBImage` is constructed with an `int` array (`int[]`) that includes `width*height` elements. You can then modify the colors and alpha channel directly within the array and draw the image to any source using standard image drawing API's.
+
+TIP: This is very inefficient in terms of rendering speed and memory overhead. Only use this technique if there is absolutely no other way!
+
+==== EncodedImage
+
+https://www.codenameone.com/javadoc/com/codename1/ui/EncodedImage.html[EncodedImage] is the workhorse of Codename One. Images returned from resource files are `EncodedImage` and many API's expect it.
+
+The `EncodedImage` is effectively a <<loaded-image-section,loaded image>> that is "hidden" and extracted as needed to remove the memory overhead associated with loaded image. When creating an `EncodedImage` only the PNG (or JPEG etc.) is loaded to an array in RAM. Normally such images are very small (relatively) so they can be kept in memory without much overhead.
+
+When image information is needed (pixels) the image is decoded into RAM and kept in a weak/sort reference. This allows the image to be cached for performance and allows the garbage collector to reclaim it when the memory becomes scarce.
+
+Since the fully decoded image can be pretty big (`width X height X 4`) the ability to store just the encoded image can be pretty stark. E.g. taking our example above a 50x100 image will take up 20,000 bytes of RAM for a <<loaded-image-section,loaded image>> but an `EncodedImage` can reduce that to 1kb-2kb of RAM.
+
+TIP: An `EncodedImage` might be more expensive than a <<loaded-image-section,loaded image>> as it will take up both the encoded size and the loaded size. So the cost might be slightly bigger in some cases. It's main value is its ability to shrink.
+
+When drawing an `EncodedImage` it checks the weak reference cache and if the image is cached then it is shown  otherwise the image is loaded the encoded image cache it then drawn.
+
+`EncodedImage` is not final and can be derived to produce complex image fetching strategies e.g. the https://www.codenameone.com/javadoc/com/codename1/ui/URLImage.html[URLImage] class that can dynamically download its content from the web.
+
+`EncodedImage` can be instantiated via the create methods in the `EncodedImage` class. Pretty much any image can be converted into an `EncodedImage` via the  https://www.codenameone.com/javadoc/com/codename1/ui/EncodedImage.html#createFromImage-com.codename1.ui.Image-boolean-[createFromImage(Image, boolean)] method.
+
+
+.EncodedImage Locking
+****
+Naturally loading the image is more expensive so we want the images that are on the current form to remain in cache (otherwise GC will thrash a lot). That's where `lock()` kicks in, when `lock()` is active we keep a hard reference to the actual native image so it won't get GC'd. This significantly improves performance!
+
+Internally this is invoked automatically for background images, icons etc. which results in a huge performance boost. This
+makes sense since these images are currently showing and they will be in RAM anyway. However, if you use a complex renderer or custom drawing UI you should `lock()` your images where possible!
+
+To verify that locking might be a problem you can launch the performance monitor tool (accessible from the simulator menu), if you get log messages that indicate that an unlocked image was drawn you might have a problem.
+****
+
+==== MultiImage
+
+Multi images don't physically exist as a concept within the Codename One API so there is no way to actually create them and they are in no way distinguishable from `EnclodedImage`.
+
+The only builtin support for multi images is in the resource file loading logic where a MultiImage is decoded and only the version that matches the current DPI is physically loaded. From that point on user code can treat it like any other `EnclodedImage`.
+
+9-image borders use multi images by default to keep their appearance more refined on the different DPI’s.
+
+==== FontImage & Material Design Icons
+
+https://www.codenameone.com/javadoc/com/codename1/ui/FontImage.html[FontImage] allows using an icon font as if it was an image. You can specify the character, color and size and then treat the `FontImage` as if its a regular image. The huge benefits are that the font image can adapt to platform conventions in terms of color and easily scale to adapt to DPI.
+
+You can generate icon fonts using free tools on the internet such as http://fontello.com/[this]. Icon fonts are a remarkably simple and powerful technique to create a small, modern applications.
+
+Icon fonts can be created in 2 basic ways the first is explicitly by defining all of the elements within the font.
+
 
 [source,java]
 ----
-// its important the mask and the source image are of the same size
-Image roundMask = Image.createImage(capturedImage.getWidth(), capturedImage.getHeight(), 0xff000000);
-
-// we fill a white circle on a black background which will allow us to filter out the background and leave the circle
-Graphics gr = roundMask.getGraphics();
-gr.setColor(0xffffff);
-gr.fillArc(0, 0, width, width, 0, 360);
-Object mask = roundMask.createMask();
-
-// captured image is now a rounded image
-capturedImage = capturedImage.applyMask(mask);
+Form hi = new Form("Icon Font");
+Font materialFont = FontImage.getMaterialDesignFont();
+int w = Display.getInstance().getDisplayWidth();
+FontImage fntImage = FontImage.createFixed("\uE161", materialFont, 0xff0000, w, w);
+hi.add(fntImage);
+hi.show();
 ----
+
+.Icon font from material design icons created with the fixed size of display width
+image::img/developer-guide/graphics-fontimage-fixed.png[Icon font from material design icons created with the fixed size of display width]
+
+NOTE: The samples use the builtin material design icon font. This is for convenience so the sample will work out of the box, for everyone. However you should be able to do this with any arbitrary icon font off the internet as long as its a valid TTF file.
+
+A more common and arguably "correct" way to construct such an icon would be thru the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] object. The `Style` object can provide the color, size and background information needed by `FontImage`.
+
+There are two versions of this method, the first one expects the `Style` object to have the correct icon font set to its font attribute. The second accepts a `Font` object as an argument. The latter is useful for a case where you want to reuse the same `Style` object that you defined for a general UI element e.g. we can set an icon for a `Button` like this and it will take up the style of the `Button`:
+
+[source,java]
+----
+Form hi = new Form("Icon Font");
+Font materialFont = FontImage.getMaterialDesignFont();
+int size = Display.getInstance().convertToPixels(6, true);
+materialFont = materialFont.derive(size, Font.STYLE_PLAIN);
+Button myButton = new Button("Save");
+myButton.setIcon(FontImage.create("\uE161", myButton.getUnselectedStyle(), materialFont));
+hi.add(myButton);
+hi.show();
+----
+
+.An image created from the Style object
+image::img/developer-guide/graphics-fontimage-style.png[An image created from the Style object]
+
+WARNING: Notice that for this specific version of the method the size of the font is used to determine the icon size. In the other methods for `FontImage` creation the size of the font is ignored!
+
+===== Material Design Icons
+
+There are many icon fonts in the web, the field is rather volatile and constantly changing. However, we wanted to have builtin icons that would allow us to create better looking demos and builtin components.
+
+That's why we picked the material design icon font for inclusion in the Codename One distribution. It features a relatively stable core set of icons, that aren't IP encumbered.
+
+You can use the builtin font directly as demonstrated above but there are far better ways to create a material design icon. To find the icon you want you can check out the https://design.google.com/icons/[material design icon gallery]. E.g. we used the save icon in the samples above.
+
+To recreate the save icon from above we can do something like:
+
+[source,java]
+----
+Form hi = new Form("Icon Font");
+Button myButton = new Button("Save");
+myButton.setIcon(FontImage.createMaterial(FontImage.MATERIAL_SAVE, myButton.getUnselectedStyle()));
+hi.add(myButton);
+----
+
+.Material save icon
+image::img/developer-guide/graphics-fontimage-material.png[Material save icon]
+
+NOTE: Notice that the icon is smaller now as it's calculated based on the font size of the `Button` UIID.
+
+We can even write the code in a more terse style using:
+
+[source,java]
+----
+Form hi = new Form("Icon Font");
+Button myButton = new Button("Save");
+FontImage.setMaterialIcon(myButton, FontImage.MATERIAL_SAVE);
+hi.add(myButton);
+----
+
+This will produce the same result for slightly shorter syntax.
+
+TIP: `FontImage` can conflict with some complex API's that expect a "real" image underneath. Some odd issues can often be resolved by using the `toImage()` or `toEncodedImage()` methods to convert the scaled `FontImage` to a <<loaded-image-section,loaded image>>.
+
+==== Timeline
+
+Timeline's allow rudimentary animation and enable GIF importing using the Codename One Designer. Effectively a timeline is a set of images that can be moved rotated, scaled & blended to provide interesting animation effects. It can be created manually using the https://www.codenameone.com/javadoc/com/codename1/ui/animations/Timeline.html[Timeline] class.
+
+
+==== Image Masking
+
+Image masking allows us to manipulate images by changing the opacity of an image according to a mask image. The mask image can be hardcoded or generated dynamically, it is then converted to a Mask object that can be applied to any image. Notice that the masking process is computationally intensive, it should be done once and cached/saved.
+
+The code below can convert an image to a rounded image:
+
+[source,java]
+----
+Toolbar.setGlobalToolbar(true);
+Form hi = new Form("Rounder", new BorderLayout());
+Label picture = new Label("", "Container");
+hi.add(BorderLayout.CENTER, picture);
+hi.getUnselectedStyle().setBgColor(0xff0000);
+hi.getUnselectedStyle().setBgTransparency(255);
+Style s = UIManager.getInstance().getComponentStyle("TitleCommand");
+Image camera = FontImage.createMaterial(FontImage.MATERIAL_CAMERA, s);
+hi.getToolbar().addCommandToRightBar("", camera, (ev) -> {
+    try {
+        int width = Display.getInstance().getDisplayWidth();
+        Image capturedImage = Image.createImage(Capture.capturePhoto(width, -1));
+        Image roundMask = Image.createImage(width, capturedImage.getHeight(), 0xff000000);
+        Graphics gr = roundMask.getGraphics();
+        gr.setColor(0xffffff);
+        gr.fillArc(0, 0, width, width, 0, 360);
+        Object mask = roundMask.createMask();
+        capturedImage = capturedImage.applyMask(mask);
+        picture.setIcon(capturedImage);
+        hi.revalidate();
+    } catch(IOException err) {
+        Log.e(err);
+    }
+});
+----
+
+.Picture after the capture was complete and the resulted image was rounded. The background was set to red so the rounding effect will be more noticeable
+image::img/developer-guide/graphics-image-masking.png[Picture after the capture was complete and the resulted image was rounded. The background was set to red so the rounding effect will be more noticeable]
+
+Notice that this example is simplistic in order to be self contained. We often recommend that developers ship "ready made" mask images with their application which can allow very complex effects on the images.
 
 ==== URLImage
 
 https://www.codenameone.com/javadoc/com/codename1/ui/URLImage.html[URLImage] is an image created with a URL, it implicitly downloads and adapts the image in the given URL while
 caching it locally. The typical adapt process scales the image or crops it to fit into the same size which is a
-hard restriction because of the way https://www.codenameone.com/javadoc/com/codename1/ui/URLImage.html[URLImage] is implemented.
+hard restriction because of the way `URLImage` is implemented.
+
+.How Does URLImage Work?
+****
+The reason for the size restriction lies in the implementation of `URLImage`. `URLImage` is physically an animated image and so the UI thread tries to invoke its `animate()` method to refresh. The `URLImage` uses that call to check if the image was fetched and if not fetches it asynchronously.
+
+Once the image was fetched the `animate()` method returns true to refresh the UI. During the loading process the placeholder is shown, the reason for the restriction in size is that image animations can't "grow" the image. They are assumed to be fixed so the placeholder must match the dimensions of the resulting image.
+****
 
 The simple use case is pretty trivial:
 
@@ -1144,19 +1219,18 @@ and then seamlessly replace it with the file after it was downloaded and stored.
 to the image itself (e.g. the `scaled` method) it will generate a new image which won't be able to fetch the actual
 image.
 
-NOTICE: Since https://www.codenameone.com/javadoc/com/codename1/ui/util/ImageIO.html[ImageIO] is used to perform the operations of the adapter interface its required that https://www.codenameone.com/javadoc/com/codename1/ui/util/ImageIO.html[ImageIO] will work.
+TIP: Since https://www.codenameone.com/javadoc/com/codename1/ui/util/ImageIO.html[ImageIO] is used to perform the operations of the adapter interface its required that `ImageIO` will work.
 It is currently working in JavaSE, Android, iOS & Windows Phone. It doesn't work on J2ME/Blackberry devices so if you
 pass an adapter instance on those platforms it will probably fail to perform its task.
 
-If the file in the URL contains an image that is too big it will scale it to match the size of the placeholder precisely!
+If the file in the URL contains an image that is too big it will scale it to match the size of the placeholder precisely! +
 There is also  an option to fail if the sizes don't match. Notice that the image that will be saved is the scaled
 image, this means you will have very little overhead in downloading images that are the wrong size although you
 will get some artifacts.
 
 The last argument is really quite powerful, its an interface called https://www.codenameone.com/javadoc/com/codename1/ui/URLImage.ImageAdapter.html[URLImage.ImageAdapter] and you can implement
 it to adapt the downloaded image in any way you like. E.g. you can use an image mask to automatically create a
-rounded version of the downloaded image or to scale based on aspect ratio. We will probably add some tools to
-implement such functionality based on user demand.
+rounded version of the downloaded image.
 
 To do this you can just override:
 
@@ -1166,13 +1240,26 @@ public EncodedImage adaptImage(EncodedImage downloadedImage, Image placeholderIm
 ----
 
 In the adapter interface and just return the processed encoded image. If you do heavy processing (e.g. rounded edge images)
-you would need to convert the processed image back to an encoded image so it can be saved. You would then
-also want to indicate that this operation should run asynchronously via the appropriate method in the class.
+you would need to convert the processed image back to an encoded image so it can be saved. You would then also want to indicate that this operation should run asynchronously via the appropriate method in the class.
 
-If you need to download the file instantly and not wait for the image to appear before download initiates you can
-explicitly invoke the fetch() method which will asynchronously fetch the image from the network.
+If you need to download the file instantly and not wait for the image to appear before download initiates you can explicitly invoke the `fetch()` method which will asynchronously fetch the image from the network. Notice that the downloading will still take time so the placeholder is still required.
 
-==== URLImage In Lists
+===== Mask Adapter
+
+A `URLImage` can be created with a mask adapter to apply an effect to an image. This allows us to round downloaded images or apply any sort of masking e.g. we can adapt the round mask code above as such:
+
+[source,java]
+----
+Image roundMask = Image.createImage(placeholder.getWidth(), placeholder.getHeight(), 0xff000000);
+Graphics gr = roundMask.getGraphics();
+gr.setColor(0xffffff);
+gr.fillArc(0, 0, placeholder.getWidth(), placeholder.getHeight(), 0, 360);
+
+URLImage.ImageAdapter ada = URLImage.createMaskAdapter(roundMask);
+Image i = URLImage.createToStorage(placeholder, "fileNameInStorage", "http://xxx/myurl.jpg", ada);
+----
+
+===== URLImage In Lists
 
 The biggest problem with image download service is with lists. We decided to attack this issue at the core by
 integrating https://www.codenameone.com/javadoc/com/codename1/ui/URLImage.html[URLImage] support directly into https://www.codenameone.com/javadoc/com/codename1/ui/list/GenericListCellRenderer.html[GenericListCellRenderer] which means it will work with https://www.codenameone.com/javadoc/com/codename1/ui/list/MultiList.html[MultiList],
