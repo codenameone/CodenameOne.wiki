@@ -2332,6 +2332,7 @@ image::img/developer-guide/components-toolbar-search.png[Search field within the
 .Search field after typing a couple of letters
 image::img/developer-guide/components-toolbar-search-ongoing.png[Search field after typing a couple of letters]
 
+[[title-animations-section]]
 ==== Title Animations
 
 Modern UI's often animate the title upon scrolling to balance the highly functional smaller title advantage with the gorgeous large image based title. This is pretty easy to do with the Toolbar API thru the Title animation API.
@@ -3186,5 +3187,3 @@ sig.addActionListener((evt)-> {
 hi.addComponent(sig);
 hi.show();
 ----
-
-
