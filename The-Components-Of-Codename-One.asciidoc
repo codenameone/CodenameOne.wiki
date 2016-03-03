@@ -1755,6 +1755,7 @@ image::img/developer-guide/components-table-multiline-portrait.png[Multiline tab
 .Multiline table cell in landscape mode. Notice the cell row count adapts seamlessly
 image::img/developer-guide/components-table-multiline-landscape.png[Multiline table cell in landscape mode. Notice the cell row count adapts seamlessly]
 
+[[tree-section]]
 === Tree
 
 https://www.codenameone.com/javadoc/com/codename1/ui/tree/Tree.html[Tree] allows displaying hierarchical data such as folders and files in a collapsible/expandable UI. Like the <<table-section,Table>> it is a composite component (but it isn't a <<lead-component-sidebar,lead component>>).
@@ -1868,7 +1869,7 @@ class XMLTreeModel implements TreeModel {
 }
 ----
 
-
+[[sharebutton-section]]
 === ShareButton
 
 https://www.codenameone.com/javadoc/com/codename1/components/ShareButton.html[ShareButton] is a button you can add into the UI to let a user share an image or block of text.
@@ -2743,6 +2744,10 @@ image::img/developer-guide/components-picker-strings-android.png[String picker o
 
 .Time picker on the Android device
 image::img/developer-guide/components-picker-time-android.png[Time picker on the Android device]
+
+The text displayed by the picker on selection is generated automatically by the `updateValue()` method. You can override it to display a custom formatted value and call `setText(String)` with the correct display string.
+
+A common use case is to format date values based on a specific appearance and `Picker` has builtin support for a custom display formatter. Just use the `setFormatter(SimpleDateFormat)` method and set the appearance for the field.
 
 === SwipeableContainer
 

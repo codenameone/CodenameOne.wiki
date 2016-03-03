@@ -1,188 +1,385 @@
-=== Externalizable Objects
+=== Jar Resources
 
-Codename One provides the https://www.codenameone.com/javadoc/com/codename1/io/Externalizable.html[Externalizable] interface, which is similar to the Java SE externalizable interface.
-This interface allows an object to declare itself as externalizable for serialization (so an object can be stored in a
-file/storage or sent over the network). However, due to the lack of reflection and use of obfuscation these objects
-must be registered with the https://www.codenameone.com/javadoc/com/codename1/io/Util.html[Util] class.
+Resources that are packaged within the "JAR" don't really belong in this section of the developer guide but since they are often confused with `Storage`/`FileSystemStorage` this might be the best place to clarify what they are.
 
-Codename One will probably never support the Java SE Serialization API due to the size issues and complexities
-related to obfuscation.
-
-The major objects used by Codename One are externalizable by default:
-`String`, `Vector`, `Hashtable`, `Integer`, `Double`, `Float`, `Byte`, `Short`, `Long`, `Character`, `Boolean`, `Object[]`,
-`byte[]`, `int[]`, `float[]`, `long[]`, `double[]`.
-
-Externalizing an object such as h below should work just fine:
+You can place arbitrary files within the `src` directory of a Codename One project. This file will get packaged into the final distribution. In standard Java SE you can usually do something like:
 
 [source,java]
 ----
-Hashtable h = new Hashtable();
-h.put("Hi","World");
-h.put("data", new byte[] {...});
+InputStream i = getClass().getResourceAsStream("/myFile");
 ----
 
-However, notice that some things aren’t polymorphic e.g. if I will externalize a `String` array I will get back an `Object`
-array since `String` arrays aren’t supported.
-
-So implementing the https://www.codenameone.com/javadoc/com/codename1/io/Externalizable.html[Externalizable] interface is only important when we want to store a proprietary object. In
-this case we must register the object with the `com.codename1.io.Util` class so the externalization algorithm will
-be able to recognize it by name by invoking:
+This isn't guaranteed to work on all platforms and will probably fail on some. Instead you should use something such as:
 
 [source,java]
 ----
-Util.register("MyClass", MyClass.class);
+InputStream i = Display.getInstance().getResourceAsStream(getClass(), "/myFile");
 ----
 
-A externalizable objects must have a default public constructor and must implement the following 4 methods:
+This isn't the only limitation though, you can use hierarchies so something like this would fail:
 
 [source,java]
 ----
-   public int getVersion();
-    public void externalize(DataOutputStream out) throws IOException;
-    public void internalize(int version, DataInputStream in) throws IOException;
-    public String getObjectId();
+InputStream i = Display.getInstance().getResourceAsStream(getClass(), "/res/myFile");
 ----
 
-The version just returns the current version of the object allowing the algorithm to change in the future (the
-version is then passed when internalizing the object). The object id is a `String` uniquely representing the object;
-it usually corresponds to the class name (in the example above the Unique Name should be `MyClass`).
-
-Developers need to write the data of the object in the externalize method using the methods in the data output
-stream and read the data of the object in the internalize method e.g.:
+You can't use relative paths either so this will fail as well (notice the lack of the first slash):
 
 [source,java]
 ----
-   public void externalize(DataOutputStream out) throws IOException {
-        out.writeUTF(name);
-        if(value != null) {
-            out.writeBoolean(true);
-            out.writeUTF(value);
-        } else {
-            out.writeBoolean(false);
-        }
-        if(domain != null) {
-            out.writeBoolean(true);
-            out.writeUTF(domain);
-        } else {
-            out.writeBoolean(false);
-        }
-        out.writeLong(expires);
-    }
-
-    public void internalize(int version, DataInputStream in) throws IOException {
-        name = in.readUTF();
-        if(in.readBoolean()) {
-            value = in.readUTF();
-        }
-        if(in.readBoolean()) {
-            domain = in.readUTF();
-        }
-        expires = in.readLong();
-    }
+InputStream i = Display.getInstance().getResourceAsStream(getClass(), "myFile");
 ----
 
+The reason for those limitations is portability, on iOS and Android resources behave quite differently so supporting the full Java SE semantics is unrealistic.
 
-=== Storage vs. File System
+WARNING: This is even worse in some regards. Because of the way iOS works with resources some unique file names might fail e.g. if you use the `@` character or have a `.` more than once (e.g. `file.ext.act`)
 
-The question of storage vs. file system is often confusing for novice mobile developers.
-
-Generally storage is where you store information that will be deleted if the application is removed. It is private to
-the application and is supported by every platform although implementations sometimes differ by a great deal
-(e.g. in J2ME/Blackberry storage is really a type of byte array store called RMS and not a file system, Codename One
-hides that fact).
-
-A file system can span over an SD card area and has a hierarchy/rules. Not all phones support a “proper” file
-system e.g. the iPhone doesn’t work well with such stepping outside of the applications boxed area.
-
-When in doubt we always recommend using Storage, which is simpler.
+Notice that just like in Java SE, the entries within the "JAR" are read only and can't be modified. You can't gain access to the actual file, only to the stream!
 
 === Storage
 
-https://www.codenameone.com/javadoc/com/codename1/io/Storage.html[Storage] is accessed via the link:http://www.codenameone.com/javadoc/com/codename1/io/Storage.html[`com.codename1.io.Storage`]
-class. It is not a hierarchy and contains the ability to list/delete and write to named storage entries.
+https://www.codenameone.com/javadoc/com/codename1/io/Storage.html[Storage] is accessed via the `Storage`
+class. It is a flat filesystem like interface and contains the ability to list/delete and write to named storage entries.
 
-The https://www.codenameone.com/javadoc/com/codename1/io/Storage.html[Storage] API also provides convenient methods to write objects to https://www.codenameone.com/javadoc/com/codename1/io/Storage.html[Storage] and read them from https://www.codenameone.com/javadoc/com/codename1/io/Storage.html[Storage]
+The `Storage` API also provides convenient methods to write objects to `Storage` and read them from `Storage`
 specifically `readObject` & `writeObject`.
 
-https://www.codenameone.com/javadoc/com/codename1/io/Storage.html[Storage] also offers a very simple API in the form of the https://www.codenameone.com/javadoc/com/codename1/io/Preferences.html[Preferences] class. The https://www.codenameone.com/javadoc/com/codename1/io/Preferences.html[Preferences] class allows developers
-to store simple variables, strings, numbers, booleans etc. in storage without wringing any storage code. This is a
-common usage within applications e.g. you have a server token that you need to store:
+TIP: The object in `Storage` are deleted when an app is uninstalled but are retained between application updates.
+
+The sample code below demonstrates listing the content of the storage, adding/viewing and deleting entries within the storage:
+
+[source,java]
+----
+Toolbar.setGlobalToolbar(true);
+Form hi = new Form("Storage", new BoxLayout(BoxLayout.Y_AXIS));
+hi.getToolbar().addCommandToRightBar("+", null, (e) -> {
+    TextField tf = new TextField("", "File Name", 20, TextField.ANY);
+    TextArea body = new TextArea(5, 20);
+    body.setHint("File Body");
+    Command ok = new Command("OK");
+    Command cancel = new Command("Cancel");
+    Command result = Dialog.show("File Name", BorderLayout.north(tf).add(BorderLayout.CENTER, body), ok, cancel);
+    if(ok == result) {
+        try(OutputStream os = Storage.getInstance().createOutputStream(tf.getText())) {
+            os.write(body.getText().getBytes("UTF-8"));
+            createFileEntry(hi, tf.getText());
+            hi.getContentPane().animateLayout(250);
+        } catch(IOException err) {
+            Log.e(err);
+        }
+    }
+});
+
+for(String file : Storage.getInstance().listEntries()) {
+    createFileEntry(hi, file);
+}
+hi.show();
+
+private void createFileEntry(Form hi, String file) {
+   Label fileField = new Label(file);
+   Button delete = new Button();
+   Button view = new Button();
+   FontImage.setMaterialIcon(delete, FontImage.MATERIAL_DELETE);
+   FontImage.setMaterialIcon(view, FontImage.MATERIAL_OPEN_IN_NEW);
+   Container content = BorderLayout.center(fileField);
+   int size = Storage.getInstance().entrySize(file);
+   content.add(BorderLayout.EAST, BoxLayout.encloseX(new Label(size + "bytes"), delete, view));
+   delete.addActionListener((e) -> {
+       Storage.getInstance().deleteStorageFile(file);
+       content.setY(hi.getWidth());
+       hi.getContentPane().animateUnlayoutAndWait(150, 255);
+       hi.removeComponent(content);
+       hi.getContentPane().animateLayout(150);
+   });
+   view.addActionListener((e) -> {
+       try(InputStream is = Storage.getInstance().createInputStream(file)) {
+           String s = Util.readToString(is, "UTF-8");
+           Dialog.show(file, s, "OK", null);
+       } catch(IOException err) {
+           Log.e(err);
+       }
+   });
+   hi.add(content);
+}
+----
+
+
+.List of files within the storage
+image::img/developer-guide/storage-list.png[List of files within the storage]
+
+.Content of a file added to the storage
+image::img/developer-guide/storage-content.png[Content of a file added to the storage]
+
+==== The Preferences API
+
+`Storage` also offers a very simple API in the form of the https://www.codenameone.com/javadoc/com/codename1/io/Preferences.html[Preferences] class. The `Preferences` class allows developers
+to store simple variables, strings, numbers, booleans etc. in storage without writing any storage code. This is a common use case within applications e.g. you have a server token that you need to store you can store it like this:
 
 [source,java]
 ----
 Preferences.set("token", myToken);
-// token will be null if it was never set
+----
+
+You can then read the token like this:
+
+[source,java]
+----
 String token = Preferences.get("token", null);
 ----
 
+WARNING: This gets somewhat confusing with primitive numbers e.g. if you use `Preferences.set("primitiveLongValue", myLongNumber)` then invoke `Preferences.get("primitiveLongValue", 0)` you might get an exception! +
+This would happen because the value is physically a `Long` object but you are trying to get an `Integer`. The workaround is to remain consistent and use code like this `Preferences.get("primitiveLongValue", (long)0)`.
+
 === File System
 
-The file system is accessed via the link:http://www.codenameone.com/javadoc/com/codename1/io/FileSystemStorage.html[`com.codename1.io.FileSystemStorage`
-class]. It maps to the underlying OS’s file system API providing all the common operations on a file name from
-opening to renaming and deleting.
+https://www.codenameone.com/javadoc/com/codename1/io/FileSystemStorage.html[FileSystemStorage] provides file system access. It maps to the underlying OS’s file system API providing most of the common operations expected from a file API somewhat in the vain of `java.io.File` & `java.io.FileInputStream` e.g. opening, renaming, deleting etc.
 
-Notice that the file system API is somewhat platform specific in its behavior, all paths used the API should be
-absolute otherwise they are not guaranteed to work.
+Notice that the file system API is somewhat platform specific in its behavior. All paths used the API should be absolute otherwise they are not guaranteed to work.
+
+The main reason `java.io.File` & `java.io.FileInputStream` weren't supported directly has a lot to do with the richness of those two API's. They effectively allow saving a file anywhere, however mobile devices are far more restrictive and don't allow apps to see/modify files that are owned by other apps.
+
+==== File Paths & App Home
+
+All paths in `FileSystemStorage` are absolute, this simplifies the issue of portability significantly since the concept of relativity and current working directory aren't very portable.
+
+All URL's use the `/` as their path separator we try to enforce this behavior even in Windows.
+
+Directories end with the `/` character and thus can be easily distinguished by their name.
+
+The `FileSystemStorage` API provides a `getRoots()` call to list the root directories of the file system (you can then "dig in" via the `listFiles` API). However, this is confusing and unintuitive for developers.
+
+To simplify the process of creating/reading files we added the `getAppHomePath()` method. This method allows us to obtain the path to a directory where files can be stored/read.
+
+// HTML_ONLY_START
+We can use this directory to place an image to share as we did in the https://www.codenameone.com/manual/components.html#sharebutton-section[share sample].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+We can use this directory to place an image to share as we did in the <<sharebutton-section,share sample>>.
+////
+
+
+WARNING: A common Android hack is to write files to the SDCard storage to share them among apps. Android 4.x disabled the ability to write to arbitrary directories on the SDCard even when the appropriate permission was requested.
+
+A more advanced usage of the `FileSystemStorage` API can be a `FileSystemStorage` `Tree`:
+
+[source,java]
+----
+Form hi = new Form("FileSystemTree", new BorderLayout());
+TreeModel tm = new TreeModel() {
+    @Override
+    public Vector getChildren(Object parent) {
+        String[] files;
+        if(parent == null) {
+            files = FileSystemStorage.getInstance().getRoots();
+            return new Vector<Object>(Arrays.asList(files));
+        } else {
+            try {
+                files = FileSystemStorage.getInstance().listFiles((String)parent);
+            } catch(IOException err) {
+                Log.e(err);
+                files = new String[0];
+            }
+        }
+        String p = (String)parent;
+        Vector result = new Vector();
+        for(String s : files) {
+            result.add(p + s);
+        }
+        return result;
+    }
+
+    @Override
+    public boolean isLeaf(Object node) {
+        return !FileSystemStorage.getInstance().isDirectory((String)node);
+    }
+};
+Tree t = new Tree(tm) {
+    @Override
+    protected String childToDisplayLabel(Object child) {
+        String n = (String)child;
+        int pos = n.lastIndexOf("/");
+        if(pos < 0) {
+            return n;
+        }
+        return n.substring(pos);
+    }
+};
+hi.add(BorderLayout.CENTER, t);
+hi.show();
+----
+
+.Simple sample of a tree for the FileSystemStorage API
+image::img/developer-guide/filesystem-tree.png[Simple sample of a tree for the FileSystemStorage API]
+
+==== Storage vs. File System
+
+The question of storage vs. file system is often confusing for novice mobile developers. This embeds two separate questions:
+
+- Why are there 2 API's where one would have worked?
+- Which one should I pick?
+
+The main reasons for the 2 API's are technical. Many OS's provide 2 ways of accessing data specific to the app and this is reflected within the API. E.g. on Android the `FileSystemStorage` maps to API's such as `java.io.FileInputStream` whereas the `Storage` maps to `Context.openFileInput()`.
+
+The secondary reason for the two API's is conceptual. `FileSystemStorage` is more powerful and in a sense provides more ways to fail, this is compounded by the complex on-device behavior of the API. `Storage` is designed to be friendlier to the uninitiated and more portable.
+
+You should pick `Storage` unless you have a specific requirement that prevents it. Some API's such as `Capture` expect a `FileSystemStorage` URI so in those cases this would also be a requirement.
+
+Another case where `FileSystemStorage` is beneficial is the case of hierarchy or native API usage. If you need a a directory structure or need to communicate with a native API the `FileSystemStorage` approach is usually easier.
+
+IMPORTANT: In some OS's the `FileSystemStorage` API can find the content of the `Storage` API. As one is implemented on top of the other. This is undocumented behavior that can change at any moment!
+
+To summarize the differences between the 3 file storage options:
+
+.Compare Storage, FileSystem & Jar Resources
+[cols="4*",options="header"]
+|====
+| Option       | Storage                  | File System      | JAR Resource
+|*Main Use Case*| General application Data | Low level access| Ship data within the app
+|*Initial State*| Blank                   | Blank           | As defined by developer
+|*Modifiable*          | Yes | Yes | No
+|*Supports Hierarchies*| No | Yes | No
+|====
+
 
 === SQL
 
-Most new devices contain one version of sqlite or another; sqlite is a very lightweight SQL database designed
-for embedding into devices. For portability we recommend avoiding SQL altogether since it is both fragmented
-between devices (different sqlite versions) and isn’t supported on other devices.
+Most new devices contain one version of sqlite or another; sqlite is a very lightweight SQL database designed for embedding into devices. For portability we recommend avoiding SQL altogether since it is both fragmented between devices (different sqlite versions) and isn’t supported on all devices.
 
 In general SQL seems overly complex for most embedded device programming tasks.
 
-If you wish to use SQL and are willing to work around the limitations just use
+.Portability Of SQLite
+****
+SQLite is supported on iOS, Android, RIM, Desktop & JavaScript builds. However, the JavaScript version of SQL has been deprecated and isn't supported on all platforms.
+
+You will notice that at this time support is still missing from the Windows builds.
+
+The biggest issue with SQLite portability is in iOS. The SQLite version for most platforms is threadsafe and as a result very stable. However, the iOS version is not!
+
+This might not seem like a big deal normally, however if you forget to close a connection the GC might close it for you thus producing a crash. This is such a common occurrence that Codename One logs a warning when the GC collects a database resource on the simulator.
+****
+
+
+SQL is pretty powerful and very well suited for common tabular data. The Codename One SQL API is similar in spirit to JDBC but considerably simpler since many of the abstractions of JDBC designed for pluggable database architecture make no sense for a local database.
+
+The https://www.codenameone.com/javadoc/com/codename1/db/Database.html[Database] API is a high level abstraction that allows you to open an arbitrary database file using syntax such as:
 
 [source,java]
 ----
 Database db = Display.getInstance().openOrCreate(“databaseName”);
 ----
 
-Notice that db will be null if the SQL API isn’t supported on the given platform. You can invoke standard queries
-on the database and traverse it using a https://www.codenameone.com/javadoc/com/codename1/db/Cursor.html[Cursor] object.
+Some SQLite apps ship with a "ready made" database. We allow you to replace the DB file by using the code:
+
+[source,java]
+----
+String path = Display.getInstance().getDatabasePath(“databaseName”);
+----
+
+You can then use the `FileSystemStorage` class to write the content of your DB file into the path. Notice that it must be a valid SQLite file!
+
+This is very useful for applications that need to synchronize with a central server or applications that ship with a large database as part of their core product.
+
+Working with a database is pretty trivial, the application logic below can send arbitrary queries to the database and present the results in a `Table`. You can probably integrate this code into your app as a debugging tool:
+
+[source,java]
+----
+Toolbar.setGlobalToolbar(true);
+Style s = UIManager.getInstance().getComponentStyle("TitleCommand");
+FontImage icon = FontImage.createMaterial(FontImage.MATERIAL_QUERY_BUILDER, s);
+Form hi = new Form("SQL Explorer", new BorderLayout());
+hi.getToolbar().addCommandToRightBar("", icon, (e) -> {
+    TextArea query = new TextArea(3, 80);
+    Command ok = new Command("Execute");
+    Command cancel = new Command("Cancel");
+    if(Dialog.show("Query", query, ok, cancel) == ok) {
+        Database db = null;
+        Cursor cur = null;
+        try {
+            db = Display.getInstance().openOrCreate("MyDB.db");
+            if(query.getText().startsWith("select")) {
+                cur = db.executeQuery(query.getText());
+                int columns = cur.getColumnCount();
+                hi.removeAll();
+                if(columns > 0) {
+                    boolean next = cur.next();
+                    if(next) {
+                        ArrayList<String[]> data = new ArrayList<>();
+                        String[] columnNames = new String[columns];
+                        for(int iter = 0 ; iter < columns ; iter++) {
+                            columnNames[iter] = cur.getColumnName(iter);
+                        }
+                        while(next) {
+                            Row currentRow = cur.getRow();
+                            String[] currentRowArray = new String[columns];
+                            for(int iter = 0 ; iter < columns ; iter++) {
+                                currentRowArray[iter] = currentRow.getString(iter);
+                            }
+                            data.add(currentRowArray);
+                            next = cur.next();
+                        }
+                        Object[][] arr = new Object[data.size()][];
+                        data.toArray(arr);
+                        hi.add(BorderLayout.CENTER, new Table(new DefaultTableModel(columnNames, arr)));
+                    } else {
+                        hi.add(BorderLayout.CENTER, "Query returned no results");
+                    }
+                } else {
+                    hi.add(BorderLayout.CENTER, "Query returned no results");
+                }
+            } else {
+                db.execute(query.getText());
+                hi.add(BorderLayout.CENTER, "Query completed successfully");
+            }
+            hi.revalidate();
+        } catch(IOException err) {
+            Log.e(err);
+            hi.removeAll();
+            hi.add(BorderLayout.CENTER, "Error: " + err);
+            hi.revalidate();
+        } finally {
+            Util.cleanup(db);
+            Util.cleanup(cur);
+        }
+    }
+});
+hi.show();
+----
+
+.Querying the temp demo generated by the SQLDemo application
+image::img/developer-guide/sql-table.png[Querying the temp demo generated by the SQLDemo application]
+
+.Issuing a query
+image::img/developer-guide/sql-entry.png[Issuing a query]
+
 
 === Network Manager & Connection Request
 
-One of the more common problems in Network programming is spawning a new thread to handle the network
-operations. In Codename One this is done seamlessly and becomes unessential
-thanks to the link:http://www.codenameone.com/javadoc/com/codename1/io/NetworkManager.html[NetworkManager class],
-which effectively alleviates the need for managing network threads.  The connection request class can be used to
-facilitate WebService requests when coupled with the JSON/XML parsing capabilities.
+One of the more common problems in Network programming is spawning a new thread to handle the network operations. In Codename One this is done seamlessly and becomes unessential thanks to the http://www.codenameone.com/javadoc/com/codename1/io/NetworkManager.html[NetworkManager].
 
-Currently Codename One only supports http/https connections due to limitations inherent in many devices/network
-operator backends. To open a connection one needs to use a
-link:http://www.codenameone.com/javadoc/com/codename1/io/ConnectionRequest.html[ConnectionRequest]
-object, which has some similarities to the networking mechanism in JavaScript but is obviously somewhat more
-elaborate.
+`NetworkManager` effectively alleviates the need for managing network threads by managing the complexity of network threading.  The connection request class can be used to facilitate web service requests when coupled with the JSON/XML parsing capabilities.
 
-To send a get request to a URL one performs something like:
+To open a connection one needs to use a http://www.codenameone.com/javadoc/com/codename1/io/ConnectionRequest.html[ConnectionRequest]
+object, which has some similarities to the networking mechanism in JavaScript but is obviously somewhat more elaborate.
+
+You can send a get request to a URL using something like:
 
 [source,java]
 ----
-ConnectionRequest request = new ConnectionRequest();
-request.setUrl(url);
-request.setPost(false);
-request.setContentType(contentType);
-request.addRequestHeader(headerName, headerValue);
-requestElement.addArgument(parameter, value);
-request.addResponseListener(new ActionListener() {
-    public void actionPerformed(ActionEvent ev) {
-         NetworkEvent e = (NetworkEvent)ev;
-         // … process the response
-    }
+ConnectionRequest request = new ConnectionRequest(url, false);
+request.addResponseListener((e) -> {
+    // process the response
 });
 
 // request will be handled asynchronously
-NetworkManager.addToQueue(request);
+NetworkManager.getInstance().addToQueue(request);
 ----
 
-Notice that you can also implement the same thing and much more by avoiding the response listener code and
-instead overriding the methods of the https://www.codenameone.com/javadoc/com/codename1/io/ConnectionRequest.html[ConnectionRequest] class which offers multiple points to override e.g.
+Notice that you can also implement the same thing and much more by avoiding the response listener code and instead overriding the methods of the `ConnectionRequest` class which offers multiple points to override e.g.
 
 [source,java]
 ----
-ConnectionRequest request = new ConnectionRequest() {
+ConnectionRequest request = new ConnectionRequest(url, false) {
    protected void readResponse(InputStream input) {
         // just read from the response input stream
    }
@@ -197,15 +394,805 @@ ConnectionRequest request = new ConnectionRequest() {
        // manually then override this
    }
 };
+NetworkManager.getInstance().addToQueue(request);
 ----
 
+TIP: Notice that overriding `buildRequestBody(OutputStream)` will only work for `POST` requests and will replace writing the arguments
+
+IMPORTANT: You don't need to close the output/input streams passed to the request methods. They are implicitly cleaned up.
+
+`NetworkManager` also supports synchronous requests which work in a similar way to `Dialog` via the `invokeAndBlock` call and thus don't block the EDT footnote:[Event Dispatch Thread] illegally. E.g. you can do something like this:
+
+[source,java]
+----
+ConnectionRequest request = new ConnectionRequest(url, false);
+// request will be handled synchronously
+NetworkManager.getInstance().addToQueueAndWait(request);
+byte[] resultOfRequest = request.getData();
+----
+
+Notice that in this case the `addToQueueAndWait` method returned after the connection completed. Also notice that this was totally legal to do on the EDT!
+
+
+==== Threading
+
+By default the `NetworkManager` launches with a single network thread. This is sufficient for very simple applications that don't do too much networking but if you need to fetch many images concurrently and perform web services in parallel this might be an issue.
+
+WARNING: Once you increase the thread count there is no guarantee of order for your requests. Requests might not execute in the order with which you added them to the queue!
+
+To update the number of threads use:
+
+[source,java]
+----
+NetworkManager.getInstance().updateThreadCount(4);
+----
+
+All the callbacks in the `ConnectionRequest` occur on the network thread and *not on the EDT*!
+
+There is one exception to this rule which is the `postResponse()` method designed to update the UI after the networking code completes.
+
+IMPORTANT: Never change the UI from a `ConnectionRequest` callback. You can either use a listener on the `ConnectionRequest`, use `postResponse()` (which is the only exception to this rule) or wrap your UI code with `callSerially`.
+
+==== Arguments, Headers & Methods
+
+HTTP/S is a complex protocol that expects complex encoded data for its requests. Codename One tries to simplify and abstract most of these complexities behind common sense API's while still providing the full low level access you would expect from such an API.
+
+===== Arguments
+
+HTTP supports several "request methods", most commonly `GET` & `POST` but also a few others such as `HEAD`, `PUT`, `DELETE` etc.
+
+Arguments in HTTP are passed differently between `GET` and `POST` methods. That is what the `setPost` method in Codename One determines, whether arguments added to the request should be placed using the `GET` semantics or the `POST` semantics.
+
+So if we continue our example from above we can do something like this:
+
+[source,java]
+----
+ConnectionRequest request = new ConnectionRequest(url, false);
+request.addArgument("MyArgName", value);
+----
+
+This will implicitly add a get argument with the content of `value`. Notice that we don't really care what value is. It's implicitly HTTP encoded based on the get/post semantics. In this case it will use the get encoding since we passed `false` to the constructor.
+
+A simpler implementation could do something like this:
+
+[source,java]
+----
+ConnectionRequest request = new ConnectionRequest(url +
+    "MyArgName=" + Util.encodeUrl(value), false);
+----
+
+This would be almost identical but doesn't provide the convenience for switching back and forth between `GET`/`POST` and it isn't as fluent.
+
+We can skip the encoding in complex cases where server code expects illegal HTTP characters (this happens) using the `addArgumentNoEncoding` method. We can also add multiple arguments with the same key using `addArgumentArray`.
+
+===== Methods
+
+As we explained above, the `setPost()` method allows us to manipulate the get/post semantics of a request. This implicitly changes the `POST` or `GET` method submitted to the server.
+
+However, if you wish to have finer grained control over the submission process e.g. for making a `HEAD` request you can do this with code like:
+
+[source,java]
+----
+ConnectionRequest request = new ConnectionRequest(url, false);
+request.setHttpMethod("HEAD");
+----
+
+===== Headers
+
+When communicating with HTTP servers we often pass data within headers mostly for authentication/authorization but also to convey various properties.
+
+Some headers are builtin as direct API's e.g. content type is directly exposed within the API since it's a pretty common use case. We can set the content type of a post request using:
+
+[source,java]
+----
+ConnectionRequest request = new ConnectionRequest(url, true);
+request.setContentType("text/xml");
+----
+
+We can also add any arbitrary header type we want, e.g. a very common use case is basic authorization where the authorization header includes the Base64 encoded user/password combination as such:
+
+[source,java]
+----
+String authCode = user + ":" + password;
+String authHeader = "Basic " + Base64.encode(authCode.getBytes());
+request.addRequestHeader("Authorization", authHeader);
+----
+
+This can be quite tedious to do if you want all requests from your app to use this header. For this use case you can just use:
+
+[source,java]
+----
+String authCode = user + ":" + password;
+String authHeader = "Basic " + Base64.encode(authCode.getBytes());
+NetworkManager.getInstance().addDefaultHeader("Authorization", authHeader);
+----
+
+===== Server Headers
+
+Server returned headers are a bit trickier to read. We need to subclass the connection request and override the `readHeaders` method e.g.:
+
+[source,java]
+----
+ConnectionRequest request = new ConnectionRequest(url, false) {
+    protected void readHeaders(Object connection) throws IOException {
+        String[] headerNames = getHeaderFieldNames(connection);
+        for(String headerName : headerNames) {
+            String headerValue = getHeader(headerName);
+            //....
+        }
+    }
+    protected void readResponse(InputStream input) {
+        // just read from the response input stream
+    }
+};
+NetworkManager.getInstance().addToQueue(request);
+----
+
+Here we can extract the headers one by one to handle complex headers such as cookies, authentication etc.
+
+===== Error Handling
+
+As you noticed above practically all of the methods in the `ConectionRequest` throw `IOException`. This allows you to avoid the `try`/`catch` semantics and just let the error propagate up the chain so it can be handled uniformly by the application.
+
+There are two distinct placed where you can handle a networking error:
+
+- The `ConnectionRequest` - by overriding callback methods
+- The `NetworkManager` error handler
+
+Notice that the `NetworkManager` error handler takes precedence thus allowing you to define a global policy for network error handling by consuming errors.
+
+E.g. if I would like to block all network errors from showing anything to the user I could do something like this:
+
+[source,java]
+----
+NetworkManager.getInstance().addToQueue(request);
+NetworkManager.getInstance().addErrorListener((e) -> e.consume());
+----
+
+The error listener is invoked first with the https://www.codenameone.com/javadoc/com/codename1/io/NetworkEvent.html[NetworkEvent] matching the error. Consuming the event prevents it from propagating further down the chain into the `ConnectionRequest` callbacks.
+
+We can also override the error callbacks of the various types in the request e.g. in the case of a server error code we can do:
+
+[source,java]
+----
+ConnectionRequest request = new ConnectionRequest(url, false) {
+    protected void handleErrorResponseCode(int code, String message) {
+        if(code == 444) {
+            // do something
+        }
+    }
+    protected void readResponse(InputStream input) {
+        // just read from the response input stream
+    }
+};
+NetworkManager.getInstance().addToQueue(request);
+----
+
+IMPORTANT: The error callback callback is triggered in the network thread! +
+As a result it can't access the UI to show a `Dialog` or anything like that.
+
+Another approach is to use the `setFailSilently(true)` method on the `ConnectionRequest`. This will prevent the `ConnectionRequest` from displaying any errors to the user. It's a very powerful strategy if you use the synchronous version of the API's e.g.:
+
+[source,java]
+----
+ConnectionRequest request = new ConnectionRequest(url, false);
+request.setFailSilently(true);
+NetworkManager.getInstance().addToQueueAndWait(request);
+if(request.getResponseCode() != 200) {
+    // probably an error...
+}
+----
+
+TIP: This code will only work with the synchronous "AndWait" version of the method since the response code will take a while to return for the non-wait version.
+
+===== Error Stream
+
+When we get an error code that isn't 200/300 we ignore the result. This is problematic as the result might contain information we need. E.g. many webservices provide further XML/JSON based details describing the reason for the error code.
+
+Calling `setReadResponseForErrors(true)` will trigger a mode where even errors will receive the `readResponse` callback with the error stream. This also means that API's like `getData` and the listener API's will also work correctly in case of error.
+
+==== GZIP
+
+Gzip is a very common compression format based on the lz algorithm, it’s used by web servers around the world to compress data.
+
+Codename One supports https://www.codenameone.com/javadoc/com/codename1/io/gzip/GZIPInputStream.html[GZipInputStream] and https://www.codenameone.com/javadoc/com/codename1/io/gzip/GZIPOutputStream.html[GZipOutputStream], which allow you to compress data seamlessly into a stream and extract compressed data from a stream. This is very useful and can be applied to every arbitrary stream.
+
+Codename One also features a https://www.codenameone.com/javadoc/com/codename1/io/gzip/GZConnectionRequest.html[GZConnectionRequest], which will automatically unzip an HTTP response if it is indeed gzipped. Notice that some devices (iOS) always request gzip’ed data and always decompress it for us, however in the case of iOS it doesn’t remove the gziped header. The `GZConnectionRequest` is aware of such behaviors so it's better to use that when connecting to the network (if applicable).
+
+By default `GZConnectionRequest` doesn't request gzipped data (only unzips it when its received) but its pretty easy to do so just add the HTTP header `Accept-Encoding: gzip` e.g.:
+
+[source,java]
+----
+GZConnectionRequest con = new GZConnectionRequest();
+con.addRequestHeader("Accept-Encoding", "gzip");
+----
+
+Do the rest as usual and you should have smaller responses from the servers.
+
+==== File Upload
+
+https://www.codenameone.com/javadoc/com/codename1/io/MultipartRequest.html[MultipartRequest] tries to simplify the process of uploading a file from the local device to a remote server.
+
+You can always submit data in the `buildRequestBody` but this is flaky and has some limitations in terms of devices/size allowed. HTTP standardized file upload capabilities thru the multipart request protocol, this is implemented by countless servers and is well documented. Codename One supports this out of the box:
+
+[source,java]
+----
+MultipartRequest request = new MultipartRequest();
+request.setUrl(url);
+request.addData("myFileName", fullPathToFile, "text/plain")
+NetworkManager.getInstance().addToQueue(request);
+----
+
+TIP: `MultipartRequest` is a `ConnectionRequest` most stuff you expect from there should work. Even addArgument etc.
+
+Since we assume most developers reading this will be familiar with Java here is the way to implement the multipart upload in the servlet API:
+
+[source,java]
+----
+@WebServlet(name = "UploadServlet", urlPatterns = {"/upload"})
+@MultipartConfig(fileSizeThreshold = 1024 * 1024 * 100, // 10 MB
+        maxFileSize = 1024 * 1024 * 150, // 50 MB
+        maxRequestSize = 1024 * 1024 * 200)      // 100 MB
+public class UploadServlet extends HttpServlet {
+
+    @Override
+    public void doPost(HttpServletRequest req, HttpServletResponse res)
+            throws ServletException, IOException {
+        Collection<Part> parts = req.getParts();
+        Part data = parts.iterator().next();
+        try(InputStream is = data.getInputStream()) {}
+            // store or do something with the input stream
+        }
+    }
+}
+----
+
+
+==== Parsing
+
+Codename One has several built in parsers for JSON, XML, CSV & Properties formats. You can use those parsers to read data from the Internet or data that is shipping with your product. E.g. use the CSV data to setup default values for your application.
+
+All our parsers are designed with simplicity and small distribution size; they don't validate and will fail in odd ways when faced with broken data. The main logic behind this is that validation takes up CPU time on the device where CPU is a precious resource.
+
+===== Parsing CSV
+
+CSV is probably the easiest to use, the "Comma Separated Values" format is just a list of values separated by commas (or some other character) with new lines to indicate another row in the table. These usually map well to an Excel spreadsheet or database table and are supported by default in all spreadsheets.
+
+To parse a CSV just use the https://www.codenameone.com/javadoc/com/codename1/io/CSVParser.html[CSVParser] class as such:
+
+[source,java]
+----
+Form hi = new Form("CSV Parsing", new BorderLayout());
+CSVParser parser = new CSVParser();
+try(Reader r = new CharArrayReader("1997,Ford,E350,\"Super, \"\"luxurious\"\" truck\"".toCharArray())) {
+    String[][] data = parser.parse(r);
+    String[] columnNames = new String[data[0].length];
+    for(int iter=  0 ; iter < columnNames.length ; iter++) {
+        columnNames[iter] = "Col " + (iter + 1);
+    }
+    TableModel tm = new DefaultTableModel(columnNames, data);
+    hi.add(BorderLayout.CENTER, new Table(tm));
+} catch(IOException err) {
+    Log.e(err);
+}
+hi.show();
+----
+
+.CSV parsing results, notice the properly escaped parentheses and comma
+image::img/developer-guide/csv-parsing.png[CSV parsing results, notice the properly escaped parentheses and comma]
+
+The data contains a two dimensional array of the CSV content. You can change the delimiter character by using the `CSVParser` constructor that accepts a character.
+
+IMPORTANT: Notice that we used `CharArrayReader` from the `com.codename1.io` package for this sample. Normally you would want to use `java.util.InputStreamReader` for real world data.
+
+===== JSON
+
+The JSON ("Java Script Object Notation") format is popular on the web for passing values to/from webservices since it works so well with JavaScript. Parsing JSON is just as easy but has two different variations. You can use the https://www.codenameone.com/javadoc/com/codename1/io/JSONParser.html[JSONParser] class to build a tree of the JSON data as such:
+
+[source,java]
+----
+JSONParser parser = new JSONParser();
+Hashtable response = parser.parse(reader);
+----
+
+The response is a `Map` containing a nested hierarchy of `Collection` (`java.util.List`), Strings and numbers to represent the content of the submitted JSON. To extract the data from a specific path just iterate the `Map` keys and recurs into it.
+
+The sample below uses results from https://anapioficeandfire.com/[an API of ice and fire] that queries structured data about the "Song Of Ice & Fire" book series. Here is a sample result returned from the API for the query http://www.anapioficeandfire.com/api/characters?page=5&pageSize=3 :
+
+[source,javascript]
+----
+[
+  {
+    "url": "http://www.anapioficeandfire.com/api/characters/13",
+    "name": "Chayle",
+    "culture": "",
+    "born": "",
+    "died": "In 299 AC, at Winterfell",
+    "titles": [
+      "Septon"
+    ],
+    "aliases": [],
+    "father": "",
+    "mother": "",
+    "spouse": "",
+    "allegiances": [],
+    "books": [
+      "http://www.anapioficeandfire.com/api/books/1",
+      "http://www.anapioficeandfire.com/api/books/2",
+      "http://www.anapioficeandfire.com/api/books/3"
+    ],
+    "povBooks": [],
+    "tvSeries": [],
+    "playedBy": []
+  },
+  {
+    "url": "http://www.anapioficeandfire.com/api/characters/14",
+    "name": "Gillam",
+    "culture": "",
+    "born": "",
+    "died": "",
+    "titles": [
+      "Brother"
+    ],
+    "aliases": [],
+    "father": "",
+    "mother": "",
+    "spouse": "",
+    "allegiances": [],
+    "books": [
+      "http://www.anapioficeandfire.com/api/books/5"
+    ],
+    "povBooks": [],
+    "tvSeries": [],
+    "playedBy": []
+  },
+  {
+    "url": "http://www.anapioficeandfire.com/api/characters/15",
+    "name": "High Septon",
+    "culture": "",
+    "born": "",
+    "died": "",
+    "titles": [
+      "High Septon",
+      "His High Holiness",
+      "Father of the Faithful",
+      "Voice of the Seven on Earth"
+    ],
+    "aliases": [
+      "The High Sparrow"
+    ],
+    "father": "",
+    "mother": "",
+    "spouse": "",
+    "allegiances": [],
+    "books": [
+      "http://www.anapioficeandfire.com/api/books/5",
+      "http://www.anapioficeandfire.com/api/books/8"
+    ],
+    "povBooks": [],
+    "tvSeries": [
+      "Season 5"
+    ],
+    "playedBy": [
+      "Jonathan Pryce"
+    ]
+  }
+]
+----
+
+We will place that into a file named "anapioficeandfire.json" in the src directory to make the next sample simpler:
+
+[source,java]
+----
+Form hi = new Form("JSON Parsing", new BoxLayout(BoxLayout.Y_AXIS));
+JSONParser json = new JSONParser();
+try(Reader r = new InputStreamReader(Display.getInstance().getResourceAsStream(getClass(), "/anapioficeandfire.json"), "UTF-8")) {
+    Map<String, Object> data = json.parseJSON(r);
+    java.util.List<Map<String, Object>> content = (java.util.List<Map<String, Object>>)data.get("root"); // <1>
+    for(Map<String, Object> obj : content) { // <2>
+        String url = (String)obj.get("url");
+        String name = (String)obj.get("name");
+        java.util.List<String> titles =  (java.util.List<String>)obj.get("titles"); // <3>
+        if(name == null || name.length() == 0) {
+            java.util.List<String> aliases = (java.util.List<String>)obj.get("aliases");
+            if(aliases != null && aliases.size() > 0) {
+                name = aliases.get(0);
+            }
+        }
+        MultiButton mb = new MultiButton(name);
+        if(titles != null && titles.size() > 0) {
+            mb.setTextLine2(titles.get(0));
+        }
+        mb.addActionListener((e) -> Display.getInstance().execute(url));
+        hi.add(mb);
+    }
+} catch(IOException err) {
+    Log.e(err);
+}
+hi.show();
+----
+
+<1> The `JSONParser` returns a `Map` which is great if the root object is a `Map` but in some cases its a list of elements (as is the case above). In this case a special case "root" element is created to contain the actual list of elements.
+
+<2> We rely that the entries are all maps, this might not be the case for every API type.
+
+<3> Notice that the "titles" and "aliases" entries are both lists of elements. We use `java.util.List` to avoid a clash with `com.codename1.ui.List`.
+
+.Parsed JSON result, clicking the elements opens the URL from the JSON
+image::img/developer-guide/json-parsing.png[Parsed JSON result, clicking the elements opens the URL from the JSON]
+
+TIP: The structure of the returned map is sometimes unintuitive when looking at the raw JSON. The easiest thing to do is set a breakpoint on the method and use the inspect variables capability of your IDE to inspect the returned element hierarchy while writing the code to extract that data
+
+
+An alternative approach is to use the static data parse() method of the `JSONParser` class and implement a callback parser e.g.:
+
+`JSONParser.parse(reader, callback);`
+
+Notice that a static version of the method is used! The callback object is an instance of the `JSONParseCallback` interface, which includes multiple methods. These methods are invoked by the parser to indicate internal parser states, this is similar to the way traditional XML SAX event parsers work.
+
+===== XML Parsing
+
+The https://www.codenameone.com/javadoc/com/codename1/xml/XMLParser.html[XMLParser] started its life as an HTML parser built for displaying mobile HTML. That usage has since been deprecated but the parser can still parse many HTML pages and is very "loose" in terms of verification. This is both good and bad as the parser will work with invalid data without complaining.
+
+The simplest usage of `XMLParser` looks a bit like this:
+
+[source,java]
+----
+XMLParser parser = new XMLParser();
+Element elem = parser.parse(reader);
+----
+
+The https://www.codenameone.com/javadoc/com/codename1/xml/Element.html[Element] contains children and attributes. It represents a tag within the XML document and even the root document itself. You can iterate over the XML tree to extract the data from within the XML file.
+
+// HTML_ONLY_START
+We've had a great sample of working with `XMLParser` in the
+https://www.codenameone.com/manual/components.html#tree-section[Tree Section] of this guide.
+// HTML_ONLY_END
+////
+//PDF_ONLY
+We've had a great sample of working with `XMLParser` in the <<tree-section,Tree Section>> of this guide.
+////
+
+`XMLParser` has the complimentary https://www.codenameone.com/javadoc/com/codename1/xml/XMLWriter.html[XMLWriter] class which can generate XML from the `Element` hierarchy. This allows a developers to mutate (modify) the elements and save them to a writer stream.
+
+===== XPath Processing
+
+The https://www.codenameone.com/javadoc/com/codename1/processing/Result.html[Result] class provides a subset of
+http://www.w3schools.com/xsl/xpath_intro.asp[XPath], but it is not limited to just XML documents, it can also work with JSON documents, and even with raw `Map` objects.
+
+Lets start by demonstrating how to process a response from the
+https://developers.google.com/maps/documentation/geocoding/[Google Reverse Geocoder API].  Lets start with this XML snippet:
+
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+<GeocodeResponse>
+  <status>OK</status>
+  <result> <!-- (irrelevant content removed) -->
+      <address_component>
+          <long_name>London</long_name>
+          <short_name>London</short_name>
+          <type>locality</type>
+          <type>political</type>
+      </address_component>
+      <!-- (irrelevant content removed) -->
+     <address_component>
+          <long_name>Ontario</long_name>
+          <short_name>ON</short_name>
+          <type>administrative_area_level_1</type>
+          <type>political</type>
+      </address_component>
+      <address_component>
+         <long_name>Canada</long_name>
+         <short_name>CA</short_name>
+         <type>country</type>
+         <type>political</type>
+      </address_component>
+  </result>
+</GeocodeResponse>
+----
+
+We want to extract some of the data above into simpler string results. We can do this using:
+
+[source,java]
+----
+Result result = Result.fromContent(input, Result.XML);
+String country = result.getAsString("/result/address_component[type='country']/long_name");
+String region = result.getAsString("/result/address_component[type='administrative_area_level_1']/long_name");
+String city = result.getAsString("/result/address_component[type='locality']/long_name");
+----
+
+If you are at all familiar with processing responses from webservices, you will notice that what would normally require several lines of code of selecting and testing nodes in regular java can now be done in a single line using the new path expressions.
+
+In the code above, input can be any of:
+
+- `InputStream` directly from `ConnectionRequest.readResponse(java.io.InputStream)`.
+- XML or JSON document in the form of a {@code String}</li>
+- XML DOM https://www.codenameone.com/javadoc/com/codename1/xml/Element.html[Element] returned from https://www.codenameone.com/javadoc/com/codename1/xml/XMLParser.html[XMLParser]
+- JSON DOM `Map` returned from https://www.codenameone.com/javadoc/com/codename1/io/JSONParser.html[JSONParser]
+
+To use the expression processor when calling a webservice, you could use something like the following to parse JSON (notice this is interchangeable between JSON and XML):
+
+
+[source,java]
+----
+Form hi = new Form("Location", new BoxLayout(BoxLayout.Y_AXIS));
+hi.add("Pinpointing Location");
+Display.getInstance().callSerially(() -> {
+    Location l = Display.getInstance().getLocationManager().getCurrentLocationSync();
+    ConnectionRequest request = new ConnectionRequest("http://maps.googleapis.com/maps/api/geocode/json", false) {
+        private String country;
+        private String region;
+        private String city;
+        private String json;
+
+        @Override
+        protected void readResponse(InputStream input) throws IOException {
+                Result result = Result.fromContent(input, Result.JSON);
+                country = result.getAsString("/results/address_components[types='country']/long_name");
+                region = result.getAsString("/results/address_components[types='administrative_area_level_1']/long_name");
+                city = result.getAsString("/results/address_components[types='locality']/long_name");
+                json = result.toString();
+        }
+
+        @Override
+        protected void postResponse() {
+            hi.removeAll();
+            hi.add(country);
+            hi.add(region);
+            hi.add(city);
+            hi.add(new SpanLabel(json));
+            hi.revalidate();
+        }
+    };
+    request.setContentType("application/json");
+    request.addRequestHeader("Accept", "application/json");
+    request.addArgument("sensor", "true");
+    request.addArgument("latlng", l.getLatitude() + "," + l.getLongitude());
+
+    NetworkManager.getInstance().addToQueue(request);
+});
+hi.show();
+[source,java]
+----
+
+The returned JSON looks something like this (notice it's snipped because the data is too long):
+
+[source,javascript]
+----
+{
+  "status": "OK",
+  "results": [
+    {
+      "place_id": "ChIJJ5T9-iFawokRTPGaOginEO4",
+      "formatted_address": "280 Broadway, New York, NY 10007, USA",
+      "address_components": [
+        {
+          "short_name": "280",
+          "types": ["street_number"],
+          "long_name": "280"
+        },
+        {
+          "short_name": "Broadway",
+          "types": ["route"],
+          "long_name": "Broadway"
+        },
+        {
+          "short_name": "Lower Manhattan",
+          "types": [
+            "neighborhood",
+            "political"
+          ],
+          "long_name": "Lower Manhattan"
+        },
+        {
+          "short_name": "Manhattan",
+          "types": [
+            "sublocality_level_1",
+            "sublocality",
+            "political"
+          ],
+          "long_name": "Manhattan"
+        },
+        {
+          "short_name": "New York",
+          "types": [
+            "locality",
+            "political"
+          ],
+          "long_name": "New York"
+        },
+        {
+          "short_name": "New York County",
+          "types": [
+            "administrative_area_level_2",
+            "political"
+          ],
+          "long_name": "New York County"
+        },
+        {
+          "short_name": "NY",
+          "types": [
+            "administrative_area_level_1",
+            "political"
+          ],
+          "long_name": "New York"
+        },
+        {
+          "short_name": "US",
+          "types": [
+            "country",
+            "political"
+          ],
+          "long_name": "United States"
+        },
+        {
+          "short_name": "10007",
+          "types": ["postal_code"],
+          "long_name": "10007"
+        },
+        {
+          "short_name": "1868",
+          "types": ["postal_code_suffix"],
+          "long_name": "1868"
+        }
+      ],
+      "types": ["street_address"],
+      "geometry": {
+        "viewport": {
+          "northeast": {
+            "lng": -74.0044642197085,
+            "lat": 40.7156470802915
+          },
+          "southwest": {
+            "lng": -74.0071621802915,
+            "lat": 40.7129491197085
+          }
+        },
+        "location_type": "ROOFTOP",
+        "location": {
+          "lng": -74.00581319999999,
+          "lat": 40.7142981
+        }
+      }
+    }
+    /* SNIPED the rest */
+  ]
+}
+----
+
+.Running the geocode sample above in the simulator
+image::img/developer-guide/processing-package.png[Running the geocode sample above in the simulator]
+
+
+The XML processor currently handles global selections by using a double slash anywhere within the expression, for example:
+
+[source,java]
+----
+// get all address_component names anywhere in the document with a type "political"
+String array[] = result.getAsStringArray("//address_component[type='political']/long_name");
+
+// get all types anywhere under the second result (dimension is 0-based)
+String array[] = result.getAsStringArray("/result[1]//type");
+----
+
+
+NOTE: Notice that Google’s JSON webservice uses plural form for each of the node names in that API  (ie. results, address_components, and types) where they don’t in the XML services (ie result, address_component etc.)
+
+====== Second Example
+
+It also possible to do some more complex expressions.  We’ll use the following XML fragment for the next batch of examples:
+
+[source,xml]
+----
+<rankings type="aus" gender="male" date="2011-12-31">
+    <player id="1036" coretennisid="6752" rank="1" delta="0" singlespoints="485000" doublespoints="675" deductedpoints="0" totalpoints="485675">
+        <firstname>Bernard</firstname>
+        <lastname>Tomic</lastname>
+        <town>SOUTHPORT</town>
+        <state>QLD</state>
+        <dob>1992-10-21</dob>
+    </player>
+    <player id="2585" coretennisid="1500" rank="2" delta="0" singlespoints="313500" doublespoints="12630" deductedpoints="0" totalpoints="326130">
+        <firstname>Mathew</firstname>
+        <lastname>Ebden</lastname>
+        <town>CHURCHLANDS</town>
+        <state>WA</state>
+        <dob>1987-11-26</dob>
+    </player>
+    <player id="6457" coretennisid="287" rank="3" delta="0" singlespoints="132500" doublespoints="1500" deductedpoints="0" totalpoints="134000">
+       <firstname>Lleyton</firstname>
+       <lastname>Hewitt</lastname>
+       <town>EXETER</town>
+       <state>SA</state>
+       <dob>1981-02-24</dob>
+    </player>
+    <!-- ... etc ... -->
+</rankings>
+----
+
+Above, if you want to select the IDs of all players that are ranked in the top 2, you can use an expression like:
+
+[source,java]
+----
+int top2[] = result.getAsIntegerArray("//player[@rank < 3]/@id");
+----
+
+TIP: Notice above that the expression is using an attribute for selecting both rank and id.  In JSON documents, if you attempt to select an attribute, it will look for a child node under the attribute name you ask for)
+
+If a document is ordered, you might want to select nodes by their position, for example:
+
+[source,java]
+----
+String first2[] = result.getAsStringArray("//player[position() < 3]/firstname");
+
+String secondLast = result.getAsString("//player[last() - 1]/firstName");
+----
+
+It is also possible to select parent nodes, by using the ‘..’ expression.  For example:
+
+
+[source,java]
+----
+int id = result.getAsInteger("//lastname[text()='Hewitt']/../@id");
+----
+
+Above, we globally find a lastname element with a value of ‘Hewitt’, then grab the parent node of lastname which happens to be the player node, then grab the id attribute from the player node. Alternatively, you could get the same result from the following simpler statement:
+
+[source,java]
+----
+int id = result.getAsInteger("//player[lastname='Hewitt']/@id");
+----
+
+It is also possible to nest expressions, for example:
+
+
+[source,java]
+----
+String id=result.getAsInteger("//player[//address[country/isocode='CA']]/@id");
+----
+
+In the above example, if the player node had an address object, we’d be selecting all players from Canada.  This is a simple example of a nested expression, but they can get much more complex, which will be required as the documents themselves get more complex. +
+Moving on, to select a node based on the existence of an attribute:
+
+[source,java]
+----
+int id[] = result.getAsIntegerArray("//player[@rank]/@id");
+----
+
+Above, we selected the IDs of all ranked players.  Conversely, we can select the non-ranked players like this:
+
+
+[source,java]
+----
+int id[] = result.getAsIntegerArray("//player[@rank=null]/@id");
+----
+
+NOTE: Logical not (!) operators currently are not implemented)
+
+You can also select by the existence of a child node
+
+
+[source,java]
+----
+int id[] = result.getAsIntegerArray("//player[middlename]/@id");
+----
+
+Above, we selected all players that have a middle name.<br/>
+Keep in mind that the Codename One path expression language is not a full implementation of XPath 1.0, but does already handle many of the most useful features of the specification.
+
+===== Properties Files
+
+https://www.codenameone.com/javadoc/com/codename1/io/Properties.html[Properties] files are standard key/value pairs encoded into a text file. This file format is very familiar to Java developers and the Codename One specific version tries to be as close as possible to the original Java implementation.
+
+Notice that properties file both in Java proper and in Codename One don't support non-ascii characters. In order to encode unicode values into the properties file format you should use the `native2ascii` tool that ships with the JDK.
 
 === Debugging Network Connections
 
 .Debugging Network Connections
-image::img/developer-guide/debug-network-conn.png[Debugging Network Connections]
+image::img/developer-guide/network-monitor.png[Debugging Network Connections]
 
-Codename One includes a Network Monitor tool which you can access via the file menu of the simulator, this tool reflects all the requests made through the connection requests and echos them all. Allowing you to track issues in your code/web service and see everything “going through the wire”.
+Codename One includes a Network Monitor tool which you can access via the simulator menu option. This tool reflects all the requests made through the connection requests and displays them in the left pane. This allows you to track issues in your code/web service and see everything the is "going through the wire".
 
 This is a remarkably useful tool for optimizing and for figuring out what exactly is happening with your server connection logic.
 
@@ -221,113 +1208,183 @@ These all delegate to a feature in https://www.codenameone.com/javadoc/com/coden
 
 `ConnectionRequest.setDestinationStorage(fileName)`/`ConnectionRequest.setDestinationFile(fileName)`;
 
-Both of which simplifies the whole process of downloading a file.
+Both of which simplify the whole process of downloading a file.
+
+===== Downloading Images
+
+Codename One has multiple ways to download an image and the general recommendation is the https://www.codenameone.com/javadoc/com/codename1/ui/URLImage.html[URLImage].
+However, the `URLImage` assumes that you know the size of the image in advance or that you are willing to resize it. In that regard it works great for some use cases but not so much for others.
+
+The download methods mentioned above are great alternatives but they are a bit verbose when working with images and don't provide fine grained control over the `ConnectionRequest` e.g. making a `POST` request to get an image.
+
+TIP: Adding global headers is another use case but you can use
+https://www.codenameone.com/javadoc/com/codename1/io/NetworkManager.html#addDefaultHeader-java.lang.String-java.lang.String-[addDefaultHeader]
+to add those.
+
+To make this process simpler there is a set of helper methods in
+https://www.codenameone.com/javadoc/com/codename1/io/ConnectionRequest.html#downloadImageToStorage-java.lang.String-com.codename1.util.SuccessCallback-[ConnectionRequest that downloads images directly].
+
+These methods complement the `Util` methods but go a bit further and feature very terse syntax e.g. you can just
+download a `ConnectionRequest` to `Storage` using code like this:
+
+[source,java]
+----
+request.downloadImageToStorage(url, (img) -> theImageIsHereDoSomethingWithIt(img));
+----
+
+This effectively maps the `ConnectionRequest` directly to a https://www.codenameone.com/javadoc/com/codename1/util/SuccessCallback.html[SuccessCallback] for further processing.
 
 === Webservice Wizard
 
-The Webservice Wizard can be invoked directly from the plugin. It generates stubs for the client side that allow
-performing simple method invocations on the server. It also generates a servlet that can be installed on any
-servlet container to intercept client side calls.
+The Webservice Wizard can be invoked directly from the plugin. It generates stubs for the client side that allow performing simple method invocations on the server. It also generates a servlet that can be installed on any servlet container to intercept client side calls.
 
-There are limits to the types of values that can be passed via the webservice wizard protocol but it is highly efficient
-since it is a binary protocol and very extensible thru object externalization. All methods are provided both as
-asynchronous and synchronous calls for the convenience of the developer.
+There are limits to the types of values that can be passed via the webservice wizard protocol but it is highly efficient since it is a binary protocol and very extensible thru object externalization. All methods are provided both as asynchronous and synchronous calls for the convenience of the developer.
 
-=== Network Services
+.The first step in creating a client/server connection using the webservice wizard is to create a web application
+image::img/developer-guide/webservice-wizard-step1-create-webapp.png[The first step in creating a client/server connection using the webservice wizard is to create a web application]
 
-Codename One ships with a few default bindings for common network services, e.g. for downloading, caching
-images locally, RSS etc. You can find out more about these services in
-the link:http://www.codenameone.com/javadoc/com/codename1/io/services/package-summary.html[services package].
+.Any name will do
+image::img/developer-guide/webservice-wizard-step2-any-name-will-do.png[Any name will do]
 
-Of note is the MultiPartRequest, which allows submitting large blocks of data to a server without the limitations of typical requests. It includes special API’s to add files thus allows upload of images, video etc. Notice that the server to which the upload request submits data needs to be able to process a multipart request, which is a special mime request.
+Normally you should have a server setup locally. I use Tomcat since it's really trivial and I don't really need much but there are many great Java webservers out there and this should work with all of them!
 
-=== UI Bindings & Utilities
+.Setup your webserver in the IDE
+image::img/developer-guide/webservice-wizard-step3-setup-your-webserver.png[Setup your webserver in the IDE]
 
-Codename One provides several tools to simplify the path between networking/IO & GUI. A common task of showing a wait dialog or progress indication while fetching network data can be simplified by using the https://www.codenameone.com/javadoc/com/codename1/components/InfiniteProgress.html[InfiniteProgress] class e.g.:
+.Configure the application server to the newly created app, notice the application context value which we will use later
+image::img/developer-guide/webservice-wizard-step4-configure-the-app-notice-context-path.png[Configure the application server to the newly created app, notice the application context value which we will use later]
 
-[source,java]
-----
-InfiniteProgress ip = new InfiniteProgress();
-Dialog dlg = ip.showInifiniteBlocking();
-request.setDisposeOnCompletion(dlg);
-----
+.In the main Codename One project right click and select the WebService Wizard option
+image::img/developer-guide/webservice-wizard-step5-main-project-rightclick-select-webservice-wizard.png[In the main Codename One project right click and select the WebService Wizard option]
 
-The process of showing a progress bar for a long IO operation such as downloading is automatically mapped to the IO stream in Codename One using the https://www.codenameone.com/javadoc/com/codename1/components/SliderBridge.html[SliderBridge] class.
+.Set the package and class name for the webservice abstraction (notice this isn't your main class name) and then add the methods you want in the webservice
+image::img/developer-guide/webservice-wizard-step6-set-package-and-class-names-add-methods.png[Set the package and class name for the webservice abstraction (notice this isn't your main class name) and then add the methods you want in the webservice]
 
-=== Logging & Crash Protection
+.Add the methods and their arguments/return types. Once you finished adding all of those press the "Generate" button
+image::img/developer-guide/webservice-wizard-step7-add-methods.png[Add the methods and their arguments/return types. Once you finished adding all of those press the "Generate" button]
 
-Codename One includes a https://www.codenameone.com/javadoc/com/codename1/io/Log.html[Log] API that allows developers to just invoke `Log.p(String)` or `Log.e(Throwable)` to log information to storage.
+TIP: The types of arguments are pretty limited however you can pass an arbitrary `Externalizable` object which can be "anything"
 
-As part of the premium cloud features it is possible to invoke Log.sendLog() in order to email a log directly to the developer account. Codename One can do that seamlessly based on changes printed into the log or based on exceptions that are uncaught or logged e.g.:
+.Pick the directory in the server project to which the source files will be generated by default this is the src/java directory under the project we created in the first step
+image::img/developer-guide/webservice-wizard-step8-pick-the-server-source-directory.png[Pick the directory in the server project to which the source files will be generated by default this is the src/java directory under the project we created in the first step]
 
-[source,java]
-----
-Log.setReportingLevel(Log.REPORTING_DEBUG);
-DefaultCrashReporter.init(true, 2);
-----
+.If you saved to the right location the server project directory should look like this
+image::img/developer-guide/webservice-wizard-step8b-if-you-did-this-correctly.png[If you saved to the right location the server project directory should look like this]
 
-This code will send a log every 2 minutes to your email if anything was changed. You can place it within the init(Object) method of your application.
-
-For a production application you can use `Log.REPORTING_PRODUCTION` which will only email the log on exception.
-
-Codename One also supports a `crash_protection: true` build parameter. However, this argument causes significant performance overhead at the moment and is only recommended during development time. It allows developers to receive a stack trace for crashes and in logging. However, the stack traces are only limited to the Codename One and developer classes and don’t apply to operating system classes.
-
-=== Parsing: JSON, XML & CSV
-Codename One has several built in parsers for JSON, XML & CSV formats which you can use to parse data from the Internet or data that is shipping with your product. E.g. use the CSV data to setup default values for your application.
-
-The parsers are all geared towards simplicity and small size; they don't validate and will fail in odd ways when faced with broken data.
-
-CSV is probably the easiest to use, the "Comma Separated Values" format is just a list of values separated by commas (or some other character) with new lines to indicate another row in the table. These usually map well to an Excel spreadsheet or database table.
-
-To parse a CSV just use the https://www.codenameone.com/javadoc/com/codename1/io/CSVParser.html[CSVParser] class as such:
+We can now open the `GameOfThronesServiceServer.java` file in the server and it looks like this:
 
 [source,java]
 ----
-CSVParser parser = new CSVParser();
-String[][] data = parser.read(stream);
+public class GameOfThronesServiceServer {
+    public static String[] getBookNames() {
+        // your code goes here...
+        return null;
+    }
+
+    public static String[] getBookPovCharacters(String bookName) {
+        // your code goes here...
+        return null;
+    }
+}
 ----
 
-The data array will contain a two dimensional array of the CSV data. You can change the delimiter character by using the https://www.codenameone.com/javadoc/com/codename1/io/CSVParser.html[CSVParser] constructor that accepts a character.
+All we need to do is fill in the code, for this example we'll only implement the first method for simplicity:
 
-
-The JSON "Java Script `Object` Notation" format is popular on the web for passing values to/from webservices since it works so well with JavaScript. Parsing JSON is just as easy but has two different variations. You can use the https://www.codenameone.com/javadoc/com/codename1/io/JSONParser.html[JSONParser] class to build a tree of the JSON data as such:
 
 [source,java]
 ----
-JSONParser parser = new JSONParser();
-Hashtable response = parser.parse(reader);
+public class GameOfThronesServiceServer {
+    public static String[] getBookNames() {
+        return new String[] {
+            "A Game of Thrones", "A Clash Of Kings", "A Storm Of Swords", "A Feast For Crows",
+            "A Dance With Dragons", "The Winds of Winter", "A Dream of Spring"
+        };
+    }
+
+    public static String[] getBookPovCharacters(String bookName) {
+        // your code goes here...
+        return null;
+    }
+}
 ----
 
-The response is a `Hashtable` containing a nested hierarchy of Vectors, Strings and numbers to represent the content of the submitted JSON. To extract the data from a specific path just iterate the `Hashtable` keys and recurs into it. Notice that there is a webservices demo as part of the kitchen sink showing the returned data as a tree structure.
-
-An alternative approach is to use the static data parse() method of the https://www.codenameone.com/javadoc/com/codename1/io/JSONParser.html[JSONParser] class and implement a callback parser e.g.:
-
-`JSONParser.parse(reader, callback);`
-
-Notice that a static version of the method is used! The callback object is an instance of the https://www.codenameone.com/javadoc/com/codename1/io/JSONParseCallback.html[JSONParseCallback] interface, which includes multiple methods. These methods are invoked by the parser to indicate internal parser states, this is similar to the way traditional XML SAX event parsers work.
-
-Advanced readers might want to dig deeper into the processing language contributed by Eric Coolman, which allows for xpath like expressions when parsing JSON & XML. Read about it
-in link:http://gadgets.coolman.ca/new-feature-introduction-expression-language-for-json-and-xml/[Eric's blog].
-
-Last but not least is the XML parser, to use it just create an instance of the https://www.codenameone.com/javadoc/com/codename1/xml/XMLParser.html[XMLParser] class and invoke parse:
+Now lets open the client side code, in the `GameOfThronesService.java` file we see this
 
 [source,java]
 ----
-XMLParser parser = new XMLParser();
-Element elem = parser.parse(reader);
+public class GameOfThronesService {
+    private static final String DESTINATION_URL = "http://localhost:8080/cn1proxy";
+
+//...
+}
 ----
 
-The element contains children and attributes and represents a tag element within the XML document or even the document itself. You can iterate over the XML tree to extract the data from within the XML file.
+The destination URL needs to point at the actual server which you will recall from the new project creation should include "HelloWebServiceWizard". So we can fix the URL to:
 
-On the opposite side of the `XMLParser` we also have the https://www.codenameone.com/javadoc/com/codename1/xml/XMLWriter.html[XMLWriter] class which can generate XML from the https://www.codenameone.com/javadoc/com/codename1/xml/Element.html[Element] hierarchy thus allowing a developer to mutate (modify) the elements and save them to a writer stream.
+[source,java]
+----
+private static final String DESTINATION_URL = "http://localhost:8080/HelloWebServiceWizard/cn1proxy";
+----
+
+You would naturally need to update the host name of the server for running on a device otherwise the device would need to reside within your internal network and point to your IP address.
+
+It is now time to write the actual client code that calls this. Every method we defined above is now defined as a static method within the `GameOfThronesService` class with two permutations. One is a synchronous permutation that behaves exactly as expected. It blocks the calling thread while calling the server and might throw an `IOException` if something failed.
+
+This type of method (synchronous method) is very easy to work with since it's completely legal to call it from the event dispatch thread and it's very easy to map it to application logic flow.
+
+The second type of method uses the async JavaScript style callbacks and accepts the callback interface. It returns immediately and doesn't throw any exception. It will call onSuccess/onError based on the server result.
+
+You can pick either one of these approaches based on your personal preferences. Here we demonstrate both uses with the server API:
+
+[source,java]
+----
+Form hi = new Form("WebService Wizard", new BoxLayout(BoxLayout.Y_AXIS));
+Button getNamesSync = new Button("Get Names - Sync");
+Button getNamesASync = new Button("Get Names - ASync");
+hi.add(getNamesSync).add(getNamesASync);
+
+getNamesSync.addActionListener((e) -> {
+    try {
+        String[] books = GameOfThronesService.getBookNames();
+        hi.add("--- SYNC");
+        for(String b : books) {
+            hi.add(b);
+        }
+        hi.revalidate();
+    } catch(IOException err) {
+        Log.e(err);
+    }
+});
+
+getNamesASync.addActionListener((e) -> {
+    GameOfThronesService.getBookNamesAsync(new Callback<String[]>() {
+        @Override
+        public void onSucess(String[] value) {
+            hi.add("--- ASYNC");
+            for(String b : value) {
+                hi.add(b);
+            }
+            hi.revalidate();
+        }
+
+        @Override
+        public void onError(Object sender, Throwable err, int errorCode, String errorMessage) {
+            Log.e(err);
+        }
+    });
+});
+----
+
+.The final result of the WebService Wizard code
+image::img/developer-guide/webservice-wizard-result.png[The final result of the WebService Wizard code]
 
 === Cached Data Service
 
-The https://www.codenameone.com/javadoc/com/codename1/io/services/CachedDataService.html[CachedDataService] pretty useful, say you have an image stored locally as image X. Normally the https://www.codenameone.com/javadoc/com/codename1/io/services/ImageDownloadService.html[ImageDownloadService] will never check for update if it has a local cache of the image. This isn't a bad thing, its pretty efficient.
+The https://www.codenameone.com/javadoc/com/codename1/io/services/CachedDataService.html[CachedDataService] allows caching data and only updating it if the data changed on the server. Normally the download API's won't check for update if there is a local cache of the data (e.g. `URLImage` always uses the local copy). This isn't a bad thing, it's pretty efficient.
 
-However, it might be important to update the image if it changed but you don't want to fetch the whole thing...
+However, it might be important to update the image if it changed but we still want caching.
 
-The cached data service will fetch data if it isn't cached locally and cache it. When you "refresh" it will send a special HTTP request that will only send back the data if it has been updated since the last refresh:
+The `CachedDataService` will fetch data if it isn't cached locally and cache it. When you "refresh" it will send a special HTTP request that will only send back the data if it has been updated since the last refresh:
 
 [source,java]
 ----
@@ -347,31 +1404,224 @@ CachedDataService.updateData(d, new ActionListener() {
 });
 ----
 
-=== GZIP
 
-Gzip is a very common compression format based on the lz algorithm, it’s used by web servers around the world to compress data.
+=== Externalizable Objects
 
-Codename One supports `GZipInputStream` and `GZipOutputStream`, which allow you to compress data seamlessly into a stream and extract compressed data from a stream. This is very useful and can be apprlied to every arbitrary stream.
+Codename One provides the https://www.codenameone.com/javadoc/com/codename1/io/Externalizable.html[Externalizable] interface, which is similar to the Java SE `Externalizable` interface.
+This interface allows an object to declare itself as `Externalizable` for serialization (so an object can be stored in a
+file/storage or sent over the network). However, due to the lack of reflection and use of obfuscation these objects
+must be registered with the https://www.codenameone.com/javadoc/com/codename1/io/Util.html[Util] class.
 
-Codename One also features a https://www.codenameone.com/javadoc/com/codename1/io/gzip/GZConnectionRequest.html[GZConnectionRequest], which will automatically unzip an HTTP response if it is indeed gzipped. Notice that some devices (iOS) always request gzip’ed data and always decompress it for us, however in the case of iOS it doesn’t remove the gziped header. The https://www.codenameone.com/javadoc/com/codename1/io/gzip/GZConnectionRequest.html[GZConnectionRequest] is aware of such behaviors so its better to use that when connecting to the network (if applicable).
+Codename One doesn't support the Java SE Serialization API due to the size issues and complexities related to obfuscation.
 
-By default https://www.codenameone.com/javadoc/com/codename1/io/gzip/GZConnectionRequest.html[GZConnectionRequest] doesn't request gzipped data (only unzips it when its received) but its pretty easy to do so just add the HTTP header `Accept-Encoding: gzip` e.g.:
+The major objects that are supported by default in the Codename One `Externalizable` are:
+`String`, `Collection`, `Map`, `ArrayList`, `HashMap`, `Vector`, `Hashtable`, `Integer`, `Double`, `Float`, `Byte`, `Short`, `Long`, `Character`, `Boolean`, `Object[]`,
+`byte[]`, `int[]`, `float[]`, `long[]`, `double[]`.
+
+Externalizing an object such as h below should work just fine:
 
 [source,java]
 ----
-GZConnectionRequest con = new GZConnectionRequest();
-con.addRequestHeader("Accept-Encoding", "gzip");
+Map<String, Object> h = new HashMap<>();
+h.put("Hi","World");
+h.put("data", new byte[] {(byte)1});
+Storage.getInstance().writeObject("Test", h);
 ----
 
-Do the rest as usual and you should have smaller responses by potential.
+However, notice that some things aren’t polymorphic e.g. if we will externalize a `String[]` we will get back an `Object[]`
+since `String` arrays aren’t detected by the implementation.
 
-This capability isn’t in the global https://www.codenameone.com/javadoc/com/codename1/io/ConnectionRequest.html[ConnectionRequest] since it will increase the size of the distribution to everyone. If you do not need the gzip functionality the obfuscator will just strip it out during the compile process.
+IMPORTANT: The externalization process caches objects so the app will seem to work and only fail on restart!
+
+Implementing the `Externalizable` interface is only important when we want to store a proprietary object. In this case we must register the object with the `com.codename1.io.Util` class so the externalization algorithm will be able to recognize it by name by invoking:
+
+[source,java]
+----
+Util.register("MyClass", MyClass.class);
+----
+
+WARNING: You should do this early on in the app e.g. in the `init(Object)` but you shouldn't do it in a static initializer within the object as that might never be invoked!
+
+An `Externalizable` object *must* have a *default public constructor* and must implement the following 4 methods:
+
+[source,java]
+----
+public int getVersion();
+public void externalize(DataOutputStream out) throws IOException;
+public void internalize(int version, DataInputStream in) throws IOException;
+public String getObjectId();
+----
+
+The `getVersion()` method returns the current version of the object allowing the stored data to change its structure in the future (the version is then passed when internalizing the object). The object id is a `String` uniquely representing the object;
+it usually corresponds to the class name (in the example above the Unique Name should be `MyClass`).
+
+WARNING: It's a common mistake to use `getClass().getName()` to implement `getObjectId()` and it would *seem to work* in the simulator. This isn't the case though! +
+Since devices obfuscate the class names this becomes a problem as data is stored in a random name that changes with every release.
+
+Developers need to write the data of the object in the externalize method using the methods in the data output stream and read the data of the object in the internalize method e.g.:
+
+[source,java]
+----
+public void externalize(DataOutputStream out) throws IOException {
+    out.writeUTF(name);
+    if(value != null) {
+        out.writeBoolean(true);
+        out.writeUTF(value);
+    } else {
+        out.writeBoolean(false);
+    }
+    if(domain != null) {
+        out.writeBoolean(true);
+        out.writeUTF(domain);
+    } else {
+        out.writeBoolean(false);
+    }
+    out.writeLong(expires);
+}
+
+public void internalize(int version, DataInputStream in) throws IOException {
+    name = in.readUTF();
+    if(in.readBoolean()) {
+        value = in.readUTF();
+    }
+    if(in.readBoolean()) {
+        domain = in.readUTF();
+    }
+    expires = in.readLong();
+}
+----
+
+Since strings might be null sometimes we also included convenience methods to implement such externalization. This effectively writes a boolean before writing the UTF to indicate whether the string is null:
+
+[source,java]
+----
+public void externalize(DataOutputStream out) throws IOException {
+    Util.writeUTF(name, out);
+    Util.writeUTF(value, out);
+    Util.writeUTF(domain, out);
+    out.writeLong(expires);
+}
+
+public void internalize(int version, DataInputStream in) throws IOException {
+    name = Util.readUTF(in);
+    value = Util.readUTF(in);
+    domain = Util.readUTF(in);
+    expires = in.readLong();
+}
+----
+
+Assuming we added a new date field to the object we can do the following. Notice that a `Date` is really a `long` value in Java that can be null. For completeness the full class is presented below:
+
+[source,java]
+----
+public class MyClass implements Externalizable {
+    private static final int VERSION = 2;
+    private String name;
+    private String value;
+    private String domain;
+    private Date date;
+    private long expires;
+
+    public MyClass() {}
+
+    public int getVersion() {
+        return VERSION;
+    }
+
+    public String getObjectId() {
+        return "MyClass";
+    }
+
+    public void externalize(DataOutputStream out) throws IOException {
+        Util.writeUTF(name, out);
+        Util.writeUTF(value, out);
+        Util.writeUTF(domain, out);
+        if(date != null) {
+            out.writeBoolean(true);
+            out.writeLong(date.getTime());
+        } else {
+            out.writeBoolean(false);
+        }
+        out.writeLong(expires);
+    }
+
+    public void internalize(int version, DataInputStream in) throws IOException {
+        name = Util.readUTF(in);
+        value = Util.readUTF(in);
+        domain = Util.readUTF(in);
+        if(version > 1) {
+            boolean hasDate = in.readBoolean();
+            if(hasDate) {
+                date = new Date(in.readLong());
+            }
+        }
+        expires = in.readLong();
+    }
+}
+----
+
+Notice that we only need to check for compatibility during the reading process as the writing process always writes the latest version of the data.
+
+=== UI Bindings & Utilities
+
+Codename One provides several tools to simplify the path between networking/IO & GUI. A common task of showing a wait dialog or progress indication while fetching network data can be simplified by using the https://www.codenameone.com/javadoc/com/codename1/components/InfiniteProgress.html[InfiniteProgress] class e.g.:
+
+[source,java]
+----
+InfiniteProgress ip = new InfiniteProgress();
+Dialog dlg = ip.showInifiniteBlocking();
+request.setDisposeOnCompletion(dlg);
+----
+
+The process of showing a progress bar for a long IO operation such as downloading is automatically mapped to the IO stream in Codename One using the https://www.codenameone.com/javadoc/com/codename1/components/SliderBridge.html[SliderBridge] class.
+
+TIP: You can simulate network delays and disconnected network in the #Simulator# menu
+
+The `SliderBridge` class can bind a `ConnectionRequest` to a `Slider` and effectively indicate the progress of the download. E.g.:
+
+[source,java]
+----
+Form hi = new Form("Download Progress", new BorderLayout());
+Slider progress = new Slider();
+Button download = new Button("Download");
+download.addActionListener((e) -> {
+    ConnectionRequest cr = new ConnectionRequest("https://www.codenameone.com/img/blog/new_icon.png", false);
+    SliderBridge.bindProgress(cr, progress);
+    NetworkManager.getInstance().addToQueueAndWait(cr);
+    if(cr.getResponseCode() == 200) {
+        hi.add(BorderLayout.CENTER, new ScaleImageLabel(EncodedImage.create(cr.getResponseData())));
+        hi.revalidate();
+    }
+});
+hi.add(BorderLayout.SOUTH, progress).add(BorderLayout.NORTH, download);
+hi.show();
+----
+
+.SliderBridge progress for downloading the image in the slow network mode
+image::img/developer-guide/network-sliderbridge.png[SliderBridge progress for downloading the image in the slow network mode]
+
+=== Logging & Crash Protection
+
+Codename One includes a https://www.codenameone.com/javadoc/com/codename1/io/Log.html[Log] API that allows developers to just invoke `Log.p(String)` or `Log.e(Throwable)` to log information to storage.
+
+As part of the premium cloud features it is possible to invoke Log.sendLog() in order to email a log directly to the developer account. Codename One can do that seamlessly based on changes printed into the log or based on exceptions that are uncaught or logged e.g.:
+
+[source,java]
+----
+Log.setReportingLevel(Log.REPORTING_DEBUG);
+DefaultCrashReporter.init(true, 2);
+----
+
+This code will send a log every 2 minutes to your email if anything was changed. You can place it within the init(Object) method of your application.
+
+For a production application you can use `Log.REPORTING_PRODUCTION` which will only email the log on exception.
+
 
 === Sockets
 
-At this moment Codename One only supports TCP sockets. Server socket (listen/accept) is only on Android and the simulator
-but not on iOS. You can check if Sockets are supported using the `Socket.isSupported()` and whether server sockets
-are supported using `Socket. isServerSocketSupported()`.
+At this moment Codename One only supports TCP sockets. Server socket (listen/accept) is only available on Android and the simulator but not on iOS.
+
+You can check if Sockets are supported using the `Socket.isSupported()`. You can test for server socket support using `Socket.isServerSocketSupported()`.
 
 To use sockets you can use the `Socket.connect(String host, int port, https://www.codenameone.com/javadoc/com/codename1/io/SocketConnection.html[SocketConnection] eventCallback)` method.
 
@@ -404,36 +1654,32 @@ public class MyApplication {
         Button btn = new Button("Create Server");
         Button connect = new Button("Connect");
         final TextField host = new TextField("127.0.0.1");
-        btn.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent evt) {
-                soc.addComponent(new Label("Listening: " + Socket.getIP()));
-                soc.revalidate();
-                Socket.listen(5557, SocketListenerCallback.class);
-            }
+        btn.addActionListener((evt) -> {
+            soc.addComponent(new Label("Listening: " + Socket.getIP()));
+            soc.revalidate();
+            Socket.listen(5557, SocketListenerCallback.class);
         });
-        connect.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent evt) {
-                Socket.connect(host.getText(), 5557, new SocketConnection() {
-                    @Override
-                    public void connectionError(int errorCode, String message) {
-                        System.out.println("Error");
-                    }
+        connect.addActionListener((evt) -> {
+            Socket.connect(host.getText(), 5557, new SocketConnection() {
+                @Override
+                public void connectionError(int errorCode, String message) {
+                    System.out.println("Error");
+                }
 
-                    @Override
-                    public void connectionEstablished(InputStream is, OutputStream os) {
-                        try {
-                            int counter = 1;
-                            while(isConnected()) {
-                                os.write(("Hi: " + counter).getBytes());
-                                counter++;
-                                Thread.sleep(2000);
-                            }
-                        } catch(Exception err) {
-                            err.printStackTrace();
+                @Override
+                public void connectionEstablished(InputStream is, OutputStream os) {
+                    try {
+                        int counter = 1;
+                        while(isConnected()) {
+                            os.write(("Hi: " + counter).getBytes());
+                            counter++;
+                            Thread.sleep(2000);
                         }
+                    } catch(Exception err) {
+                        err.printStackTrace();
                     }
-                });
-            }
+                }
+            });
         });
         soc.setLayout(new BoxLayout(BoxLayout.Y_AXIS));
         soc.addComponent(btn);

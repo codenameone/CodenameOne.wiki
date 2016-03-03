@@ -14,6 +14,7 @@ This document includes content from multiple authors and community wiki edits. I
 
 - https://github.com/codenameone/[Shai Almog]
 - https://github.com/Isborg[Ismael Baum]
+- https://twitter.com/ericcoolmandev[Eric Coolman]
 - http://github.com/chen-fishbein/[Chen Fishbein]
 - http://github.com/shannah/[Steve Hannah]
 - https://github.com/kheops37[Matt]
