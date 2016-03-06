@@ -49,6 +49,21 @@ TIP: This is a helpful tip
 
 NOTE: This is a general informational note, something interesting but not crucial
 
-WARNING: This is a warning section
+WARNING: This is a warning something we should pay attention to
+
+#This# convention is used when we refer to a button or a widget to press in the UI. E.g. press the button labeled #Press Here#.
+
+Quotes are presented as:
+[quote]
+____
+This is a quote
+____
+
+*Bold* is used for light emphasis on a specific word or two within a sentence.
+
+.Sidebar
+****
+We use sidebars for things that are an important detour, you can skip them while reading but you might want to come back and read them later...
+****
 
 <<<<

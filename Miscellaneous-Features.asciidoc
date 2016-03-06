@@ -1,12 +1,90 @@
-=== SMS, Dial (Phone) & E-Mail
+=== Phone Functions
 
-SMS calling and emailing seem unrelated yet they are all available in https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] as a one line command specifically
-Display’s `sendSMS`, `sendMessage` & `dial` all allow you to perform these common tasks usually by launching the
-native application that performs the task.
+Most of the low level phone functionality is accessible in the https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class. Think of it as a global central class covering your access to the "system".
 
-The email messaging API has an additional ability within the https://www.codenameone.com/javadoc/com/codename1/messaging/Message.html[Message] class in `sendMessageViaCloud`. This
-method allows you to use the Codename One cloud to send an email without end user interaction. This feature
-is available to pro users only since it makes use of the Codename One cloud:
+==== SMS
+
+Codename One supports sending SMS messages but not receiving them as this functionality isn't portable. You can send an SMS using:
+
+[source,java]
+----
+Display.getInstance().setSMS("+999999999", "My SMS Message");
+----
+
+Android/Blackberry support sending SMS's in the background without showing the user anything. iOS & Windows Phone just don't have that ability, the best they can offer is to launch the native SMS app with your message already in that app. Android supports that capability as well (launching the OS native SMS app).
+
+The default `sendSMS` API ignores that difference and simply works interactively on iOS/Windows Phone while sending
+in the background for the other platforms.
+
+The `getSMSSupport` API returns one of the following options:
+
+-    SMS_NOT_SUPPORTED - for desktop, tablet etc.
+-    SMS_SEAMLESS - `sendSMS` will not show a UI and will just send in the background
+-    SMS_INTERACTIVE - `sendSMS` will show an SMS sending UI
+-    SMS_BOTH - `sendSMS` can support both seamless and interactive mode, this currently only works on Android
+
+The `sendSMS` can accept an interactive argument: `sendSMS(String phoneNumber, String message, boolean interactive)`
+
+The last argument will be ignored unless `SMS_BOTH` is returned from `getSMSSupport` at which point you
+would be able to choose one way or the other. The default behavior (when not using that flag) is the background
+sending which is the current behavior on Android.
+
+A typical use of this API would be something like this:
+
+[source,java]
+----
+switch(Display.getInstance().getSMSSupport()) {
+    case Display.SMS_NOT_SUPPORTED:
+        return;
+    case Display.SMS_SEAMLESS:
+        showUIDialogToEditMessageData();
+        Display.getInstance().sendSMS(phone, data);
+        return;
+    default:
+        Display.getInstance().sendSMS(phone, data);
+        return;
+}
+----
+
+==== Dialing
+
+Dialog the phone is pretty trivial, this should open the dialer UI without physically dialing the phone as that is discouraged by device vendors.
+
+You can dial the phone by using:
+
+[source,java]
+----
+Display.getInstance().dial("+999999999");
+----
+
+==== E-Mail
+
+You can send an email via the platforms native email client with code such as this:
+
+[source,java]
+----
+Message m = new Message("Body of message");
+Display.getInstance().sendMessage(new String[] {"someone@gmail.com"}, "Subject of message", m);
+----
+
+You can add one attachment by using `setAttachment` and `setAttachmentMimeType`.
+
+NOTE: You need to use files from `FileSystemStorage` and *NOT* `Storage` files!
+
+You can add more than one attachment by putting them directly into the attachment map e.g.:
+
+[source,java]
+----
+Message m = new Message("Body of message");
+m.getAttachments().put(textAttachmentUri, "text/plain");
+m.getAttachments().put(imageAttachmentUri, "image/png");
+Display.getInstance().sendMessage(new String[] {"someone@gmail.com"}, "Subject of message", m);
+----
+
+NOTE: Some features such as attachments etc. don't work correctly in the simulator but should work on iOS/Android
+
+The email messaging API has an additional ability within the https://www.codenameone.com/javadoc/com/codename1/messaging/Message.html[Message] class. The `sendMessageViaCloud`
+method allows you to use the Codename One cloud to send an email without end user interaction. This feature is available to pro users only since it makes use of the Codename One cloud:
 
 [source,java]
 ----
@@ -18,40 +96,14 @@ boolean success = m.sendMessageViaCloudSync("Codename One", "destination@domain.
                             "Check out Codename One at https://www.codenameone.com/");
 ----
 
-==== SMS Portability
-
-Android, Blackberry & J2ME support sending SMS's in the background without showing the user anything. iOS &
-Windows Phone just don't have that ability, the best they can offer is to launch the native SMS app with your
-message already in that app.
-
-The `sendSMS` API ignores that difference and simply works interactively on iOS/Windows Phone while sending
-in the background for the other platforms.
-
-The `getSMSSupport` which will return one of the following options:
-
--    SMS_NOT_SUPPORTED - for desktop, tablet etc.
--    SMS_SEAMLESS - `sendSMS` will not show a UI and will just send in the background
--    SMS_INTERACTIVE - `sendSMS` will show an SMS sending UI
--    SMS_BOTH - `sendSMS` can support both seamless and interactive mode, this currently only works on Android
-
-The `sendSMS` accepts an interactive argument: `sendSMS(String phoneNumber, https://www.codenameone.com/javadoc/java/lang/String.html[String] message, boolean interactive)`
-
-The last argument will be ignored unless `SMS_BOTH` is returned from `getSMSSupport` at which point you
-would be able to choose one way or the other. The default behavior (when not using that flag) is the background
-sending which is the current behavior on Android.
-
 === Contacts API
 
-The contacts API provides us with the means to query the phone’s addressbook, delete elements from it and
-create new entries into it. To get the platform specific list of contacts you can use
+The contacts API provides us with the means to query the phone’s address book, delete elements from it and create new entries into it. To get the platform specific list of contacts you can use
 `String[] contacts = ContactsManager.getAllContacts();`
 
-Notice that on some platforms this will prompt the user for permissions (specifically iOS) and the user might
-choose not to grant that permission. To detect whether this is the case you can invoke `isContactsPermissionGranted()`
-after invoking `getAllContacts()`. This can help you adapt your error message to the user.
+Notice that on some platforms this will prompt the user for permissions and the user might choose not to grant that permission. To detect whether this is the case you can invoke `isContactsPermissionGranted()` after invoking `getAllContacts()`. This can help you adapt your error message to the user.
 
-Once you have a https://www.codenameone.com/javadoc/com/codename1/contacts/Contact.html[Contact] you can use the `getContactById` method, however the default method is a bit slow
-if you want to pull a large batch of contacts. The solution for this is to only extract the data that you need via
+Once you have a https://www.codenameone.com/javadoc/com/codename1/contacts/Contact.html[Contact] you can use the `getContactById` method, however the default method is a bit slow if you want to pull a large batch of contacts. The solution for this is to only extract the data that you need via
 
 [source,java]
 ----
@@ -60,24 +112,83 @@ getContactById(String id, boolean includesFullName,
             boolean includeAddress)
 ----
 
-Here you can specify true only for the attributes the at actually matter to you.
+Here you can specify true only for the attributes that actually matter to you.
 
-You can use `createContact(String firstName, https://www.codenameone.com/javadoc/java/lang/String.html[String] familyName, https://www.codenameone.com/javadoc/java/lang/String.html[String] officePhone, https://www.codenameone.com/javadoc/java/lang/String.html[String] homePhone, https://www.codenameone.com/javadoc/java/lang/String.html[String] cellPhone, https://www.codenameone.com/javadoc/java/lang/String.html[String] email)`
-to add a new contact and deleteContact(String id) to delete a contact.
+Another capability of the contacts API is the ability to extract all of the contacts very quickly. This isn't supported on all platforms but platforms such as Android can really get a boost from this API as extracting the contacts one by one is remarkably slow on Android.
 
-If you just want to display all contacts in a https://www.codenameone.com/javadoc/java/util/List.html[List] to allow the user to pick a contact you can use the https://www.codenameone.com/javadoc/com/codename1/contacts/ContactsModel.html[ContactsModel]
-with a set of ID’s.
+You can check if a platform supports the extraction of all the contacts quickly thru `ContactsManager.isGetAllContactsFast()`.
 
-Some platforms have very efficient methods for querying all the contacts, you can discover whether a platform
-can perform that efficiently thru the method `isGetAllContactsFast()`. You can then use:
+IMPORTANT: When retrieving all the contacts, notice that you should probably not retrieve all the data and should set some fields to false to perform a more efficient query
+
+You can then extract all the contacts using code that looks a bit like this, notice that we use a thread so the UI won't be blocked!
 
 [source,java]
 ----
-Contact[] getAllContacts(boolean withNumbers, boolean includesFullName, boolean includesPicture, boolean includesNumbers, boolean includesEmail, boolean includeAddress);
+Form hi = new Form("Contacts", new BoxLayout(BoxLayout.Y_AXIS));
+hi.add(new InfiniteProgress());
+Display.getInstance().scheduleBackgroundTask(() -> {
+    Contact[] contacts = ContactsManager.getAllContacts(true, true, false, true, false, false);
+    Display.getInstance().callSerially(() -> {
+        hi.removeAll();
+        for(Contact c : contacts) {
+            MultiButton mb = new MultiButton(c.getDisplayName());
+            mb.setTextLine2(c.getPrimaryPhoneNumber());
+            hi.add(mb);
+            mb.putClientProperty("id", c.getId());
+        }
+        hi.getContentPane().animateLayout(150);
+    });
+});
+hi.show();
 ----
 
-To retrieve all the contacts, notice that you should probably not retrieve all the data and should set some fields to
-false to provide a more efficient query.
+.List of contacts
+image::img/developer-guide/contacts-list.png[List of contacts]
+
+Notice that we didn't fetch the image of the contact as the performance of loading these images might be prohibitive. We can enhance the code above to include images by using slightly more complex code such as this:
+
+TIP: The `scheduleBackgroundTask` method is similar to `new Thread()` in some regards. It places elements in a queue instead of opening too many threads so it can be good for non-urgent tasks
+
+[source,java]
+----
+Form hi = new Form("Contacts", new BoxLayout(BoxLayout.Y_AXIS));
+hi.add(new InfiniteProgress());
+int size = Display.getInstance().convertToPixels(5, true);
+FontImage fi = FontImage.createFixed("" + FontImage.MATERIAL_PERSON, FontImage.getMaterialDesignFont(), 0xff, size, size);
+
+Display.getInstance().scheduleBackgroundTask(() -> {
+    Contact[] contacts = ContactsManager.getContacts(true, true, false, true, false, false);
+    Display.getInstance().callSerially(() -> {
+        hi.removeAll();
+        for(Contact c : contacts) {
+            MultiButton mb = new MultiButton(c.getDisplayName());
+            mb.setIcon(fi);
+            mb.setTextLine2(c.getPrimaryPhoneNumber());
+            hi.add(mb);
+            mb.putClientProperty("id", c.getId());
+            Display.getInstance().scheduleBackgroundTask(() -> {
+                Contact cc = ContactsManager.getContactById(c.getId(), false, true, false, false, false);
+                Display.getInstance().callSerially(() -> {
+                    Image photo = cc.getPhoto();
+                    if(photo != null) {
+                        mb.setIcon(photo.fill(size, size));
+                        mb.revalidate();
+                    }
+                });
+            });
+        }
+        hi.getContentPane().animateLayout(150);
+    });
+});
+----
+
+.Contacts with the default photos on the simulator, on device these will use actual user photos when available
+image::img/developer-guide/contacts-with-photos.png[Contacts with the default photos on the simulator, on device these will use actual user photos when available]
+
+TIP: Notice that the code above uses `callSerially` & `scheduleBackgroundTask` in a liberal nested way. This is important to avoid an EDT violation
+
+You can use `createContact(String firstName, String familyName, String officePhone, String homePhone, String cellPhone, String email)` to add a new contact and deleteContact(String id) to delete a contact.
+
 
 === Localization & Internationalization (L10N & I18N)
 
@@ -91,11 +202,11 @@ IMPORTANT: Although localization is performed in the design tool most features a
 .Localization tool in the Designer
 image::img/developer-guide/l10nform.png[Localization tool in the Designer]
 
-To translate an application you need to use the localization section of the Codename One Designer. This section features a handy tool to extract localization called Sync With UI, its a great tool to get you started assuming you used the GUI builder.
+To translate an application you need to use the localization section of the Codename One Designer. This section features a handy tool to extract localization called Sync With UI, it's a great tool to get you started assuming you used the old GUI builder.
 
-Some fields on some components (e.g. Commands of a form) are not added when using "Sync With UI" button. But you can add it manually on the localization bundle and they will be automatically localized : just use the Property Key used in the localization bundle in the Command name of the form.
+Some fields on some components (e.g. `Commands`) are not added when using "Sync With UI" button. But you can add them manually on the localization bundle and they will be automatically localized. You can just use the #Property Key# used in the localization bundle in the Command name of the form.
 
-You can add additional languages by pressing the Add Locale button.
+You can add additional languages by pressing the #Add Locale# button.
 
 This generates “bundles” in the resource file which are really just key/value pairs mapping a string in one language to another language.
 You can install the bundle using code like this:
@@ -119,7 +230,7 @@ Once installed a resource bundle takes over the UI and every string set to a lab
 UIManager.getInstance().localize( "KeyInBundle", "DefaultValue");
 ----
 
-The list of available languages (as an ISO 639 two letter code) in the resource bundle could be retrieved like this:
+The list of available languages in the resource bundle could be retrieved like this. Notice that this a list that was set by you and doesn't need to confirm to the ISO language code standards:
 
 [source,java]
 ----
@@ -127,21 +238,64 @@ Resources res = fetchResourceFile();
 Enumeration locales = res.listL10NLocales( "l10n" );
 ----
 
-An exception for localization is the TextField/TextArea components both of which contain user data, in those cases the text will not be localized to avoid accidental localization of user input.
+An exception for localization is the `TextField`/`TextArea` components both of which contain user data, in those cases the text will not be localized to avoid accidental localization of user input.
 
-You can preview localization in the theme mode within the Codename One designer by selecting advanced and picking your locale then clicking the theme again.
+You can preview localization in the theme mode within the Codename One designer by selecting #Advanced#, picking your locale then clicking the theme again.
 
-You can export and import resource bundles as standard Java properties files, CSV and XML. The formats are pretty standard for most localization shops, the XML format Codename One supports is the one used by Android’s string bundles which means most shops should easily localize it.
+TIP: You can export and import resource bundles as standard Java properties files, CSV and XML. The formats are pretty standard for most localization shops, the XML format Codename One supports is the one used by Android’s string bundles which means most localization specialists should easily localize it
+
+The resource bundle is just a map between keys and values e.g. the code below displays `"This Label is localized"` on the `Label` with the hardcoded resource bundle. It would work the same with a resource bundle loaded from a resource file:
+
+[source,java]
+----
+Form hi = new Form("L10N", new BoxLayout(BoxLayout.Y_AXIS));
+HashMap<String, String> resourceBudle = new HashMap<String, String>();
+resourceBudle.put("Localize", "This Label is localized");
+UIManager.getInstance().setBundle(resourceBudle);
+hi.add(new Label("Localize"));
+hi.show();
+----
+
+.Localized label
+image::img/developer-guide/l10n-basic.png[Localized label]
 
 ==== Localization Manager
 
-The `LocalizationManager` class includes a multitude of features useful for common localization tasks. It allows formatting numbers/dates & time based on platform locale. It also provides a great deal of the information you need such as the language/locale information you need to pick the proper resource bundle.
+The https://www.codenameone.com/javadoc/com/codename1/l10n/L10NManager.html[L10NManager] class includes a multitude of features useful for common localization tasks.
+
+It allows formatting numbers/dates & time based on platform locale. It also provides a great deal of the information you need such as the language/locale information you need to pick the proper resource bundle.
+
+[source,java]
+----
+Form hi = new Form("L10N", new TableLayout(16, 2));
+L10NManager l10n = L10NManager.getInstance();
+hi.add("format(double)").add(l10n.format(11.11)).
+    add("format(int)").add(l10n.format(33)).
+    add("formatCurrency").add(l10n.formatCurrency(53.267)).
+    add("formatDateLongStyle").add(l10n.formatDateLongStyle(new Date())).
+    add("formatDateShortStyle").add(l10n.formatDateShortStyle(new Date())).
+    add("formatDateTime").add(l10n.formatDateTime(new Date())).
+    add("formatDateTimeMedium").add(l10n.formatDateTimeMedium(new Date())).
+    add("formatDateTimeShort").add(l10n.formatDateTimeShort(new Date())).
+    add("getCurrencySymbol").add(l10n.getCurrencySymbol()).
+    add("getLanguage").add(l10n.getLanguage()).
+    add("getLocale").add(l10n.getLocale()).
+    add("isRTLLocale").add("" + l10n.isRTLLocale()).
+    add("parseCurrency").add(l10n.formatCurrency(l10n.parseCurrency("33.77$"))).
+    add("parseDouble").add(l10n.format(l10n.parseDouble("34.35"))).
+    add("parseInt").add(l10n.format(l10n.parseInt("56"))).
+    add("parseLong").add("" + l10n.parseLong("4444444"));
+hi.show();
+----
+
+.Localization formatting/parsing and information
+image::img/developer-guide/l10n-manager.png[Localization formatting/parsing and information]
 
 ==== RTL/Bidi
 
 RTL stands for right to left, in the world of internationalization it refers to languages that are written from right to left (Arabic, Hebrew, Syriac, Thaana).
 
-Most western languages are written from left to right (LTR), however some languages are normally written from right to left (RTL) speakers of these languages expect the UI to flow in the opposite direction otherwise it seems weird just like reading this word would be to most English speakers: "drieW".
+Most western languages are written from left to right (LTR), however some languages are written from right to left (RTL) speakers of these languages expect the UI to flow in the opposite direction otherwise it seems weird just like reading this word would be to most English speakers: "drieW".
 
 The problem posed by RTL languages is known as BiDi (Bi-directional) and not as RTL since the "true" problem isn't the reversal of the writing/UI but rather the mixing of RTL and LTR together. E.g. numbers are always written from left to right (just like in English) so in an RTL language the direction is from right to left and once we reach a number or English text embedded in the middle of the sentence (such as a name) the direction switches for a duration and is later restored.
 
@@ -150,7 +304,10 @@ The main issue in the Codename One world is in the layouts, which need to revers
 Resource bundles can also include special case constant @rtl, which indicates if a language is written from right to left. This allows everything to automatically reverse.
 
 When in `RTL` mode the UI will be the exact mirror so `WEST` will become `EAST`, `RIGHT` will become `LEFT` and this would be true for paddings/margins as well.
-If you have a special case where you don’t want this behavior you will need to wrap it with an `isRTL` check.
+
+If you have a special case where you don’t want this behavior you will need to wrap it with an `isRTL` check. You can also use `setRTL` on a per `Component` basis to disable RTL behavior for a specific `Component`.
+
+NOTE: Most UI API's have special cases for BiDi instead of applying it globally e.g. AWT introduced constants such as `LEADING` instead of making `WEST` mean the opposite direction. We think that was a mistake since the cases where you wouldn't want the behavior of automatic reversal are quite rare.
 
 Codename One's support for bidi includes the following components:
 
@@ -158,31 +315,29 @@ Codename One's support for bidi includes the following components:
 * *Global RTL flag* - default flag for the entire application indicating the UI should flow from right to left
 * *Individual RTL flag* - flag indicating that the specific component/container should be presented as an RTL/LTR component (e.g. for displaying English elements within a RTL UI).
 * *RTL text field input*
-* *RTL bitmap font rendering*
 
 Most of Codename One's RTL support is under the hood, the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel] global RTL flag can be enabled using:
 
 `UIManager.getInstance().getLookAndFeel().setRTL(true);`
 
-(Notice that setting the RTL to true implicitly activates the bidi algorithm).
+Once RTL is activated all positions in Codename One become reversed and the UI becomes a mirror of itself. E.g. Adding a `Toolbar` command to the left will actually make it appear on the right. Padding on the left becomes padding on the right. The scroll moves to the left etc.
 
-Once RTL is activated all positions in Codename One become reversed and the UI becomes a mirror of itself. E.g. A softkey placed on the left moves to the right, padding on the left becomes padding on the right, the scroll moves to the left etc.
 This applies to the layout managers (except for group layout) and most components. Bidi is mostly seamless in Codename One but a developer still needs to be aware that his UI might be mirrored for these cases.
 
 === Location - GPS
 
-The location API allows us to track changes in device location or the current user position. The most basic usage
-for the API allows us to just fetch a device Location, notice that this API is blocking and can take a while to return:
+The https://www.codenameone.com/javadoc/com/codename1/location/Location.html[Location] API allows us to track changes in device location or the current user position. The most basic usage for the API allows us to just fetch a device Location, notice that this API is blocking and can take a while to return:
 
 [source,java]
 ----
 Location position = LocationManager.getLocationManager().getCurrentLocationSync();
 ----
 
-Notice that there is a method called `getCurrentLocation()` which will return the current state immediately and
-might not be accurate for some cases.
+IMPORTANT: In order for location to work on iOS you *MUST* define the build hint `ios.locationUsageDescription` and describe why your application needs access to location. Otherwise you won't get location updates!
 
 The `getCurrentLocationSync()` method is very good for cases where you only need to fetch a current location once and not repeatedly query location. It activates the GPS then turns it off to avoid excessive battery usage. However, if an application needs to track motion or position over time it should use the location listener API to track location as such:
+
+TIP: Notice that there is a method called `getCurrentLocation()` which will return the current state immediately and might not be accurate for some cases.
 
 [source,java]
 ----
@@ -198,13 +353,65 @@ public MyListener implements LocationListener {
 LocationManager.getLocationManager().setLocationListener(new MyListener());
 ----
 
-IMPORTANT: in order to use location on iOS you will need to define the build argument ios.locationUsageDescription.
-    This build argument should be used to describe to Apple & the users why you need to use the location
-    functionality.
+IMPORTANT: On Android location maps to low level API's if you disable the usage of Google Play Services. By default location should perform well if you leave the Google Play Services on
+
+==== Location In The Background - Geofencing
+
+Polling location is generally expensive and requires a special permission on iOS. Its also implemented rather differently both in iOS and Android. Both platforms place restrictions on the location API usage in the background.
+
+Because of the nature of background location the API is non-trivial. It starts with the venerable `LocationManager` but instead of using the standard API you need to use `setBackgroundLocationListener`.
+
+Instead of passing a `LocationListener` instance you need to pass a `Class` object instance. This is important because background location might be invoked when the app isn't running and an object would need to be allocated.
+
+Notice that you should *NOT* perform long operations in the background listener callback. IOS wake-up time is limited to approximately 10 seconds and the app could get killed if it exceeds that time slice.
+
+Notice that the listener can sends events also when the app is in the foreground, therefore it is recommended to check the app state before deciding how to process this event. You can use `Display.isMinimized()` to determine if the app is currently running or in the background.
+
+When implementing this make sure that:
+
+- The class passed to the API is a public class in the global scope. Not an inner class or anything like that!
+- The class has a public no-argument constructor
+- You need to pass it as a class literal e.g. `MyClassName.class`. Don't use `Class.forName("my.package.MyClassName")`! +
+Class names are problematic since device builds are obfuscated, you should only use literals which the obfuscator detects and handles correctly.
+
+The following code demonstrates usage of the GeoFence API:
+
+
+[source,java]
+----
+Geofence gf = new Geofence("test", loc, 100, 100000);
+
+LocationManager.getLocationManager()
+        .addGeoFencing(GeofenceListenerImpl.class, gf);
+----
+
+[source,java]
+----
+public class GeofenceListenerImpl implements GeofenceListener {
+    @Override
+    public void onExit(String id) {
+    }
+
+    @Override
+    public void onEntered(String id) {
+        if(Display.getInstance().isMinimized()) {
+            Display.getInstance().callSerially(() -> {
+                Dialog.show("Welcome", "Thanks for arriving", "OK", null);
+            });
+        } else {
+            LocalNotification ln = new LocalNotification();
+            ln.setAlertTitle("Welcome");
+            ln.setAlertBody("Thanks for arriving!");
+            Display.getInstance().scheduleLocalNotification(ln, 10, false);
+        }
+    }
+}
+----
+
 
 === Capture - Photos, Video, Audio
 
-The capture API allows us to use the camera to capture photographs or the microphone to capture audio. It even includes an API for video capture.
+The capture API allows us to use the camera to capture photographs or the microphone to capture audio. It even includes an API for video capture. +
 The API itself couldn’t be simpler:
 
 [source,java]
@@ -212,196 +419,370 @@ The API itself couldn’t be simpler:
 String filePath = Capture.capturePhoto();
 ----
 
-Just captures and returns a path to a photo (temporary file which you should copy locally), you can either open it using the https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] class or copy it using the https://www.codenameone.com/javadoc/com/codename1/io/FileSystemStorage.html[FileSystemStorage] class. Video and audio include similar API’s.
+Just captures and returns a path to a photo you can either open it using the https://www.codenameone.com/javadoc/com/codename1/ui/Image.html[Image] class or save it somewhere.
+
+IMPORTANT: The returned file is a temporary file, you shouldn't store a reference to it and instead copy it locally or work with the `Image` object
+
+E.g. you can copy the `Image` to `Storage` using:
+
+[source,java]
+----
+String filePath = Capture.capturePhoto();
+if(filePath != null) {
+    Util.copy(FileSystemStorage.getInstance().openInputStream(filePath), Storage.getInstance().createOutputStream(myImageFileName));
+}
+----
+
+TIP: When running on the simulator the `Capture` API opens a file chooser API instead of physically capturing the data. This makes debugging device or situation specific issues simpler
+
+We can capture an image from the camera using an API like this:
+
+[source,java]
+----
+Form hi = new Form("Capture", new BorderLayout());
+hi.setToolbar(new Toolbar());
+Style s = UIManager.getInstance().getComponentStyle("Title");
+FontImage icon = FontImage.createMaterial(FontImage.MATERIAL_CAMERA, s);
+
+ImageViewer iv = new ImageViewer(icon);
+
+hi.getToolbar().addCommandToRightBar("", icon, (ev) -> {
+    String filePath = Capture.capturePhoto();
+    if(filePath != null) {
+        try {
+            DefaultListModel<Image> m = (DefaultListModel<Image>)iv.getImageList();
+            Image img = Image.createImage(filePath);
+            if(m == null) {
+                m = new DefaultListModel<>(img);
+                iv.setImageList(m);
+                iv.setImage(img);
+            } else {
+                m.addItem(img);
+            }
+            m.setSelectedIndex(m.getSize() - 1);
+        } catch(IOException err) {
+            Log.e(err);
+        }
+    }
+});
+
+hi.add(BorderLayout.CENTER, iv);
+hi.show();
+----
+
+.Captured photos previewed in the ImageViewer
+image::img/developer-guide/capture-photo.png[Captured photos previewed in the ImageViewer]
+
+// HTML_ONLY_START
+We demonstrate video capture in the https://www.codenameone.com/manual/components.html#mediamanager-section[MediaManager section].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+We demonstrate video capture in the <<mediamanager-section,MediaManager section>>.
+////
+
+The sample below captures audio recordings and copies them locally under unique names. It also demonstrates the storage and organization of captured audio:
+
+[source,java]
+----
+Form hi = new Form("Capture", BoxLayout.y());
+hi.setToolbar(new Toolbar());
+Style s = UIManager.getInstance().getComponentStyle("Title");
+FontImage icon = FontImage.createMaterial(FontImage.MATERIAL_MIC, s);
+
+FileSystemStorage fs = FileSystemStorage.getInstance();
+String recordingsDir = fs.getAppHomePath() + "recordings/";
+fs.mkdir(recordingsDir);
+try {
+    for(String file : fs.listFiles(recordingsDir)) {
+        MultiButton mb = new MultiButton(file.substring(file.lastIndexOf("/") + 1));
+        mb.addActionListener((e) -> {
+            try {
+                Media m = MediaManager.createMedia(recordingsDir + file, false);
+                m.play();
+            } catch(IOException err) {
+                Log.e(err);
+            }
+        });
+        hi.add(mb);
+    }
+
+    hi.getToolbar().addCommandToRightBar("", icon, (ev) -> {
+        try {
+            String file = Capture.captureAudio();
+            if(file != null) {
+                SimpleDateFormat sd = new SimpleDateFormat("yyyy-MMM-dd-kk-mm");
+                String fileName =sd.format(new Date());
+                String filePath = recordingsDir + fileName;
+                Util.copy(fs.openInputStream(file), fs.openOutputStream(filePath));
+                MultiButton mb = new MultiButton(fileName);
+                mb.addActionListener((e) -> {
+                    try {
+                        Media m = MediaManager.createMedia(filePath, false);
+                        m.play();
+                    } catch(IOException err) {
+                        Log.e(err);
+                    }
+                });
+                hi.add(mb);
+                hi.revalidate();
+            }
+        } catch(IOException err) {
+            Log.e(err);
+        }
+    });
+} catch(IOException err) {
+    Log.e(err);
+}
+hi.show();
+----
+
+.Captured recordings in the demo
+image::img/developer-guide/capture-audio.png[Captured recordings in the demo]
+
+==== Asynchronous API
+
+The `Capture` API also includes a callback based API that uses the `ActionListener` interface to implement capture. E.g. we can adapt the previous sample to use this API as such:
+
+[source,java]
+----
+hi.getToolbar().addCommandToRightBar("", icon, (ev) -> {
+    Capture.capturePhoto((e) -> {
+        if(e != null && e.getSource() != null) {
+            try {
+                DefaultListModel<Image> m = (DefaultListModel<Image>)iv.getImageList();
+                Image img = Image.createImage((String)e.getSource());
+                if(m == null) {
+                    m = new DefaultListModel<>(img);
+                    iv.setImageList(m);
+                    iv.setImage(img);
+                } else {
+                    m.addItem(img);
+                }
+                m.setSelectedIndex(m.getSize() - 1);
+            } catch(IOException err) {
+                Log.e(err);
+            }
+        }
+    });
+});
+----
 
 === Gallery
 
-The gallery API allows picking an image and/or video from the cameras gallery (camera roll). An interesting
-aspect is that the image returned is usually a temporary image that should be copied locally, this is due to device
-restrictions that don't allow direct modifications of the gallery. You can pick an image or video from the gallery using
-code such as this:
+The gallery API allows picking an image and/or video from the cameras gallery (camera roll).
+
+IMPORTANT: Like the `Capture` API the image returned is a temporary image that should be copied locally, this is due to device restrictions that don't allow direct modifications of the gallery
+
+We can adapt the `Capture` sample above to use the gallery as such:
 
 [source,java]
 ----
-Display.getInstance().openGallery(new ActionListener() {
-    public void actionPerformed(ActionEvent ev) {
-        if(ev != null && ev.getSource() != null) {
-            String filePathToGalleryImageOrVideo = (String)ev.getSource();
-            ....
+Form hi = new Form("Capture", new BorderLayout());
+hi.setToolbar(new Toolbar());
+Style s = UIManager.getInstance().getComponentStyle("Title");
+FontImage icon = FontImage.createMaterial(FontImage.MATERIAL_CAMERA, s);
+
+ImageViewer iv = new ImageViewer(icon);
+
+hi.getToolbar().addCommandToRightBar("", icon, (ev) -> {
+    Display.getInstance().openGallery((e) -> {
+        if(e != null && e.getSource() != null) {
+            try {
+                DefaultListModel<Image> m = (DefaultListModel<Image>)iv.getImageList();
+                Image img = Image.createImage((String)e.getSource());
+                if(m == null) {
+                    m = new DefaultListModel<>(img);
+                    iv.setImageList(m);
+                    iv.setImage(img);
+                } else {
+                    m.addItem(img);
+                }
+                m.setSelectedIndex(m.getSize() - 1);
+            } catch(IOException err) {
+                Log.e(err);
+            }
         }
-    }
-}, Display.GALLERY_ALL);
+    }, Display.GALLERY_IMAGE);
+});
+
+hi.add(BorderLayout.CENTER, iv);
 ----
+
+TIP: There is no need for a screenshot as it will look identical to the capture image screenshot above
 
 The last value is the type of content picked which can be one of:
 `Display.GALLERY_ALL`, `Display.GALLERY_VIDEO` or `Display.GALLERY_IMAGE`.
-
-=== Codescan - Barcode & QR code scanner
-
-The codescan package allows us to scan barcodes and qr codes using the device camera. Notice that on weaker devices (feature phones and Blackberry devices) this functionality is very limited and as of this writing this feature isn’t available on Windows Phone.
-
-Using the API is quite simple, just invoke the call to scan and implement the proper callback to get the results:
-
-[source,java]
-----
-if(CodeScanner.getInstance() != null) {
-    final Button qrCode = new Button("Scan QR");
-    cnt.addComponent(qrCode);
-    qrCode.addActionListener(new ActionListener() {
-        public void actionPerformed(ActionEvent evt) {
-            CodeScanner.getInstance().scanQRCode(new ScanResult() {
-                public void scanCompleted(String contents, String formatName, byte[] rawBytes) {
-                    qrCode.setText("QR: " + contents);
-                }
-
-                public void scanCanceled() {
-                }
-
-                public void scanError(int errorCode, String message) {
-                }
-            });
-        }
-    });
-    final Button barCode = new Button("Scan Barcode");
-    cnt.addComponent(barCode);
-    barCode.addActionListener(new ActionListener() {
-        public void actionPerformed(ActionEvent evt) {
-            CodeScanner.getInstance().scanBarCode(new ScanResult() {
-                public void scanCompleted(String contents, String formatName, byte[] rawBytes) {
-                    barCode.setText("Bar: " + contents);
-                }
-
-                public void scanCanceled() {
-                }
-
-                public void scanError(int errorCode, String message) {
-                }
-            });
-        }
-    });
-}
-----
 
 === Analytics Integration
 
 One of the features in Codename One is builtin support for analytic instrumentation. Currently Codename One has builtin support for link:https://www.google.com/analytics/[Google Analytics], which provides reasonable enough statistics of application usage.
 
-The infrastructure is there to support any other form of analytics solution of your own choosing.
-
-Analytics is pretty seamless for a GUI builder application since navigation occurs via the Codename One API and can be logged without developer interaction. However, to begin the instrumentation one needs to add the line:
+Analytics is pretty seamless for the old GUI builder since navigation occurs via the Codename One API and can be logged without developer interaction. However, to begin the instrumentation one needs to add the line:
 
 [source,java]
 ----
-      AnalyticsService.init(agent, domain);
+AnalyticsService.setAppsMode(true);
+AnalyticsService.init(agent, domain);
 ----
 
 To get the value for the agent value just create a Google Analytics account and add a domain, then copy and paste the string that looks something like UA-99999999-8 from the console to the agent string. Once this is in place you should start receiving statistic events for the application.
 
 If your application is not a GUI builder application or you would like to send more detailed data you can use the `Analytics.visit()` method to indicate that you are entering a specific page.
 
-In 2013 Google introduced an improved application level analytics API that is specifically built for mobile apps. However, it requires a slightly different API from the server. You can activate this specific mode by invoking `setAppsMode(true)`.
+==== Application Level Analytics
 
-When using this mode you can also report errors and crashes to the Google analytics server using the `sendCrashReport(Throwable, https://www.codenameone.com/javadoc/java/lang/String.html[String] message, boolean fatal)` method.
+In 2013 Google introduced an improved application level analytics API that is specifically built for mobile apps. However, it requires a slightly different API usage. You can activate this specific mode by invoking `setAppsMode(true)`.
+
+When using this mode you can also report errors and crashes to the Google analytics server using the `sendCrashReport(Throwable, String message, boolean fatal)` method.
+
+We generally recommend using this mode and setting up an apps analytics account as the results are more refined.
+
+==== Overriding The Analytics Implementation
+
+The Analytics API can also be enhanced to support any other form of analytics solution of your own choosing by deriving the `AnalyticsService` class.
+
+This allows you to integrate with any 3rd party via native or otherwise by overriding methods in the `AnalyticsService` class then invoking:
+
+[source,java]
+----
+AnalyticsService.init(new MyAnalyticsServiceSubclass());
+----
+
+Notice that this removes the need to invoke the other `init` method or `setAppsMode(boolean)`.
 
 === Native Facebook Support
 
-Note: If you just want something in the form of a "share button" you should use the builtin share button, which
-uses native sharing on both iOS and Android.
+// HTML_ONLY_START
+TIP: Check out the https://www.codenameone.com/manual/components.html#sharebutton-section[ShareButton section] it might be enough for most of your needs.
+// HTML_ONLY_END
+////
+//PDF_ONLY
+TIP: Check out the <<sharebutton-section,ShareButton section>> it might be enough for most of your needs.
+////
 
-Codename One supports facebook https://www.codenameone.com/javadoc/com/codename1/io/Oauth2.html[Oauth2] login and facebook single sign on for iOS and Android <br/>
+Codename One supports Facebooks https://www.codenameone.com/javadoc/com/codename1/io/Oauth2.html[Oauth2] login and Facebooks single sign on for iOS and Android.
 
-To get started first you will need to create a facebook app on the facebook developer portal
+==== Getting Started - Web Setup
+
+To get started first you will need to create a facebook app on the Facebook developer portal
 at https://developers.facebook.com/apps/
 
-Your facebook app should have 3 platforms added on the Settings tab: Website, iOS and Android.
+.Create New App
+image::img/developer-guide/chat-app-tutorial-facebook-login-1.png[Create New App]
 
-Android Settings:
+You need to repeat the process for  web, Android & iOS (web is used by the simulator):
 
-* Enter app package name in the "Google Play Package Name".
-* Enter the CN1 activity name in the class name, which is: full class name + "Stub" e.g. if your app name is MyApplication use MyApplicationStub.
-* Enter your app key hash: use your app release certificate and do the following in your command tool:
+.Pick Platform
+image::img/developer-guide/chat-app-tutorial-facebook-login-2.png[Pick Platform]
+
+For the first platform you need to enter the app name:
+
+.Pick app name
+image::img/developer-guide/chat-app-tutorial-facebook-login-3.png[Pick Name]
+
+And provide some basic details:
+
+.Basic details for the app
+image::img/developer-guide/chat-app-tutorial-facebook-login-4.png[Details]
+
+For iOS we need the bundle ID which is the exact same thing we used in the Google+ login to identify the iOS app
+its effectively your package name:
+
+.iOS specific basic details
+image::img/developer-guide/chat-app-tutorial-facebook-login-5.png[Details]
+
+You should end up with something that looks like this:
+
+.Finished Facebook app
+image::img/developer-guide/chat-app-tutorial-facebook-login-6.png[Details]
+
+The Android process is pretty similar but in this case we need the activity name too.
+
+IMPORTANT: The activity name should match the main class name followed by the word `Stub` (uppercase s). E.g. for the main class `SociallChat` we would use `SocialChatStub` as the activity name
+
+.Android Activity definition
+image::img/developer-guide/chat-app-tutorial-facebook-login-7.png[Details]
+
+To build the native Android app we must make sure that we setup the keystore correctly for our application. If you don't have
+an Android certificate you can use the visual wizard (in the Android section in the project preferences the button labeled #Generate#) or use the command line:
+
+[source,bash]
+----
+keytool -genkey -keystore Keystore.ks -alias [alias_name] -keyalg RSA -keysize 2048 -validity 15000 -dname "CN=[full name], OU=[ou], O=[comp], L=[City], S=[State], C=[Country Code]" -storepass [password] -keypass [password]
+----
+
+IMPORTANT: You can reuse the certificate in all your apps, some developers like having a different certificate for every app. This is like having one master key for all your doors, or a huge keyring filled with keys.
+
+With the certificate we need an SHA1 key to further authenticate us to Facebook and we do this using the keytool command line on Linux/Mac:
+
 [source,bash]
 ----
 keytool -exportcert -alias (your_keystore_alias) -keystore (path_to_your_keystore) | openssl sha1 -binary | openssl base64
 ----
-* This will print out the key hash of your app, copy it and place it in the facebook settings for android.
 
-iOS Settings:
-* Enter app package name in the "Bundle ID".
-* Enter the iPhone Store ID, once you know it.
+And on Windows:
 
-The settings page should look like this:
+----
+keytool -exportcert -alias androiddebugkey -keystore %HOMEPATH%\.android\debug.keystore | openssl sha1 -binary | openssl base64
+----
 
-.Facebook Settings
-image::img/developer-guide/facebook_settings.png[Facebook Settings]
+You can read more about it on the https://developers.facebook.com/docs/android/getting-started[Facebook guide here].
 
-In your CodenameOne app do the following:
+.Hash generation process, notice the command lines are listed as part of the web wizard
+image::img/developer-guide/chat-app-tutorial-facebook-login-8.png[Hash]
 
-Add facebook.appId build hint to your project properties and in your code do the following:
+Lastly you need to publish the Facebook app by flipping the switch in the apps "Status & Review" page as such:
+
+.Without flipping the switch the app won't "appear"
+image::img/developer-guide/chat-app-tutorial-facebook-login-9.png[Enable The App]
+
+==== IDE Setup
+
+We now need to set some important build hints in the project so it will work correctly. To set the build hints just right click the project select project properties and in the Codename One section pick the second tab. Add this entry into the table:
+
+[source,bash]
+----
+facebook.appId=...
+----
+
+The app ID will be visible in your Facebook app page in the top left position.
+
+==== The Code
+
+To bind your mobile app into the Facebook app you can use the following code:
 
 [source,java]
 ----
-//use your own facebook app identifiers here
-//These are used for the Oauth2 web login process on the Simulator.
-String clientId = "1171134366245722";
-String redirectURI = "https://www.codenameone.com/";
-String clientSecret = "XXXXXXXXXXXXXXXXXXXXXXXXXX";
 Login fb = FacebookConnect.getInstance();
-fb.setClientId(clientId);
-fb.setRedirectURI(redirectURI);
-fb.setClientSecret(clientSecret);
-//Sets a LoginCallback listener
-fb.setCallback(...);
-//trigger the login if not already logged in
+
+fb.setClientId("9999999");
+fb.setRedirectURI("http://www.youruri.com/");
+fb.setClientSecret("-------");
+
+// Sets a LoginCallback listener
+fb.setCallback(new LoginCallback() {
+    public void loginSuccessful() {
+        // we can now start fetching stuff from Facebook!
+    }
+
+    public void loginFailed(String errorMessage) {}
+});
+
+// trigger the login if not already logged in
 if(!fb.isUserLoggedIn()){
     fb.doLogin();
-}else{
-    //get the token and now you can query the facebook API
+} else {
+    // get the token and now you can query the Facebook API
     String token = fb.getAccessToken().getToken();
-    ...
+    // ...
 }
 ----
 
-=== Google Login
-
-To get started first you will need to create a google project on the google console https://console.developers.google.com/
-
-Your google project should have 3 client ID's configured for web application, iOS application and Android applications
-
-
-* Follow this guide https://developers.google.com/+/web/signin/ to create a web application
-* Follow this guide (only the first step from the guide) https://developers.google.com/+/mobile/android/getting-started for the Android integration
-* Follow this guide (only the first step from the guide) https://developers.google.com/+/mobile/ios/getting-started for the iOS integration
-
-The settings page should look like this:
-
-.Google Settings
-image::img/developer-guide/google_settings.png[Google Settings]
-
-In your CodenameOne app do the following:
-
-Add `android.includeGPlayServices=true` build hint to your project properties and in your code do the following:
-
-[source,java]
-----
-String clientId = "839004709667-n9el6dup3gono67vhi5nd0dm89vplrka.apps.googleusercontent.com";
-String redirectURI = "https://www.codenameone.com/oauth2callback";
-String clientSecret = "XXXXXXXXXXXXXXXXXXXXXXXXX";
-Login gc = GoogleConnect.getInstance();
-gc.setClientId(clientId);
-gc.setRedirectURI(redirectURI);
-gc.setClientSecret(clientSecret);
-gc.setCallback(...);
-if(!gc.isUserLoggedIn()){
-    gc.doLogin();
-}else{
-    //get the token and now you can query the gplus API
-    String token = gc.getAccessToken().getToken();
-    ...
-}
-----
-
-NOTICE: The clientid/secret etc. are only relevant for the simulator and should be taken from the web app. The native login automatically connects to the right app.
+IMPORTANT: All of these values are from the web version of the app! +
+They are only used in the simulator and on "unsupported"
+platforms as a fallback. Android and iOS will use the
+native login
 
 ==== Facebook Publish Permissions
 
@@ -422,88 +803,169 @@ FacebookConnect.getInstance()askPublishPermissions(new LoginCallback() {
 });
 ----
 
-=== Facebook Support (legacy)
+TIP: Notice that this won't always prompt the user, but its required to verify that your token is valid for writing.
 
-This section covers support for Facebook that at the time of this writing works on all platforms,
-however this support is being deprecated partially by Facebook. Currently the old method will still work but
-developers are expected to migrate to the native login over time.
+=== Google Login
 
-Facebook uses the link:http://developers.facebook.com/docs/reference/api/[Graph API].footnote:[See http://developers.facebook.com/docs/reference/api/] , which is a JSON based web protocol that allows developers to traverse the information within facebook and update it. To work with Facebook you need to read about the process of creating a facebook application. A Facebook application identifies your application to Facebook and allows them to associate invocations/changes made by your application with you.
+We can add login to Google's social account by going to the  Google developer console: https://console.developers.google.com/
 
-The main issue with Facebook is the authentication process which requires the OAuth standard to validate against the website. OAuth forces the user to login to the website and approve the permissions requested by the application, once these credentials are given in the web browser the application is given a token which it can use for all its calls. This token can be reused between invocations so the user doesn’t need to re-enter his password. However, the token needs to be revalidated in case the user is logged out or changed his settings.
+Create a new app by pressing the create button:
 
-The main class of interest is https://www.codenameone.com/javadoc/com/codename1/facebook/FaceBookAccess.html[FaceBookAccess] with which we obtain the token, notice that in the following code you should probably update all the strings to match your actual needs:
+.Google developer console
+image::img/developer-guide/chat-app-tutorial-google-login-1.png[Create New Project]
+
+Just enter the name of the app e.g. for this case its SocialChat and press "Create":
+
+.Application name
+image::img/developer-guide/chat-app-tutorial-google-login-2.png[Create New Project]
+
+In the new project page we should navigate deeper into the auth API's for Google+:
+
+.API catalog
+image::img/developer-guide/chat-app-tutorial-google-login-3.png[New Project Page]
+
+In that project you should click the Google+ API in the "Social" section:
+
+.Google+ section
+image::img/developer-guide/chat-app-tutorial-google-login-4.png[Google+ API Section]
+
+In the credentials section create a new client id, first we need to create one for a web application.
+
+This will be used by the simulator  so we can debug the application on the desktop. It will also be used by ports for JavaScript, Desktop and effectively everything other than iOS & Android:
+
+.Create web application binding
+image::img/developer-guide/chat-app-tutorial-google-login-5.png[Google+ API Section]
+
+The consent screen is used to prompt users for permissions, you should normally fill it up properly for a "real world" application but in this case we left it mostly empty for simplicities sake:
+
+.This data will be shown to users when they want to understand who has access to their account
+image::img/developer-guide/chat-app-tutorial-google-login-6.png[Concent screen]
+
+.OAuth details, the callback URI should generally point to your website
+image::img/developer-guide/chat-app-tutorial-google-login-7.png[Web App]
+
+We now need to add Android/iOS native app bindings in much the same way as we did the web app.
+
+To build a native Android app make sure you setup the keystore correctly for your application. Check out the Facebook authentication section above for a similar discussion.
+
+Now that you have a certificate you need two values for your app, the first is the package name which must match the package name of your main class (the one with the start, stop methods). It should be listed in the Codename One properties section.
+
+Make sure to use a name that is 100% unique to you and using your own domain, don't use the com.codename1 prefix or anything such as that...
+
+You also need the SHA1 value for your certificate, this is explained by Google here: https://developers.google.com/+/mobile/android/getting-started
+
+Effectively you need to run this command line:
+
+[source,bash]
+----
+$ keytool -exportcert -alias androiddebugkey -keystore ~/.android/debug.keystore -list -v
+----
+
+This will prompt for a password then print several lines of data one of which should start with `SHA1` that is the value
+that you will need for the Android app.
+
+.Paste the SHA1 value here
+image::img/developer-guide/chat-app-tutorial-google-login-8.png[Android App]
+
+The iOS app needs the same package name as the bundle id. It also needs the appstore id which you can get from itunes connect, it should appear as the prefix for your apps provisioning profile. If your app is correctly configured e.g. by using the Codename One certificate wizard, then you should see it in the project properties under the Codename One->iOS section.
+
+.iOS App settings
+image::img/developer-guide/chat-app-tutorial-google-login-9.png[iOS App]
+
+After everything is completed you should see something similar to this:
+
+.The final result on the web setup
+image::img/developer-guide/chat-app-tutorial-google-login-10.png[End Result]
+
+==== Project Configuration
+
+We now need to set some important build hints in the project so it will work correctly. To set the build hints just right click the project  select project properties and in the Codename One section pick the second tab. Add these entries into the table:
 
 [source,java]
 ----
-
-       FaceBookAccess.setClientId("132970916828080");
-        FaceBookAccess.setClientSecret("6aaf4c8ea791f08ea15735eb647becfe");
-        FaceBookAccess.setRedirectURI("https://www.codenameone.com/");
-        FaceBookAccess.setPermissions(new String[]{"user_location", "user_photos", "friends_photos", "publish_stream", "read_stream", "user_relationships", "user_birthday",
-                    "friends_birthday", "friends_relationships", "read_mailbox", "user_events", "friends_events", "user_about_me"});
-        FaceBookAccess.getInstance().showAuthentication(new ActionListener() {
-
-            public void actionPerformed(ActionEvent evt) {
-                if (evt.getSource() instanceof String) {
-                    String token = (String) evt.getSource();
-                    String expires = Oauth2.getExpires();
-                    System.out.println("recived a token " + token + " which expires on " + expires);
-                    Storage.getInstance().writeObject("autheniticated", "true");
-                    if(main != null){
-                        main.showBack();
-                    }
-                } else {
-                    Exception err = (Exception) evt.getSource();
-                    err.printStackTrace();
-                    Dialog.show("Error", "An error occurred while logging in: " + err, "OK", null);
-                }
-            }
-        });
+ios.gplus.clientId=your ios client ID
 ----
 
-You can then get access to the wall by doing something like:
+image::img/developer-guide/chat-app-tutorial-google-login-11.png[Build Hints]
+
+==== The Code
+
+The final login code is very similar to the Facebook login code
 
 [source,java]
 ----
-FaceBookAccess.getInstance().getWallFeed("me", (DefaultListModel) wall.getModel(), null);
+Login gc = GoogleConnect.getInstance();
+gc.setClientId("*****************.apps.googleusercontent.com");
+gc.setRedirectURI("https://yourURL.com/");
+gc.setClientSecret("-------------------");
+
+// Sets a LoginCallback listener
+gc.setCallback(new LoginCallback() {
+    public void loginSuccessful() {
+        // we can now start fetching stuff from Google+!
+    }
+
+    public void loginFailed(String errorMessage) {}
+});
+
+// trigger the login if not already logged in
+if(!gc.isUserLoggedIn()){
+    gc.doLogin();
+} else {
+    // get the token and now you can query the Google API
+    String token = gc.getAccessToken().getToken();
+    // ...
+}
 ----
+
+IMPORTANT: The clientid/secret etc. are only relevant for the simulator and should be taken from the web app. The native login automatically connects to the right app.
+
 
 [[lead-component-section]]
 === Lead Component
 
 Codename One has two basic ways to create new components:
 
-1. Subclass a component override paint, implement key handling etc.
+1. Subclass a `Component` override `paint`, implement event callbacks etc.
 
-2. Composite multiple components into a new component, usually by subclassing a container.
+2. Compose multiple components into a new component, usually by subclassing a `Container`.
 
-Components such as https://www.codenameone.com/javadoc/com/codename1/ui/Tabs.html[Tabs] which make a lot of sense as a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] since they contain other components. However,
-components like https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton], https://www.codenameone.com/javadoc/com/codename1/components/SpanButton.html[SpanButton] & https://www.codenameone.com/javadoc/com/codename1/components/SpanLabel.html[SpanLabel] don't necessarily seem like the right candidate for
-that but they are...
+Components such as https://www.codenameone.com/javadoc/com/codename1/ui/Tabs.html[Tabs] subclass `Container` which make a lot of sense for that component since it is physically a `Container`.
 
-Using a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] provides us a lot of flexibility in terms of layout & functionality for a specific component. https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton]
-is a great example of that. Its a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] internally that is composed of 5 labels and a https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] (that might be replaced
-with a check box or radio button).
+However,
+components like https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton], https://www.codenameone.com/javadoc/com/codename1/components/SpanButton.html[SpanButton] & https://www.codenameone.com/javadoc/com/codename1/components/SpanLabel.html[SpanLabel] don't necessarily seem like the right candidate for compositing but they are all `Container` subclasses.
 
-Codename One makes the https://www.codenameone.com/javadoc/com/codename1/components/MultiButton.html[MultiButton] "feel" like a single button thru the use of `setLeadComponent()` which
-turns the button (or radio/checkbox) into the "leader" of the component.
+Using a `Container` provides us a lot of flexibility in terms of layout & functionality for a specific component. `MultiButton`
+is a great example of that. It's a `Container` internally that is composed of 5 labels and a `Button`.
 
-When a https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] hierarchy is placed under a leader all events within the hierarchy are sent to the leader, so if
-a label within the lead component receives a pointer pressed event this event will really be sent to the leader.
-E.g. in the case of the multi button the button will receive that event and send the action performed event, change
-the state etc.
+Codename One makes the `MultiButton` "feel" like a single button thru the use of `setLeadComponent(Component)` which
+turns the button into the "leader" of the component.
 
-The leader also determines the style state, so all the elements being lead are in the same state. E.g. if the the
-button is pressed all elements will display their pressed states, notice that they will do so with their own styles but
-they will each pick the pressed version of that style so a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] UIID within a lead component in the pressed state
-would return the Pressed state for a https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label] not for the https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button].
+When a `Container` hierarchy is placed under a leader all events within the hierarchy are sent to the leader, so if a label within the lead component receives a pointer pressed event this event will really be sent to the leader.
 
-This is very convenient when you need to construct more elaborate UI's and the cool thing about it is that you
-can do this entirely in the designer which allows assembling containers and defining the lead component inside
-the hierarchy.
+E.g. in the case of the `MultiButton` the internal button will receive that event and send the action performed event, change the state etc.
 
-E.g. the https://www.codenameone.com/javadoc/com/codename1/components/SpanButton.html[SpanButton] class is very similar to this code:
+This creates some potential issues for instance in `MultiButton`:
+
+[source,java]
+----
+myMultiButton.addActionListener((e) -> {
+    if(e.getComponent() == myMultiButton) {
+        // this won't occur since the source component is really a button!
+    }
+    if(e.getActualComponent() == myMultiButton) {
+        // this will happen...
+    }
+});
+----
+
+The leader also determines the style state, so all the elements being lead are in the same state. E.g. if the the button is pressed all elements will display their pressed states, notice that they will do so with their own styles but
+they will each pick the pressed version of that style so a `Label` UIID within a lead component in the pressed state
+would return the Pressed state for a `Label` not for the `Button`.
+
+This is very convenient when you need to construct more elaborate UI's and the cool thing about it is that you can do this entirely in the designer which allows assembling containers and defining the lead component inside the hierarchy.
+
+E.g. the `SpanButton` class is very similar to this code:
 
 [source,java]
 ----
@@ -552,190 +1014,52 @@ public class SpanButton extends Container {
 }
 ----
 
-=== SideMenuBar - Hamburger Sidemenu
-
-The Hambuger sidemenu is the menu style popularized by the Facebook app, its called a Hamburger because of the 3-line icon on the top left resembling a hamburger patty between two buns (get it: its a side menu...)!
-To enable the side menu set the command behavior to side menu and it just works. You can do this by setting the `commandBehavior` theme constant in the Codename One designer to "Side" or via the `setCommandBehavior` method in https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display]. You will also need to invoke:
-
-Then just add commands and watch them make their way into the side menu allowing you to build any sort of navigation you desire.
-
-The side menu goes much deeper than that, e.g. the ability to place a side menu on the right, top or on both sides of the title (as in the facebook app). You can accomplish this by using code such as `cmd.putClientProperty(SideMenuBar.COMMAND_PLACEMENT_KEY, SideMenuBar.COMMAND_PLACEMENT_VALUE_RIGHT);`
-
-Or as you might see in this more detailed example where you can just swap menu placements on the fly:
-
-[source,java]
-----
-public class MyApplication {
-
-    private Form current;
-    private enum SideMenuMode {
-        SIDE, RIGHT_SIDE {
-            public String getCommandHint() {
-                return SideMenuBar.COMMAND_PLACEMENT_VALUE_RIGHT;
-            }
-        }, BOTH_SIDES {
-            boolean b;
-            public String getCommandHint() {
-                b = !b;
-                if(b) {
-                    return null;
-                }
-                return SideMenuBar.COMMAND_PLACEMENT_VALUE_RIGHT;
-            }
-        }, TOP {
-            public String getCommandHint() {
-                return SideMenuBar.COMMAND_PLACEMENT_VALUE_TOP;
-            }
-        };
-
-        public String getCommandHint() {
-            return null;
-        }
-        public void updateCommand(Command c) {
-            String h = getCommandHint();
-            if(h == null) {
-                return;
-            }
-            c.putClientProperty(SideMenuBar.COMMAND_PLACEMENT_KEY, h);
-        }
-    };
-
-    SideMenuMode mode = SideMenuMode.SIDE;
-
-    public void init(Object context) {
-        try{
-            Resources theme = Resources.openLayered("/theme");
-            UIManager.getInstance().setThemeProps(theme.getTheme(theme.getThemeResourceNames()[0]));
-            UIManager.getInstance().getLookAndFeel().setMenuBarClass(SideMenuBar.class);
-            Display.getInstance().setCommandBehavior(Display.COMMAND_BEHAVIOR_SIDE_NAVIGATION);
-       }catch(IOException e){
-            e.printStackTrace();
-        }
-    }
-
-    public void start() {
-        if(current != null){
-            current.show();
-            return;
-        }
-        newHiForm("Clean");
-    }
-
-    void newHiForm(String title) {
-        Form hi = new Form(title);
-        hi.setName(title);
-        buildSideMenu(hi);
-        hi.show();
-    }
-
-    void buildSideMenu(Form hi) {
-        Command changeToSideMenuLeft = new Command("Left Menu") {
-            public void actionPerformed(ActionEvent ev) {
-                mode = SideMenuMode.SIDE;
-                newHiForm("Left");
-            }
-        };
-        Command changeToSideMenuRight = new Command("Right Menu") {
-            public void actionPerformed(ActionEvent ev) {
-                mode = SideMenuMode.RIGHT_SIDE;
-                newHiForm("Right");
-            }
-        };
-        Command changeToSideMenuBoth = new Command("Both Menu") {
-            public void actionPerformed(ActionEvent ev) {
-                mode = SideMenuMode.BOTH_SIDES;
-                newHiForm("Both");
-            }
-        };
-        Command changeToSideMenuTop = new Command("Top Menu") {
-            public void actionPerformed(ActionEvent ev) {
-                mode = SideMenuMode.TOP;
-                newHiForm("Top");
-            }
-        };
-
-        Command dummy = new Command("Dummy 1");
-        Command dummy2 = new Command("Dummy 2");
-
-        mode.updateCommand(dummy);
-        hi.addCommand(dummy);
-        mode.updateCommand(dummy2);
-        hi.addCommand(dummy2);
-        mode.updateCommand(changeToSideMenuLeft);
-        hi.addCommand(changeToSideMenuLeft);
-        mode.updateCommand(changeToSideMenuRight);
-        hi.addCommand(changeToSideMenuRight);
-        mode.updateCommand(changeToSideMenuBoth);
-        hi.addCommand(changeToSideMenuBoth);
-        mode.updateCommand(changeToSideMenuTop);
-        hi.addCommand(changeToSideMenuTop);
-    }
-
-    public void stop() {
-        current = Display.getInstance().getCurrent();
-    }
-
-    public void destroy() {
-    }
-}
-----
-
-One of the nice things about the side menu bar is that you can add just about anything into the side menu bar by using the `SideComponent` property e.g.:
-
-[source,java]
-----
-Component customCmp = ...;
-Command cmd = ...;
-cmd.putClientProperty("SideComponent", customCmp);
-----
-
-This is remarkably useful but its also somewhat problematic for some developers, the https://www.codenameone.com/javadoc/com/codename1/ui/SideMenuBar.html[SideMenuBar] is pretty complex so if we just set a button to the custom component and invoke showForm() we will not have any transition out of the side menu bar. Thankfully we added several options to solve these issues.
-The first is actionable which you enable by just turning it on as such:
-
-[source,java]
-----
-cmd.putClientProperty("Actionable", Boolean.TRUE);
-----
-
-This effectively means that the custom component will look exactly the same, but when it's touched/clicked it will act like any other command on the list. This uses a lead component trick to make the hierarchy (or component) in customCmp act as a single action.
-
-There are several additional options that allow you to just bind action events and then "manage" the https://www.codenameone.com/javadoc/com/codename1/ui/SideMenuBar.html[SideMenuBar] e.g.:
-
-* `SideMenuBar.isShowing()` - useful for writing generic code that might occur when the https://www.codenameone.com/javadoc/com/codename1/ui/SideMenuBar.html[SideMenuBar] is on the form.
-* `SideMenuBar.closeCurrentMenu()` - allows you to close the menu, this is useful if you are not navigating to another form.
-* `SideMenuBar.closeCurrentMenu(Runnable)` - just like closeCurrentMenu() however it will invoke the run() method when complete. This allows you to navigate to another form after the menu close animation completed.
-
-The `TitleCommand` property allows you to flag a command as something you would want to see in the right hand title area and not within the `SideMenu` area. Just place it into a component using `cmd.putClientProperty("TitleCommand", Boolean.TRUE);`
-
-Last but not least we also have some helpful theme constants within the side menu bar that you might not be familiar with:
-
-* `sideMenuImage` - pretty obvious, this is the hamburger image we use to open the menu.
-* `sideMenuPressImage` - this is the pressed version of the image above. Its optional and the sideMenuImage will be used by default.
-* `rightSideMenuImage/rightSideMenuPressImage` - identical to the sideMenuImage/sideMenuPressImage only specific to the right side navigation.
-* `sideMenuFoldedSwipeBool` - by default a swipe will open the side menu. You can disable that functionality by setting this theme constant to false.
-* `hideBackCommandBool` - often comes up in discussion, allows hiding the back command from the side menu so it only appears in the hardware button/iOS navigation.
-* `hideLeftSideMenuBool` - allows hiding the left hand menu which is useful for a case of top or right based side menu.
-* `sideMenuShadowImage` - image that represents the drop shadow drawn on the side of the menu.
-* `sideMenuTensileDragBool` - allows disabling the tensile draw within the side menu command area
-
 === Pull To Refresh
 
-Pull to refresh is the common UI paradigm that Twitter popularized where the user can pull down the form/container to receive an update. Adding this to Codename One couldn’t be simpler! Just invoke `addPullToRefresh(Runnable)` on a scrollable container (or form) and the runnable method will be invoked when the refresh operation occurs.
+Pull to refresh is the common UI paradigm that Twitter popularized where the user can pull down the form/container to receive an update. Adding this to Codename One couldn’t be simpler!
 
+Just invoke `addPullToRefresh(Runnable)` on a scrollable container (or form) and the runnable method will be invoked when the refresh operation occurs.
+
+TIP: Pull to refresh is implicitly implements in the `InifiniteContainer`
+
+[source,java]
+----
+Form hi = new Form("Pull To Refresh", BoxLayout.y());
+hi.getContentPane().addPullToRefresh(() -> {
+    hi.add("Pulled at " + L10NManager.getInstance().formatDateTimeShort(new Date()));
+});
+hi.show();
+----
+
+.Pull to refresh demo
+image::img/developer-guide/pull-to-refresh.png[Simple pull to refresh demo]
 
 === Running 3rd Party Apps Using Display's execute
 
-The https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class's `execute` method allows us to invoke a URL which is bound to a particular application, this
-works rather well assuming the application is installed.  E.g. link:http://wiki.akosma.com/IPhone_URL_Schemes[this list]
+The https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class's `execute` method allows us to invoke a URL which is bound to a particular application.
+
+This works rather well assuming the application is installed.  E.g. link:http://wiki.akosma.com/IPhone_URL_Schemes[this list]
 contains a set of valid URL's that can be used on iOS to run common applications and use builtin functionality.
 
-Some URL's might not be supported if an app isn't installed, on Android there isn't much that can be done but
-iOS has a canOpenURL method for Objective-C functionality.
-On iOS you can use the `Display.canExecute()` method which returns a https://www.codenameone.com/javadoc/java/lang/Boolean.html[Boolean] instead of a `boolean` which
+Some URL's might not be supported if an app isn't installed, on Android there isn't much that can be done but iOS has a `canOpenURL` method for Objective-C.
+
+On iOS you can use the `Display.canExecute()` method which returns a `Boolean` instead of a `boolean` which
 allows us to support 3 result states:
 
-1. Boolean.TRUE - the URL can be executed.
+. `Boolean.TRUE` - the URL can be executed
 
-2. Boolean.FALSE - the URL can be executed.
+. `Boolean.FALSE` - the URL isn't supported or the app is missing
 
-3. null - we have no idea whether this will work on this platform.
+. `null` - we have no idea whether the URL will work on this platform.
+
+The sample below launches a "godfather" search on IMDB only when this is sure to work (only on iOS currently). We can actually try to search in the case of null as well but this sample plays it safe by using the http link which is sure to work:
+
+[source,java]
+----
+Boolean can = Display.getInstance().canExecute("imdb:///find?q=godfather");
+if(can != null && can) {
+    Display.getInstance().execute("imdb:///find?q=godfather");
+} else {
+    Display.getInstance().execute("http://www.imdb.com");
+}
+----
