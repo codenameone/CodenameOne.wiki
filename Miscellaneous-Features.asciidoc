@@ -326,7 +326,11 @@ This applies to the layout managers (except for group layout) and most component
 
 === Location - GPS
 
-The https://www.codenameone.com/javadoc/com/codename1/location/Location.html[Location] API allows us to track changes in device location or the current user position. The most basic usage for the API allows us to just fetch a device Location, notice that this API is blocking and can take a while to return:
+The https://www.codenameone.com/javadoc/com/codename1/location/Location.html[Location] API allows us to track changes in device location or the current user position.
+
+TIP: The Simulator includes a #Location Simulation# tool that you can launch to determine the current position of the simulator and debug location events
+
+The most basic usage for the API allows us to just fetch a device Location, notice that this API is blocking and can take a while to return:
 
 [source,java]
 ----

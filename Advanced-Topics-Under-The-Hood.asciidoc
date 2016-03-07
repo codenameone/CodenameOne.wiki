@@ -1,10 +1,31 @@
 
 === Sending Arguments To The Build Server
 
-When sending a build to the server you can provide additional parameters to the build, which will be
-incorporated into the build process on the server to hint on multiple different build time options. These
-are often referred to as "build hints" or "build arguments" and they are effectively very much like souped up
-compiler flags that you can use to tune the build server's behavior.
+When sending a build to the server we can provide additional parameters to the build, which are incorporated into the build process on the server to "hint" on multiple different build time options.
+
+These hints are often referred to as "build hints" or "build arguments", they are effectively very much like souped up
+compiler flags that you can use to tune the build server's behavior. This is useful for fast iteration on new functionality without building plugin UI for every change. This is also useful for exposing very low level behavior such as customizing the Android manifest XML or the iOS plist.
+
+You can set these hints by right clicking the project in the IDE and selecting #Preferences# then within the Codename One preferences area selecting the #Build Hints# tab. The hints use the `key=value` style of data.
+
+.The build hints UI in NetBeans
+image::img/developer-guide/advanced-buildhints-netbeans.png[The build hints UI in NetBeans]
+
+.The build hints UI in the Eclipse IDE
+image::img/developer-guide/advanced-buildhints-eclipse.png[The build hints UI in Eclipse]
+
+NOTE: In IntelliJ/IDEA this is reachable via the global preferences menu, we have plans to completely redo the IntelliJ UI
+
+.The build hints UI in IntelliJ/IDEA
+image::img/developer-guide/advanced-buildhints-intellij.png[The build hints UI in IntelliJ/IDEA]
+
+You can set the build hints in the `codenameone_settings.properties` file directly notice that when you do that all settings need to start with the `codename1.arg.` prefix. When editing the properties file directly we would need to define something like `android.debug=true` as  `codename1.arg.android.debug=true`.
+
+IMPORTANT: Some build hints conflict with GUI settings that are available via custom UI. E.g. the iOS section in the preferences has an #Include Push# checkbox that conflicts with `ios.includePush` this can result in build hints that are ignored! +
+Make sure you use the UI elements when they are available!
+
+.The GUI based settings might conflict with some of the build hints
+image::img/developer-guide/advanced-buildhints-ios-settings.png[The GUI based settings might conflict with some of the build hints]
 
 Here is the current list of supported arguments, notice that build hints are added all the time so consult
 the discussion forum if you don't find what you need here:
@@ -53,7 +74,12 @@ the discussion forum if you don't find what you need here:
 |Device key used to mark a specific Android device as a test device for Google Play ads defaults to C6783E2486F0931D9D09FABC65094FDF
 
 |android.includeGPlayServices
-|Indicates whether Goolge Play Services should be included into the build, defaults to false but that might change based on the functionality of the application and other build hints. Adding Google Play Services support allows us to use a more refined location implementation and invoke some Google specific functionality from native code.
+|*Deprecated, please android.playService.+++*+++!* Indicates whether Goolge Play Services should be included into the build, defaults to false but that might change based on the functionality of the application and other build hints. Adding Google Play Services support allows us to use a more refined location implementation and invoke some Google specific functionality from native code.
+
+|android.playService.plus, android.playService.auth, android.playService.base, android.playService.identity, android.playService.indexing, android.playService.appInvite, android.playService.analytics, android.playService.cast, android.playService.gcm, android.playService.drive, android.playService.fitness, android.playService.location, android.playService.maps, android.playService.ads, android.playService.vision, android.playService.nearby, android.playService.panorama, android.playService.games, android.playService.safetynet, android.playService.wallet, android.playService.wearable
+|Allows including only a specific play services library portion. Notice that this setting conflicts with the deprecated `android.includeGPlayServices` and only works with the gradle build (which is on by default but can be toggled using `android.gradle`). +
+
+If none of the services are defined to true then plus, auth, base, analytics, gcm, location, maps & ads will be set to true. If one or more of the `android.playService` entries are defined to something then all entries will default to false.
 
 |android.headphoneCallback
 |Boolean true/false defaults to false. When set to true it assumes the main class has two methods: `headphonesConnected` & `headphonesDisconnected` which it invokes appropriately as needed
@@ -295,7 +321,9 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 |Defaults to 48x48. The size of the icon in the format of width x height (without the spacing).
 |===
 
-=== The Architecture Of The GUI Builder
+=== The Architecture Of The Old GUI Builder
+
+NOTE: We are in the process of replacing the GUI builder with a new GUI builder that has a more conventional architecture. However, the old GUI builder is still supported and this section is left "as is" for reference.
 
 The Codename One GUI builder has several unique underlying concepts that aren't as common among such tools, in this article I will try to clarify some of these basic ideas.
 
@@ -437,29 +465,22 @@ protected void postSplash(Form f) {
 
 Notice that we replace the title with an empty label; in this case we do this so we can later replace it while animating the replace behavior thus creating a slide-in effect within the title. It can be replaced though, for every purpose including the purpose of a completely different custom made component. By using the replace method the existing layout constraints are automatically maintained.
 
-=== Permissions
+=== Android Permissions
 
 One of the annoying tasks when programming native Android applications is tuning all the required permissions
-to match your codes requirements, when we started Codename One we aimed to simplify this. Our build server
-automatically introspects the classes you sent as part of the build and injects the right set of permissions required
-by your app.
+to match your codes requirements, Codename One aims to simplify this. The build server automatically introspects the classes sent to it as part of the build and injects the right set of permissions required by the app.
 
-However, sometimes you might find the permissions that come up a bit confusing and might not understand why
-a specific permission came up. This maps Android permissions to the methods/classes in Codename One that
-would trigger them:
+However, sometimes developers might find the permissions that come up a bit confusing and might not understand why
+a specific permission came up. This maps Android permissions to the methods/classes in Codename One that would trigger them. Notice that this list isn't exhaustive as the API is rather large:
 
 `android.permission.WRITE_EXTERNAL_STORAGE` - this permission appears by default for Codename One
-applications, since the File API which is used extensively relies on it. You can explicitly disable it using the build
-argument `android.blockExternalStoragePermission=true`, notice that this is something we don't test and it
-might fail for you on the device.
+applications, since the `FileSystemStorage` API (which is used extensively) might have some dependencies on it. You can explicitly disable it using the build hint `android.blockExternalStoragePermission=true`, notice that this is something we don't test and it might fail on devices.
 
-`android.permission.INTERNET` - this is a hardcoded permission in Codename One, the ability to connect to the
-network is coded into all Codename One applications.
-
+`android.permission.INTERNET` - this is a hardcoded permission in Codename One, the ability to connect to the network is coded into all Codename One applications.
 
 `android.hardware.camera` & `android.permission.RECORD_AUDIO` - are triggered by com.codename1.Capture
 
-`android.permission.RECORD_AUDIO` - is triggered by `MediaManager.createMediaRecorder()` & `Display.createMediaRecorder()`
+`android.permission.RECORD_AUDIO` - is triggered by usage of `MediaManager.createMediaRecorder()` & `Display.createMediaRecorder()`
 
 `android.permission.READ_PHONE_STATE` - is triggered by `com.codename1.ads` package, `com.codename1.components.Ads`,
 `com.codename1.components.ShareButton`, `com.codename1.media`, `com.codename1.push`, `Display.getUdid()` &
@@ -485,42 +506,72 @@ are requested by the `com.codename1.push` package
 
 === Native Interfaces
 
-Low level calls into the Codename One system, including support for making platform native API calls. Notice that when we say "native" we do not mean C/C++ always but rather the platforms "native" environment. So in the case of J2ME the Java code will be invoked with full access to the J2ME API's, in case of iOS an Objective-C message would be sent and so forth.
+Sometimes you may wish to use an API that is unsupported by Codename One or integrate with a 3rd party library/framework that isn't supported. These are achievable tasks when writing native code and Codename One lets you encapsulate such native code using native interfaces.
 
-Native interfaces are designed to only allow primitive types, Strings, arrays (single dimension only!) of primitives and https://www.codenameone.com/javadoc/com/codename1/ui/PeerComponent.html[PeerComponent] values. Any other type of parameter/return type is prohibited. However, once in the native layer the native code can act freely and query the Java layer for additional information.
+Notice that when we say "native" we do not mean C/C++ always but rather the platforms "native" environment. So in the case of Android the Java code will be invoked with full access to the Android API, in case of iOS an Objective-C message would be sent and so forth.
 
-Furthermore, native methods should avoid features such as overloading, varargs (or any Java 5+ feature for that matter) to allow portability for languages that do not support such features (e.g. C).
+TIP: You can still access C code under Android either by using JNI from the Android native code or by using a library
 
-IMPORTANT: Do not rely on pass by reference/value behavior since they vary between platforms.
+Native interfaces are designed to only allow primitive types, Strings, arrays of primitive types (single dimension only) & https://www.codenameone.com/javadoc/com/codename1/ui/PeerComponent.html[PeerComponent] values. Any other type of parameter/return type is prohibited. However, once in the native layer the native code can act freely and query the Java layer for additional information.
+
+NOTE: The reason for the limits is the disparity between the platforms. Mapping a Java `Object` to an Objective-C `NSObject` is possible but leads to odd edge cases and complexity e.g. GC vs. ARC in a disparate object graph
+
+Furthermore, native methods should avoid features such as overloading, varargs (or any Java 5+ feature for that matter) to allow portability for languages that do not support such features.
+
+IMPORTANT: Do not rely on pass by reference/value behavior since they vary between platforms
 
 Implementing a native layer effectively means:
 
-1.	Creating an interface that extends https://www.codenameone.com/javadoc/com/codename1/system/NativeInterface.html[NativeInterface] and only defines methods with the arguments/return values declared in the previous paragraph.
-2.	Creating the proper native implementation hierarchy based on the call conventions for every platform within the native directory
+.	Creating an interface that extends https://www.codenameone.com/javadoc/com/codename1/system/NativeInterface.html[NativeInterface] and only defines methods with the arguments/return values declared in the previous paragraph.
+
+.	Creating the proper native implementation hierarchy based on the call conventions for every platform within the native directory
 
 E.g. to create a simple hello world interface do something like:
 
 [source,java]
 ----
-
-           package com.my.code;
-           public interface MyNative extends NativeInteface {
-                 String helloWorld(String hi);
-           }
+package com.mycompany.myapp;
+import com.codename1.system.NativeInterface;
+public interface MyNative extends NativeInterface {
+    String helloWorld(String hi);
+}
 ----
 
-Then to use that interface use
+We now need to right click the class in the IDE and select the #Generate Native Access# menu item:
+
+.Generating the native code
+image::img/developer-guide/native-interfaces-generate-menu.png[Generating the native code]
+
+.Once generated we are prompted that the native code is in the "native" directory
+image::img/developer-guide/native-interfaces-generated.png[Once generated we are prompted that the native code is in the "native" directory]
+
+We can now look int the #native# directory in the project root (in NetBeans you can see that in the #Files# tab) and you can see something that looks like this:
+
+.Native directory structure containing stubs for the various platforms
+image::img/developer-guide/native-interfaces-native-hierarchy.png[Native directory structure containing stubs for the various platforms]
+
+These are effectively stubs you can edit to implement the methods in native code.
+
+TIP: If you re-run the #Generate Native Access# tool you will get this dialog, if you answer yes all the files will be overwritten, if you answer no only files you deleted/renamed will be recreated
+
+.Running "Generate Native Access" when some/all of the native files exist already
+image::img/developer-guide/native-interfaces-generated-existing.png[Running "Generate Native Access" when some/all of the native files exist already]
+
+For now lets leave the stubs and come back to them soon. From the Codename One Java code we can call the implementation of this native interface using:
 
 [source,java]
 ----
-MyNative my = (MyNative)NativeLookup.create(MyNative.class);
+MyNative my = NativeLookup.create(MyNative.class);
+if(my != null && my.isSupported()) {
+    Log.p(my.helloWorld("Hi"));
+}
 ----
 
-Notice that for this to work you must implement the native code on all supported platforms!
+Notice that for this to work you must implement the native code on all supported platforms as explained below!
 
-==== Java-based Platforms (RIM, Android, J2ME, JavaSE)
+==== Java-based Platforms (Android, RIM, J2ME, JavaSE)
 
-To implement the native code use the following convention. For Java based platforms (Android, RIM, J2ME):
+To implement the native code use the following convention. For Java based platforms (Android, RIM, J2ME & JavaSE):
 
 Just create a Java class that resides in the same package as the https://www.codenameone.com/javadoc/com/codename1/system/NativeInterface.html[NativeInterface] you created and bares the same name with Impl appended e.g.: `MyNativeImpl`. So for these platforms the code would look something like this:
 
