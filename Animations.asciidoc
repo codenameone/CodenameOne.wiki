@@ -433,7 +433,7 @@ image::img/developer-guide/transition-slide.jpg[The slide transition moves both 
 .The slide transition can be applied vertically as well
 image::img/developer-guide/transition-slide-vertical.jpg[The slide transition can be applied vertically as well]
 
-.Slide fade, fades in the destination title while sliding the content pane, its the default on iOS
+.Slide fade fades in the destination title while sliding the content pane it is the default on iOS
 image::img/developer-guide/transition-slide-fade.jpg[Slide fade, fades in the destination title while sliding the content pane, its the default on iOS]
 
 TIP: `SlideFade` is problematic without a title area. If you have a `Form` that lacks a title area we would recommend to disable `SlideFade` at least for that `Form`.

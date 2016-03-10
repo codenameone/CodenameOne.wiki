@@ -567,46 +567,155 @@ if(my != null && my.isSupported()) {
 }
 ----
 
-Notice that for this to work you must implement the native code on all supported platforms as explained below!
+Notice that for this to work you must implement the native code on all supported platforms.
 
-==== Java-based Platforms (Android, RIM, J2ME, JavaSE)
-
-To implement the native code use the following convention. For Java based platforms (Android, RIM, J2ME & JavaSE):
-
-Just create a Java class that resides in the same package as the https://www.codenameone.com/javadoc/com/codename1/system/NativeInterface.html[NativeInterface] you created and bares the same name with Impl appended e.g.: `MyNativeImpl`. So for these platforms the code would look something like this:
+We'll start with Android which should be familiar and intuitive to many developers, this is how the generated file under the `native/android` directory looks:
 
 [source,java]
 ----
-          package com.my.code;
-           public class MyNativeImpl implements MyNative {
-                 public String helloWorld(String hi) {
-                      // code that can invoke Android/RIM/J2ME respectively
-                 }
-           }
+package com.mycompany.myapp;
+
+public class MyNativeImpl {
+    public String helloWorld(String param) {
+        return null;
+    }
+
+    public boolean isSupported() {
+        return false;
+    }
+
+}
 ----
 
-Notice that this code will only be compiled on the server build and is not compiled on the client. These sources should be placed under the appropriate folder in the native directory and are sent to the server for compilation.
+The stub implementation always returns `false`, `null` or `0` by default. The `isSupported` also defaults to `false` thus allowing us to implement a `NativeInterface` on some platforms and leave the rest out without really knowing anything about these platforms.
+
+We can implement the Android version using code similar to this:
+
+[source,java]
+----
+package com.mycompany.myapp;
+
+import android.util.Log;<1>
+
+public class MyNativeImpl { <2>
+    <3>
+    public String helloWorld(String param) {
+        Log.d("MyApp", param);
+        return "Tada";
+    }
+
+    public boolean isSupported() { <3>
+        return true;
+    }
+}
+----
+
+<1> Notice that we are using the Android native `android.util.Log` class which isn't accessible from standard Codename One code
+
+<2> The impl class doesn't physically implement the `MyNative` interface! +
+This is intentional and due to the `PeerComponent` functionality mentioned below. You don't need to add an implements clause.
+
+<3> Notice that there is no constructor and the class is public. It is crucial that the system will be able to allocate the class without obstruction. You can use a constructor but it can't have any arguments and you shouldn't rely on semantics of construction.
+
+<4> We implemented the native method and that we set `isSupported` to true.
+
+IMPORTANT: The IDE won't provide completion suggestions and will claim that there are errors in the code! +
+Codename One doesn't include the native platforms in its bundle e.g. the full Android SDK or the full xcode Objective-C runtime. However, since the native code is compiled on the servers (where these runteims are present) this shouldn't be a problem
+
+TIP: When implementing a non-trivial native interface, send a server build with the "Include Source" option checked. Implement the native interface in the native IDE then copy and paste the native code back into Codename One
+
+The implementation of this interface is nearly identical for Android, J2ME & Java SE.
 
 ==== Objective-C (iOS)
 
-For Objective-C, one would need to define a class matching the name of the package and the class name combined where the "." elements are replaced by underscores. One would need to provide both a header and an "m" file following this convention e.g.:
+When generating the Objective-C code the "Generate Native Sources" tool produces two files: `com_mycompany_myapp_MyNativeImpl.h` & `com_mycompany_myapp_MyNativeImpl.m`.
+
+The `.m` files are the Objective-C equivalent of `.c` files and `.h` files contain the header/include information. In this case the `com_mycompany_myapp_MyNativeImpl.h` contains:
 
 [source,objective-c]
 ----
-@interface com_my_code_MyNative : NSObject {
+#import <Foundation/Foundation.h>
+
+@interface com_mycompany_myapp_MyNativeImpl : NSObject {
 }
-- (id)init;
-- (NSString*)helloWorld:(NSString *)param1;
+
+-(NSString*)helloWorld:(NSString*)param;
+-(BOOL)isSupported;
 @end
 ----
 
-Notice that the parameters in Objective-C are named which has no equivalent in Java. That is why the native method in Objective-C MUST follows the convention of naming the parameters "param1", "param2" etc. for all the native method implementations. Java arrays are converted to `NSData` objects to allow features such as length indication.
+
+And `com_mycompany_myapp_MyNativeImpl.m` contains:
+
+[source,objective-c]
+----
+#import "com_mycompany_myapp_MyNativeImpl.h"
+
+@implementation com_mycompany_myapp_MyNativeImpl
+
+-(NSString*)helloWorld:(NSString*)param{
+    return nil;
+}
+
+-(BOOL)isSupported{
+    return NO;
+}
+
+@end
+----
+
+IMPORTANT: Objective-C relies on argument names as part of the message (method) signature. So `-(NSString*)helloWorld:(NSString*)param` isn't the same as `-(NSString*)helloWorld:(NSString*)iChangedThisName`! +
+Don't change argument names in the Objective-C native interface!
+
+Here is a simple implementation similar to above:
+
+[source,objective-c]
+----
+#import "com_mycompany_myapp_MyNativeImpl.h"
+
+@implementation com_mycompany_myapp_MyNativeImpl
+
+-(NSString*)helloWorld:(NSString*)param{
+    NSLog(@"MyApp: %@", param);
+    return @"Tada";
+}
+
+-(BOOL)isSupported{
+    return YES;
+}
+
+@end
+----
 
 ==== Javascript
 
-Native interfaces in Javascript look a little different than the other platforms since Javascript doesn't natively support threads or classes.  The native implementation should be placed in a file with name matching the name of the package and the class name combined where the "." elements are replaced by underscores.  e.g. `com_my_code_MyNative.js`, and the contents would follow the convention:
+Native interfaces in Javascript look a little different than the other platforms since Javascript doesn't natively support threads or classes.  The native implementation should be placed in a file with name matching the name of the package and the class name combined where the "." elements are replaced by underscores.
 
-[source,Javascript]
+The default generated stubs for the JavaScript build look like this `com_mycompany_myapp_MyNative`:
+
+
+[source,javascript]
+----
+(function(exports){
+
+var o = {};
+
+    o.helloWorld__java_lang_String = function(param1, callback) {
+        callback.error(new Error("Not implemented yet"));
+    };
+
+    o.isSupported_ = function(callback) {
+        callback.complete(false);
+    };
+
+exports.com_mycompany_myapp_MyNative= o;
+
+})(cn1_get_native_interfaces());
+----
+
+A simple implementation looks like this.
+
+[source,javascript]
 ----
 (function(exports){
 
@@ -630,7 +739,7 @@ Notice that we use the `complete()` method of the provided callback to pass the 
 WARNING: Make sure you call either `callback.complete()` or `callback.error()` in your method at some point, or you will cause a deadlock in your app (code calling your native method will just sit and "wait" forever for your method to return a value).
 
 
-The naming conventions for the methods themselves are modeled after XMLVM's naming conventions.  As shown in the previous example, native methods are named according to:
+The naming conventions for the methods themselves are modeled after the naming conventions shown in the previous examples:
 
 `<method-name>__<param-1-type>_<param-2-type>_...<param-n-type>`
 
@@ -640,7 +749,7 @@ Where `<method-name>` is the name of the method in Java, and the `<param-X-type>
 2. Reference types are mapped to their fully-qualified class name with '.' replaced with underscores.  E.g. `java.lang.String` would be "java_lang_String".
 3. Array parameters are marked by their scalar type name followed by an underscore and "1ARRAY".  E.g. `int[]` would be "int_1ARRAY" and `String[]` would be "java_lang_String_1ARRAY".
 
-**Some examples:**
+===== JavaScript Examples
 
 Java API:
 
@@ -693,28 +802,22 @@ o.add__int_1ARRAY = function(param1, callback) {
 }
 ----
 
-
 ==== Native GUI Components
 
-https://www.codenameone.com/javadoc/com/codename1/ui/PeerComponent.html[PeerComponent] return values are automatically translated to the platform native peer as an expected return value. E.g. for a native method such as this:
+https://www.codenameone.com/javadoc/com/codename1/ui/PeerComponent.html[PeerComponent] return values are automatically translated to the platform native peer as an expected return value. E.g. for a `NativeInterface` method such as this:
 
 [source,java]
 ----
-PeerComponent` createPeer();
+public PeerComponent` createPeer();
 ----
 
-Android native implementation would need:
-
-[source,java]
-----
-View createPeer();
-----
-
-While Blackberry would expect:
+Android native implementation would use:
 
 [source,java]
 ----
-Field createPeer()
+public View createPeer() {
+    return null;
+}
 ----
 
 The iphone would need to return a pointer to a view e.g.:
@@ -724,9 +827,10 @@ The iphone would need to return a pointer to a view e.g.:
 - (UIView*)createPeer;
 ----
 
-J2ME doesn't support native peers hence any method that returns a native peer would always return null.
+TIP: Not all platforms support native peers. Specifically JavaSE doesn't support them due to the way the JavaSE native interfaces are mapped to their implementation. +
+Note that this won't limit the code from running on an unsupported platform. Only that specific method won't work.
 
-Javascript would expect a DOM https://www.codenameone.com/javadoc/com/codename1/xml/Element.html[Element] (e.g. a `<div>` tag to be returned.).  E.g.
+Javascript would expect a DOM Element (e.g. a `<div>` tag to be returned.).  E.g.
 
 [source,javascript]
 ----
@@ -740,24 +844,126 @@ o.createHelloComponent_ = function(callback) {
 
 Notice that if you want to use a native library (jar, .a file etc.) just places it within the appropriate native directory and it will be packaged into the final executable. You would only be able to reference it from the native code and not from the Codename One code, which means you will need to build native interfaces to access it.
 
-==== Native Permissions
+This is discussed further below.
 
-Normally permissions in Codename One are pretty seamless, we traverse the bytecode and automatically assign permissions to Android applications based on the API’s used by the developer.
+
+==== Type Mapping & Rules
+
+Several rules govern the creation of NativeInterfaces and we only briefly covered some of them.
+
+- The implementation class must have a default public constructor or no constructor at all
+- Native methods can't throw exceptions, checked or otherwise
+- A native method can't have the name `init` as this is a reserved method in Objective-C
+- Only the supported types listed below can be used
+- Native implementations can't rely on pass by reference/value semantics as those might change between platforms
+- `hashCode`, `equals` & `toString` are reserved and won't be mapped to native code
+
+.NativeInterface Supported Types
+[cols="6*",options="header"]
+|====
+| Java         | Android   | RIM       | JavaSE    | Obj-C     | C#
+|byte          | byte      | byte      | byte      | char      | sbyte
+|boolean       | boolean   | boolean   | boolean   | BOOL      | bool
+|char          | char      | char      | char      | int       | char
+|short         | short     | short     | short     | short     | short
+|int           | int       | int       | int       | int       | int
+|long          | long      | long      | long      | long long | long
+|float         | float     | float     | float     | float     | float
+|double        | double    | double    | double    | double    | double
+|String        | String    | String    | String    | NSString* | String
+|byte[]        | byte[]    | byte[]    | byte[]    | NSSData*  | sbyte[]
+|boolean[]     | boolean[] | boolean[] | boolean[] | NSData*   | bool[]
+|char[]        | char[]    | char[]    | char[]    | NSData    | char[]
+|short[]       | short[]   | short[]   | short[]   | NSData*   | short[]
+|int[]         | int[]     | int[]     | int[]     | NSData*   | int[]
+|long[]        | long[]    | long[]    | long[]    | NSData*   | long[]
+|float[]       | float[]   | float[]   | float[]   | NSData*   | float[]
+|double[]      | double[]  | double[]  | double[]  | NSData*   | double[]
+|PeerComponent | android.view.View    | net.rim.device.api.ui.Field    | PeerComponent    | void* | FrameworkElement
+|====
+
+TIP: JavaScript is excluded from the table above as it isn't a type safe language and thus has no such type mapping
+
+NOTE: `PeerComponent` on iOS is `void*` but `UIView` is expected as a result
+
+The examples below demonstrate the signatures for this method on all platforms:
+
+.NativeInterface definition
+[source,java]
+----
+public void test(byte b, boolean boo, char c, short s, int i, long l, float f, double d, String ss,
+        byte[] ba, boolean[] booa, char[] ca, short[] sa, int[] ia, long[] la, float[] fa, double[] da,
+        PeerComponent cmp);
+----
+
+.Android Version
+[source,java]
+----
+public void test(byte param, boolean param1, char param2, short param3, int param4, long param5, float param6, double param7, String param8, byte[] param9, boolean[] param10, char[] param11, short[] param12, int[] param13, long[] param14, float[] param15, double[] param16, android.view.View param17) {
+}
+----
+
+.iOS Version
+[source,objective-c]
+----
+-(void)test:(char)param param1:(BOOL)param1 param2:(int)param2 param3:(short)param3 param4:(int)param4 param5:(long long)param5 param6:(float)param6 param7:(double)param7 param8:(NSString*)param8 param9:(NSData*)param9 param10:(NSData*)param10 param11:(NSData*)param11 param12:(NSData*)param12 param13:(NSData*)param13 param14:(NSData*)param14 param15:(NSData*)param15 param16:(NSData*)param16 param17:(void*)param17;
+}
+----
+
+.JavaScript Version
+[source,javascript]
+----
+o.test__byte_boolean_char_short_int_long_float_double_java_lang_String_byte_1ARRAY_boolean_1ARRAY_char_1ARRAY_short_1ARRAY_int_1ARRAY_long_1ARRAY_float_1ARRAY_double_1ARRAY_com_codename1_ui_PeerComponent = function(param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14, param15, param16, param17, param18, callback) {
+    callback.error(new Error("Not implemented yet"));
+};
+----
+
+.Java SE Version
+[source,java]
+----
+public void test(byte param, boolean param1, char param2, short param3, int param4, long param5, float param6, double param7, String param8, byte[] param9, boolean[] param10, char[] param11, short[] param12, int[] param13, long[] param14, float[] param15, double[] param16, com.codename1.ui.PeerComponent param17) {
+}
+----
+
+.RIM/Blackberry Version
+[source,java]
+----
+public void test(byte param, boolean param1, char param2, short param3, int param4, long param5, float param6, double param7, String param8, byte[] param9, boolean[] param10, char[] param11, short[] param12, int[] param13, long[] param14, float[] param15, double[] param16, net.rim.device.api.ui.Field param17) {
+}
+----
+
+.Java ME Version
+[source,java]
+----
+public void test(byte param, boolean param1, char param2, short param3, int param4, long param5, float param6, double param7, String param8, byte[] param9, boolean[] param10, char[] param11, short[] param12, int[] param13, long[] param14, float[] param15, double[] param16, Object param17) {
+}
+----
+
+
+.C# Version
+[source,csharp]
+----
+public void test(byte param, bool param1, char param2, short param3, int param4, long param5, float param6, double param7, String param8, byte[] param9, boolean[] param10, char[] param11, short[] param12, int[] param13, long[] param14, float[] param15, double[] param16, FrameworkElement param17) {
+}
+----
+
+==== Android Native Permissions
+
+Normally permissions in Codename One are seamless. Codename One traverses the bytecode and automatically assigns permissions to Android applications based on the API’s used by the developer.
 
 However, when accessing native functionality this just won’t work since native code might require specialized permissions and we don’t/can’t run any serious analysis on it (it can be just about anything).
 
 So if you require additional permissions in your Android native code you need to define them in the build arguments using the android.xpermissions build argument and setting it to your additional permissions e.g.:
 
 ----
-<uses-permission android:name="android.permission.READ_CALENDAR" />
+android.xpermissions=<uses-permission android:name="android.permission.READ_CALENDAR" />
 ----
 
-==== Native AndroidUtil
+NOTE: You need to include the full XML snippet. You can unify multiple lines into a single line in the GUI as XML allows that.
 
-If you do any native interfaces programming in Android you should be familiar with our `AndroidUtil` class which
-allows you to access native device functionality more easily from the native code. E.g. many Android API's need
-access to the Activity which you can get by calling `AndroidNativeUtil.getActivity()` which is much simpler than
-the alternative approaches.
+==== Native AndroidNativeUtil
+
+If you do any native interfaces programming in Android you should be familiar with the `AndroidNativeUtil` class which allows you to access native device functionality more easily from the native code. E.g. many Android API's need access to the `Activity` which you can get by calling `AndroidNativeUtil.getActivity()`.
 
 The native util class includes quite a few other features such as:
 
@@ -771,10 +977,9 @@ The native util class includes quite a few other features such as:
     their own thread outside of the EDT cycle. So when we need to show a https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html[Dialog] on top of the peer we grab a
     screenshot of the peer, hide it and then show the dialog with the image as the background (the same applies for
     transitions). Unfortunately some components (specifically the MapView) might not render properly and require
-    custom code to implement the transferal to a native Bitmap, this API allows you to do just that. Esoteric but if
-    you need it then its a lifesaver!
+    custom code to implement the transferal to a native Bitmap, this API allows you to do just that.
 
-You can work with AndroidUtil using native code such as this:
+You can work with `AndroidNativeUtil` using native code such as this:
 
 [source,java]
 ----
@@ -792,64 +997,270 @@ class NativeCallsImpl {
 }
 ----
 
+==== Native Code Callbacks
+
+Native interfaces standardize the invocation of native code from Codename One, but it doesn't standardize the reverse of callbacks into Codename One Java code. The reverse is naturally more complicated since its platform specific and more error prone.
+
+A common "trick" for calling back is to just define a static method and then trigger it from native code. This works
+nicely for Android, Java SE, Blackberry & Java ME since those platforms use Java for their "native code". Mapping this to iOS requires some basic understanding of how the iOS VM works.
+
+For the purpose of this explanation lets pretend we have a class called NativeCallback in the src hierarchy under
+the package `com.mycompany` that has the method: `public static void callback()`.
+
+[source,java]
+----
+package com.mycompany;
+public class NativeCallback {
+    public static void callback() {
+        // do stuff
+    }
+}
+----
+
+
+So if I want to call it from Android or all of the Java based platforms I can just write this in the "native" code:
+
+[source,java]
+----
+com.mycompany.NativeCallback.callback();
+----
+
+I can also pass a argument as we do later on:
+
+[source,java]
+----
+com.mycompany.NativeCallback.callback("My Arg");
+----
+
+===== Accessing Callbacks from Objective-C
+
+If we want to invoke that method from Objective-C we need to do the following.
+
+Add an include statement as such:
+
+[source,objc]
+----
+#include "com_mycompany_NativeCallback.h"
+#include "CodenameOne_GLViewController.h"
+----
+
+Notice that the `CodenameOne_GLViewController.h` include defines various macros such as `CN1_THREAD_STATE_PASS_SINGLE_ARG`.
+
+Then when we want to trigger the method just do:
+
+[source,objc]
+----
+com_mycompany_NativeCallback_callback__(CN1_THREAD_STATE_PASS_SINGLE_ARG);
+----
+
+The VM passes the thread context along method calls to save on API calls (thread context is heavily used in Java for synchronization, gc and more).
+
+We can easily pass arguments like:
+
+[source,java]
+----
+public static void callback(int arg)
+----
+
+Which maps to native as (notice the extra _ before the int):
+
+[source,objc]
+----
+com_mycompany_NativeCallback_callback___int(CN1_THREAD_GET_STATE_PASS_ARG intValue);
+----
+
+Notice that there is no comma between the CN1_THREAD_GET_STATE_PASS_ARG and the value!
+
+.Why No Comma?
+****
+The comma is included as part of the macro which makes for code that isn't as readable.
+
+The reason for this dates to the migration from XMLVM footnote:[The old Codename One VM] to the current ParparVM implementation. CN1_THREAD_GET_STATE_PASS_ARG
+is defined as nothing in XMLVM since it didn't use that concept. Yet under ParparVM it will include the necessary comma.
+****
+
+A common use case is passing string values to the Java side, or really NSString* which is iOS equivalent.
+Assuming a method like this:
+
+[source,java]
+----
+public static void callback(String arg)
+----
+
+You would need to convert the `NSString*` value you already have to a `java.lang.String` which the callback expects.
+
+The `fromNSString` function also needs this special argument so you will need to modify the method as such:
+
+[source,objc]
+----
+com_mycompany_NativeCallback_callback___java_lang_String(CN1_THREAD_GET_STATE_PASS_ARG fromNSString(CN1_THREAD_GET_STATE_PASS_ARG nsStringValue));
+----
+
+And finally you might want to return a value from callback as such:
+
+[source,java]
+----
+public static int callback(int arg)
+----
+
+This is tricky since the method name changes to support covariant return types and so the signature would be:
+
+[source,objc]
+----
+com_mycompany_NativeCallback_callback___int_R_int(intValue);
+----
+
+The upper case R allows us to differentiate between void `callback(int,int)` and `int callback(int)`.
+
+TIP: Covariant return types are a little known Java 5 feature. E.g. the method `Object getX()` can be overriden by `MyObject getX()`. However, in the VM level they can both exist side by side.
+
+===== Accessing Callbacks from Javascript
+
+The mechanism for invoking static callback methods from Javascript (for the Javascript port only) is similar to Objective-C's.  The `this` object in your native interface method contains a property named `$GLOBAL$` that provides access to static java methods.  This object will contain Javascript mirror objects for each Java class (though the property name is mangled by replacing "." with underscores).  Each mirror object contains a wrapper method for its underlying class's static methods where the method name follows the same naming convention as is used for the Javascript native methods themselves (and very similar to the naming conventions used in Objective-C).
+
+For example, the Google Maps project includes the static callback method:
+
+[source,java]
+----
+static void fireMapChangeEvent(int mapId, final int zoom, final double lat, final double lon) { ... }
+----
+
+defined in the `com.codename1.googlemaps.MapContainer` class.
+
+This method is called from Javascript inside a native interface using the following code:
+
+[source,javascript]
+----
+var fireMapChangeEvent = this.$GLOBAL$.com_codename1_googlemaps_MapContainer.fireMapChangeEvent__int_int_double_double;
+google.maps.event.addListener(this.map, 'bounds_changed', function() {
+    fireMapChangeEvent(self.mapId, self.map.getZoom(), self.map.getCenter().lat(), self.map.getCenter().lng());
+});
+----
+
+In this example we first obtain a reference to the `fireMapChangeEvent` method, and then call it later.  However, we could have called it directly also.
+
+WARNING: Your code *MUST* contain the full string path `this.$GLOBAL$.your_class_name.your_method_name` or the build server will not be able to recognize that your code requires this method.  The `$GLOBAL$` object is populated by the build server only with those classes and methods that are used inside your native methods.  If the build server doesn't recognize that the methods are being used (via this pattern) it won't generate the necessary wrappers for your Javascript code to access the Java methods.
+
+
+===== Asynchronous Callbacks & Threading
+
+One of the problematic aspects of calling back into Java from Javascript is that Javascript has no notion of multi-threading.  Therefore, if the method you are calling uses Java's threads at all (e.g. It includes a `wait()`, `notify()`, `sleep()`, `callSerially()`, etc...) you need to call it asynchronously from Javascript.  You can call a method asynchronously by appending `$async` to the method name.  E.g. With the Google Maps example above, you would change :
+
+[source,javascript]
+----
+this.$GLOBAL$.com_codename1_googlemaps_MapContainer.fireMapChangeEvent__int_int_double_double;
+----
+
+to
+
+[source,javascript]
+----
+this.$GLOBAL$.com_codename1_googlemaps_MapContainer.fireMapChangeEvent__int_int_double_double$async;
+----
+
+This will cause the call to be wrapped in the appropriate bootstrap code to work properly with threads - and it is absolutely necessary in cases where the method *may* use threads of any kind.  The side-effect of calling a method with the `$async` suffix is that you can't use return values from the method.
+
+TIP: In most cases you should use the *async* version of a method when calling it from your native method.  Only use the synchronous (default) version if you are absolutely sure that the method doesn't use any threading primitives.
+
+
 === Libraries - cn1lib
 
 Support for JAR files in Codename One has been a source of confusion so its probably a good idea to revisit this subject again and clarify all the details.
 
-The first source of confusion is changing the classpath. You should NEVER change the classpath or add an external JAR via the IDE classpath UI. The reasoning here is very simple, these IDE's don't package the JAR's into the final executable and even if they did these JAR's would probably use features unavailable or inappropriate for the device (e.g. java.io.File etc.).
+The first source of confusion is changing the classpath. You should NEVER change the classpath or add an external JAR via the IDE classpath UI. The reasoning here is very simple, these IDE's don't package the JAR's into the final executable and even if they did these JAR's would probably use features unavailable or inappropriate for the device (e.g. `java.io.File` etc.).
+
+.Don't change the classpath, this is how it should look for a typical Java 8 Codename One application
+image::img/developer-guide/cn1libs-dont-change-classpath.png[Don't change the classpath, this is how it should look for a typical Java 8 Codename One application]
+
+Cn1libs are Codename One's file format for 3rd party extensions. It's physicially a zip file containing other zip files and some meta-data.
+
+==== Why Not Use JAR?
+
+A jar can be compiled with usage of any Java API that might not be supported, it can be compiled with a Java target version that isn't tested.
+
+Jars don't include support for writing native code, you could use JNI in jars (awkwardly) but that doesn't match Codename One's needs for native support (see section above).
+
+Jars don't support "proper" code completion, a common developer trick is to stick source code into the jar but that prevents usage with proprietary code. Cn1libs provide full IDE code completion (with JavaDoc hints) without exposing the sources.
 
 There are two use cases for wanting JAR's and they both have very different solutions:
 
-1.	Modularity - you want to divide your work to an external group. For this purpose use the cn1lib approach.
-2.	Work with an existing JAR. For this you will need native interfaces mentioned in the section above. Notice that native interfaces can be used within a cn1lib!
+. Modularity
+. Working with an existing JARs
 
-Cn1lib’s address the modularity aspect (for existing jars just refer to the native interfaces section), you can wrap them with a cn1lib but you will need a native interface anyway.
+Cn1lib’s address the modularity aspect allowing you to break that down. Existing jars can sometimes be used native code settings but for the most part you would want to adapt the code to abide by Codename One restrictions.
 
-You can create a cn1lib in NetBeans and IDEA, it’s really just a simple ant project with some special targets and a simple ant task for stubbing. In it you can write all your source code (including native code and libs as described below), when you build the file you will get a cn1lib file that you can place in your project's lib directory.
 
-After a right click and refresh project libs completion will be available for you and you will be able to work as if the code was a part of your project.
+==== How To Use cn1libs?
 
-You can automate this process by editing the build.xml and copying/refreshing projects, all operations with these libs are just simple ant tasks.
+Codename One has a large repository of https://www.codenameone.com/cn1libs.html[3rd party cn1libs], you can install a cn1lib by placing it in the lib directory of your project then right clicking the project and selecting #Codename One# -> #Refresh cn1lib files#.
 
-=== Build Hints in cn1libs
+.Refresh cn1lib files menu option
+image::img/developer-guide/cn1libs-refresh.png[Refresh cn1lib files menu option]
 
-Some cn1libs are pretty simple to install, just place them under the lib directory and refresh. However, many of
-the more elaborate cn1libs need some pretty complex configurations. This is the case when native code is
-involved where we need to add permissions or plist entries for the various native platforms to get everything to
-work. This makes the cn1lib's helpful but less than seamless which is where we want to go.
+Once refreshed the content of the cn1lib will be available to code completion and you could just use it.
 
-If you don't intend to write a cn1lib you can skip to the next section, for you this post just means that future cn1lib
-install instructions would no longer include build hints... However, if you are writing cn1libs then this is a pretty big
-new feature...
+TIP: Notice that some cn1libs require additional configurations such as build hints etc. so make sure to read the developers instructions when integrating a 3rd party library.
 
-We now support two new files that can be placed into the cn1lib root and exist when you create a new library
-using the new project wizard: `codenameone_library_required.properties` & `codenameone_library_appended.properties`.
+.Under the Hood of cn1lib Install
+****
+#Refresh cn1lib files# invokes the ant task `refresh-libs`. You could automatically trigger a refresh as part of your build process by invoking that ant task manually.
 
-In these files you can just write a build hint as `codename1.arg.ios.plistInject=...` for the various hints. The obvious
-question is why do we need to files?
+Technically that task invokes a custom task that unzips the content of the cn1lib into a set of directories accessible to the build process. Classes and stub sources are installed in `lib/impl/cls` & `lib/impl/stubs` respectively.
 
-There are two types of build hints: required and appended. Required build hints can be something like `ios.objC=true`
+The native files are extracted to `lib/impl/native`. The classpath for the main project and the ant build process know about these directories and include them within their path.
+****
+
+==== Creating a Simple cn1lib
+
+Creating a cn1lib is trivial, we will get into more elaborate uses soon enough but for a hello world cn1lib we can just use this 2 step process:
+
+.Select the CodenameOne Library Option
+image::img/developer-guide/cn1lib-create-step1.png[Select the CodenameOne Library Option]
+
+.Select the file name/destination. Notice that a Java 8 cn1lib requires Java 8 support in the parent project!
+image::img/developer-guide/cn1lib-create-step2.png[Select the file name/destination. Notice that a Java 8 cn1lib requires Java 8 support in the parent project!]
+
+Once we go thru these steps we can define any source file within the library and it will be accessible to the users of the library.
+
+==== Build Hints in cn1libs
+
+Some cn1libs are pretty simple to install, just place them under the lib directory and refresh. However, many of the more elaborate cn1libs need some pretty complex configurations. This is the case when native code is involved where we need to add permissions or plist entries for the various native platforms to get everything to work. This makes the cn1lib's helpful but less than seamless which is where we want to go.
+
+Codename One cn1libs include two files that can be placed into the root: `codenameone_library_required.properties` & `codenameone_library_appended.properties`.
+
+In these files you can just write a build hint as `codename1.arg.ios.plistInject=...` for the various hints.
+
+TIP: Notice the usage of the properties syntax for the build hint with the `codename1.arg` prefix you would also need to escape reserved characters for properties files. +
+The best way to discover the right syntax for such build hints is to set them via the build hints GUI in a regular project and copy/paste them from `codenameone_settings.properties` into the cn1lib file.
+
+The obvious question is why do we need two files?
+
+There are two types of build hints: required and appended.
+
+Required build hints can be something like `ios.objC=true`
 which we want to always work. E.g. if a cn1lib defines `ios.objC=true` and another cn1lib defines `ios.objC=false`
-things won't work since one cn1lib won't get what it needs...+
+things won't work since one cn1lib won't get what it needs... +
 In this case we'd want the build to fail so we can remove the faulty cn1lib.
+
+NOTE: If two cn1libs define `ios.objC=true` there will be no collision as the value would be identical
 
 An appended property would be something like `ios.plistInject=<key>UIBackgroundModes</key><array><string>audio</string> </array>`
 
-Notice that this can still collide e.g. if a different cn1lib defines its own background mode... However, there are
-many valid cases where `ios.plistInject` can be used for other things. In this case we'll append the content of the
-`ios.plistInject` into the build hint if its not already there.
+Notice that this can still collide e.g. if a different cn1lib defines its own background mode. However, there are many valid cases where `ios.plistInject` can be used for other things. In this case we'll append the content of the `ios.plistInject` into the build hint if it's not already there.
 
 There are a couple of things you need to keep in mind:
 
-.This code happens with every "refresh libs" call not dynamically on the server. This means it should be pretty simple
+- Properties are merged with every "refresh libs" call not dynamically on the server. This means it should be pretty simple
 for the developer to investigate issues in this process.
-.Changing flags is problematic - there is no "uninstall" process. Since the data is copied into the
-`codenameone_settings.properties` file. If you need to change a flag later on you might need to alert users to
-make changes to their properties essentially negating the value of this feature...
+
+- Changing flags is problematic - there is no "uninstall" process. Since the data is copied into the
+`codenameone_settings.properties` file. If you need to change a flag later on you might need to alert users to make changes to their properties essentially negating the value of this feature... +
 So be very careful when adding properties here.
 
-The rule of thumb is that a build hint that has a numeric or boolean value is always required. If an entry has a
-string that you can append with another string then its probably an appended entry
+It's your responsibility as a library developer to decide which build hint goes into which file! +
+Codename One can't automate this process as the whole process of build hints is by definition an ad hoc process.
+
+The rule of thumb is that a build hint with a numeric or boolean value is always a required property. If an entry has a string that you can append with another string then its probably an appended entry.
 
 These build hints are probably of the "required" type:
 
@@ -917,7 +1328,7 @@ noExtraResources
 j2me.iconSize
 ----
 
-These build hints should probably be appended
+These build hints should probably be appended:
 
 [source,java]
 ----
@@ -947,14 +1358,44 @@ ios.afterFinishLaunching
 ios.add_libs
 ----
 
+.cn1lib Structure/File Format
+****
+The cb1lib file format is quite simple, it's a zip file containing zip files within it with fixed names to support the various features.
+
+The table below covers the files that can/should be a part of a cn1lib file:
+
+.cn1lib structure
+[cols="<2,^1,<3",options="header"]
+|====
+<| File Name
+<| Required
+<| Purpose
+| main.zip             | &#10003; | Contains the bytecode and the library binary data. This is effectively the portable portion of the jar
+| stubs.zip            | &#10003; | Stub source files (auto-generated) containing javadocs to provide code completion
+| manifest.properties  | &#215;   | General properties of the library, this isn't used for much at the moment
+| codenameone_ library_ appended.properties  | &#215;   | Discussed above
+| codenameone_ library_ required.properties  | &#215;   | Discussed above
+| nativeios.zip        | &#215;   | Native iOS sources if applicable
+| nativeand.zip        | &#215;   | Native Android sources if applicable
+| nativejavascript.zip | &#215;   | Native JavaScript sources if applicable
+| nativerim.zip        | &#215;   | Native RIM sources if applicable
+| nativese.zip         | &#215;   | Native JavaSE sources if applicable
+| nativewin.zip        | &#215;   | Native Windows sources if applicable
+| nativeme.zip         | &#215;   | Native Java ME sources if applicable
+|====
+
+****
+
+
 === Integrating Android 3rd Party Libraries & JNI
 
 While its pretty easy to use native interfaces to write Android native code some things aren't necessarily as
 obvious. E.g. if you want to integrate a 3rd party library, specifically one that includes native C JNI code this
-process is somewhat undocumented.+
+process isn't as straightforward.
+
 If you need to integrate such a library into your native calls you have the following 3 options:
 
-1.          The first option (and the easiest one) is to just place a Jar file in the native/android directory. This will link
+. The first option (and the easiest one) is to just place a Jar file in the native/android directory. This will link
 your binary with the jar file. Just place the jar under the native/android and the build server will pick it up and will
 add it to the classpath. +
 Notice that Android release apps are obfuscated by default which might cause issues with such libraries if they
@@ -962,200 +1403,86 @@ reference API's that are unavailable on Android. You can workaround this by addi
 obfuscation code that blocs the obfuscation of the problematic classes using the build hint: +
 `android.proguardKeep=-keep class com.mypackage.ProblemClass { *; }``
 
-2.          The second option is to add an Android Library Project. Not all 3rd parties can be packaged as a simple
-jar, some 3rd parties needs to declare Activities add permissions, resources, assets, and/or even add native code
-(.so files). To link a Library project to your CN1 project open the Library project in Eclipse or Android Studio and
-make sure the project builds, after the project was built successfully remove the bin directory from the project
-and zip the whole project.
-
-Rename the extension of the zip file to .andlib and place the andlib file under native/android directory. The build
+. The second option is to add an Android Library Project. Not all 3rd party tools can be packaged as a simple jar, some 3rd party tools need to declare activities add permissions, resources, assets, and/or even add native code (.so files). +
+To link a Library project to your Codename One project open the Library project in Eclipse or Android Studio and make sure the project builds, after the project was built successfully remove the bin directory from the project and zip the whole project. +
++
+Rename the extension from `.zip` to `.andlib` and place the andlib file under the `native/android` directory. The build
 server will pick it up and will link it to the project.
 
-3.          The 3rd option is an aar files. The aar file is a binary format from Google that represents an
-Android Library project. One of the problem with the Android Library projects was the fact that it required the project
-sources which made it difficult for 3rd party vendors to publish libraries, so android introduced the aar file which
-is a binary format that represents a Library project. To learn  more about arr you can read
-link:http://tools.android.com/tech-docs/new-build-system/aar-format[this].
-
+. The 3rd option is an aar files. The aar file is a binary format Google introduced to represent an Android Library project (similarly to the cn1lib format). One of the problem with the Android Library projects was the fact that it required the project sources which made it difficult for 3rd party vendors to publish libraries. +
+As a result so android introduced the aar file which is a binary format that represents a Library project. To learn  more about arr you can read link:http://tools.android.com/tech-docs/new-build-system/aar-format[this]. +
++
 You can link an aar file by placing it under the native/android and the build server will link it to the project.
 
-=== Native Code Callbacks
-
-Native interfaces standardize the invocation of native code from Codename One, but it doesn't standardize the reverse
-of callbacks into Codename One Java code. The reverse is naturally more complicated since its platform specific
-and more error prone.
-
-A common trick for calling back is to just define a static method and then trigger it from native code. This works
-nicely for Android, J2ME & Blackberry since those platforms use Java for their native code. Mapping this to iOS requires
-some basic understanding of how the iOS VM works.
-
-For the purpose of this explanation lets pretend we have a class called NativeCallback in the src hierarchy under
-the package com.mycompany that has the method: public static void callback().
-
-==== Accessing Callbacks from Objective-C
-
-So if we want to invoke that method from Objective-C we normally would have just done the following.
-Added an include as such:
-[source,objc]
-----
-#include "com_mycompany_NativeCallback.h"
-#include "CodenameOne_GLViewController.h"
-----
-
-Notice that the `CodenameOne_GLViewController.h` include defines various macros such as
-`CN1_THREAD_STATE_PASS_SINGLE_ARG`.
-
-Then when we want to trigger the method just do:
-[source,objc]
-----
-com_mycompany_NativeCallback_callback__(CN1_THREAD_STATE_PASS_SINGLE_ARG);
-----
-
-The VM passes the thread context along method calls to save on API calls (thread context is heavily used in
-Java for synchronization, gc and more).
-
-We can easily pass arguments like:
-
-[source,java]
-----
-public static void callback(int arg)
-----
-
-Which maps to native as (notice the extra _ before the int):
-
-[source,objc]
-----
-com_mycompany_NativeCallback_callback___int(CN1_THREAD_GET_STATE_PASS_ARG intValue);
-----
-
-Notice that there is no comma between the CN1_THREAD_GET_STATE_PASS_ARG and the value!
-This is important since under XMLVM footnote:[The old Codename One VM] CN1_THREAD_GET_STATE_PASS_ARG
-is defined as nothing, yet under the current VM it will include the necessary comma. Its not an ideal solution but
-it solves the portability issue as Codename One migrated to the new VM.
-
-A common use case is passing string values to the Java side, or really NSString* which is iOS equivalent.
-Assuming a method like this:
-
-[source,java]
-----
-public static void callback(String arg)
-----
-
-You would need to convert the NSString value you already have to a `java.lang.String` which the callback expects.
-The from NSString method also needs this special argument so you will need to modify the method as such:
-[source,objc]
-----
-com_mycompany_NativeCallback_callback___java_lang_String(CN1_THREAD_GET_STATE_PASS_ARG fromNSString(CN1_THREAD_GET_STATE_PASS_ARG nsStringValue));
-----
-
-And finally you might want to return a value from callback as such:
-
-[source,java]
-----
-public static int callback(int arg)
-----
-
-This is tricky since the method name changes to support covariant return types and so the signature would be:
-
-[source,objc]
-----
-com_mycompany_NativeCallback_callback___int_R_int(intValue);
-----
-
-The upper case R allows us to differentiate between void `callback(int,int)` and `int callback(int)`.
-
-==== Accessing Callbacks from Javascript
-
-The mechanism for invoking static callback methods from Javascript (for the Javascript port only) is similar to Objective-C's.  The `this` object in your native interface method contains a property named `$GLOBAL$` that provides access to static java methods.  This object will contain Javascript mirror objects for each Java class (though the property name is mangled by replacing "." with underscores).  Each mirror object contains a wrapper method for its underlying class's static methods where the method name follows the same naming convention as is used for the Javascript native methods themselves (and very similar to the naming conventions used in Objective-C).
-
-For example, the Google Maps project includes the static callback method:
-
-[source,java]
-----
-static void fireMapChangeEvent(int mapId, final int zoom, final double lat, final double lon) { ... }
-----
-
-defined in the `com.codename1.googlemaps.MapContainer` class.
-
-This method is called from Javascript inside a native interface using the following code:
-
-[source,javascript]
-----
-var fireMapChangeEvent = this.$GLOBAL$.com_codename1_googlemaps_MapContainer.fireMapChangeEvent__int_int_double_double;
-google.maps.event.addListener(this.map, 'bounds_changed', function() {
-    fireMapChangeEvent(self.mapId, self.map.getZoom(), self.map.getCenter().lat(), self.map.getCenter().lng());
-});
-----
-
-In this example we first obtain a reference to the `fireMapChangeEvent` method, and then call it later.  However, we could have called it directly also.
-
-WARNING: Your code *MUST* contain the full string path `this.$GLOBAL$.your_class_name.your_method_name` or the build server will not be able to recognize that your code requires this method.  The `$GLOBAL$` object is populated by the build server only with those classes and methods that are used inside your native methods.  If the build server doesn't recognize that the methods are being used (via this pattern) it won't generate the necessary wrappers for your Javascript code to access the Java methods.
-
-
-===== Asynchronous Callbacks & Threading
-
-One of the problematic aspects of calling back into Java from Javascript is that Javascript has no notion of multi-threading.  Therefore, if the method you are calling uses Java's threads at all (e.g. It includes a `wait()`, `notify()`, `sleep()`, `callSerially()`, etc...) you need to call it asynchronously from Javascript.  You can call a method asynchronously by appending `$async` to the method name.  E.g. With the Google Maps example above, you would change :
-
-[source,javascript]
-----
-this.$GLOBAL$.com_codename1_googlemaps_MapContainer.fireMapChangeEvent__int_int_double_double;
-----
-
-to
-
-[source,javascript]
-----
-this.$GLOBAL$.com_codename1_googlemaps_MapContainer.fireMapChangeEvent__int_int_double_double$async;
-----
-
-This will cause the call to be wrapped in the appropriate bootstrap code to work properly with threads - and it is absolutely necessary in cases where the method *may* use threads of any kind.  The side-effect of calling a method with the `$async` suffix is that you can't use return values from the method.
-
-TIP: In most cases you should use the *async* version of a method when calling it from your native method.  Only use the synchronous (default) version if you are absolutely sure that the method doesn't use any threading primitives.
 
 === Drag & Drop
 
-Unlike other platforms that tried to create overly generic catch all API's we tried to make things as simple as possible. We always drag a component and always drop it onto another component, if something else is dragged to some other place it must be wrapped in a component; the logic of actually performing the operation indicated by the drop is the responsibility of the person implementing the drop.
+Unlike other platforms that tried to create overly generic catch all API's Codename One tried to make things as simple as possible.
 
-There is a minor sample of this in the KitchenSink demo whose drag and drop behavior is implemented using this API. However, the KitchenSink demo relies on built in drop behavior of container specifically designed for this purpose.
+In Codename One only components can be dragged and drop targets are always components. The logic of actually performing the operation indicated by the drop is the responsibility of the person implementing the drop.
 
-To enable dragging a component it must be flagged as draggable using setDraggable(true), to allow dropping the component onto another component you must first enable the drop target with setDropTarget(true) and override some methods (more on that later).
+NOTE: Some platforms e.g. AWT allow dragging abstract concepts such as mime type elements. This allows dragging things like a text file into the app, but that use case isn't realistic in mobile
 
-Notice that is a drop target is a container that has children, dropping a component on the child will automatically find the right drop target. You don't have to make "everything" into a drop target.
+The code below allows you to rearrange the items based on a sensible order. Notice it relies on the default `Container` drop behavior.
+
+[source,java]
+----
+Form hi = new Form("Rearrangeable Items", new BorderLayout());
+String[] buttons = {"A Game of Thrones", "A Clash Of Kings",  "A Storm Of Swords",
+    "A Feast For Crows", "A Dance With Dragons", "The Winds of Winter", "A Dream of Spring" };
+
+Container box = new Container(BoxLayout.y());
+box.setScrollableY(true);
+box.setDropTarget(true);
+java.util.List<String> got = Arrays.asList(buttons);
+Collections.shuffle(got);
+for(String current : got) {
+    MultiButton mb = new MultiButton(current);
+    box.add(mb);
+    mb.setDraggable(true);
+}
+
+hi.add(BorderLayout.NORTH, "Arrange The Titles").add(BorderLayout.CENTER, box);
+hi.show();
+----
+
+.Drag and drop demo
+image::img/developer-guide/draganddrop-rearrange-game.png[Drag and drop demo]
+
+
+To enable dragging a component it must be flagged as draggable using `setDraggable(true)`, to allow dropping the component onto another component you must first enable the drop target with `setDropTarget(true)` and override some methods (more on that later).
+
+When dragging on top of a child component of a drop target the code recursively searches for a drop target parent. Dropping a component on the child will automatically find the right drop target, hence there is no need to make "everything" into a drop target.
 
 You can override these methods in the draggable components:
 
 
 * `getDragImage` - this generates an image preview of the component that will be dragged.  This automatically generates a sensible default so you don't need to override it.
+
 * `drawDraggedImage` - this method will be invoked to draw the dragged image at a given location, it might be useful to override it if you want to display some drag related information such an additional icon based on location etc. (e.g. a move/copy icon).
 
 In the drop target you can override the following methods:
 
-* `draggingOver` - returns true is a drop operation at this point is permitted. Otherwise releasing the component will have no effect.
-* `dragEnter/Exit` - useful to track and cleanup state related to draging over a specific component.
+* `draggingOver` - returns true if a drop operation at this point is permitted. Otherwise releasing the component will have no effect.
+
+* `dragEnter/Exit` - useful to track and cleanup state related to dragging over a specific component.
+
 * `drop` - the logic for dropping/moving the component must be implemented here!
 
 
-TIP: Notice that https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class has a simple sample drop implementation you can use to get started.
 
-=== Physics - The Motion Class
+=== Continuous Integration & Release Engineering
 
-The motion class represents a physics operation that starts at a fixed time bound to the system current time millis value. The use case is entirely for UI animations and so many of its behaviors are simplified for this purpose.
+Codename One was essentially built for continuous integration since the build servers are effectively a building block for such an architecture. However, there are several problems with that: the first of which is limited server capacity.
 
-The motion class can be replaced in some of the builting classes to provide a slightly different feel to some of the transition effects.
+If all users would start sending builds with every commit the servers would instantly become unusable due to the heavy load. To circumvent this CI support is limited only on the Enterprise level which allows Codename One to stock more servers and cope with the rise in demand related to the feature.
 
-=== Continuous Integration
+To integrate with any CI solution just use the standard Ant targets such as `build-for-android-device`, `build-for-iphone-device` etc.
 
-Codename One was essentially built for continuous integration since the build servers are effectively a building
-block for such an architecture. However, there are several problems with that the first of which is the limitation
-of server builds. If all users would start sending builds with every commit the servers would instantly become
-unusable due to the heavy load. To circumvent this CI support is limited only on the Enterprise
-level which allows Codename One to stock more servers and cope with the rise in demand related to the feature.
+Normally, this would be a problem since the build is sent but since it isn't blocking you wouldn't get the build result and wouldn't be able to determine if the build passed or failed. To enable this just edit the build XML and add the attribute `automated="true"` to the codeNameOne tag in the appropriate
+targets.
 
-To integrate with any CI solution just use our standard Ant targets such as build-for-android-device,
-build-for-iphone-device etc. Normally, this would be a problem since the build is sent but since it isn't blocking
-you wouldn't get the build result and wouldn't be able to determine if the build passed or failed. To enable this
-just edit the build XML and add the attribute automated="true" to the codeNameOne tag in the appropriate
-targets. This will deliver a result.zip file under the dist folder containing the binaries of a successful build. It will
+This will deliver a `result.zip` file under the `dist` folder containing the binaries of a successful build. It will
 also block until the build is completed. This should be pretty easy to integrate with any CI system together with
 our automated testing solutions .
 
@@ -1186,7 +1513,7 @@ This allows us to build a JavaScript version of the app automatically as part of
 When running on Android Lollipop (5.0 or newer) the native action bar will use the Lollipop design. This isn't applicable
 if you use the https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] or https://www.codenameone.com/javadoc/com/codename1/ui/SideMenuBar.html[SideMenuBar] this won't be used.
 
-To customize the colors of the native `ActionBar` on Lollipop define a colors.xml file in the native/android directory
+To customize the colors of the native `ActionBar` on Lollipop define a `colors.xml` file in the `native/android` directory
 of your project. It should look like this:
 
 [source,xml]
@@ -1201,14 +1528,12 @@ of your project. It should look like this:
 === Intercepting URL's On iOS & Android
 
 A common trick in mobile application development, is communication between two unrelated applications.
-In Android we can use intents which are pretty elaborate and can be used via `Display.execute`, however what if you
-would like to expose the functionality of your application to a different application running on the device. This
-would allow that application to launch your application.
-This isn't something we builtin to Codename One, however we did expose enough of the platform capabilities to
-enable that functionality rather easily on Android.
 
-On Android we need to define an intent filter which we can do using the `android.xintent_filter` build argument,
-this accepts the XML to filter whether a request is relevant to our application:
+In Android we can use intents which are pretty elaborate and can be used via `Display.execute`, however what if you would like to expose the functionality of your application to a different application running on the device. This would allow that application to launch your application.
+
+This isn't something we builtin to Codename One, however it does expose enough of the platform capabilities to enable that functionality rather easily on Android.
+
+On Android we need to define an intent filter which we can do using the `android.xintent_filter` build hint, this accepts the XML to filter whether a request is relevant to our application:
 
 [source,xml]
 ----
@@ -1216,6 +1541,7 @@ android.xintent_filter=<intent-filter>   <action android:name="android.intent.ac
 ----
 
 You can read more about it in link:http://stackoverflow.com/questions/11421048/android-ios-custom-uri-protocol-handling[this stack overflow question].
+
 To bind the `myapp://` URL to your application. As a result typing `myapp://x` into the Android browser will launch the application.
 
 ==== Passing Launch Arguments To The App
@@ -1227,10 +1553,12 @@ You can access the value of the URL that launched the app using:
 String arg = Display.getInstance().getProperty("AppArg");
 ----
 
- This value would be null if the app was launched via the icon.
+This value would be null if the app was launched via the icon.
 
 iOS is practically identical to Android with some small caveats, iOS's equivalent of the manifest is the plist.
-You can inject more data into the plist by using the `ios.plistInject` build argument.
+
+You can inject more data into the plist by using the `ios.plistInject` build hint.
+
 So the equivalent in the iOS side would be
 
 [source,xml]
@@ -1241,57 +1569,70 @@ ios.plistInject=<key>CFBundleURLTypes</key>     <array>         <dict>          
 [[native-peer-components]]
 === Native Peer Components
 
-Many Codename One developers don't truly grasp the reason for the separation between peer (native) components and
-Codename One components. This is a crucial thing you need to understand especially if you plan on working
-with native widgets e.g. Web Browser, native maps , text input, media and native interfaces (which can return a peer).
+Many Codename One developers don't truly grasp the reason for the separation between peer (native) components and Codename One components. This is a crucial thing you need to understand especially if you plan on working with native widgets e.g. Web Browser, native maps, text input, media and native interfaces (which can return a `PeerComponent`).
 
 Codename One draws all of its widgets on its own, this is a concept which was modeled in part after Swing. This
 allows functionality that can't be achieved in native widget platforms:
 
-1. The Codename One GUI builder & simulator are almost identical to the device - notice that this also enables
-the build cloud, otherwise device specific bugs would overwhelm development and make the build cloud redundant.
+. The Codename One GUI builder & simulator are almost identical to the device - notice that this also enables the build cloud, otherwise device specific bugs would overwhelm development and make the build cloud redundant.
 
-2. Ability to override everything - paint, pointer, key events are all overridable and replaceable. Developers can also paint
+. Ability to override everything - paint, pointer, key events are all overridable and replaceable. Developers can also paint
 over everything e.g. glasspane and layered pane.
 
-3. Consistency - provides identical functionality on all platforms for the most part.
+. Consistency - provides identical functionality on all platforms for the most part.
 
 This all contributes to our ease of working with Codename One and maintaining Codename One. More than 95%
 of Codename One's code is in Java hence its really portable and pretty easy to maintain!
 
 ==== Why does Codename One Need Native Widgets at all?
+
 We need the native device to do input, html rendering etc. these are just too big and too complex tasks for Codename One to
 do from scratch.
 
-==== So whats the problems with native widgets?
+They are sometimes impossible to perform without the native platform. E.g. the virtual keyboard input on the devices is tied directly to the native text input. It's impractical to implement everything from scratch for all languages, dictionaries etc. The result would be sub-par.
+
+A web browser can't be implemented in this day and age without a JavaScript JIT and including a JIT within an iOS app is prohibited by Apple.
+
+==== So what's the problems with native widgets?
+
 Codename One does pretty much everything on the EDT (Event Dispatch Thread), this provides a lot of cool features
-e.g. modal dialogs, invokeAndBlock etc. however native widgets have to be drawn on their own thread...
-Thus the process for drawing a native widgets has to occur in the naive rendering thread. This means that drawing
-looks something like this:
+e.g. modal dialogs, invokeAndBlock etc.
 
-1. Loop over all Codename One components and paint them.
+However native widgets have to be drawn on the devices native UI thread. +
+This means that drawing looks something like this:
 
-2. Loop over all native peer components and paint them.
+. Loop over all Codename One components and paint them.
 
-This effectively means that all peer components will always be on top of the Codename One components.
+. Loop over all native peer components and paint them.
+
+This effectively means that all peer components are drawn on top of the Codename One components.
+
+NOTE: This was also the case in AWT/Swing to one degree or another...
 
 ==== So how do we show dialogs on top of Peer Components?
-Codename One grabs a screenshot of the peer, hide it and then we can just show the screenshot. Since the
-screenshot is static it can be rendered via the standard UI. Naturally we can't do that always since grabbing a
-screenshot is an expensive process on all platforms and must be performed on the native device thread.
+
+Codename One grabs a screenshot of the peer, hide it and then we can just show the screenshot. Since the screenshot is static it can be rendered via the standard UI. Naturally we can't do that always since grabbing a screenshot is an expensive process on all platforms and must be performed on the native device thread.
 
 ==== Why can't we combine peer component scrolling and Codename One scrolling?
+
 Since the form title/footer etc. are drawn by Codename One the peer component might paint itself on top of them.
 Clipping a peer component is often pretty difficult. Furthermore, if the user drags his finger within the peer
 component he might trigger the native scroll within the might collide with our scrolling?
 
 ==== Native Components In The First Form
-There are also another problem that might be counter intuitive. iOS has screenshot images
-representing the first form. If your first page is an HTML or a native map (or other peer widget) the screenshot
-process on the build server will show fallback code instead of the real thing thus providing sub-par behavior.
 
-Its impractical to support something like HTML for the screenshot process since it would also look completely
-different from the web component running on the device.
+There is also another problem that might be counter intuitive. iOS has screenshot images representing the first form. If your first page is an HTML or a native map (or other peer widget) the screenshot process on the build server will show fallback code instead of the real thing thus providing sub-par behavior.
+
+Its impractical to support something like HTML for the screenshot process since it would also look completely different from the web component running on the device.
+
+// HTML_ONLY_START
+TIP: You can read more about the screenshot process  https://www.codenameone.com/manual/appendix-ios.html#section-ios-screenshots[here].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+TIP: You can read more about the screenshot process  <<section-ios-screenshots, here>>.
+////
+
 
 === Integrating 3rd Party Native SDKs
 
@@ -1306,18 +1647,18 @@ Before we begin, we'll need to review the Android and iOS SDKs.
 . *FreshDesk Android SDK*: http://developer.freshdesk.com/mobihelp/android/integration_guide/[Integration Guide] | http://developer.freshdesk.com/mobihelp/android/api/reference/com/freshdesk/mobihelp/package-summary.html[API Docs]
 . *FreshDesk iOS SDK*: http://developer.freshdesk.com/mobihelp/ios/integration_guide/[Integration Guide] | http://developer.freshdesk.com/mobihelp/ios/api/[API Docs]
 
-In reviewing the SDKs, I'm looking to answer two questions:
+In reviewing the SDKs, we are looking for answers to two questions:
 
 . What should my Codename One FreshDesk API look like?
 . What will be involved in integrating the native SDK in my app or lib?
 
 ==== Step 2: Designing the Codename One Public API
 
-When designing the Codename One API, I often begin by looking at the
+When designing the Codename One API, we should begin by looking at the
 http://developer.freshdesk.com/mobihelp/android/api/reference/com/freshdesk/mobihelp/package-summary.html[Javadocs]
-for the native Android SDK.  If the class hierarchy doesn't look too elaborate, I may decide model my Codename One
-public API fairly closely on the Android API.  On the other hand, if I only need a small part of the SDK's functionality,
-I may choose to create my abstractions around just the functionality that I need.
+for the native Android SDK.  If the class hierarchy doesn't look too elaborate, we may decide to model our Codename One
+public API fairly closely on the Android API.  On the other hand, if we only need a small part of the SDK's functionality,
+we may choose to create my abstractions around just the functionality that we need.
 
 In the case of the FreshDesk SDK, it looks like most of the functionality is handled by one central class `Mobihelp`,
 with a few other POJO classes for passing data to and from the service.  This is a good candidate for a comprehensive

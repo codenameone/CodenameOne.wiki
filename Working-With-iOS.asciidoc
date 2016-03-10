@@ -1,3 +1,4 @@
+[[section-ios-screenshots]]
 === The iOS Screenshot/Splash Screen Process
 
 iOS apps seem to start almost instantly in comparison to Android apps.+
