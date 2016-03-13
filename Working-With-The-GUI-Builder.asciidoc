@@ -1,4 +1,4 @@
-NOTE: This section refers to the "old" GUI builder. Codename One is in the process of replacing the GUI builder with a new version that uses a radically new architecture.
+NOTE: This section refers to the "old" GUI builder. Codename One is in the process of replacing the GUI builder with a new version that uses a radically different architecture.
 
 === Basic Concepts
 
@@ -6,11 +6,11 @@ The basic premise is this: the designer creates a UI version and names GUI compo
 
 All UI elements can be loaded using the https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder] class. Why not just use the https://www.codenameone.com/javadoc/com/codename1/ui/util/Resources.html[Resources] API?
 
-Since the https://www.codenameone.com/javadoc/com/codename1/ui/util/Resources.html[Resources] class is essential for using Codename One, adding the https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder] as an import would cause any application (even those that don't use the UIBuilder) to increase in size! We don't want people who aren't using the feature to pay the penalty for its existence!
+Since the `Resources` class is essential for using Codename One, adding the `UIBuilder` as an import would cause any application (even those that don't use the UIBuilder) to increase in size! We don't want people who aren't using the feature to pay the penalty for its existence!
 
-The UI Builder is designed for use as a state machine, carrying out the current state of the application, so when any event occurs a subclass of the https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder] can just process it. The simplest way and most robust way for changes is to use the Codename One Designer to generate some code for you (yes, we know it's not a code generation tool, but there is a hack).
+The `UIBuilder` is designed for use as a state machine, carrying out the current state of the application, so when any event occurs a subclass of the `UIBuilder` can just process it. The simplest way and most robust way for changes is to use the Codename One Designer to generate some code for you (yes, we know it's not a code generation tool, but there is a hack).
 
-When using a GUI builder project, it will constantly regenerate the state machine base class, which is a https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder] subclass containing most of what you need.
+When using a GUI builder project, it will constantly regenerate the state machine base class, which is a `UIBuilder` subclass containing most of what you need.
 
 WARNING: The trick is not to touch that code! DO NOT CHANGE THAT CODE!
 

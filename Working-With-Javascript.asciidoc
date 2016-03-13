@@ -1,24 +1,12 @@
 This section covers the Codename One Javascript port, which allows you to compile your app as native javascript and run it inside a browser.  This is different from the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent] and other methods of displaying HTML/Javascript inside a Codename One app.
 
-=== Topics
-
-. <<limitations>>
-. <<troubleshooting>>
-. <<zip_war_preview>>
-. <<javascript-proxy-settings>>
-. <<splash_screen>>
-. <<debugging>>
-. <<third_party_libs>>
-. <<environment_variables>>
-. <<native_theme>>
-
 [id="limitations", reftext="Limitations of the Javascript Port"]
 === Limitations of the Javascript Port
 
 [id="static_initializers",reftext="Static Initializers"]
 ==== No Multithreaded Code inside Static Initializers
 
-Codename One's Javascript port currently uses TeaVM to compile your application directly to Javascript so that it can run inside modern web browsers without the need for any plugins (i.e. NOT as an applet).  One of the revolutionary features that TeaVM provides is the ability to run multi-threaded code (i.e. it has full support for Object.wait(), Object.notify(), Object.notifyAll(), and the `synchronized` keyword).  The one caveat to be aware of is that **you cannot use any threading primitives inside static initializers**.  This is due to technical limitations in the browser environment and the way that TeaVM compiles class definitions into Javascript.  The workaround for this issue is to do lazy initialization in cases where you need to use multithreaded code.
+Codename One's Javascript port uses http://teavm.org/[TeaVM] to compile your application directly to Javascript so that it can run inside modern web browsers without the need for any plugins (i.e. NOT as an applet).  One of the revolutionary features that TeaVM provides is the ability to run multi-threaded code (i.e. it has full support for Object.wait(), Object.notify(), Object.notifyAll(), and the `synchronized` keyword).  The one caveat to be aware of is that **you cannot use any threading primitives inside static initializers**.  This is due to technical limitations in the browser environment and the way that TeaVM compiles class definitions into Javascript.  The workaround for this issue is to do lazy initialization in cases where you need to use multithreaded code.
 
 **Example**
 
@@ -62,7 +50,7 @@ Then everything would be fine.
 
 **But How do we Know if A method includes `wait()`/`notify` somewhere along the line?**
 
-When you try to build your app as a Javascript app, it will tell you because the build will fail (if code in your static initializers uses wait()/notify() somewhere along the line).
+When you try to build your app as a Javascript app, it will fail (if code in your static initializers uses `wait()`/`notify()` somewhere along the line).
 
 **How to Work Around this Issue**
 
