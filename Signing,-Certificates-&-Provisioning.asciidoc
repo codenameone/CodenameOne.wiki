@@ -179,6 +179,75 @@ You can then create a provisioning profile which comes in two flavors:
 
 You can then configure the 4 files in the IDE and start sending builds to the Codename One cloud.
 
+=== Provisioning Profile & Certificates Visual Guide
+
+One of the hardest parts in developing for iOS is the  certificate & provisioning process. In this step by step guide we walk over the manual certificate generation process. Notice that the UI for the Apple website changes occasionally but the basic process remains the same...
+
+Start by logging in to the iOS-provisioning portal
+
+[[login-ios-provisioning]]
+.Login for the iOS provisioning portal
+image::img/developer-guide/login-ios-provisioning.png[Log into IOS provisioning portal]
+
+In the certificates section you can download your development and distribution certificates.
+
+[[download-dev-provisioning-profile]]
+.Download development provisioning profile
+image::img/developer-guide/download-dev-provisioning-profile.png[Download development provisioning profile]
+
+[[download-dist-provisioning-profile]]
+.Download distribution provisioning profile
+image::img/developer-guide/download-dist-provisioning-profile.png[Download distribution provisioning profile]
+
+In the devices section add device ids for the development devices you want to support. Notice no more than 100 devices are supported!
+
+[[ios-add-devices]]
+.Add devices
+image::img/developer-guide/ios-add-devices.png[Add devices]
+
+Create an application id; it should match the package identifier of your application perfectly!
+
+.Create application id
+image::img/developer-guide/ios-create-app-id.png[Create application id]
+
+Create a provisioning profile for development, make sure to select the right app and make sure to add the devices you want to use during debug.
+
+.Create provisioning profile step 1
+image::img/developer-guide/ios-create-prov-profile-1.png[Create provisioning profile step 1]
+
+.Create provisioning profile step 2
+image::img/developer-guide/ios-create-prov-profile-2.png[Create provisioning profile step 2]
+
+Refresh the screen to see the profile you just created and press the download button to download your development provisioning profile.
+
+.Create provisioning profile step 3
+image::img/developer-guide/ios-create-prov-profile-3.png[Create provisioning profile step 3]
+
+Create a distribution provisioning profile; it will be used when uploading to the app store. There is no need to specify devices here.
+
+.Create distribution provisioning profile
+image::img/developer-guide/ios-create-dist-prov-profile.png[Create distribution provisioning profile]
+
+Download the distribution provisioning profile.
+
+.Download distribution provisioning profile
+image::img/developer-guide/ios-download-dist-prov-profile.png[Download distribution provisioning profile]
+
+We can now import the cer files into the key chain tool on a Mac by double clicking the file, on Windows the process is slightly more elaborate
+
+.Import cer files
+image::img/developer-guide/ios-import-cer-files.png[Import cer files]
+
+We can export the p12 files for the distribution and development profiles through the keychain tool
+
+.Export p12 files
+image::img/developer-guide/ios-export-p12.png[Export p12 files]
+
+In the IDE we enter the project settings, configure our provisioning profile, the password we typed when exporting and the p12 certificates. It is now possible to send the build to the server.
+
+.IOS Project Settings
+image::img/developer-guide/ios-project-settings.png[IOS Project Settings]
+
 ==== iOS Code Signing Failure Checklist
 
 Below is a list of common issues when singing and a set of suggestions for things to check. Notice that some of these signing failures will sometimes manifest themselves during build and sometimes will manifest during the install of the application.

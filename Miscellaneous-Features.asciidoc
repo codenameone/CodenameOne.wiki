@@ -809,6 +809,7 @@ FacebookConnect.getInstance()askPublishPermissions(new LoginCallback() {
 
 TIP: Notice that this won't always prompt the user, but its required to verify that your token is valid for writing.
 
+[[google-login-section]]
 === Google Login
 
 We can add login to Google's social account by going to the  Google developer console: https://console.developers.google.com/
