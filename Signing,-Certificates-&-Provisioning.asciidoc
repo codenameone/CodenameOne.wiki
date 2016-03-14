@@ -120,12 +120,12 @@ image::img/developer-guide/ios-cert-wizard-5-bundle-id.png[Enter the app bundle 
 
 .Wildcard Card Provisioning
 ****
-Wildcard ids such as `com.mycompany.*` or even `*` allow you to create one generic certificate to use with all applications. This is remarkably useful for the global settings dialog and allows you to create an app without launching the wizard. Notice that wildcards apps can't use features such as push etc.
+Wildcard ids such as com.mycompany.\* or even \* allow you to create one generic certificate to use with all applications. This is remarkably useful for the global settings dialog and allows you to create an app without launching the wizard. Notice that wildcards apps can't use features such as push etc.
 
 You can set the global defaults for the IDE by going to IDE settings/preferences and setting default values e.g.:
 
-.Setting the development certificate and a global * provisioning profile allows you to create a new app and built it to device without running the certificate wizard. Notice that you will need to run it when going into production
-image::img/developer-guide/ios-cert-global-settings.png[Setting the development certificate and a global * provisioning profile allows you to create a new app and built it to device without running the certificate wizard. Notice that you will need to run it when going into production]
+.Setting the development certificate and a global \* provisioning profile allows you to create a new app and built it to device without running the certificate wizard. Notice that you will need to run it when going into production
+image::img/developer-guide/ios-cert-global-settings.png[Setting the development certificate and a global \* provisioning profile allows you to create a new app and built it to device without running the certificate wizard. Notice that you will need to run it when going into production]
 ****
 
 ==== Installing Files Locally
