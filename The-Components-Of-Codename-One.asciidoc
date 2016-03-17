@@ -3168,7 +3168,7 @@ status.clear();
 image::img/developer-guide/components-statusbar-multiline.png[ToastBar with a multiline message]
 
 === SignatureComponent
-image::img/developer-guide/components-signature2.png[The Signature Component]
+
 
 The https://www.codenameone.com/javadoc/com/codename1/components/SignatureComponent.html[SignatureComponent] provides a widget that allows users to draw their signature in the app.
 
@@ -3190,3 +3190,24 @@ sig.addActionListener((evt)-> {
 hi.addComponent(sig);
 hi.show();
 ----
+
+.The signature Component
+image::img/developer-guide/components-signature2.png[The Signature Component]
+
+=== Floating Hint
+
+https://www.codenameone.com/javadoc/com/codename1/components/FloatingHint.html[FloatingHint] wraps a text component with a special container that can animate the hint label into a title label when the text component is edited or has content within it.
+
+[source,java]
+----
+Form hi = new Form("Floating Hint", BoxLayout.y());
+TextField first = new TextField("", "First Field");
+TextField second = new TextField("", "Second Field");
+hi.add(new FloatingHint(first)).
+        add(new FloatingHint(second)).
+        add(new Button("Go"));
+hi.show();
+----
+
+.The FloatingHint component with one component that contains text and another that doesn't
+image::img/developer-guide/components-floatinghint.png[The FloatingHint component with one component that contains text and another that doesn't]

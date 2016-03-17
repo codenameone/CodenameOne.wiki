@@ -100,7 +100,10 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |Allows injecting additional data into the `styles.xml` file right before the closing resources tag
 
 |android.cusom_layout1
-|Applies to any number of layouts as long as they are in sequence (e.g. android.cusom_layout2, android.cusom_layout3 etc.). Will write the content of the argument as a layout xml file and give it the name `cusom_layout1.xml` onwards. This can be used by native code to work with XML files.
+|Applies to any number of layouts as long as they are in sequence (e.g. android.cusom_layout2, android.cusom_layout3 etc.). Will write the content of the argument as a layout xml file and give it the name `cusom_layout1.xml` onwards. This can be used by native code to work with XML files
+
+|android.keyboardOpen
+|Boolean true/false defaults to true. Toggles the new async keyboard mode that leaves the keyboard open while we move between text components
 
 |android.versionCode
 |Allows overriding the auto generated version number with a custom internal version number specifically used for the xml attribute `android:versionCode`

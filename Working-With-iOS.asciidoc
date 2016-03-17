@@ -582,3 +582,16 @@ NOTE: This is supported for pro users as part of the crash protection feature.
 
 To take advantage of that capability use the build hint `ios.testFlight=true` and then submit the app to the store for
 beta testing. Make sure to use a release build target.
+
+=== Accessing Insecure URL's
+
+Due to security exploits Apple blocked some access to insecure URL's which means that http code that worked before could stop working for you on iOS 9+. This is generally a good move, you should use https and avoid http as much as possible but that's sometimes impractical especially when working with an internal or debug environment.
+
+You can disable the strict URL checks from Apple by using the venerable `ios.plistInject` build hint and setting it to:
+
+[source,xml]
+-----
+<key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
+-----
+
+However, it seems that Apple will reject your app if you just include that and don't have a good reason. 

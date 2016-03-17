@@ -113,6 +113,32 @@ You will notice some similarities with the unlayout animation but the difference
 <3> We used the `AndWait` variant of the animate unlayout call. We could have used the async call as well.
 <4> After the animation completes we need to actually remove the elements since the UI is now in an invalid position with elements outside of the screen but still physically there!
 
+==== Hiding & Visibility
+
+A common trick for animating Components in Codename One is to set their preferred size to `0` and then invoke `animateLayout()` thus triggering an animation to hide said `Component`. There are several issues with this trick but one of the biggest ones is the fact that `setPreferredSize` has been deprecated for quite a while.
+
+Instead of using that trick you can use `setHidden`/`isHidden` who effectively encapsulate this functionality and a bit more.
+
+One of the issues `setHidden` tries to solve is the fact that preferred size doesn't include the margin in the total and thus a component might still occupy space despite being hidden. To solve this the margin is set to `0` when hiding and restored to its original value when showing the component again by resetting the UIID (which resets all style modifications).
+
+This functionality might be undesirable which is why there is a version of the `setHidden` method that accepts a boolean flag indicating whether the margin/UIID should be manipulated. You can effectively `hide`/`show` a component without deprecated code using something like this:
+
+[source,java]
+----
+Button toHide = new Button("Will Be Hidden");
+Button hide = new Button("Hide It");
+hide.addActionListener((e) -> {
+    hide.setEnabled(false);
+    boolean t = !toHide.isHidden();
+    toHide.setHidden(t);
+    toHide.getParent().animateLayoutAndWait(200);
+    toHide.setVisible(!t);
+    hide.setEnabled(true);
+});
+----
+
+TIP: Notice that the code above uses `setVisible()`, which shouldn't be confused with `setHidden`. `setVisible()` just toggles the visibility of the component it would still occupy the same amount of space
+
 ==== Synchronicity In Animations
 
 Most animations have two or three variants:

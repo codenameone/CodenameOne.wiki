@@ -990,6 +990,7 @@ This looks like a major set of changes but it requires exactly 10 UIID definitio
 Open the designer and select the theme. Press the #Add# button and type in #TitleContainer#. Uncheck derive for the background and select #IMAGE_SCALED_FILL# for the #Type# and the #background.jpg# image.
 
 Define the padding as:
+
 - Left - 3 millimeter
 - Right - 3 millimeter
 - Top - 8 millimeter
