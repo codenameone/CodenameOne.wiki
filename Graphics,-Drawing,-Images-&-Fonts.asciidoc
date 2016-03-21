@@ -749,6 +749,60 @@ parent.addComponent(clock);
 clock.start();
 ----
 
+=== Shape Clipping
+
+Clipping is one of the core tenants of graphics programming, you define the boundaries for drawing and when you exceed said boundaries things aren't drawn. Shape clipping allows us to clip based on any arbitrary `Shape` and not just a rectangle, this allows some unique effects generated in runtime.
+
+E.g. this code allows us to draw a rather complex image of duke:
+
+[source,java]
+----
+Image duke = null;
+try {
+    // duke.png is just the default Codename One icon copied into place
+    duke = Image.createImage("/duke.png");
+} catch(IOException err) {
+    Log.e(err);
+}
+final Image finalDuke = duke;
+
+Form hi = new Form("Shape Clip");
+
+// We create a 50 x 100 shape, this is arbitrary since we can scale it easily
+GeneralPath path = new GeneralPath();
+path.moveTo(20,0);
+path.lineTo(30, 0);
+path.lineTo(30, 100);
+path.lineTo(20, 100);
+path.lineTo(20, 15);
+path.lineTo(5, 40);
+path.lineTo(5, 25);
+path.lineTo(20,0);
+
+Stroke stroke = new Stroke(0.5f, Stroke.CAP_ROUND, Stroke.JOIN_ROUND, 4);
+hi.getContentPane().getUnselectedStyle().setBgPainter((Graphics g, Rectangle rect) -> {
+    g.setColor(0xff);
+    float widthRatio = ((float)rect.getWidth()) / 50f;
+    float heightRatio = ((float)rect.getHeight()) / 100f;
+    g.scale(widthRatio, heightRatio);
+    g.translate((int)(((float)rect.getX()) / widthRatio), (int)(((float)rect.getY()) / heightRatio));
+    g.setClip(path);
+    g.setAntiAliased(true);
+    g.drawImage(finalDuke, 0, 0, 50, 100);
+    g.setClip(path.getBounds());
+    g.drawShape(path, stroke);
+    g.resetAffine();
+});
+
+hi.show();
+----
+
+.Shape Clipping used to clip the image of duke within the given shape
+image::img/developer-guide/shaped-clipping.png[Shape Clipping used to clip the image of duke within the given shape]
+
+TIP: Notice that this functionality isn't available on all platforms so you normally need to test if shaped clipping is supported using https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html#isShapeClipSupported--[isShapeClipSupported()].
+
+
 === The Coordinate System
 
 The Codename One coordinate system follows the example of Swing (and many other - but not all- graphics
