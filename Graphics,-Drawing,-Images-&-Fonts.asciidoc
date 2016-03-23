@@ -791,6 +791,7 @@ hi.getContentPane().getUnselectedStyle().setBgPainter((Graphics g, Rectangle rec
     g.drawImage(finalDuke, 0, 0, 50, 100);
     g.setClip(path.getBounds());
     g.drawShape(path, stroke);
+    g.translate(-(int)(((float)rect.getX()) / widthRatio), -(int)(((float)rect.getY()) / heightRatio));  
     g.resetAffine();
 });
 
