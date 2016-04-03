@@ -483,6 +483,9 @@ SoftKey, Touch, Bar, Title, Right, Native
 |tabPlacementInt
 |The placement of the tabs in the https://www.codenameone.com/javadoc/com/codename1/ui/Tabs.html[Tabs] component: TOP = 0, LEFT = 1, BOTTOM = 2, RIGHT = 3
 
+|tabsSlideSpeedInt
+|The time of the animation that occurs (in milliseconds) between  between releasing a swiped tab and reaching the next tab.  Currently defaults to 200
+
 |tabsFillRowsBool
 |Indicates if the tabs should fill the row using flow layout
 

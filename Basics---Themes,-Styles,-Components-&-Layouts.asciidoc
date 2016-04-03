@@ -806,3 +806,158 @@ It should be reasonably easy to port MiG code but you should notice the followin
 - MiG handles a lot of the spacing/padding/margin issues that are missing in Swing/AWT. With Codename One styles we have the padding & margin which are probably a better way to do a lot of the things that MiG does
 - The `add` method in Codename One can be changed as shown in the sample above.
 - The constraint argument for Coedname One `add` calls appears before the `Component` instance.
+////
+=== GUI Builder
+
+The GUI builder allows us to arrange components visually within a UI using drag & drop, property sheets etc. With the GUI builder we can create elaborate, rich UI's without writing the layout code.
+
+IMPORTANT: The GUI builder is still in beta state at this time, it shouldn't be confused with the old GUI builder that is a part of the Codename One designer tool
+
+==== Getting Started
+
+To get started with the GUI builder you can create one of the standard Codename One projects (non-visual projects).
+
+.Right click the package where you want to create the Form to create a new file
+image::img/developer-guide/new-gui-builder-new-file.png[Right click the package where you want to create the Form to create a new file]
+
+.Create a GUI builder file into that package
+image::img/developer-guide/new-gui-builder-file-type.png[Create a GUI builder file into that package]
+
+.Select a name for the GUI builder form and a type (you can generate a Dialog or Container too)
+image::img/developer-guide/new-gui-builder-file-name.png[Select a name for the GUI builder form and a type (you can generate a Dialog or Container too)]
+
+You should now have the following code generated for the GUI builder `Form`:
+
+[source,java]
+----
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mycompany.myapp;
+
+/**
+ * GUI builder created Form
+ *
+ * @author shai
+ */
+public class MyCoolNewForm extends com.codename1.ui.Form {
+
+    public MyCoolNewForm() {
+        this(com.codename1.ui.util.Resources.getGlobalResources());
+    }
+
+    public MyCoolNewForm(com.codename1.ui.util.Resources resourceObjectInstance) {
+        initGuiBuilderComponents(resourceObjectInstance);
+    }
+
+//-- DON'T EDIT BELOW THIS LINE!!!
+    private void initGuiBuilderComponents(com.codename1.ui.util.Resources resourceObjectInstance) {
+    }
+//-- DON'T EDIT ABOVE THIS LINE!!!
+}
+----
+
+==== The XML Underpinnings
+
+Notice that the `initGuiBuilderComponents` method is empty. If we just build the project without doing anything at all the code changes to this:
+
+[source,java]
+----
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.mycompany.myapp;
+
+/**
+ * GUI builder created Form
+ *
+ * @author shai
+ */
+public class MyCoolNewForm extends com.codename1.ui.Form {
+
+    public MyCoolNewForm() {
+        this(com.codename1.ui.util.Resources.getGlobalResources());
+    }
+
+    public MyCoolNewForm(com.codename1.ui.util.Resources resourceObjectInstance) {
+        initGuiBuilderComponents(resourceObjectInstance);
+    }
+
+//-- DON'T EDIT BELOW THIS LINE!!!
+
+
+// <editor-fold defaultstate="collapsed" desc="Generated Code">
+    private void initGuiBuilderComponents(com.codename1.ui.util.Resources resourceObjectInstance) {
+        setLayout(new com.codename1.ui.layouts.FlowLayout());
+        setTitle("MyCoolNewForm");
+        setName("MyCoolNewForm");
+    }// </editor-fold>
+
+//-- DON'T EDIT ABOVE THIS LINE!!!
+}
+----
+
+Notice that the layout was set to the `Form` and a title/name were given to the `Form`.
+
+Why was this added?
+
+There is another file that was generated for us implicitly under the `[project root]:res/guibuilder/com/mycompany/myapp` directory called `MyCoolNewForm.gui`. The `.gui` file is just an XML file that looks like this:
+
+[source,xml]
+----
+<?xml version="1.0" encoding="UTF-8"?>
+
+<component type="Form" layout="FlowLayout" title="MyCoolNewForm" name="MyCoolNewForm"></component>
+----
+
+When we build the project an ant script is executed and within our build.xml we have the following line that generates the Java source file and overwrites the generated code:
+
+[source,xml]
+----
+<generateGuiSources srcDir="src" encoding="UTF-8" guiDir="res/guibuilder"  />
+----
+
+This effectively runs every time you build/run your project and regenerates modified files. This makes sure changes to the XML file are reflected in the code. You can edit the XML file directly although it makes more sense to work with the GUI builder.
+
+The main reason we discuss this is because the XML file is really convenient for custom code generators and for understanding issues in the GUI builder.
+
+==== Launching the GUI Builder
+
+We can launch the GUI builder immediately by right clicking the Java file and selecting the #GUI Builder# menu entry. We should then see something like this:
+
+.New GUI builder Form
+image::img/developer-guide/new-gui-builder-initial-view.png[New GUI builder Form]
+
+The UI can be divided into 3 parts:
+
+- On the top we see the #Toolbar# where we can control the core operations. We can also access some of these operations in the pulldown menus
+
+- On the left we see the #Sidebar# where we can see the component tree, property sheets, layout settings & palette
+
+- On the right is the surface where we place our components
+
+The #Toolbar# has a few icons that are annotated in the image below:
+
+.Highlighting the features listed in the toolbar
+image::img/developer-guide/new-gui-builder-toolbar.png[Highlighting the features listed in the toolbar]
+
+The #Sidebar# also has 4 tabs containing some hidden functionality:
+
+.Elements of the sidebar annotated
+image::img/developer-guide/new-gui-builder-sidebar.png[Elements of the sidebar annotated]
+
+The component palette tab allows us to search thru the available components as such:
+
+.Searching the component palette for the label component
+image::img/developer-guide/new-gui-builder-search-component-palette.png[Searching the component palette for the label component]
+
+We can now drag a `Label` and a `TextField` into the UI to create a simple login form. We can double click the label to edit the text within it.
+
+==== Integrating the UI Into Our Code
+
+==== Migration From The Old GUI Builder
+////
