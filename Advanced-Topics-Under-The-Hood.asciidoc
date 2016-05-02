@@ -281,6 +281,9 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 |ios.add_libs
 |A semicolon separated list of libraries that should be linked to the app in order to build it
 
+|ios.pods
+|A comma separated list of https://cocoapods.org/[Cocoa Pods] that should be linked to the app in order to build it.  E.g. `AFNetworking ~> 2.6, ORStackView ~> 3.0, SwiftyJSON ~> 2.3`
+
 |ios.bundleVersion
 |Indicates the version number of the bundle, this is useful if you want to create a minor version number change for the beta testing support
 
