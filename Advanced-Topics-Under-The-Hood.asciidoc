@@ -518,7 +518,7 @@ NOTE: Permission can be denied and a user can later on revoke/grant a permission
 
 This is really great as it allows apps to be installed with a single click and no permission prompt during install which can increase conversion rates!
 
-===== The Transition
+===== Enabling Permissions
 
 Codenmae One compiles Android targets with SDK level 23 but not with target level 23!
 
@@ -604,6 +604,35 @@ The following permission keys are supported: "android.permission.READ_PHONE_STAT
 `android.permission.READ_CONTACTS`,
 `android.permission.WRITE_CONTACTS`,
 `android.permission.RECORD_AUDIO`.
+
+===== Simulating Prompts
+
+You can simulate permission prompts by checking that option in the simulator menu.
+
+.Simulate permission prompts menu item in the simulator
+image::img/developer-guide/simulate-permission-prompts.png[Simulate permission prompts menu item in the simulator]
+
+This will produce a dialog to the user whenever this happens in Android and will try to act in a similar way to the device. Notice that you can test it in the iOS simulator too.
+
+===== AndroidNativeUtil's checkForPermission
+
+If you write Android native code using native interfaces you are probably familiar with the `AndroidNativeUtil` class from the `com.codename1.impl.android` package.
+
+This class provides access to many low level capabilities you would need as a developer writing native code. Since native code might need to request a permission we introduced the same underlying logic we used namely:
+`checkForPermission`.
+
+To get a permission you can use this code as such:
+
+[source,java]
+----
+if(!com.codename1.impl.android.AndroidNativeUtil.checkForPermission(Manifest.permission.READ_PHONE_STATE, "This should be the description shown to the user...")){
+    // you didn't get the permission, you might want to return here
+}
+// you have the permission, do what you need
+----
+
+This will prompt the user with the native UI and later on with the fallback option as described above. Notice that the `checkForPermission` method is a blocking method and it will return when there is a final conclusion on the subject. It uses `invokeAndBlock` and can be safely invoked on the event dispatch thread without concern.
+
 
 === Native Interfaces
 
