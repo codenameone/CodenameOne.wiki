@@ -165,6 +165,9 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |facebook.appId
 |The application ID for an app that requires native Facebook login integration, this defaults to null which means native Facebook support shouldn't be in the app
 
+|ios.bitcode
+|true/false defaults to false. Enables bitcode support for the build.
+
 |ios.keyboardOpen
 |Flips between iOS keyboard open mode and auto-fold keyboard mode. Defaults to true which means the keyboard will remain open and not fold automatically when editing moves to another field.
 
