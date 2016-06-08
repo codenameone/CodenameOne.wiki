@@ -3194,6 +3194,35 @@ hi.show();
 .The signature Component
 image::img/developer-guide/components-signature2.png[The Signature Component]
 
+=== Accordion
+
+
+The https://www.codenameone.com/javadoc/com/codename1/components/Accordion.html[Accordion] displays collapsible content panels.
+
+Simple usage of the `Accordion` class looks like:
+
+[source,java]
+----
+Form f = new Form("Accordion", new BoxLayout(BoxLayout.Y_AXIS));
+f.setScrollableY(true);
+Accordion accr = new Accordion();
+accr.addContent("Item1", new SpanLabel("The quick brown fox jumps over the lazy dog\n"
+        + "The quick brown fox jumps over the lazy dog"));
+accr.addContent("Item2", new SpanLabel("The quick brown fox jumps over the lazy dog\n"
+        + "The quick brown fox jumps over the lazy dog\n "
+        + "The quick brown fox jumps over the lazy dog\n "
+        + "The quick brown fox jumps over the lazy dog\n "
+        + ""));
+
+accr.addContent("Item3", BoxLayout.encloseY(new Label("Label"), new TextField(), new Button("Button"), new CheckBox("CheckBox")));
+
+f.add(accr);        
+f.show();
+----
+
+.The Accordion Component
+image::/img/developer-guide/components-accordion.png[The Accordion Component]
+
 === Floating Hint
 
 https://www.codenameone.com/javadoc/com/codename1/components/FloatingHint.html[FloatingHint] wraps a text component with a special container that can animate the hint label into a title label when the text component is edited or has content within it.
