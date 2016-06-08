@@ -53,7 +53,7 @@ Push notifications allow you to contact your app from a server on the internet. 
 
 Supporting background fetch is as simple as implementing the `BackgroundFetch` interface in your app's main class and calling `Display.setPreferredBackgroundFetchInterval` to specify the amount of time between fetches.  On iOS, you additionally need to add "fetch" to the `ios.background_modes` build hint.
 
-The operating system will the periodically start your app directly into the background and call your `performBackgroundFetch` method, which will allow you to do pretty much anything you need to do, in under 30 seconds.  You can load data from your server and perform other housekeeping if required.  If you need to provide feedback to the user, you can use local notifications, since you won't have access to the UI during this time.
+The operating system will then periodically start your app directly into the background and call your `performBackgroundFetch` method, which will allow you to do pretty much anything you need to do, in under 30 seconds.  You can load data from your server and perform other housekeeping if required.  If you need to provide feedback to the user, you can use local notifications, since you won't have access to the UI during this time.
 
 NOTE: On iOS the operating system maintains tight control over how often your app will be allowed to perform fetches. The `setPreferredBackgroundFetchInterval` is only a guideline to iOS to say how often you want to perform updates. You are limited to 30 seconds, or your app will be killed.  In addition, the faster you complete your fetch, the more often you'll be allowed to run.  iOS penalizes apps that take a long time to perform updates by calling them for background fetches less frequently.
 
