@@ -10,7 +10,7 @@ To overcome these limitations, most platforms offer centralized services to faci
 
 == Background Location Listener
 
-It is common for mobile apps to require some sort of location monitoring.  Using the LocationManager class, you can register a listener to monitor the devices movements at very fine-grained precision.  The three most common scenarios for location monitoring are:
+It is common for mobile apps to require some sort of location monitoring.  Using the LocationManager class, you can register a listener to monitor the devices movements at very fine-grained precision.  The four most common scenarios for location monitoring are:
 
 . Foreground Location Updates - Monitoring location while your app is in the foreground.
 . Fine-grained background Location Updates - Monitoring location with fine-grained precision while the app is in the background.
