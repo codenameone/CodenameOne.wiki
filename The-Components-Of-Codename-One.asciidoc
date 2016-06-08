@@ -1,5 +1,5 @@
 This chapter covers the components of Codename One. Not all components are covered, but it tries to go deeper than the link:https://www.codenameone.com/javadoc/[JavaDocs].
-
+a
 === Container
 
 The Codename One container is a base class for many high level components; a container is a component that can contain other components.
@@ -3221,7 +3221,7 @@ f.show();
 ----
 
 .The Accordion Component
-image::/img/developer-guide/components-accordion.png[The Accordion Component]
+image::img/developer-guide/components-accordion.png[The Accordion Component]
 
 === Floating Hint
 
