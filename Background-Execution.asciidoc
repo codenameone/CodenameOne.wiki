@@ -21,7 +21,7 @@ The strategy that your app employs will depend on the needs of the app.
 
 While the app is open, the app will almost always be using regular foreground location updates.  When the app is running in the background, you'll need to choose between fine-grained updates (which uses the same API as foreground updates), and significant change notifications, which uses a different API, conserves battery power, and provides far less precision.
 
-It is not uncommon for an app to make use of all three of these strategies.  E.g. If the user is currently using the app for some navigation feature that requires frequent, predictable location updates, but is running in the background, then you'll want to use fine-grained background location updates.  If, on the other hand, the app just needs to periodically inform your server that the device is in a different location, then significant location change notifications are a better approach as they'll conserve battery power and thus allow your app to be a better citizen.
+It is not uncommon for an app to make use of all four of these strategies.  E.g. If the user is currently using the app for some navigation feature that requires frequent, predictable location updates, but is running in the background, then you'll want to use fine-grained background location updates.  If, on the other hand, the app just needs to periodically inform your server that the device is in a different location, then significant location change notifications are a better approach as they'll conserve battery power and thus allow your app to be a better citizen.
 
 === Using Foreground Location Updates
 
