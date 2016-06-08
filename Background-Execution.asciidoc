@@ -2,11 +2,11 @@ Background execution is slightly more complex on mobile devices than it is on th
 
 To overcome these limitations, most platforms offer centralized services to facility limited background execution for specific, common use-cases, such as monitoring location updates, receiving push notifications, updating the app's data, and playing audio.  Codename One provides cross-platform APIs for many of these use cases.  These APIs include:
 
-.Background Location Listener
-.Push
-.Local Notifications
-.Background Fetch
-.Background Audio
+. Background Location Listener
+. Push
+. Local Notifications
+. Background Fetch
+. Background Audio
 
 == Background Location Listener
 
