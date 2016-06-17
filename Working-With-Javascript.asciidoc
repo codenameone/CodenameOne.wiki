@@ -176,7 +176,7 @@ If, however, you are using the .zip distribution or the single-file preview, you
 
 ==== Step 1: Setting up a Proxy
 
-TIP: This section is only relevant if you are not using the .zip or single-file distributions of your app.  You shouldn't need to set up a proxy for the .war distribution since it includes a proxy built-in.
+TIP: This section is only relevant if you are using the .zip or single-file distributions of your app.  You shouldn't need to set up a proxy for the .war distribution since it includes a proxy built-in.
 
 The easiest way to set up a proxy is to use the Codename One *https://github.com/shannah/cors-proxy[cors-proxy]* project.  This is the open-source project from which the proxy in the .war distribution is derived.  Simply download and install the cors-proxy .war file in your JavaEE compatible servlet container.
 
