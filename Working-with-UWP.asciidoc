@@ -38,10 +38,16 @@ Now that your device is set up for development, you can proceed to build your ap
 
 . Select the "Debug Mobile" option in the UWP Codename One Settings.
 . Select the "Send Windows UWP Build" option in the Codename One menu of your IDE.  This will initiate the build on the Codename One build server.
++
+image::img/developer-guide/uwp-send-build.png[Send UWP Build]
 . Log into the Codename One dashboard to watch the build progress.  When it is complete, you'll be able to download the ".appxbundle" file to your desktop.
++
+image::img/developer-guide/uwp-dashboard-download-appxbundle.png[Download appxbundle file from dashboard]
 +
 WARNING: You cannot simply download the .appxbundle file directly to your Windows Phone 10 mobile device and install it.  It will indeed allow you to download it, and will give you an option to install it, but the install will silently fail.
 . Point your computer's web browser to the address for your mobile device.  (This is the address listed when you turned on the "Device Portal" in the "Enabling Developer Mode on Device" section above.  This will open the App Manager page.
 . Click on the "Apps" item in the left menu.
++
+image::img/developer-guide/uwp-app-manager-apps.png[UWP Apps Manager]
 . Under the "Install App" section, click the "Choose File" button and navigate through the file chooser to select the .appxbundle file for your app.  If this is the first time installing an app on your device, you may also need to provide the dependencies.  (You can find the dependencies for mobile/ARM apps https://github.com/codenameone/cn1-binaries/tree/master/uwp/Dependencies/ARM[here].  You'll need to provide both `Microsoft.NET.CoreRuntime.1.0.appx` and `Microsoft.VCLibs.ARM.Debug.14.00.appx`).  Click the "Add Dependency" button, and use the file chooser to select both of the .appx dependencies.  **Again, The dependencies will only be required the first time you install an app this way**
 . Once you have the appxbundle and its dependencies selected, you should press "Go" under the "Deploy" subheading.  This will install the app and, if all went well, your app will appear in the "Recently Added" section in the apps list of the phone.
