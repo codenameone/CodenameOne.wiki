@@ -16,9 +16,16 @@ UWP apps may be deployed directly to Windows 10 desktop and mobile devices witho
 Before you can side-load apps onto your phone, you'll need to set up your phone for development.
 
 . In "Settings", select "Update & Security" > "For developers"
++
+image::img/developer-guide/uwp-mobile-settings-update-security.png[Updates & Security in UWP Mobile settings]
+image::img/developer-guide/uwp-mobile-settings-developer-mode.png[Developer mode in UWP Mobile settings]
 . Select "Developer mode"
 . Under "Device Discovery", make sure that the "Make your device visible to USB connections and your local network" is set to "On".
++
+image::img/developer-guide/uwp-mobile-settings-devicediscovery-on.png[Device discover on in UWP Mobile settings]
 . Make sure that "Device Portal" is set to "On"
++
+image::img/developer-guide/uwp-mobile-settings-deviceportal-on.png[Device Portal in UWP Mobile settings]
 . When you switch "Device Portal" to "On" it should show you an address that you can access the Phone at via wifi.  (E.g. https://10.0.1.11).  **Remember this address**, you're going to use it to install all of your apps onto the device.
 +
 NOTE: This will be a local address within your local network.  It **won't** be available to the outside world.
