@@ -7,7 +7,7 @@ UWP Apps may distributed in 2 different ways:
 
 === Deploying Outside of the Windows App Store (Sideloading)
 
-UWP apps may be deployed directly to Windows 10 desktop and mobile devices without any need to involve the Windows Store.  This process is only realistic, though, for testing and debugging your app during development because it requires you to enable "Development" mode on the device.  In addition, installation is a little bit more complicated than simply downloading an app over the internet.  The process for deploying to Windows 10 desktop devices is different than the process for mobile devices.  These are described in the following sections.
+UWP apps may be deployed directly to Windows 10 desktop and mobile devices without any need to involve the Windows Store.  This process is only realistic, though, for testing and debugging your app during development because it requires you to enable "Development" mode on the device.  In addition, installation is a little bit more complicated than simply downloading an app over the internet.  The process for deploying to Windows 10 *desktop* devices is different than the process for *mobile* devices.  These are described in the following sections.
 
 ==== Side-loading to Windows 10 Mobile Devices
 
