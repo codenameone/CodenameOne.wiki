@@ -45,6 +45,9 @@ image::img/developer-guide/uwp-send-build.png[Send UWP Build]
 image::img/developer-guide/uwp-dashboard-download-appxbundle.png[Download appxbundle file from dashboard]
 +
 WARNING: You cannot simply download the .appxbundle file directly to your Windows Phone 10 mobile device and install it.  It will indeed allow you to download it, and will give you an option to install it, but the install will silently fail.
+
+===== Installing App On Device
+
 . Point your computer's web browser to the address for your mobile device.  (This is the address listed when you turned on the "Device Portal" in the "Enabling Developer Mode on Device" section above.  This will open the App Manager page.
 . Click on the "Apps" item in the left menu.
 +
