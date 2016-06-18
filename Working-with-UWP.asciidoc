@@ -1,4 +1,4 @@
-== Deploying UWP Apps
+=== Deploying UWP Apps
 
 UWP Apps may distributed in 2 different ways:
 
