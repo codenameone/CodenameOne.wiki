@@ -1,5 +1,3 @@
-=== Deploying UWP Apps
-
 UWP Apps may distributed in 2 different ways:
 
 . *In the Windows App Store*.  (This should be used for deployment of any production app).
