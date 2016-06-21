@@ -56,3 +56,15 @@ image::img/developer-guide/uwp-app-manager-apps.png[UWP Apps Manager]
 . Once you have the appxbundle and its dependencies selected, you should press "Go" under the "Deploy" subheading.  This will install the app and, if all went well, your app will appear in the "Recently Added" section in the apps list of the phone.
 +
 image::img/developer-guide/uwp-mobile-recently-added.png[UWP Recently added menu]
+
+==== Side-loading to Windows 10 Desktop Devices
+
+TODO
+
+==== Building for the Windows Store
+
+TODO
+
+==== Build Hints
+
+TODO
