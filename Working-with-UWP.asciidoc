@@ -35,6 +35,8 @@ At this point, your phone should be ready to receive "Side-loaded" apps.  This w
 Now that your device is set up for development, you can proceed to build your app.
 
 . Select the "Debug Mobile" option in the UWP Codename One Settings.
++
+image::img/developer-guide/./img/developer-guide/uwp-cn1settings-uwp.png[Windows panel of Codename One Settings]
 . Select the "Send Windows UWP Build" option in the Codename One menu of your IDE.  This will initiate the build on the Codename One build server.
 +
 image::img/developer-guide/uwp-send-build.png[Send UWP Build]
