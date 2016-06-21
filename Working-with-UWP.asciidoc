@@ -34,7 +34,9 @@ At this point, your phone should be ready to receive "Side-loaded" apps.  This w
 
 Now that your device is set up for development, you can proceed to build your app.
 
-. Select the "Debug Mobile" option in the UWP Codename One Settings.
+. Select the "Mobile Debug Build" option in the UWP Codename One Settings.
++
+image::img/developer-guide/uwp-cn1settings-uwp.png[Windows panel of Codename One Settings]
 . Select the "Send Windows UWP Build" option in the Codename One menu of your IDE.  This will initiate the build on the Codename One build server.
 +
 image::img/developer-guide/uwp-send-build.png[Send UWP Build]
@@ -54,3 +56,92 @@ image::img/developer-guide/uwp-app-manager-apps.png[UWP Apps Manager]
 . Once you have the appxbundle and its dependencies selected, you should press "Go" under the "Deploy" subheading.  This will install the app and, if all went well, your app will appear in the "Recently Added" section in the apps list of the phone.
 +
 image::img/developer-guide/uwp-mobile-recently-added.png[UWP Recently added menu]
+
+==== Side-loading to Windows 10 Desktop Devices
+
+===== Enabling Developer Mode on PC
+
+The easiest way to be able to run your development apps on a Windows 10 PC is to enable developer mode.  This will allow you to install any app even if it is just "self-signed".  
+
+To enable developer mode, open "Settings", then select "Updates an Security".  Under the "For Developers" menu item, select "Developer Mode" as shown below:
+
+image::img/developer-guide/uwp-pc-settings-developer-mode.png[UWP Windows 10 Developer Mode]
+
+===== Building the App
+
+Before building the app, you'll need to ensure that the build target is set to "Debug Desktop" in the Codename One Settings panel for Windows apps.
+
+Steps:
+
+. Open Codename One Settings (steps vary by IDE).  On Netbeans you will find "Codename One Settings" by right clicking your project's node in the project explorer, and look in the "Codename One" submenu:
++
+image::img/developer-guide/uwp-netbeans-codenameone-settings-menu.png[Codename One Settings menu in Netbeans]
+. Click on "Windows Settings":
++
+image::img/developer-guide/uwp-cn1settings-windows-settings-menu-item.png[Windows Settings menu item]
+. Under "Build Type", make sure that "Desktop Debug Build" is selected, as shown below:
++
+image::img/developer-guide/uwp-cn1settings-debug-desktop-selected.png[Desktop Debug Build Selected]
+. Save the changes by clicking the "Disk" icon in the upper right:
++
+image::img/developer-guide/uwp-cn1settings-disk-icon.png[Save icon]
+
+Now you can proceed to send the build to the build server.
+
+. Select the "Send Windows UWP Build" option in the Codename One menu of your IDE.  This will initiate the build on the Codename One build server.
++
+image::img/developer-guide/uwp-send-build.png[Send UWP Build]
+. Log into the Codename One dashboard to watch the build progress.  When it is complete, you'll be able to download the ".zip" file to the Windows 10 PC on which you wish to install the app.
++
+image::img/developer-guide/uwp-dashboard-download-appxbundle.png[Download appxbundle file from dashboard]
+
+===== Installing the App
+
+Start by extracting the .zip file.  (Navigate to the folder where the zip was downloaded, right click it, and select "Extract all" as shown below:
+
+image::img/developer-guide/uwp-extract-zip-file.png[Extract UWP zip file]
+
+After extraction, open the resulting directory.  You should see contents similar to the following:
+
+image::img/developer-guide/uwp-zip-file-contents.png[UWP Zip file contents]
+
+**Downloading Dependencies**
+
+If this is your first time installing a UWP app on this PC, you may need to add the dependencies before you can install.  You can download the dependencies https://github.com/codenameone/cn1-binaries/raw/master/uwp/Dependencies.zip[here].  Extract "Dependencies.zip" and copy the resulting "Dependencies" directory into the app install directory.  Your app install directory should now look like:
+
+image::img/developer-guide/uwp-zip-contents-with-dependencies.png[UWP Zip file contents with dependencies]
+
+**Running the Powershell Script**
+
+We are *finally* at the point where we can run the installer.
+
+Right-click on the "Add-AppDevPackage" icon, and select "Run in Powershell", as shown:
+
+image::img/developer-guide/uwp-run-in-powershell.png[UWP Install by run in powershell]
+
+You may be prompted that you need to change the execution policy, in Powershell:
+
+image::img/developer-guide/uwp-powershell-change-execution-policy.png[UWP Powershell change execution policy]
+
+Enter "Y" at the prompt to allow this.
+
+If all goes well, you should see a message saying that the app as successfully installed.
+
+image::img/developer-guide/uwp-powershell-success.png[UWP Powershell app successfully installed]
+
+And if you look in your "Windows Menu" under "All Apps", you should see your app listed there:
+
+image::img/developer-guide/uwp-windows-10-start-menu-app-installed.png[Windows 10 App listed in All Apps]
+
+
+==== Building for the Windows Store
+
+TODO
+
+==== Custom Builds
+
+TODO
+
+==== Build Hints
+
+TODO
