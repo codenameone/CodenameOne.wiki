@@ -101,10 +101,37 @@ Start by extracting the .zip file.  (Navigate to the folder where the zip was do
 
 image::img/developer-guide/uwp-extract-zip-file.png[Extract UWP zip file]
 
+After extraction, open the resulting directory.  You should see contents similar to the following:
+
+image::img/developer-guide/uwp-zip-file-contents.png[UWP Zip file contents]
 
 **Downloading Dependencies**
 
-If this is your first time installing a UWP app on this PC, you may need to include some dependencies.
+If this is your first time installing a UWP app on this PC, you may need to add the dependencies before you can install.  You can download the dependencies https://github.com/codenameone/cn1-binaries/raw/master/uwp/Dependencies.zip[here].  Extract "Dependencies.zip" and copy the resulting "Dependencies" directory into the app install directory.  Your app install directory should now look like:
+
+image::img/developer-guide/uwp-zip-contents-with-dependencies.png[UWP Zip file contents with dependencies]
+
+**Running the Powershell Script**
+
+We are *finally* at the point where we can run the installer.
+
+Right-click on the "Add-AppDevPackage" icon, and select "Run in Powershell", as shown:
+
+image::img/developer-guide/uwp-run-in-powershell.png[UWP Install by run in powershell]
+
+You may be prompted that you need to change the execution policy, in Powershell:
+
+image::img/developer-guide/uwp-powershell-change-execution-policy.png[UWP Powershell change execution policy]
+
+Enter "Y" at the prompt to allow this.
+
+If all goes well, you should see a message saying that the app as successfully installed.
+
+image::img/developer-guide/uwp-powershell-success.png[UWP Powershell app successfully installed]
+
+And if you look in your "Windows Menu" under "All Apps", you should see your app listed there:
+
+image::img/developer-guide/uwp-windows-10-start-menu-app-installed.png[Windows 10 App listed in All Apps]
 
 
 ==== Building for the Windows Store
