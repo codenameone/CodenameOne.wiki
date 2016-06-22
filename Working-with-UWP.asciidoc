@@ -191,7 +191,7 @@ Finally, make sure that "Windows Store Upload" is selected in the "Build Type" f
 
 image::img/developer-guide/uwp-store-upload-settings.png[Settings for Windows Store uploads]
 
-When you are done, hit the "Save" icon in the upper right corder of the window to save your changes.
+When you are done, hit the "Save" icon in the upper right corner of the window to save your changes.
 
 Finally, select "Codename One" > "Send Windows UWP Build" in your IDE's project explorer.
 
