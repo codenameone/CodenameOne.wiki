@@ -173,7 +173,9 @@ The next step is to copy this information into your Codename One project.
 
 Open up the Codename One Settings for your project and go to the "Windows Settings" section.
 
-Copy and paste the "Package/Identity/Name" value from the windows store into the "App ID" field.
+Copy and paste the "Package/Identity/Name" and "Package/Properties/PublisherDisplayName" values from the windows store into the "App ID" and "Publisher Display Name" fields respectively.
+
+WARNING: It is important that your App ID and Publisher Display Name match exactly what you have in the store, or your app will fail at the validation stage when you try to upload your app to the store.
 
 Next, click on the "Generate" button next to the Certificate field.
 
@@ -183,13 +185,19 @@ image::img/developer-guide/uwp-certificate-generator.png[Certificate Generator]
 
 Then click OK.  This will generate a .pfx file inside your project folder.
 
-Finally, make sure that "Windows Store Upload" is selected in the "Build Type" field:
+The "Display Name" must also match that app name in the store.
+
+Finally, make sure that "Windows Store Upload" is selected in the "Build Type" field.  For the example above, my settings form looks like the following screenshot when I am done.
 
 image::img/developer-guide/uwp-store-upload-settings.png[Settings for Windows Store uploads]
 
 When you are done, hit the "Save" icon in the upper right corder of the window to save your changes.
 
 Finally, select "Codename One" > "Send Windows UWP Build" in your IDE's project explorer.
+
+This will produce an .appxupload file that you can upload to the Windows Store. 
+
+See the https://msdn.microsoft.com/en-us/windows/uwp/publish/upload-app-packages[Microsoft's documentation on uploading app packages] for more information on the remaining steps.
 
 ==== Custom Builds
 
