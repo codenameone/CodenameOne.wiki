@@ -136,16 +136,60 @@ image::img/developer-guide/uwp-windows-10-start-menu-app-installed.png[Windows 1
 
 ==== Building for the Windows Store
 
-Preparing an app for submission to the Windows Store involves a few steps:
+If you want to be able to distribute your app to the public, the Windows Store is your best channel.  Building for the Windows store involves roughly 3 steps:
 
-. Create a Windows Developer Account (if you don't have one already)
-. Reserve your App Name
-. Copy the app display name and app ID into appropriate build hints in your Codename One project.
-. Optionally build an appxbundle and run through WACK (The Windows Application Certification Kit)
-. Generate an appxupload (i.e. build your app with the "Windows Store Upload" build type.
-. Upload the appxupload to the Windows Store.
+. Reserve a name for your app in the Windows Store
+. Build your app using the "Windows Store Upload" build type.
+. Upload the resulting .appxupload file to the Windows store.
 
-TODO: Finish this section
+Let's go through these steps in more detail.  Start https://developer.microsoft.com/en-us/windows/publish[here].
+
+image::img/developer-guide/uwp-windows-store-publish.png[Publish windows apps webpage]
+
+If you don't already have an account, sign up for one.  Then log in.  Once logged in, you can click the "Dashboard" link on the toolbar.
+
+image::img/developer-guide/uwp-windows-store-dashboard.png[Windows Store dashboard]
+
+Under the "Your apps" section (on the left in the above screenshot), click the "Create new app" button.
+
+image::img/developer-guide/uwp-windows-store-reserve-name.png[Reserve name form]
+
+Enter a name for your app, and click "Reserve app name".
+
+If the name was available, it should take you to the app overview page for your new app.   There's quite a few options there to play with, but we're not going to worry about any of them for now.  All we need to know is:
+
+. Your App's ID
+. Your App's Publisher ID
+
+You can get this information by scrolling down to the bottom of the "App overview" page and clicking the "View app identity details" under the "App Management" > "App identity" section:
+
+image::img/developer-guide/uwp-windows-store-app-identity.png[App Identity section]
+
+You'll see a page with the information we need shown below:
+
+image::img/developer-guide/uwp-windows-store-wpp-identity-info.png[App identity details]
+
+The next step is to copy this information into your Codename One project.
+
+Open up the Codename One Settings for your project and go to the "Windows Settings" section.
+
+Copy and paste the "Package/Identity/Name" value from the windows store into the "App ID" field.
+
+Next, click on the "Generate" button next to the Certificate field.
+
+This will open a dialog titled "Certificate Generator".  Paste the value from the "Package/Identity/Publisher" listed in the Windows Store into the Publisher ID field as shown below:
+
+image::img/developer-guide/uwp-certificate-generator.png[Certificate Generator]
+
+Then click OK.  This will generate a .pfx file inside your project folder.
+
+Finally, make sure that "Windows Store Upload" is selected in the "Build Type" field:
+
+image::img/developer-guide/uwp-store-upload-settings.png[Settings for Windows Store uploads]
+
+When you are done, hit the "Save" icon in the upper right corder of the window to save your changes.
+
+Finally, select "Codename One" > "Send Windows UWP Build" in your IDE's project explorer.
 
 ==== Custom Builds
 
