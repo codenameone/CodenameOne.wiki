@@ -136,7 +136,16 @@ image::img/developer-guide/uwp-windows-10-start-menu-app-installed.png[Windows 1
 
 ==== Building for the Windows Store
 
-TODO
+Preparing an app for submission to the Windows Store involves a few steps:
+
+. Create a Windows Developer Account (if you don't have one already)
+. Reserve your App Name
+. Copy the app display name and app ID into appropriate build hints in your Codename One project.
+. Optionally build an appxbundle and run through WACK (The Windows Application Certification Kit)
+. Generate an appxupload (i.e. build your app with the "Windows Store Upload" build type.
+. Upload the appxupload to the Windows Store.
+
+TODO: Finish this section
 
 ==== Custom Builds
 
