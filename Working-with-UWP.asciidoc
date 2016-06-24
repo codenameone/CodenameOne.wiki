@@ -61,7 +61,7 @@ image::img/developer-guide/uwp-mobile-recently-added.png[UWP Recently added menu
 
 ===== Enabling Developer Mode on PC
 
-The easiest way to be able to run your development apps on a Windows 10 PC is to enable developer mode.  This will allow you to install any app even if it is just "self-signed".  
+The easiest way to be able to run your development apps on a Windows 10 PC is to enable developer mode.  This will allow you to install any app even if it is just "self-signed".
 
 To enable developer mode, open "Settings", then select "Updates an Security".  Under the "For Developers" menu item, select "Developer Mode" as shown below:
 
@@ -195,10 +195,11 @@ When you are done, hit the "Save" icon in the upper right corner of the window t
 
 Finally, select "Codename One" > "Send Windows UWP Build" in your IDE's project explorer.
 
-This will produce an .appxupload file that you can upload to the Windows Store. 
+This will produce an .appxupload file that you can upload to the Windows Store.
 
 See the https://msdn.microsoft.com/en-us/windows/uwp/publish/upload-app-packages[Microsoft's documentation on uploading app packages] for more information on the remaining steps.
 
+////
 ==== Custom Builds
 
 TODO
@@ -206,3 +207,4 @@ TODO
 ==== Build Hints
 
 TODO
+////
