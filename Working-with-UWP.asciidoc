@@ -52,8 +52,11 @@ WARNING: You cannot simply download the .appxbundle file directly to your Window
 . Click on the "Apps" item in the left menu.
 +
 image::img/developer-guide/uwp-app-manager-apps.png[UWP Apps Manager]
-. Under the "Install App" section, click the "Choose File" button and navigate through the file chooser to select the .appxbundle file for your app.  If this is the first time installing an app on your device, you may also need to provide the dependencies.  (You can find the dependencies for mobile/ARM apps https://github.com/codenameone/cn1-binaries/tree/master/uwp/Dependencies/ARM[here].  You'll need to provide both `Microsoft.NET.CoreRuntime.1.0.appx` and `Microsoft.VCLibs.ARM.Debug.14.00.appx`).  Click the "Add Dependency" button, and use the file chooser to select both of the .appx dependencies.  **Again, The dependencies will only be required the first time you install an app this way**
-. Once you have the appxbundle and its dependencies selected, you should press "Go" under the "Deploy" subheading.  This will install the app and, if all went well, your app will appear in the "Recently Added" section in the apps list of the phone.
+. If this is the first time installing a UWP (debug) app on your device, you will need to install the dependencies. You can find the dependencies for mobile/ARM apps https://github.com/codenameone/cn1-binaries/tree/master/uwp/Dependencies/ARM[here].  You'll need to install both `Microsoft.NET.CoreRuntime.1.0.appx` and `Microsoft.VCLibs.ARM.Debug.14.00.appx`.  **If this is not the first time installing a UWP app, you can skip to the next step**.
+.. Under the "Install App" section, click the "Choose File" button and navigate through the file chooser to select the "Microsoft.NET.CoreRuntime.1.0.appx" file.  Then click "Go".
+.. Do the same for the "Microsoft.VCLibs.ARM.Debug.14.00.appx" file.
+. Under the "Install App" section, click the "Choose File" button and navigate through the file chooser to select the .appxbundle file for your app. 
+. Once you have the appxbundle selected, you should press "Go" under the "Deploy" subheading.  This will install the app and, if all went well, your app will appear in the "Recently Added" section in the apps list of the phone.
 +
 image::img/developer-guide/uwp-mobile-recently-added.png[UWP Recently added menu]
 
