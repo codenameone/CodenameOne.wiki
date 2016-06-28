@@ -422,7 +422,7 @@ You should use that API when you want to create a media stream that will work ev
 
 For iOS you will need to use a special build hint: `ios.background_modes=music`.
 
-Which should allow background playback of music on iOS and would work with the `createBackgroundMedia()` method. 
+Which should allow background playback of music on iOS and would work with the `createBackgroundMedia()` method.
 
 === Capture - Photos, Video, Audio
 
@@ -1029,6 +1029,49 @@ public class SpanButton extends Container {
 
 }
 ----
+
+==== Blocking Lead Behavior
+
+The `Component` class has two methods that allow us to exclude a component from lead behavior: `setBlockLead(boolean)` & `isBlockLead()`.
+
+Effectively when you have a `Component` within the lead hierarchy that you would like to treat differently from the rest you can use this method to exclude it from the lead component behavior while keeping the rest in line...
+
+This should have no effect if the component isn't a part of a lead component.
+
+The sample below is based on the `Accordion` component which uses a lead component internally.
+
+[source,java]
+----
+Form f = new Form("Accordion", new BorderLayout());
+Accordion accr = new Accordion();
+f.getToolbar().addMaterialCommandToRightBar("", FontImage.MATERIAL_ADD, e -> addEntry(accr));
+addEntry(accr);
+f.add(BorderLayout.CENTER, accr);
+f.show();
+
+void addEntry(Accordion accr) {
+    TextArea t = new TextArea("New Entry");
+    Button delete = new Button();
+    FontImage.setMaterialIcon(delete, FontImage.MATERIAL_DELETE);
+    Label title = new Label(t.getText());
+    t.addActionListener(ee -> title.setText(t.getText()));
+    delete.addActionListener(ee -> {
+        accr.removeContent(t);
+        accr.animateLayout(200);
+    });
+    delete.setBlockLead(true);
+    delete.setUIID("Label");
+    Container header = BorderLayout.center(title).
+            add(BorderLayout.EAST, delete);
+    accr.addContent(header, t);
+    accr.animateLayout(200);
+}
+----
+
+This allows us to add/edit entries but it also allows the delete button above to actually work separately. Without a call to `setBlockLead(true)` the delete button would cat as the rest of the accordion title.
+
+.Accordion with delete button entries that work despite the surrounding lead
+image::img/developer-guide/lead-component-blocking.png[Accordion with delete button entries that work despite the surrounding lead]
 
 === Pull To Refresh
 
