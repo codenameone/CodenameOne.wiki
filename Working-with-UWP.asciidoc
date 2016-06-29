@@ -288,5 +288,5 @@ Message=Object reference not set to an instance of an object.
    at com.codename1.ui.Display.invokeAndBlock(Runnable r, Boolean dropEvents)
 -----
 
-It will show you the call stack with the names of the methods.  But it won't show you the line numbers.  If the stack trace isn't specific enough, I generally start adding `Log.p()` statements in various positions in my code to help narrow down the source of the exception.
+It will show you the call stack with the names of the methods.  But it won't show you the line numbers.  If the stack trace isn't specific enough, you can add `Log.p()` statements in various positions in my code to help narrow down the source of the exception.
 
