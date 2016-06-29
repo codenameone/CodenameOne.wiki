@@ -211,3 +211,82 @@ TODO
 
 TODO
 ////
+
+=== Debugging UWP Apps
+
+On most platforms, there is a device log that records errors, exceptions, and messages written to STDOUT.  UWP, unfortunately, doesn't seem to provide this.  If you are running on Windows Phone 10, there doesn't seem to be any device log at all.  There is a separate program called "Field Medic" that you can use to do some logging, but it doesn't capture application errors or STDOUT messages.
+
+The best way to debug apps on device is to enable crash protection in your app.  This can be enabled by adding the following  to your app's `init()` method:
+
+[source,java]
+-----
+Log.bindCrashProtection(true);
+-----
+
+With crash protection enabled, you'll receive an email whenever an exception is thrown that isn't caught in your application code.  The email will include the stack trace of the error along with any output you had previously provided using the `com.codename1.io.Log` class (e.g. `Log.p()` and `Log.e()`).
+
+NOTE: A Pro account (or higher) is required to receive crash protection emails.
+
+==== No Line Numbers in Stack Traces
+
+One major annoyance of UWP is that it doesn't provide line numbers in its stack traces.  Here is what you can expect to see in a stack trace:
+
+-----
+[EDT] 0:0:7,683 - Results null
+[EDT] 0:0:7,799 - Exception: java.lang.NullPointerException - null
+   at com.codename1.ui.Display.invokeAndBlock(Runnable r, Boolean dropEvents)[EDT] 0:0:7,815 - Exception in AppName version 1.1
+[EDT] 0:0:7,830 - OS win
+[EDT] 0:0:7,836 - Error java.lang.NullPointerException
+[EDT] 0:0:7,836 - Current Form null
+[EDT] 0:0:7,836 - Exception: java.lang.NullPointerException - null
+at System.Environment.GetStackTrace(Exception e, Boolean needFileInfo)
+   at System.Environment.get_StackTrace()
+   at UWPApp.IKVMReflectionHelper.getCurrentStackTrace()
+   at java.lang.ThrowableHelper.getCurrentStackTrace()
+   at java.lang.Throwable..ctor()
+   at java.lang.Exception..ctor()
+   at java.lang.RuntimeException..ctor()
+   at java.lang.NullPointerException..ctor()
+   at java.lang.Throwable.__mapImpl(Exception )
+   at IKVM.Internal.ExceptionHelper.MapException[T](Exception x, Boolean remap, Boolean unused)
+   at IKVM.Runtime.ByteCodeHelper.MapException[T](Exception x, MapFlags mode)
+   at com.codename1.ui.Display.invokeAndBlock(Runnable r, Boolean dropEvents)
+   at com.codename1.ui.Display.invokeAndBlock(Runnable r)
+   at com.codename1.impl.SilverlightImplementation.editString(Component n1, Int32 n2, Int32 n3, String n4, Int32 n5)
+   at com.codename1.impl.CodenameOneImplementation.editStringImpl(Component cmp, Int32 maxSize, Int32 constraint, String text, Int32 initiatingKeycode)
+   at com.codename1.ui.Display.editString(Component cmp, Int32 maxSize, Int32 constraint, String text, Int32 initiatingKeycode)
+   at com.codename1.ui.Display.editString(Component cmp, Int32 maxSize, Int32 constraint, String text)
+   at com.codename1.ui.TextArea.editString()
+   at com.codename1.ui.TextArea.pointerReleased(Int32 x, Int32 y)
+   at com.codename1.ui.TextField.pointerReleased(Int32 x, Int32 y)
+   at com.codename1.ui.Form.pointerReleased(Int32 x, Int32 y)
+   at com.codename1.ui.Component.pointerReleased(Int32[] x, Int32[] y)
+   at com.codename1.ui.Display.handleEvent(Int32 offset)
+   at com.codename1.ui.Display.edtLoopImpl()
+   at com.codename1.ui.Display.mainEDTLoop()
+   at com.codename1.ui.RunnableWrapper.run()
+   at com.codename1.impl.CodenameOneThread.run()
+   at java.lang.Thread.threadProc2()
+   at java.lang.Thread.threadProc()
+   at java.lang.Thread.1.Invoke()
+   at com.codename1.impl.NativeThreadImpl.<>c__DisplayClass6_0.<init>b__0()
+   at System.Threading.Tasks.Task.InnerInvoke()
+   at System.Threading.Tasks.Task.Execute()
+   at System.Threading.Tasks.Task.ExecutionContextCallback(Object obj)
+   at System.Threading.ExecutionContext.Run(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.Tasks.Task.ExecuteWithThreadLocal(Task& currentTaskSlot)
+   at System.Threading.Tasks.Task.ExecuteEntry(Boolean bPreventDoubleExecution)
+   at System.Threading.Tasks.ThreadPoolTaskScheduler.LongRunningThreadWork(Object obj)
+   at System.Threading.ThreadHelper.ThreadStart_Context(Object state)
+   at System.Threading.ExecutionContext.Run(ExecutionContext executionContext, ContextCallback callback, Object state)
+   at System.Threading.ThreadHelper.ThreadStart(Object obj)
+Originating from:
+Message=Object reference not set to an instance of an object.
+   at com.propertycross.codename1.PropertyCross.1.run()
+   at com.codename1.ui.Display.processSerialCalls()
+   at com.codename1.ui.Display.edtLoopImpl()
+   at com.codename1.ui.Display.invokeAndBlock(Runnable r, Boolean dropEvents)
+-----
+
+It will show you the call stack with the names of the methods.  But it won't show you the line numbers.  If the stack trace isn't specific enough, I generally start adding `Log.p()` statements in various positions in my code to help narrow down the source of the exception.
+
