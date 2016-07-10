@@ -2749,7 +2749,65 @@ hi.add(ac);
 image::img/developer-guide/components-autocomplete.png[Autocomplete Text Field]
 
 
-However, if you wish to query a database or a web service you will need to derive the class and perform more advanced filtering by overriding the filter method and the getSuggestionModel method. You might also need to invoke `updateFilterList()` if your filter algorithm is asynchronous.
+However, if you wish to query a database or a web service you will need to derive the class and perform more advanced filtering by overriding the `filter` method:
+
+[source,java]
+----
+public void showForm() {
+  final DefaultListModel<String> options = new DefaultListModel<>();
+  AutoCompleteTextField ac = new AutoCompleteTextField(options) {
+      @Override
+      protected boolean filter(String text) {
+          if(text.length() == 0) {
+              return false;
+          }
+          String[] l = searchLocations(text);
+          if(l == null || l.length == 0) {
+              return false;
+          }
+
+          options.removeAll();
+          for(String s : l) {
+              options.addItem(s);
+          }
+          return true;
+      }
+
+  };
+  ac.setMinimumElementsShownInPopup(5);
+  hi.add(ac);
+  hi.add(new SpanLabel("This demo requires a valid google API key to be set below "
+           + "you can get this key for the webservice (not the native key) by following the instructions here: "
+           + "https://developers.google.com/places/web-service/get-api-key"));
+  hi.add(apiKey);
+  hi.getToolbar().addCommandToRightBar("Get Key", null, e -> Display.getInstance().execute("https://developers.google.com/places/web-service/get-api-key"));
+  hi.show();
+}
+
+TextField apiKey = new TextField();
+
+String[] searchLocations(String text) {
+    try {
+        if(text.length() > 0) {
+            ConnectionRequest r = new ConnectionRequest();
+            r.setPost(false);
+            r.setUrl("https://maps.googleapis.com/maps/api/place/autocomplete/json");
+            r.addArgument("key", apiKey.getText());
+            r.addArgument("input", text);
+            NetworkManager.getInstance().addToQueueAndWait(r);
+            Map<String,Object> result = new JSONParser().parseJSON(new InputStreamReader(new ByteArrayInputStream(r.getResponseData()), "UTF-8"));
+            String[] res = Result.fromContent(result).getAsStringArray("//description");
+            return res;
+        }
+    } catch(Exception err) {
+        Log.e(err);
+    }
+    return null;
+}
+----
+
+.Autocomplete Text Field with a webservice
+image::img/developer-guide/dynamic-autocomplete.png[Autocomplete Text Field with a webservice]
 
 
 [[picker-section]]
