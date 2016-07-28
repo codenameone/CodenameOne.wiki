@@ -51,11 +51,13 @@ The key advantages of ParparVM over other approaches are:
 
 - Simple & extensible - to work with ParparVM you need a basic understanding of C. This is crucial for the fast moving world of mobile development, as Apple changes things left and right we need a more agile VM.
 
-===== Windows Phone
+===== Windows Phone/UWP
 
-IMPORTANT: The Windows Phone/Mobile port is currently undergoing a complete rewrite.
+Codename One has 2 major Windows VM ports and 3 or 4 rendering pipelines within those ports.
 
-On Windows Phone, XMLVM still used to translate the Java bytecode to C# at this time. Notice that the XMLVM backend that translates to C# is very different from the one that was used in the past to translates code for iOS.
+The old Windows Phone port used XMLVM to translate the Java bytecode to C#. Notice that the XMLVM backend that translates to C# is very different from the one that was used in the past to translates code for iOS.
+
+Codename One now targets UWP by leveraging a modified version of iKVM to build native Windows Universal Applications.
 
 ===== JavaScript Port
 
@@ -143,7 +145,7 @@ Click the #Add# button on the right side & fill out the entries
 .Eclipse Add Repository Dialog
 image::img/developer-guide/eclipse-add-repository.png[Eclipse Add Repository Dialog]
 
-Enter #Codename One# for the name and `https://codenameone.com/files/eclipse/site.xml` for the location.
+Enter #Codename One# for the name and `https://www.codenameone.com/files/eclipse/site.xml` for the location.
 
 Select the entries & follow the wizard to install
 

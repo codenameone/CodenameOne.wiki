@@ -294,6 +294,9 @@ SoftKey, Touch, Bar, Title, Right, Native
 |menuImage
 |The three dot menu image used in Android and the https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] to show additional command entries
 
+|menuImageSize
+|The size in millimeters (floating point value) of the generated side menu image, this is only used if you don't supply a custom image. The default value is 4.5.
+
 |menuPrefSizeBool
 |Allows positioning and sizing the menu
 

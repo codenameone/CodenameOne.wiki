@@ -5,15 +5,14 @@ Every visual element within Codename One is a
 https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component],
 the button on the screen is a `Component` and so is the
 https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form]
-in which it is placed. This is all represented within the `Component`, which is probably the most central class in Codename One.
+in which it's placed. This is all represented within the `Component`, which is probably the most central class in Codename One.
 
-Several style objects determine the appearance of the component,
-every component has 4 style objects associated with it:
+Every component has 4 standard style objects associated with it:
 `Selected`, `Unselected`, `Disabled` & `Pressed`.
 
 TIP: If you wish to set a value to all component states you can
 use `getAllStyles()` which implicitly sets all the
-different styles. However, notice that you must only use it for write operations (`set`) and never use it for read operations (`get`).
+different styles. Notice that you must use it for write operations (`set`) and never use it for read operations (`get`).
 
 Only one style is applicable at any given time and it can be queried via the `getStyle()` method. A style contains the colors, fonts, border and spacing information relating to how the component is presented to the user.
 
@@ -817,7 +816,7 @@ IMPORTANT: The new GUI builder is still in beta state at this time, it shouldn't
 ****
 The original old GUI builder has it's roots in our work at Sun Microsystems, it was developed directly into the
 designer tool and stores it's data as part of the resource file. When creating an application for the old GUI
-builder you you must define it as a "visual application" which will make it use the old GUI builder.
+builder you must define it as a "visual application" which will make it use the old GUI builder.
 
 The roots of this GUI builder are pretty old. When we initially built it we still had to support feature phones with
 2mb of RAM and the iPad wasn't announced yet. Due to that we picked an architecture that made sense for those
