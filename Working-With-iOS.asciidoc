@@ -559,6 +559,8 @@ When active this will trigger the push(String) method twice, once with the visua
 
 - `4` - Allows splitting a visual push request based on the format `title;body` to provide better visual representation in some OS's.
 
+- `5` - Sends a regular push message but doesn't play a sound when the push arrives
+
 - `100` - Applicable only to iOS. Allows setting the numeric badge on the icon to the given number. The body of the message must be a number e.g. unread count.
 
 - `101` - identical to 100 with an added message payload separated with a space. E.g. `30 You have 30 unread messages` will set the badge to "30" and present the push notification text of "You have 30 unread messages".
@@ -594,7 +596,7 @@ You can disable the strict URL checks from Apple by using the venerable `ios.pli
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsArbitraryLoads</key><true/></dict>
 -----
 
-However, it seems that Apple will reject your app if you just include that and don't have a good reason. 
+However, it seems that Apple will reject your app if you just include that and don't have a good reason.
 
 === Using Cocoapods
 
@@ -657,5 +659,3 @@ ios.pods=GoogleMaps
 ----
 
 (Note that the `ios.pods.sources` directive is optional).
-
-

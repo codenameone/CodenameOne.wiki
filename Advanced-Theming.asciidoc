@@ -384,6 +384,18 @@ SoftKey, Touch, Bar, Title, Right, Native
 |radioUnselectedImage
 |Radio button image
 
+|radioSelectedDisFocusImage
+|Radio button image
+
+|radioSelectedFocusImage
+|Radio button image
+
+|radioUnselectedDisFocusImage
+|Radio button image
+
+|radioUnselectedFocusImage
+|Radio button image
+
 |releaseRadiusInt
 |Indicates the distance from the button with dragging, in which the button should be released, defaults to 0
 
