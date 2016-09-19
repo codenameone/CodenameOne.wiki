@@ -13,6 +13,8 @@ To enable this for Android just define the `android.googleAdUnitId=ca-app-pub-86
 .Google play ads
 image::img/developer-guide/google-play-ads.png[Google play ads]
 
+There's a special ad unit id to use for test ads. If you specify `ca-app-pub-3940256099942544/6300978111`, you'll get test ads for your development phase. This is important because you're not allowed to click on your own ads. When it's time to create a production release, you should replace this with the real value you generated in adMob.
+
 === In App Purchase
 
 Codename One’s in app purchase API’s try to generalize 3 different concepts for purchase:
