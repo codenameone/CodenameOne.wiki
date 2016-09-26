@@ -81,6 +81,9 @@ the discussion forum if you don't find what you need here:
 
 If none of the services are defined to true then plus, auth, base, analytics, gcm, location, maps & ads will be set to true. If one or more of the `android.playService` entries are defined to something then all entries will default to false.
 
+|android.playServicesVersion
+| The version number of play services to build against.  Experimental.  **Use with caution** as building against versions other than the server default may introduce incompatibilities with some Codename One APIs.
+
 |android.headphoneCallback
 |Boolean true/false defaults to false. When set to true it assumes the main class has two methods: `headphonesConnected` & `headphonesDisconnected` which it invokes appropriately as needed
 
