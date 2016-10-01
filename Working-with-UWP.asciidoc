@@ -290,3 +290,21 @@ Message=Object reference not set to an instance of an object.
 
 It will show you the call stack with the names of the methods.  But it won't show you the line numbers.  If the stack trace isn't specific enough, you can add `Log.p()` statements in various positions in my code to help narrow down the source of the exception.
 
+=== Customizing the Status Bar
+
+On mobile, the status bar (the bar across the top of the screen with the time, battery level etc...) is updated each time a form is shown.  The foreground color, background color, and background opacity are set using the unselected style of the form being shown.
+
+You can override these colors application-wide using the following display properties:
+
+. `windows.StatusBar.ForegroundColor`  - A string representation of an integer RGB color.
+. `windows.StatusBar.BackgroundColor` - A string representation of an integer RGB color.
+. `windows.StatusBar.BackgroundTransparency` - A string representation of 0-255 integer.
+
+e.g.
+
+----
+Display d = Display.getInstance();
+d.setProperty("windows.StatusBar.ForegroundColor", String.valueOf(0xff0000));  // red
+d.setProperty("windows.StatusBar.BackgroundColor", String.valueOf(0xffffff));  // white
+d.setProperty("windows.StatusBar.BackgroundOpacity", String.valueOf(255));  // fully opaque
+----
