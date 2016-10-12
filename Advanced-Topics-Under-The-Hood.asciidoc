@@ -55,6 +55,11 @@ the discussion forum if you don't find what you need here:
 |android.xintent_filter
 |Allows adding an intent filter to the main android activity
 
+
+|android.activity.launchMode
+|Allows explicitly setting the `android:launchMode` attribute of the main activity in android.  Default is "singleTop", but for some applications you may need to change this behaviour.  In particular, apps that are meant to open a file type will need to set this to "singleTask".  See https://developer.android.com/guide/topics/manifest/activity-element.html[Android docs for the activity element] for more information about the `android:launchMode` attribute.
+
+
 |android.licenseKey
 |The license key for the Android app, this is required if you use in-app-purchase on Android
 
