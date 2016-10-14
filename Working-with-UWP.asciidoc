@@ -308,3 +308,38 @@ d.setProperty("windows.StatusBar.ForegroundColor", String.valueOf(0xff0000));  /
 d.setProperty("windows.StatusBar.BackgroundColor", String.valueOf(0xffffff));  // white
 d.setProperty("windows.StatusBar.BackgroundOpacity", String.valueOf(255));  // fully opaque
 ----
+
+=== Associating App with File Types
+
+It is possible to associate your application with file types on UWP using the standard Codename One "AppArg" method in conjunction with the `windows.extensions` build hint.  Any content you place in the `windows.extensions` build hint will be embedded inside the `<Extensions/>` section of the Package.appxmanifest file.  Then if the app is opened as a result of the user opening a file of the specified type, then the path to that file will be made available to the app via  `Display.getProperty("AppArg")`.
+
+**Example `windows.extensions` Value**:
+
+The following value would associate the app with the file extension ".alsdk".  This example is taken from https://msdn.microsoft.com/vi-vn/windows/uwp/launch-resume/handle-file-activation?f=255&MSPPError=-2147217396[this MSDN document].
+
+----
+<uap:Extension Category="windows.fileTypeAssociation">
+  <uap:FileTypeAssociation Name="alsdk">
+    <uap:Logo>images\icon.png</uap:Logo>
+    <uap:SupportedFileTypes>
+      <uap:FileType>.alsdk</uap:FileType>
+    </uap:SupportedFileTypes>
+  </uap:FileTypeAssociation>
+</uap:Extension>
+----
+
+To register your app to be able to handle PDFs, you would add:
+
+----
+<uap:Extension Category="windows.fileTypeAssociation">
+    <uap:FileTypeAssociation Name="pdf">
+        <uap:Logo>images\icon.png</uap:Logo>
+        <uap:SupportedFileTypes>
+            <uap:FileType ContentType="application/pdf">.pdf</uap:FileType>  
+        </uap:SupportedFileTypes>
+    </uap:FileTypeAssociation>         
+</uap:Extension>
+----
+
+For more information about using the "AppArg" property, see https://www.codenameone.com/blog/intercepting-urls-on-ios-android.html[this blog post] which describes its usage on iOS and Android for intercepting URL types.
+
