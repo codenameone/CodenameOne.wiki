@@ -349,6 +349,10 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 |desktop.windowsOutput
 |Can be exe or msi depending on desired results
 
+|windows.extensions
+|Content to be embedded into the `<Extensions>` section of the Package.appxmanifest file for windows (UWP) builds.
+
+
 |noExtraResources
 |true/false (defaults to false). Blocks codename one from injecting its own resources when set to true, the only effect this has is in slightly reducing archive size. This might have adverse effects on some features of Codename One so it isn't recommended.
 
