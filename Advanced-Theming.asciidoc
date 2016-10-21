@@ -847,14 +847,16 @@ This is important as a non-square image can trigger misalignment when dealing wi
 .The canvas size dialog for the camera.png file
 image::img/developer-guide/psd-image-size.png[The canvas size dialog for the camera.png file]
 
-We can now use #File# -> #Save As# and save the first image resource we will need into a temporary directory. Make sure to save a PNG file to preserve quality and transparency!
+We can now use #File# -> #Export# and save the first image resource we will need into a temporary directory. Make sure to save a PNG file to preserve quality and transparency!
+
+TIP: Use #File# -> #Export# and never use #File# -> #Save As#. The latter can produce a huge size difference as it retains image meta-data
 
 For convenience we'll refer to the file as `camera.png` when we need it later.
 
 .The camera icon image
 image::img/developer-guide/camera.png[The camera icon image]
 
-We can follow the exact same procedure with the parent button layer (the white portion) which we can convert to a smart object and save as `camera-button.png`.
+We can follow the exact same procedure with the parent button layer (the white portion) which we can convert to a smart object and export `camera-button.png`.
 
 ****
 .The camera button image set to a gray background so it will be visible
