@@ -278,6 +278,8 @@ String path = Display.getInstance().getDatabasePath(“databaseName”);
 
 You can then use the `FileSystemStorage` class to write the content of your DB file into the path. Notice that it must be a valid SQLite file!
 
+WARNING: `getDatabasePath()` is not supported in the Javascript port.  It will always return null.
+
 This is very useful for applications that need to synchronize with a central server or applications that ship with a large database as part of their core product.
 
 Working with a database is pretty trivial, the application logic below can send arbitrary queries to the database and present the results in a `Table`. You can probably integrate this code into your app as a debugging tool:
