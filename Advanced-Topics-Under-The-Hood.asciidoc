@@ -176,6 +176,9 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |ios.bitcode
 |true/false defaults to false. Enables bitcode support for the build.
 
+|ios.debug.archs
+|Can be set to "arm64" to force iOS debug builds to be 64 bit.  By default, debug builds are 32 bit in order to shorten build-times and maintain compatibility with older devices.
+
 |ios.distributionMethod
 |Specifies distribution type for debug iOS builds.  This is generally used for enterprise or ad-hoc builds (using values "enterprise" and "ad-hoc" respectively).
 
