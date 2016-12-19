@@ -233,6 +233,12 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |javascript.inject_proxy
 |true/false (defaults to `true`) By default, the build server will configure the .war version of your app to use the bundled proxy servlet for HTTP requests (to get around same-origin restrictions on network requests).  Setting this to `false` prevents this, causing the application to make network requests without a proxy.
 
+|javascript.inject.beforeHead
+| Content to be injected into the index.html file at the beginning of the `<head>` tag.
+
+|javascript.inject.afterHead
+| Content to be injected into the index.html file at the end of the `<head>` tag.
+
 |javascript.minifying
 |true/false (defaults to `true`).  By default the javascript code is minified to reduce file size.  You may optionally disable minification by setting `javascript.minifying` to `false`.
 
