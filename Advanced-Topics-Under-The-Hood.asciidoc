@@ -131,6 +131,9 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |android.min_sdk_version
 |The minimum SDK required to run this app, the default value changes based on functionality but can be as low as 7. This corresponds to the XML attribute `android:minSdkVersion`.
 
+|android.mockLocation
+|Boolean true/false defaults to true. Toggles the mock location permission which is on by default, this allows easier debugging of Android device location based services
+
 |android.smallScreens
 |Boolean true/false defaults to true. Corresponds to the `android:smallScreens` XML attribute and allows disabling the support for very small phones
 
@@ -361,6 +364,8 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 |windows.extensions
 |Content to be embedded into the `<Extensions>` section of the Package.appxmanifest file for windows (UWP) builds.
 
+|win.vm32bit
+|true/false (defaults to false). Forces windows desktop builds to use the Win32 JVM instead of the 64 bit VM making them compatible with older Windows Machines. This is off by default at the moment because of a bug in JDK 8 update 112 that might cause this to fail for some cases
 
 |noExtraResources
 |true/false (defaults to false). Blocks codename one from injecting its own resources when set to true, the only effect this has is in slightly reducing archive size. This might have adverse effects on some features of Codename One so it isn't recommended.
@@ -1601,7 +1606,7 @@ While its pretty easy to use native interfaces to write Android native code some
 obvious. E.g. if you want to integrate a 3rd party library, specifically one that includes native C JNI code this
 process isn't as straightforward.
 
-If you need to integrate such a library into your native calls you have the following 3 options:
+If you need to integrate such a library into your native calls you have the following options:
 
 . The first option (and the easiest one) is to just place a Jar file in the native/android directory. This will link
 your binary with the jar file. Just place the jar under the native/android and the build server will pick it up and will
@@ -1611,16 +1616,15 @@ reference API's that are unavailable on Android. You can workaround this by addi
 obfuscation code that blocs the obfuscation of the problematic classes using the build hint: +
 `android.proguardKeep=-keep class com.mypackage.ProblemClass { *; }``
 
-. The second option is to add an Android Library Project. Not all 3rd party tools can be packaged as a simple jar, some 3rd party tools need to declare activities add permissions, resources, assets, and/or even add native code (.so files). +
+. Another option is the `aar` file is a binary format Google introduced to represent an Android Library project (similarly to the cn1lib format). One of the problem with the Android Library projects was the fact that it required the project sources which made it difficult for 3rd party vendors to publish libraries. +
+As a result so android introduced the `aar` file which is a binary format that represents a Library project. To learn  more about arr you can read link:https://developer.android.com/studio/projects/android-library.html#aar-contents[this]. +
++
+You can link an `aar` file by placing it under the native/android and the build server will link it to the project.
+
+. There is another *obsolete approach* that we are mentioning for legacy purposes (e.g. if you need to port code written with this legacy option). This predated the `aar` option from Google... Not all 3rd party tools can be packaged as a simple jar, some 3rd party tools need to declare activities add permissions, resources, assets, and/or even add native code (`.so` files). +
 To link a Library project to your Codename One project open the Library project in Eclipse or Android Studio and make sure the project builds, after the project was built successfully remove the bin directory from the project and zip the whole project. +
 +
-Rename the extension from `.zip` to `.andlib` and place the andlib file under the `native/android` directory. The build
-server will pick it up and will link it to the project.
-
-. The 3rd option is an aar files. The aar file is a binary format Google introduced to represent an Android Library project (similarly to the cn1lib format). One of the problem with the Android Library projects was the fact that it required the project sources which made it difficult for 3rd party vendors to publish libraries. +
-As a result so android introduced the aar file which is a binary format that represents a Library project. To learn  more about arr you can read link:http://tools.android.com/tech-docs/new-build-system/aar-format[this]. +
-+
-You can link an aar file by placing it under the native/android and the build server will link it to the project.
+Rename the extension from `.zip` to `.andlib` and place the andlib file under the `native/android` directory. The build server will pick it up and will link it to the project.
 
 
 === Drag & Drop
