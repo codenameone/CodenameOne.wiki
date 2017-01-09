@@ -374,149 +374,151 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 |Defaults to 48x48. The size of the icon in the format of width x height (without the spacing).
 |===
 
-=== The Architecture Of The Old GUI Builder
+=== Offline Build
 
-NOTE: We are in the process of replacing the GUI builder with a new GUI builder that has a more conventional architecture. However, the old GUI builder is still supported and this section is left "as is" for reference.
+IMPORTANT: Offline build is an enterprise feature
 
-The Codename One GUI builder has several unique underlying concepts that aren't as common among such tools, in this article I will try to clarify some of these basic ideas.
+At this time Codename One supports iOS & Android targets for offline builds. We require an Enterprise grade subscription as explained in the sidebar.
 
-==== Basic Concepts
+NOTE: If you signup for Enterprise and cancel you can still do the offline build. You won't be able to update the builder though
 
-The Codename One Designer isn't a standard code generator; the UI is saved within the resource file and can be designed without the source files available. This has several advantages:
+.Why only Enterprise?
+****
+There are several reasons, the technical one is that offline builds are no panacea. Things fail. The support effort for offline builds is huge, as evidence despite the fact that all of our code is open source very few people bothered trying to compile it because of the complexities.
 
-1.	No fragile generated code to break.
-2.	Designers who don't know Java can use the tool.
-3.	The "Codename One LIVE!" application can show a live preview of your design as you build it.
-4.	Images and theme settings can be integrated directly with the GUI without concern.
-5.	The tool is consistent since the file you save is the file you run.
-6.	GUI's/themes can be downloaded dynamically without replacing the application (this can reduce download size).
-7.	It allows for control over application flow. It allows preview within the tool without compilation.
+We don’t think building offline is convenient and we always recommended avoiding it. When we build our own apps we use the cloud just like everyone else because it’s surprisingly faster and more convenient…​
 
-This does present some disadvantages and oddities:
-
-1.	It’s harder to integrate custom code into the GUI builder/designer tool.
-2.	The tool is somewhat opaque; there is no "code" you can inspect to see what was accomplished by the tool.
-3.	If the resource file grows too large it can significantly impact memory/performance of a running application.
-4.	Binding between code and GUI isn't as intuitive and is mostly centralized in a single class.
-
-In theory you don't need to generate any code, you can load any resource file that contains a UI element as you would normally load a Resource file:
-
-[source,java]
-----
-Resources r = Resources.open("/myFile.res");
-----
-
-Then you can just create a UI using the https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder] API:
-
-[source,java]
-----
-UIBuilder u = new UIBuilder();
-Container c = u.createContainer(r, "uiNameInResource");
-----
-
-(Notice that since https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] & https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html[Dialog] both derive from https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] you can just downcast to the appropriate type).
-
-This would work for any resource file and can work completely dynamically! E.g. you can download a resource file on the fly and just show the UI that is within the resource file... That is what link:https://www.codenameone.com/codename-one-live.html[Codename One LIVE!] is doing internally.
-
-==== IDE Bindings
-
-While the option of creating a Resource file manually is powerful, its not nearly as convenient as modern GUI builders allow. Developers expect the ability to override events and basic behavior directly from the GUI builder and in mobile applications even the flow for some cases.
-
-To facilitate IDE integration we decided on using a single `Statemachine` class, similar to the common controller pattern. We considered multiple classes for every form/dialog/container and eventually decided this would make code generation more cumbersome.
-
-The designer effectively generates one class `StatemachineBase` which is a subclass of https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder] (you can change the name/package of the class in the Codename One properties file at the root of the project). StatemachineBase is generated every time the resource file is saved assuming that the resource file is within the src directory of a Codename One project. Since the state machine base class is always generated, all changes made into it will be overwritten without prompting the user.
-
-https://www.codenameone.com/javadoc/com/codename1/facebook/User.html[User] code is placed within the `Statemachine` class, which is a subclass of the Statemachine Base class. Hence it is a subclass of https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder]!
-
-When the resource file is saved the designer generates 2 major types of methods into `StatemachineBase`:
-
-1. Finders - `findX(Container c)`. Finders are shortcut methods that allow us to find a component instance within the container hierarch. Effectively this is a shortcut syntax for `UIBuilder.findByName()`, its still useful since the method is type safe. Hence if a resource component name is changed the find() method will fail in subsequent compilations.
-2. https://www.codenameone.com/javadoc/com/codename1/util/Callback.html[Callback] events - these are various callback methods with common names e.g.: `onCreateFormX()`, `beforeFormX()` etc. These will be invoked when a particular event/behavior occurs.
-
-Within the GUI builder, the event buttons would be enabled and the GUI builder provides a quick and dirty way to just override these methods. To prevent a future case in which the underlying resource file will be changed (e.g formX could be renamed to formY) a super method is invoked e.g. super.`onCreateFormX()`;
-
-This will probably be replaced with the `@Override` annotation when Java 5 features are integrated into Codename One.
+However, some government and regulated industries have issues with SaaS delivered solutions and thus must use offline build. These organizations also require enterprise grade support for most cases and so it makes sense to bundle as an enterprise only solution.
+****
 
 
-==== Working With The Generated Code
+==== Prerequisites for iOS Builds
 
-The generated code is rather simplistic, e.g. the following code from the tzone demo adds a for the remove button toggle:
+You need the following installed tools/versions for Codename One's offline build process:
 
-[source,java]
-----
-protected void onMainUI_RemoveModeButtonAction(Component c, ActionEvent event) {
-   // If the resource file changes the names of components this call will break notifying you that you should fix the code
-   super.onMainUI_RemoveModeButtonAction(c, event);
-   removeMode = !removeMode;
-   Container friendRoot = findFriendsRoot(c.getParent());
-   Dimension size = null;
-   if(removeMode) {
-       if(Display.getInstance().getDeviceDensity() > Display.DENSITY_LOW) {
-           findRemoveModeButton(c.getParent()).setText("Finish");
-       }
-   } else {
-       size = new Dimension(0, 0);
-       if(Display.getInstance().getDeviceDensity() > Display.DENSITY_LOW) {
-           findRemoveModeButton(c.getParent()).setText("Remove");
-       }
-   }
-   for(int iter = 0 ; iter < friendRoot.getComponentCount() ; iter++) {
-       Container currentFriend = (Container)friendRoot.getComponentAt(iter);
-       currentFriend.setShouldCalcPreferredSize(true);
-       currentFriend.setFocusable(!removeMode);
-       findRemoveFriend(currentFriend).setPreferredSize(size);
-       currentFriend.animateLayout(800);
-   }
-}
-----
+- Mac ideally with El Capitan, newer should work
+- Xcode 7+ (but not 8+ at this time)
+- Oracle's JDK 8
+- Cocoapods - in the terminal type `sudo gem install cocoapods --pre`.
+- xcodeproj - in the terminal type `sudo gem install xcodeproj`
 
-As you can see from the code above implementing some basic callbacks within the state machine is rather simple. The method `findFriendsRoot(c.getParent());` is used to find the "FriendsRoot" component within the hierarchy, notice that we just pass the parent container to the finder method. If the finder method doesn't find the friend root under the parent it will find the "true" root component and search there.
+==== Prerequisites for Android Builds
 
-The friends root is a container that contains the full list of our "friends" and within it we can just work with the components that were instantiated by the GUI builder.
-Implementing Custom Components There are two basic approaches for custom components:
+Android builds need the following:
 
-1.	Override a specific type - e.g. make all Form's derive a common base class.
-2.	Replace a deployed instance.
+- Android Studio
+- Oracle's JDK 8
+- Gradle version 2.11
 
-The first uses a feature of https://www.codenameone.com/javadoc/com/codename1/ui/util/UIBuilder.html[UIBuilder] which allows overriding component types, specifically override createComponentInstance to return an instance of your desired component e.g.:
+==== Installation
 
-[source,java]
-----
-protected Component createComponentInstance(String componentType, Class cls) {
-   if(cls == Form.class) {
-       return new MyForm();
-   }
-   return super.createComponentInstance(componentType, cls);
-}
-----
+To build offline you need to install the offline builder code which is a stripped down version of the build servers. When you install a version of the offline builder it maps to the time in which you downloaded it...
 
-This code allows me to create a unified global form subclass. That's very useful when I want so global system level functionality that isn't supported by the designer normally.
+That means that features like versioned builds won't work. You can download/keep multiple offline builders and toggle between them which is similar in scope.
 
-The second approach allows me to replace an existing component:
+E.g. if you installed an offline builder then installed a newer version and the newer version has a bug you can revert to the old version. Notice that the older version might not have features that exist in a newer version.
 
-[source,java]
-----
-protected void beforeSplash(Form f) {
-   super.beforeSplash(f);
+TIP: Since installation requires an enterprise account, you might need to re-login in the Codename One Settings UI
 
-   splashTitle = findTitleArea(f);
+To install an offline builder open the Codename One Settings UI by right clicking the project and selecting #Codename One# -> #Codname One Settings#.
 
-   // create a "slide in" effect for the title
-   dummyTitle = new Label();
-   dummyTitle.setPreferredSize(splashTitle.getPreferredSize());
-   f.replace(splashTitle, dummyTitle, null);
-}
+.Open Codename One settings
+image::img/developer-guide/newsettings-ui.png[Open Codename One settings]
 
-protected void postSplash(Form f) {
-   super.postSplash(f);
+TIP: Even though the settings are a part of a project, the offline build settings are global and apply to all the projects...
 
-   f.replace(dummyTitle, splashTitle, CommonTransitions.createSlide(CommonTransitions.SLIDE_VERTICAL, true, 1000));
-   splashTitle = null;
-   dummyTitle = null;
-}
-----
+Once the Codename One settings UI launches select the #Offline Builds# entry:
 
-Notice that we replace the title with an empty label; in this case we do this so we can later replace it while animating the replace behavior thus creating a slide-in effect within the title. It can be replaced though, for every purpose including the purpose of a completely different custom made component. By using the replace method the existing layout constraints are automatically maintained.
+.Offline build entry
+image::img/developer-guide/offline-builds-section.png[Offline build entry]
+
+This should launch the settings UI which would be blank the first time around:
+
+.Offline builds setting UI
+image::img/developer-guide/offline-builds-settings.png[Offline builds setting UI]
+
+When you are in this form you can press the download button to download the current version from the build server. If there is no update nothing will happen. If there is the latest version will  download and tag with a version number/date.
+
+You can see/change the selected version in this UI. This allows building against an older version. You can also delete older builds to save space.
+
+==== Building
+
+Offline building is almost like building with the cloud. In the right click menu you can select one of the offline build targets as such:
+
+.The offline build targets
+image::img/developer-guide/offline-build-targets.png[The offline build targets]
+
+Once selected build generates a project under the `build/and` or `build/iphone` respectively.
+
+Open these directories in Android Studio or xcode to run/build in the native IDE to the device or native emulator/simulator.
+
+WARNING: Build deletes previous offline builds, if you want to keep the sources of a build you need to move it to a different directory!
+
+To get this to work with Android Studio you will need one more step. You will need to configure Android studio to use your local version of gradle 2.11 by following these steps:
+
+- Open the Android Studio preferences
+
+.Android Studio Preferences
+image::img/developer-guide/android-studio-preferences.png[Android Studio Preferences]
+
+- Select #Build, Execution, Deployment# -> #Build Tools# -> #Gradle#
+
+- Select the #Use Local gradle distribution#
+
+- Press the #...# and pick your local gradle 2.11 install
+
+.Local gradle config
+image::img/developer-guide/offline-gradle-config.png[Local gradle config]
+
+
+==== FAQ
+
+===== Should I use the Offline Builder?
+
+Probably not.
+
+Cloud build is far more convenient, simple. Doesn't require any installs (other than the plugin) and is much faster.
+
+We built this tool for developers who work in situations that prohibit cloud build. E.g. government, banking etc. where regulation is restrictive.
+
+===== Can I Move/Backup my Builders?
+
+No.
+
+We protect all the builders to avoid abuse. If you backup and restore on a new system the builders might stop working even if you are a paying enterprise customer.
+
+===== Can I install the builders for all our developers?
+
+Our licensing terms require a parallel developer seat for the Codename One developers in your company. If you have 5 Codename One developers they must all have an enterprise developer account to comply.
+
+E.g. You can't have one enterprise account and 4 basic accounts.
+
+The reason behind this is simple, in the past we saw a lot of funneling from developers who built such a licensing structure.
+
+===== What Happens if I Cancel?
+
+If you cancel your enterprise subscription all your existing installed offline builders should work as before but you won't be able to update them or get support for this.
+
+===== When are Versions Released?
+
+We will try to keep this in the same release pace as library updates i.e. once a week typically on a Friday.
+
+===== Are Version Numbers Sequential?
+
+They grow but we sometimes skip versions. Versions map to our cloud deployment versioning scheme and we might skip versions in some cases.
+
+===== Why is this Feature Limited to Enterprise Subscribers?
+
+This is a complex tool to support & maintain. SaaS has a well defined business model where we can reduce prices and maintenance costs.
+
+Offline builds are more like a shrinkwrap business model in which case our pricing needs to align itself to shrinkwrap pricing models for long term sustainability.
+
+The main use case this product tries to address is government and highly regulated industries who are in effect enterprise users.
+
+===== How Different is the Code From Cloud Builds?
+
+We use the same code as we do in the cloud build process with minor modifications in the process. Since the cloud servers are setup by us they work differently but should align reasonably well.
+
 
 === Android Permissions
 

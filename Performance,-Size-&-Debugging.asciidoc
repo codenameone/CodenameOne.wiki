@@ -139,3 +139,126 @@ We normally place this in the `init(Object)` method so all future on-device erro
 To truly benefit from this feature we need to use the `Log` class for all logging and exception handling instead of API's such as `System.out`.
 
 To log standard printouts you can use the `Log.p(String)` method and to log exceptions with their stack trace you can use `Log.e(Throwable)`.
+
+=== Kitchen Sink Case Study
+
+Performance is one of those vague subjects that is often taught by example.
+
+During our debugging of the contacts demo that is a part of the new kitchen sink demo we noticed its performance was sub par. We assumed this was due to the implementation of `getAllContacts` & that there is nothing to do. While debugging another issue we noticed an anomaly during the loading of the contacts.
+
+This led to the discovery that we are loading the same resource file over and over again for every single contact in the list!
+
+In the new Contacts demo we have a share button for each contact, the code for constructing a `ShareButton` looks like this:
+
+[source,java]
+----
+public ShareButton() {
+    setUIID("ShareButton");
+    FontImage.setMaterialIcon(this, FontImage.MATERIAL_SHARE);
+    addActionListener(this);
+    shareServices.addElement(new SMSShare());
+    shareServices.addElement(new EmailShare());
+    shareServices.addElement(new FacebookShare());
+}
+----
+
+This seems reasonable until you realize that the constructors for `SMSShare`, `EmailShare` & `FacebookShare` load the icons for each of those...
+
+These icons are in a shared resource file that we load and don't properly cache. The initial workaround was to cache this resource but a better solution was to convert this code:
+
+[source,java]
+----
+public SMSShare() {
+    super("SMS", Resources.getSystemResource().getImage("sms.png"));
+}
+----
+
+Into this code:
+
+[source,java]
+----
+public SMSShare() {
+    super("SMS", null);
+}
+
+@Override
+public Image getIcon() {
+    Image i = super.getIcon();
+    if(i == null) {
+        i = Resources.getSystemResource().getImage("sms.png");
+        setIcon(i);
+    }
+    return i;
+}
+----
+
+This way the resource uses lazy loading as needed.
+
+This small change boosted the loading performance and probably the general performance due to less memory fragmentation.
+
+The lesson that we should learn every day is to never assume about performance...
+
+==== Scroll Performance - Threads aren't magic
+
+Another performance pitfall in this same demo came during scrolling. Scrolling was janky (uneven/unsmooth) right after loading finished would recover after a couple of minutes.
+
+This relates to the images of the contacts.
+
+To hasten the loading of contacts we load them all without images. We then launch a thread that iterates the contacts and loads an individual image for a contact. Then sets that image to the contact and replaces the placeholder image.
+
+This performed well in the simulator but didn't do too well even on powerful mobile phones. We assumed this wouldn't be a problem because we used `Util.sleep()` to yield CPU time but that wasn't enough.
+
+Often when we see performance penalty the response is: "move it to a separate thread". The problem is that this separate thread needs to compete for the same system resources and merge its changes back into the EDT. When we perform something intensive we need to make sure that the CPU isn't needed right now...
+
+In this and past cases we solved this using a class member indicating the last time a user interacted with the UI.
+
+Here we defined:
+
+[source,java]
+----
+private long lastScroll;
+----
+
+Then we did this within the background loading thread:
+
+[source,java]
+----
+// don't do anything while we are scrolling or animating
+long idle = System.currentTimeMillis() - lastScroll;
+while(idle < 1500 || contactsDemo.getAnimationManager().isAnimating() || scrollY != contactsDemo.getScrollY()) {
+    scrollY = contactsDemo.getScrollY();
+    Util.sleep(Math.min(1500, Math.max(100, 2000 - ((int)idle))));
+    idle = System.currentTimeMillis() - lastScroll;
+}
+----
+
+This effectively sleeps when the user interacts with the UI and only loads the images if the user hasn't touched the UI in a while.
+
+Notice that we also check if the scroll changes, this allows us to notice cases like the animation of scroll winding down.
+
+All we need to do now is update the `lastScroll` variable whenever user interaction is in place. This works for user touches:
+
+[source,java]
+----
+parentForm.addPointerDraggedListener(e -> lastScroll = System.currentTimeMillis());
+----
+
+This works for general scrolling:
+
+[source,java]
+----
+contactsDemo.addScrollListener(new ScrollListener() {
+    int initial = -1;
+    @Override
+    public void scrollChanged(int scrollX, int scrollY, int oldscrollX, int oldscrollY) {
+        // scrolling is sensitive on devices...
+        if(initial < 0) {
+            initial = scrollY;
+        }
+        lastScroll = System.currentTimeMillis();
+        ...
+    }
+});
+----
+
+NOTE: Due to technical constraints we can't use a lambda in this specific case...
