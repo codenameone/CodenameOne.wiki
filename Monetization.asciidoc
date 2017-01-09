@@ -275,9 +275,9 @@ It's up to you to know the grouping of your SKUs. Any methods in the `Purchase` 
 NOTE: The receipt store is intended to interface with a server so that the subscriptions can be synced with multiple devices, as required by Apple's guidelines.  For this post we'll just store our receipts on device using internal storage.  Moving the logic to a server is a simple matter that we will cover in a future post when we cover the server-side.
 
 
-////
+.The Receipt store is a layer between your server and Codename One
 image::img/developer-guide/in-app-purchase-receipt-store-diagram.png[The Receipt store is a layer between your server and Codename One]
-////
+
 
 A basic receipt store needs to implement just two methods:
 
