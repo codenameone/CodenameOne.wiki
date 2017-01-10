@@ -3372,3 +3372,64 @@ hi.show();
 
 .The FloatingHint component with one component that contains text and another that doesn't
 image::img/developer-guide/components-floatinghint.png[The FloatingHint component with one component that contains text and another that doesn't]
+
+=== Floating Button
+
+The material design floating action button is a powerful tool for promoting an action within your application.
+
+https://www.codenameone.com/javadoc/com/codename1/components/FloatingActionButton.html[FloatingActionButton] is a round button that resides on top of the UI typically in the bottom right hand side. +
+It has a drop shadow to distinguish it from the UI underneath and it can hide two or more additional actions under the surface. E.g. we can create a simple single click button such as this:
+
+[source,java]
+----
+FloatingActionButton fab = FloatingActionButton.createFAB(FontImage.MATERIAL_ADD);
+fab.addActionListener(e -> ToastBar.showErrorMessage("Not implemented yet..."));
+fab.bindFabToContainer(form.getContentPane());
+----
+
+Which will place a `+` sign button that will perform the action. Alternatively we can create a nested action
+where a click on the button will produce a submenu for users to pick from e.g.:
+
+[source,java]
+----
+FloatingActionButton fab = FloatingActionButton.createFAB(FontImage.MATERIAL_ADD);
+fab.createSubFAB(FontImage.MATERIAL_PEOPLE, "");
+fab.createSubFAB(FontImage.MATERIAL_IMPORT_CONTACTS, "");
+fab.bindFabToContainer(form.getContentPane());
+----
+
+.FloatingActionButton with submenu expanded
+image::img/developer-guide/floating-action.png[FloatingActionButton with submenu expanded]
+
+Those familiar with this widget know that there are many nuances to this UI that we might implement/expose in the future. At the moment we chose to keep the API simple and minimal for the common use cases and refine it based on feedback.
+
+==== Using Floating Button as a Badge
+
+Floating buttons can also be used to badge an arbitrary component in the style popularized by iOS/Mac OS. A badge appears at the top right corner and includes special numeric details such as "unread count"..
+
+The code below adds a simple badge to an icon button:
+
+[source,java]
+----
+Form hi = new Form("Badge");
+
+Button chat = new Button("");
+FontImage.setMaterialIcon(chat, FontImage.MATERIAL_CHAT, 7);
+
+FloatingActionButton badge = FloatingActionButton.createBadge("33");
+hi.add(badge.bindFabToContainer(chat, Component.RIGHT, Component.TOP));
+
+TextField changeBadgeValue = new TextField("33");
+changeBadgeValue.addDataChangedListener((i, ii) -> {
+    badge.setText(changeBadgeValue.getText());
+    badge.getParent().revalidate();
+});
+hi.add(changeBadgeValue);
+
+hi.show();
+----
+
+The code above results in this, notice you can type into the text field to change the badge value:
+
+.Badge floating button in action
+image::img/developer-guide/badge-floating-button.png[Badge floating button in action]

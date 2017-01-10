@@ -349,6 +349,23 @@ E.g. Buttons have borders by default. If you would like to create a https://www.
 
 IMPORTANT: There is a null border which is often confused with an empty border. You should use empty border and not null border.
 
+==== Round Border
+
+Circles and completely round border sides are problematic for multi-resolutions. You need to draw them dynamically and can't use image borders which can't be tiled/cut to fit round designs (due to physical constraints of the round shape).
+
+We designed the `RoundBorder` to enable two distinct types of borders:
+
+- Circular borders - e.g. Android floating action
+- Rectangles with round (not rounded) sides
+
+**Round** Border is a bit confusing since we already support a **rounded** border type. The rounded border type is a rectangle with rounded corners whereas the round border has completely round sides or appears as a circle.
+
+To make matters worse the round border has a ridiculous number of features/configurations that would have made the already cluttered UI darn near impossible to navigate. To simplify this we split the UI into 3 tabs for standard borders, image borders and round border.
+
+
+.Round Border
+image::img/developer-guide/round-border-theme.png[Round Border]
+
 ==== Bevel/Etched Borders
 
 We generally recommend avoiding bevel/etched border types as they aren't as efficient and look a bit dated in todays applications. We cover them here mostly for completeness.
@@ -522,7 +539,7 @@ public void showForm() {
           add(createForFont(smallItalicProportionalFont, "smallItalicProportionalFont")).
           add(createForFont(mediumItalicProportionalFont, "mediumItalicProportionalFont")).
           add(createForFont(largeItalicProportionalFont, "largeItalicProportionalFont"));
-  
+
   hi.show();
 }
 ----
