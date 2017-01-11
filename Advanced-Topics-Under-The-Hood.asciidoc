@@ -3,32 +3,16 @@
 
 When sending a build to the server we can provide additional parameters to the build, which are incorporated into the build process on the server to "hint" on multiple different build time options.
 
-These hints are often referred to as "build hints" or "build arguments", they are effectively very much like souped up
-compiler flags that you can use to tune the build server's behavior. This is useful for fast iteration on new functionality without building plugin UI for every change. This is also useful for exposing very low level behavior such as customizing the Android manifest XML or the iOS plist.
+These hints are often referred to as "build hints" or "build arguments", they are effectively very much like souped up compiler flags that you can use to tune the build server's behavior. This is useful for fast iteration on new functionality without building plugin UI for every change. This is also useful for exposing very low level behavior such as customizing the Android manifest XML or the iOS plist.
 
-You can set these hints by right clicking the project in the IDE and selecting #Preferences# then within the Codename One preferences area selecting the #Build Hints# tab. The hints use the `key=value` style of data.
+You can set these hints by right clicking the project in the IDE and selecting #Codename One# -> #Codename One Settings# -> #Build Hints#. The hints use the `key=value` style of data.
 
-.The build hints UI in NetBeans
-image::img/developer-guide/advanced-buildhints-netbeans.png[The build hints UI in NetBeans]
-
-.The build hints UI in the Eclipse IDE
-image::img/developer-guide/advanced-buildhints-eclipse.png[The build hints UI in Eclipse]
-
-NOTE: In IntelliJ/IDEA this is reachable via the global preferences menu, we have plans to completely redo the IntelliJ UI
-
-.The build hints UI in IntelliJ/IDEA
-image::img/developer-guide/advanced-buildhints-intellij.png[The build hints UI in IntelliJ/IDEA]
+.The build hints UI in Codename One Settings
+image::img/developer-guide/build-hints-codenameone-settings.png[The build hints UI in Codename One Settings]
 
 You can set the build hints in the `codenameone_settings.properties` file directly notice that when you do that all settings need to start with the `codename1.arg.` prefix. When editing the properties file directly we would need to define something like `android.debug=true` as  `codename1.arg.android.debug=true`.
 
-IMPORTANT: Some build hints conflict with GUI settings that are available via custom UI. E.g. the iOS section in the preferences has an #Include Push# checkbox that conflicts with `ios.includePush` this can result in build hints that are ignored! +
-Make sure you use the UI elements when they are available!
-
-.The GUI based settings might conflict with some of the build hints
-image::img/developer-guide/advanced-buildhints-ios-settings.png[The GUI based settings might conflict with some of the build hints]
-
-Here is the current list of supported arguments, notice that build hints are added all the time so consult
-the discussion forum if you don't find what you need here:
+Here is the current list of supported arguments, notice that build hints are added all the time so consult the discussion forum if you don't find what you need here:
 
 .Build hints
 |===

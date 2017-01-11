@@ -895,7 +895,7 @@ image::img/developer-guide/chat-app-tutorial-google-login-10.png[End Result]
 
 ==== Project Configuration
 
-We now need to set some important build hints in the project so it will work correctly. To set the build hints just right click the project  select project properties and in the Codename One section pick the second tab. Add these entries into the table:
+We now need to set some important build hints in the project so it will work correctly. To set the build hints just edit the build hints in Codename One Settings. Right click the project  select #Codename One# -> #Codename One Settings# and add this entry into the table:
 
 [source,java]
 ----

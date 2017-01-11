@@ -1090,7 +1090,7 @@ Once you have set your app up for alpha testing, you can send an invite link to 
 .Alpha testing tab in google play
 image::img/developer-guide/iap3-alpha-testing-tab.png[Alpha testing tab in google play]
 
-The format of the link is `https://play.google.com/apps/testing/<your-app-id>` in case you can't find it.  You can email this to your alpha testers.  Make sure that you have added all testers to your tester lists so that their purchases will be made in the sandbox environment.
+The format of the link is `https://play.google.com/apps/testing/your-app-id` in case you can't find it.  You can email this to your alpha testers.  Make sure that you have added all testers to your tester lists so that their purchases will be made in the sandbox environment.
 
 IMPORTANT:  Make sure that you install the app on your device using the test account that you set up and NOT your Google publisher account.  Test purchases are always carried out by the account that *installed* the app.  To install the app under a specific user, open the play store app on your device, then log out from your normal account, and log in using the test account.  Then follow the install link for your app. If you accidentally install the app using the wrong user, it is a bit of a painful process to reset the clock. You can't just simply uninstall and reinstall
 

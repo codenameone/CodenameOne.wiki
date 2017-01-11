@@ -575,13 +575,15 @@ the parent container for `apple` will become `null`.
 ==== Building & Deploying On Devices
 
 [[getting-started-project-settings]]
-.Codename One project preferences
-image::img/developer-guide/getting-started-project-settings.png[Codename One project preferences]
+.Codename One Settings
+image::img/developer-guide/codenameone-settings-home.png[Codename One Settings]
 
 You can use the <<getting-started-project-settings,project settings>>
-to configure almost anything. Specifically, the application title,
-application version, application icon etc. are all found in the project
-properties in the right click menu of your IDE.
+to configure almost anything. Specifically, the application title, application version, application icon etc. are all found in the project properties in the right click menu of your IDE.
+
+Just right click your Codename Oneproject icon in any IDE, select #Codename One# -> #Codename One Settings#.
+
+There are many options within this UI that control almost every aspect of the application from signing to basic settings.
 
 ===== Certificates
 
