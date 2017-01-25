@@ -6,6 +6,8 @@ This section covers the Codename One Javascript port, which allows you to compil
 [id="static_initializers",reftext="Static Initializers"]
 ==== No Multithreaded Code inside Static Initializers
 
+NOTE: This section pertains to Codename One 3.6 and older.  Newer versions of Codename One support multithreaded code inside static initializers now.
+
 Codename One's Javascript port uses http://teavm.org/[TeaVM] to compile your application directly to Javascript so that it can run inside modern web browsers without the need for any plugins (i.e. NOT as an applet).  One of the revolutionary features that TeaVM provides is the ability to run multi-threaded code (i.e. it has full support for Object.wait(), Object.notify(), Object.notifyAll(), and the `synchronized` keyword).  The one caveat to be aware of is that **you cannot use any threading primitives inside static initializers**.  This is due to technical limitations in the browser environment and the way that TeaVM compiles class definitions into Javascript.  The workaround for this issue is to do lazy initialization in cases where you need to use multithreaded code.
 
 **Example**
