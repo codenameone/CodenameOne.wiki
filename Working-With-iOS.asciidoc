@@ -308,6 +308,28 @@ You can read more about the certificate wizard in the https://www.codenameone.co
 You can read more about the certificate wizard in the <<signing-section-top-heading,signing section>>
 ////
 
+[[push-bureaucracy-javascript-section]]
+==== The Push Bureaucracy - Javascript
+
+Codename One apps support push in browsers the implement the Web Push API.  At time of writing this list includes:
+
+* Firefox (Version 50)
+* Chrome (Version 49)
+* Opera (Version 42)
+* Chrome for Android (Version 56)
+
+Push support is currently under development in MS Edge, so should also be available soon.
+
+Firefox doesn't require any special setup for Push.  If your main class implements the `PushCallback` interface, it should *just work*.
+
+Chrome uses GCM for its push notifications - the same system that Android uses. The directions for setting up a GCM account are the same as provided in the Android section, and you can reuse the same `GCM_SENDER_ID` and `GCM_SERVER_KEY` values.  You need to add a build hint so that the GCM_SENDER_ID will be added to the app's manifest file:
+
+----
+javascript.manifest.gcm_sender_id=GCM_SENDER_ID
+----
+
+Where `GCM_SENDER_ID` is your GCM_SENDER_ID.
+
 ==== Push Client Code
 
 Push has two distinct pieces, the device that receives the push notification (the client) and the code that sends the push notification (either another device or more often the server code).
@@ -469,7 +491,7 @@ We can send a push message as an HTTP `POST` request to https://push.codenameone
 - *device* - one or more device keys to send the push to. You can send push to up to 500 devices with a single request -
 - *type* - the message type identical to the old set of supported types in the old push servers
 - *body* - the body of the message
-- *auth*  - the Google push auth key - `GCM_SERVER_API_KEY`
+- *auth*  - the Google push auth key - `GCM_SERVER_API_KEY` (also used for sending to Chrome Javascript Apps)
 - *production* - `true`/`false` whether to push to production or sandbox environment in iOS - `ITUNES_PRODUCTION_PUSH`
 - *certPassword* - password for the push certificate in iOS push - `ITUNES_DEVELOPMENT_PUSH_CERT_PASSWORD` or `ITUNES_PRODUCTION_PUSH_CERT_PASSWORD`
 - *cert* - http or https URL containing the push certificate for an iOS push - `ITUNES_DEVELOPMENT_PUSH_CERT` or `ITUNES_PRODUCTION_PUSH_CERT`
