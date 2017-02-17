@@ -311,7 +311,7 @@ You can read more about the certificate wizard in the <<signing-section-top-head
 [[push-bureaucracy-javascript-section]]
 ==== The Push Bureaucracy - Javascript
 
-Codename One apps support push in browsers the implement the Web Push API.  At time of writing this list includes:
+Codename One apps support push in browsers that implement the Web Push API.  At time of writing, this list includes:
 
 * Firefox (Version 50)
 * Chrome (Version 49)
@@ -322,7 +322,7 @@ Push support is currently under development in MS Edge, so should also be availa
 
 Firefox doesn't require any special setup for Push.  If your main class implements the `PushCallback` interface, it should *just work*.
 
-Chrome uses GCM for its push notifications - the same system that Android uses. The directions for setting up a GCM account are the same as provided in the Android section, and you can reuse the same `GCM_SENDER_ID` and `GCM_SERVER_KEY` values.  You need to add a build hint so that the GCM_SENDER_ID will be added to the app's manifest file:
+Chrome uses GCM for its push notifications - the same system that Android uses. The directions for setting up a GCM account are the same as provided <<push-bureaucracy-android-section,here>>, and you can reuse the same `GCM_SENDER_ID` and `GCM_SERVER_KEY` values.  You need to add a build hint so that the GCM_SENDER_ID will be added to the app's manifest file:
 
 ----
 javascript.manifest.gcm_sender_id=GCM_SENDER_ID
