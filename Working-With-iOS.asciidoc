@@ -330,6 +330,8 @@ javascript.manifest.gcm_sender_id=GCM_SENDER_ID
 
 Where `GCM_SENDER_ID` is your GCM_SENDER_ID.
 
+NOTE: Push support requires that your app be served over https with a valid SSL certificate.  It will not work with the "preview" version of your app.  You'll need to download the .zip or .war file and host the file on your own site - with a valid SSL certificate.
+
 ==== Push Client Code
 
 Push has two distinct pieces, the device that receives the push notification (the client) and the code that sends the push notification (either another device or more often the server code).
