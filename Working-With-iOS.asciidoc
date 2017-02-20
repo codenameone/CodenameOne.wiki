@@ -262,6 +262,16 @@ You should now have the values for both `GCM_SENDER_ID` & `GCM_SERVER_API_KEY` a
 .You should now have the values for both `GCM_SENDER_ID` & `GCM_SERVER_API_KEY`
 image::img/developer-guide/chat-app-tutorial-gcm-5.png[You should now have the values for both `GCM_SENDER_ID` & `GCM_SERVER_API_KEY`]
 
+Now, in your Codename One project, you should add the `gcm.sender_id` build hint with the value of your `GCM_SENDER_ID`
+
+e.g.
+
+----
+gcm.sender_id=<YOUR GCM_SENDER_ID>
+----
+
+NOTE: The `gcm.sender_id` build was added after the Codename One 3.6 release.  If you are performing a versioned build for 3.6 or earlier, this build hint will be ignored.
+
 [[push-bureaucracy-ios-section]]
 ==== The Push Bureaucracy - iOS
 
@@ -322,10 +332,10 @@ Push support is currently under development in MS Edge, so should also be availa
 
 Firefox doesn't require any special setup for Push.  If your main class implements the `PushCallback` interface, it should *just work*.
 
-Chrome uses GCM for its push notifications - the same system that Android uses. The directions for setting up a GCM account are the same as provided <<push-bureaucracy-android-section,here>>, and you can reuse the same `GCM_SENDER_ID` and `GCM_SERVER_KEY` values.  You need to add a build hint so that the GCM_SENDER_ID will be added to the app's manifest file:
+Chrome uses GCM for its push notifications - the same system that Android uses. The directions for setting up a GCM account are the same as provided <<push-bureaucracy-android-section,here>>, and you can reuse the same `GCM_SENDER_ID` and `GCM_SERVER_KEY` values.  You need to add the `gcm.sender_id` build hint so that the GCM_SENDER_ID will be added to the app's manifest file:
 
 ----
-javascript.manifest.gcm_sender_id=GCM_SENDER_ID
+gcm.sender_id=GCM_SENDER_ID
 ----
 
 Where `GCM_SENDER_ID` is your GCM_SENDER_ID.
@@ -360,6 +370,7 @@ public class PushDemo implements PushCallback { <1>
         Display.getInstance().callSerially(() -> {  // <4>
             Hashtable metaData = new Hashtable();
             metaData.put(com.codename1.push.Push.GOOGLE_PUSH_KEY, GCM_SENDER_ID);
+                // NOTE: above line not required if you provided the gcm.sender_id build hint
             Display.getInstance().registerPush(metaData, true);
         });
         hi.show();
@@ -401,7 +412,7 @@ public class PushDemo implements PushCallback { <1>
 
 <2> This sample requires a server that will accept the device id. Push is challenging without some central repository that will collect device ID's from the clients
 
-<3> You get the `GCM_SENDER_ID` value from Google as <<push-bureaucracy-android-section,discussed above>>
+<3> You get the `GCM_SENDER_ID` value from Google as <<push-bureaucracy-android-section,discussed above>>.  This is not required if you provided your `GCM_SENDER_ID` in the `gcm.sender_id` build hint.
 
 <4> We register push every time we start the application, this is expected behavior since push details might change. +
 Notice that we wrap the call in a `callSerially`, this provides the first `Form` with time to appear.
