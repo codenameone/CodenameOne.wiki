@@ -1,5 +1,3 @@
-=== Security
-
 Security is a "big word". It implies many things and that is also true for the mobile app development so before we get started lets try to define the scope of security.
 
 We will deal only with application security and its communication mechanisms while ignoring everything beyond that scope. Let's start with a simple fact:
@@ -21,7 +19,7 @@ Despite that you still need to keep in mind that the binary could still be rever
 
 Each section below discusses some attack vectors against applications and how they can be stopped. Pretty much all of these attacks require a very sophisticated attacker which will only exist for high value targets (e.g. bank apps, government etc.).
 
-==== Constant Obfuscation
+=== Constant Obfuscation
 
 One of the first things a hacker will do when compromising an app is look at it. E.g. if I want to exploit a bank's login UI I would look at the label next to the login and then search for it in the decompiled code. So if the UI has the String "enter user name and password" I can search for that.
 
@@ -83,7 +81,7 @@ This allows you to type in the first text field and the second text area shows t
 For your convenience this app can be accessed here: https://www.codenameone.com/demos/StringEncoder/index.html
 
 
-==== Storage Encryption
+=== Storage Encryption
 
 Codename One had support for bouncy castle encryption for quite a while but it's not as intuitive as we'd like it to be. This makes
 securing/encrypting your app more painful than it should.
@@ -129,13 +127,13 @@ If you use preferences it might be a good idea to set their builtin location to 
 
 This is useful as it prevents the encrypted preferences from colliding with the regular preferences.
 
-==== Disabling Screenshots
+=== Disabling Screenshots
 
 One of the common security features some apps expect is the ability to block a screenshot. In the past apps like snapchat required that you touch the screen to view a photo to block the ability to grab a screenshot (on iOS). This no longer works...
 
 Blocking screenshots is an Android specific feature that can't be implemented on iOS. This is implemented by classifying the app window as secure and you can do that via the build hint `android.disableScreenshots=true`. Once that is added screenshots should no longer work for the app, this might impact other things as well such as the task view which will no longer show the screenshot either.
 
-==== Blocking Copy & Paste
+=== Blocking Copy & Paste
 
 Blocking copy & paste is useful for cases where a device might have spyware installed that monitors the clipboard. This also prevents a user from using a password manager (which usually rely on the clipboard), those managers could be compromised and thus if you are building a very secure app this might be necessary.
 
@@ -157,7 +155,7 @@ textCmp.putClientProperty("blockCopyPaste", Boolean.TRUE);
 
 NOTE: Notice that the inverse of using `false` might not work as expected
 
-==== Blocking Jailbreak
+=== Blocking Jailbreak
 
 iOS & Android are walled gardens which is both a blessing and a curse. Looking at the bright side the walled garden aspect of locked down devices means the devices are more secure by nature. E.g. on a PC that was compromised we can detect the banking details of a user logging into a bank. But on a phone it would be much harder due to the deep process isolation.
 
@@ -176,7 +174,7 @@ if(Display.getInstance().isJailbrokenDevice()) {
 
 Notice that this isn't accurate, we can't be 100% sure as there are no official ways to detect jailbreak. That is why it's crucial to encrypt everything and assume the device was compromised to begin with when dealing with very sensitive data. Still it's worthwhile to use these API's to make the life of an attacker just a little bit harder.
 
-==== Strong Android Certificates
+=== Strong Android Certificates
 
 When Android launched RSA1024 with SHA1 was considered strong enough for the foreseeable future, this hasn't changed completely but the recommendation today is to use stronger cyphers for signing & encrypting as those can be compromised.
 
@@ -186,7 +184,7 @@ This means that if a hacker takes over your account on Google Play, he still won
 
 Android launched with RSA1024/SHA1 as the signing certificates. This was good enough at the time and is still pretty secure. However, these algorithms are slowly eroding and it is conceivable that within the 10-15 year lifetime of an app they might be compromised using powerful hardware. That is why Google introduced support for stronger cryptographic signing into newer versions of Android and you can use that.
 
-===== The Bad News
+==== The Bad News
 
 There is a downside...
 
@@ -194,13 +192,13 @@ Google only introduced that capability in Android 4.3 so using these new keys wi
 
 Furthermore, if your app is already shipping you are out of luck. Due to the obvious security implications once you shipped an app the certificate is final. Google doesn't provide a way to update the certificate of a shipping app. Thus this feature only applies to apps that aren't yet in the play store.
 
-===== The Good
+==== The Good
 
 If you are building a new app this is pretty easy to integrate and requires no changes on your part. Just a new certificate. You can generate the new secure key using instructions in articles like https://guardianproject.info/2015/12/29/how-to-migrate-your-android-apps-signing-key/[this one].
 
 If you are using #Codename One Setting# you can check the box to generate an SHA512 key which will harden the security for the APK.
 
-==== Certificate Pinning
+=== Certificate Pinning
 
 When we connect to HTTPS servers our networking code checks the certificate on the server. If the certificate was issued by a trusted certificate authority then the connection goes thru otherwise it fails. Let's imagine a case where I'm sitting in a coffee shop connected to the local wifi, I try to connect to gmail to check my email. Since I use HTTPS to Google I trust my connection is secure.
 
@@ -222,7 +220,7 @@ TIP: What if I was able to get my fake certificate authorized by a real certific
 
 It's obviously hard to do but if someone was able to do this he could execute a "man in the middle" attack as described above. People were able to fool certificate authorities in the past and gain fake certificates using various methods so this is possible and probably doable for any government level attacker.
 
-===== Certificate Pinning
+==== Certificate Pinning
 
 This is the attack certificate pinning (or SSL pinning) aims to prevent. We code into our app the "fingerprint" of the certificate that is "good" and thus prevent the app from working when the certificate is changed. This might break the app if we replace the certificate at some point but that might be reasonable in such a case.
 
