@@ -323,7 +323,39 @@ You can read more about the certificate wizard in the <<signing-section-top-head
 
 Push on UWP requires only that you register your app in the Windows Store Dashboard.  You will then be provided with credentials (Package Security Identifier (SID) and a secret key) that you can use to send push notifications to your app.  To begin this process, go to the https://developer.microsoft.com/en-us/windows[Windows Dev Center] and select "Dashboard".
 
-TODO: Provide step by step instructions for creating an account.  Microsoft provides instructions https://msdn.microsoft.com/library/windows/apps/hh465407[here] but much of this is not relevant for Codename One apps.  For Codename One apps, one need only obtain Package Security ID and client secret values for the app.
+// HTML_ONLY_START
+You can read more about the registering your app in the Windows store https://www.codenameone.com/manual/appendix-uwp.html#building-for-the-windows-store[here].
+// HTML_ONLY_END
+////
+//PDF_ONLY
+You can read more about the registering your app in the Windows store <<building-for-the-windows-store,here>>
+////
+
+Once you have registered your app in the Windows Store, and completed the corresponding setup in Codename One settings (e.g. generated a certificate), you should proceed to configure your app for push notifications.  
+
+Navigate to the App overview page for your app inside the Windows store dashboard.  Under the "Services" menu (left side), select "Push notifications".
+
+Then, select the "WNS/MPNS" option that appears in the left menu under "Push notifications"
+
+This will bring you to a page with information about WNS push notifications.  You'll be interested in the paragraph shown here:
+
+image::img/developer-guide/wns-live-services-link.png[Live services link]
+
+Click on the "Live Services Site" link.  
+
+You'll be prompted to log in using your Windows Store account.  Then you'll be taken to a page that contains the push credentials that you can use for sending push messages to your app.  You'll be interested in two values:
+
+Package SID.  (It will be of the form "ms-app://XXXXXXXXXXX...")
+
+image::img/developer-guide/wns-package-id.png[WNS Package SID]
+
+Client Secret.  This will be listed in a section called "Application Secrets"
+
+image::img/developer-guide/wns-client-secret.png[WNS Client secret]
+
+You will use these two values for sending push notifications to your app.
+
+Microsoft provides full instructions on setting up WNS notifications https://msdn.microsoft.com/library/windows/apps/hh465407[here] but much of this is not relevant for Codename One apps.  For Codename One apps, one need only obtain Package Security ID and client secret values for the app.
 
 [[push-bureaucracy-javascript-section]]
 ==== The Push Bureaucracy - Javascript
