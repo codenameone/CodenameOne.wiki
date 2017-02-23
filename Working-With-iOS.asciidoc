@@ -588,17 +588,17 @@ if(ITUNES_PRODUCTION_PUSH) {
     pass = ITUNES_PRODUCTION_PUSH_CERT_PASSWORD;
 }
 String query = "token="  + PUSH_TOKEN +
-    "&device=" + deviceId1 +
-    "&device=" + deviceId2 +
-    "&device=" + deviceId3 +
+    "&device=" + URLEncoder.encode(deviceId1, "UTF-8") +
+    "&device=" + URLEncoder.encode(deviceId2, "UTF-8") +
+    "&device=" + URLEncoder.encode(deviceId3, "UTF-8") +
     "&type=1" +
-    "&auth=" + GCM_SERVER_API_KEY +
+    "&auth=" + URLEncoder.encode(GCM_SERVER_API_KEY, "UTF-8") +
     "&certPassword=" + URLEncoder.encode(pass, "UTF-8") +
-    "&cert=" + cert +
+    "&cert=" + URLEncoder.encode(cert, "UTF-8") +
     "&body=" + URLEncoder.encode(MESSAGE_BODY, "UTF-8") +
     "&production=" + ITUNES_PRODUCTION_PUSH +
-    "&sid=" + WNS_SID +
-    "&client_secret=" + WNS_CLIENT_SECRET;
+    "&sid=" + URLEncoder.encode(WNS_SID, "UTF-8") +
+    "&client_secret=" + URLEncoder.encode(WNS_CLIENT_SECRET, "UTF-8");
 try (OutputStream output = connection.getOutputStream()) {
     output.write(query.getBytes("UTF-8"));
 }
