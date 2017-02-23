@@ -136,7 +136,7 @@ And if you look in your "Windows Menu" under "All Apps", you should see your app
 
 image::img/developer-guide/uwp-windows-10-start-menu-app-installed.png[Windows 10 App listed in All Apps]
 
-
+[[building-for-the-windows-store]]
 ==== Building for the Windows Store
 
 If you want to be able to distribute your app to the public, the Windows Store is your best channel.  Building for the Windows store involves roughly 3 steps:
