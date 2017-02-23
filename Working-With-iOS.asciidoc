@@ -318,6 +318,13 @@ You can read more about the certificate wizard in the https://www.codenameone.co
 You can read more about the certificate wizard in the <<signing-section-top-heading,signing section>>
 ////
 
+[[push-bureaucracy-uwp-section]]
+==== The Push Bureaucracy - UWP (Windows 10)
+
+Push on UWP requires only that you register your app in the Windows Store Dashboard.  You will then be provided with credentials (Package Security Identifier (SID) and a secret key) that you can use to send push notifications to your app.  To begin this process, go to the https://developer.microsoft.com/en-us/windows[Windows Dev Center] and select "Dashboard".
+
+TODO: Provide step by step instructions for creating an account.  Microsoft provides instructions https://msdn.microsoft.com/library/windows/apps/hh465407[here] but much of this is not relevant for Codename One apps.  For Codename One apps, one need only obtain Package Security ID and client secret values for the app.
+
 [[push-bureaucracy-javascript-section]]
 ==== The Push Bureaucracy - Javascript
 
@@ -508,6 +515,8 @@ We can send a push message as an HTTP `POST` request to https://push.codenameone
 - *production* - `true`/`false` whether to push to production or sandbox environment in iOS - `ITUNES_PRODUCTION_PUSH`
 - *certPassword* - password for the push certificate in iOS push - `ITUNES_DEVELOPMENT_PUSH_CERT_PASSWORD` or `ITUNES_PRODUCTION_PUSH_CERT_PASSWORD`
 - *cert* - http or https URL containing the push certificate for an iOS push - `ITUNES_DEVELOPMENT_PUSH_CERT` or `ITUNES_PRODUCTION_PUSH_CERT`
+- *sid* - The package security ID (SID) for UWP apps.
+- *client_secret* - The client secret for UWP apps.
 
 We can thus send a push from Java EE using code like this:
 
@@ -532,7 +541,9 @@ String query = "token="  + PUSH_TOKEN +
     "&certPassword=" + URLEncoder.encode(pass, "UTF-8") +
     "&cert=" + cert +
     "&body=" + URLEncoder.encode(MESSAGE_BODY, "UTF-8") +
-    "&production=" + ITUNES_PRODUCTION_PUSH;
+    "&production=" + ITUNES_PRODUCTION_PUSH +
+    "&sid=" + UWP_PACKAGE_SECURITY_ID +
+    "&client_secret=" + UWP_CLIENT_SECRET;
 try (OutputStream output = connection.getOutputStream()) {
     output.write(query.getBytes("UTF-8"));
 }
