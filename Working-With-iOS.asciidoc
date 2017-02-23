@@ -335,7 +335,11 @@ Once you have registered your app in the Windows Store, and completed the corres
 
 Navigate to the App overview page for your app inside the Windows store dashboard.  Under the "Services" menu (left side), select "Push notifications".
 
+image::img/developer-guide/windows-store-push-notications-menu.png[Push notifications menu item in Windows Store dashboard]
+
 Then, select the "WNS/MPNS" option that appears in the left menu under "Push notifications"
+
+image::img/developer-guide/windows-store-wns-menu-item.png[WNS menu item in Windows Store dashboard]
 
 This will bring you to a page with information about WNS push notifications.  You'll be interested in the paragraph shown here:
 
@@ -486,6 +490,14 @@ The instructions for extracting the API key for Google are <<push-bureaucracy-an
 private static final String GCM_SERVER_API_KEY = "******************-********************";
 -----
 
+The instructions for extracting the SID and Client Secret for Windows are <<push-bureaucracy-uwp-section,listed above>>.
+
+[source,java]
+-----
+private static final String WNS_SID = "ms-app://**************************************";
+private static final String WNS_CLIENT_SECRET = "*************************";
+-----
+
 When sending push to iOS devices we have two modes:
 - Production
 - Distribution
@@ -527,9 +539,20 @@ if(ITUNES_PRODUCTION_PUSH) {
     cert = ITUNES_PRODUCTION_PUSH_CERT;
     pass = ITUNES_PRODUCTION_PUSH_CERT_PASSWORD;
 }
+new Push(PUSH_TOKEN, "Hello World", deviceKey)
+    .apnsAuth(cert, pass, ITUNES_PRODUCTION_PUSH)
+    .gcmAuth(GCM_SERVER_API_KEY)
+    .wnsAuth(WNS_SID, WNS_CLIENT_SECRET)
+    .send();
+-----
+
+The "builder" style API used in the above sample was added post Codename One 3.6 to facilitate the addition of new Push services.  If you are building against Codename one 3.6 or earlier, you should use the static `Push.sendPushMessage()` instead as shown below:
+
+[source,java]
+----
 Push.sendPushMessage(PUSH_TOKEN, "Hello World",
          ITUNES_PRODUCTION_PUSH, GCM_SERVER_API_KEY, cert, pass, 1, deviceKey));
------
+----
 
 This will send the push message "Hello World" to the device with the key `deviceKey`. The `1` argument represents the standard push message type, we discuss push message types <<push-message-types-section,below>>.
 
@@ -574,8 +597,8 @@ String query = "token="  + PUSH_TOKEN +
     "&cert=" + cert +
     "&body=" + URLEncoder.encode(MESSAGE_BODY, "UTF-8") +
     "&production=" + ITUNES_PRODUCTION_PUSH +
-    "&sid=" + UWP_PACKAGE_SECURITY_ID +
-    "&client_secret=" + UWP_CLIENT_SECRET;
+    "&sid=" + WNS_SID +
+    "&client_secret=" + WNS_CLIENT_SECRET;
 try (OutputStream output = connection.getOutputStream()) {
     output.write(query.getBytes("UTF-8"));
 }
