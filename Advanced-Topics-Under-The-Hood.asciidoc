@@ -313,7 +313,10 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 |A comma separated list of https://cocoapods.org/[Cocoa Pods] that should be linked to the app in order to build it.  E.g. `AFNetworking ~> 2.6, ORStackView ~> 3.0, SwiftyJSON ~> 2.3`
 
 |ios.pods.platform
-|The iOS deployment platform.  E.g. `ios.pods.platform=8.0` would cause app to require iOS 8.0 or later.  This may also be required for some cocoapods.
+| Sets the Cocoapods 'platform' for the Cocoapods.  Some Cocoapods require a minimum platform level.  E.g. `ios.pods.platform=7.0`.
+
+| ios.deployment_target
+| Sets the deployment target for iOS builds.  This is the minimum version of iOS required by a device to install the app.  E.g. `ios.deployment_target=8.0`.  Default is '6.0'
 
 |ios.bundleVersion
 |Indicates the version number of the bundle, this is useful if you want to create a minor version number change for the beta testing support
