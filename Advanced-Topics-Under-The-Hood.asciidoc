@@ -33,6 +33,15 @@ Here is the current list of supported arguments, notice that build hints are add
 |android.xapplication
 |defaults to an empty string. Allows developers of native Android code to add text within the application block to define things such as widgets, services etc.
 
+|android.permission.PERMISSION_NAME
+|true/false Whether to include a particular permission.  Use of these build hints is preferred to `android.xpermissions` since they avoid possible conflicts with libraries.  See https://developer.android.com/reference/android/Manifest.permission.html[Android's Manifest.permission docs] for a full list of permissions.
+
+|android.permission.PERMISSION_NAME.maxSdkVersion
+|Will be translated to the `maxSdkVersion` attribute of the `<uses-permission>` tag for the corresponding `android.permission.PERMISSION_NAME` build hint.  (Optional)
+
+|android.permission.PERMISSION_NAME.required
+|true/false Will be translated to the `required` attribute of the `<uses-permission>` tag for the corresponding `android.permission.PERMISSION_NAME` build hint.  (Optional)
+
 |android.xpermissions
 |additional permissions for the Android manifest
 
@@ -1163,11 +1172,36 @@ Normally permissions in Codename One are seamless. Codename One traverses the by
 
 However, when accessing native functionality this just won’t work since native code might require specialized permissions and we don’t/can’t run any serious analysis on it (it can be just about anything).
 
-So if you require additional permissions in your Android native code you need to define them in the build arguments using the android.xpermissions build argument and setting it to your additional permissions e.g.:
+So if you require additional permissions in your Android native code you need to define them in the build arguments using 
+`android.permission.<PERMISSION_NAME>=true` for each permission you want to include.  A full list of permissions are listed in Android's https://developer.android.com/reference/android/Manifest.permission.html[Manifest.permission documentation].
+
+E.g.
+
+----
+android.permission.ADD_VOICEMAIL=true
+android.permission.BATTERY_STATS=true
+...
+----
+
+You can specify the maximum SDK version in which the permission is needed using the `android.permission.<PERMISSION_NAME>.maxSdkVersion` build hint.  You can also specify whether the permission is *required* for the app to run using the `android.permission.<PERMISSION_NAME>.required` build hint.
+
+E.g.
+
+----
+android.permission.ADD_VOICEMAIL=true
+android.permission.BATTERY_STATS=true
+android.permission.ADD_VOICEMAIL.required=false
+android.permission.ADD_VOICEMAIL.maxSdkVersion=18
+...
+----
+
+You can alternatively use the `android.xpermissions` build hint to inject `<uses-permission>` tags into the manifest file.  E.g.:
 
 ----
 android.xpermissions=<uses-permission android:name="android.permission.READ_CALENDAR" />
 ----
+
+
 
 NOTE: You need to include the full XML snippet. You can unify multiple lines into a single line in the GUI as XML allows that.
 
@@ -1536,6 +1570,7 @@ desktop.themeWin
 desktop.windowsOutput
 noExtraResources
 j2me.iconSize
+android.permission.<PERMISSION_NAME>
 ----
 
 These build hints should probably be appended:
