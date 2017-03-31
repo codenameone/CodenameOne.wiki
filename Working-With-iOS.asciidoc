@@ -99,6 +99,8 @@ The workaround for such issues is to have a splash screen that doesn't include a
 
 Local notifications are similar to push notifications, except that they are initiated locally by the app, rather than remotely.  They are useful for communicating information to the user while the app is running in the background, since they manifest themselves as pop-up notifications on supported devices.
 
+TIP: To set the notification icon on Android place a 24x24 icon named `ic_stat_notify.png` under the `native/android` folder of the app. The icon can be white with transparency areas
+
 ==== Sending Notifications
 
 The process for sending a notification is:
@@ -222,6 +224,8 @@ Instead use push as a flag to indicate that the server has additional data for t
 [[push-bureaucracy-android-section]]
 ==== The Push Bureaucracy - Android
 
+TIP: To set the push icon place a 24x24 icon named `ic_stat_notify.png` under the `native/android` folder of the app. The icon can be white with transparency areas
+
 Android Push goes thru Google servers and to do that we need to register with Google to get keys for server usage.
 
 We need two important values: `GCM_SENDER_ID` & `GCM_SERVER_API_KEY`. The former is used in the client and the latter value is used to push from the server code.
@@ -331,7 +335,7 @@ You can read more about the registering your app in the Windows store https://ww
 You can read more about the registering your app in the Windows store <<building-for-the-windows-store,here>>
 ////
 
-Once you have registered your app in the Windows Store, and completed the corresponding setup in Codename One settings (e.g. generated a certificate), you should proceed to configure your app for push notifications.  
+Once you have registered your app in the Windows Store, and completed the corresponding setup in Codename One settings (e.g. generated a certificate), you should proceed to configure your app for push notifications.
 
 Navigate to the App overview page for your app inside the Windows store dashboard.  Under the "Services" menu (left side), select "Push notifications".
 
@@ -345,7 +349,7 @@ This will bring you to a page with information about WNS push notifications.  Yo
 
 image::img/developer-guide/wns-live-services-link.png[Live services link]
 
-Click on the "Live Services Site" link.  
+Click on the "Live Services Site" link.
 
 You'll be prompted to log in using your Windows Store account.  Then you'll be taken to a page that contains the push credentials that you can use for sending push messages to your app.  You'll be interested in two values:
 
