@@ -91,7 +91,7 @@ NOTE: Its important to notice that a layered pane is on top of the `ContentPane`
 
 The `GlassPane` allows developers to overlay UI on top of existing UI and paint as they see fit. This is useful for things that provide notification but don’t want to intrude with application functionality.
 
-IMPORTANT: Both `LayeredPane` & `GlassPane` won't work with "native" peer components such as media, browser, native maps etc.
+NOTE: In earlier versions of Codename One (pre-3.6), `LayeredPane` & `GlassPane` didn't work with "native" peer components such as media, browser, native maps etc, because peer components were always rendered "in front" of the Codename One UI canvas.  However, current versions now allow for proper layering of peer components and light-weight components so that LayeredPane and GlassPane can be used seamlessly with peer components.
 
 === Dialog
 
