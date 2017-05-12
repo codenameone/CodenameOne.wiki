@@ -581,7 +581,7 @@ We can thus send a push from Java EE using code like this:
 
 [source,java]
 -----
-URLConnection connection = new URL("https://push.codenameone.com/push/push").openConnection();
+HttpURLConnection connection = (HttpURLConnection)new URL("https://push.codenameone.com/push/push").openConnection();
 connection.setDoOutput(true);
 connection.setRequestMethod("POST");
 connection.setRequestProperty("Content-Type", "application/x-www-form-urlencoded;charset=UTF-8");

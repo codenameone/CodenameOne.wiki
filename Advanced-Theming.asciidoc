@@ -739,6 +739,108 @@ int pixels = (int)(1.5 * pixelsPerMM);
 myButton.getAllStyles().setPadding(pixels, pixels, pixels, pixels);
 ----
 
+=== Creating a Great Looking Side Menu
+
+.Side Menu final result
+image::img/developer-guide/styled-sidemenu-result.png[Side Menu final result]
+
+A side menu is a crucial piece of an elegant application. We'll explain how one creates a simple side menu that's elegant, portable and easy to build. This is a good "starting point" side menu from which you can build more elaborate designs.
+
+To get this result we will start from a native theme and a bare bones application to keep things simple.
+
+The code for the side menu is this:
+
+[source,java]
+----
+Form hi = new Form("Hi World");
+
+Toolbar tb = hi.getToolbar();
+Image icon = theme.getImage("icon.png"); // <1>
+Container topBar = BorderLayout.east(new Label(icon));
+topBar.add(BorderLayout.SOUTH, new Label("Cool App Tagline...", "SidemenuTagline")); // <2>
+topBar.setUIID("SideCommand");
+tb.addComponentToSideMenu(topBar);
+
+tb.addMaterialCommandToSideMenu("Home", FontImage.MATERIAL_HOME, e -> {}); // <3>
+tb.addMaterialCommandToSideMenu("Website", FontImage.MATERIAL_WEB, e -> {});
+tb.addMaterialCommandToSideMenu("Settings", FontImage.MATERIAL_SETTINGS, e -> {});
+tb.addMaterialCommandToSideMenu("About", FontImage.MATERIAL_INFO, e -> {});
+
+hi.addComponent(new Label("Hi World"));
+hi.show();
+----
+
+
+<1> This is the icon which was used in lieu of a logo it appears in the top right of the side menu
+<2> This is the top bar containing the tagline and the icon it's styled as if it's a command but you can put anything here e.g. an image etc.
+<3> The commands are added as usual to the side menu with no styling or functionality, the entire look is determined by the theme
+
+Next we'll open the designer tool to style the UI
+
+.Open the side menu so we will get the right values in the combo box on add
+image::img/developer-guide/styled-sidemenu-1.png[Open the side menu so we will get the right values in the combo box on add]
+
+Now when we press #Add# the side menu entries will appear in the combo box (you can type them but this is more convenient). We'll start with the #SideNavigationPanel# style:
+
+.The SideNavigationPanel has an opaque white background
+image::img/developer-guide/styled-sidemenu-2.png[The SideNavigationPanel has an opaque white background]
+
+The #SideCommand# style is a bit more elaborate, we start with a white foreground and an opaque bluish/purple color:
+
+.The SideCommand has a white foreground and opaque bluish background
+image::img/developer-guide/styled-sidemenu-3.png[The SideCommand has a white foreground and opaque bluish background]
+
+We'll set padding to 3 millimeters which gives everything a good feel and spacing. This is important for finger touch sensitivity.
+
+.Padding is 3mm so it will feel spacious and touch friendly
+image::img/developer-guide/styled-sidemenu-4.png[Padding is 3mm so it will feel spacious and touch friendly]
+
+We'll set margin to 0 except for the bottom one pixel which will leave a nice white line by showing off the background. This means the commands will have a space between them and the white style we gave to the #SideNavigationPanel# will appear thru that space.
+
+.Margin is 0 except for a thin line below each command
+image::img/developer-guide/styled-sidemenu-5.png[Margin is 0 except for a thin line below each command]
+
+Setting the border to empty is crucial!
+
+The iOS version of the side command inherits a border style so we must "remove" it by defining a different border in this case an empty border. Since borders take precedence over color this would have prevented the color changes we made from appearing.
+
+.Border must be defined as Empty
+image::img/developer-guide/styled-sidemenu-6.png[Border must be defined as Empty]
+
+Next we need to pick a good looking font and make sure it's large enough. We use millimeters size it correctly for all OS’s and override the derived text decoration which has a value in the iOS native theme so it can impact the final look.
+
+.Pick a good looking font for the side command
+image::img/developer-guide/styled-sidemenu-7.png[Pick a good looking font for the side command]
+
+Next we need to move to the selected tab and add a new side command entry that derives from the unselected version. We'll pick a new color that’s slightly deeper and will make the selected style appear selected. We'll also copy and paste this selected style to the pressed style.
+
+.Selected & Pressed SideCommand
+image::img/developer-guide/styled-sidemenu-8.png[Selected & Pressed SideCommand]
+
+.Color for the Selected/Pressed SideCommand
+image::img/developer-guide/styled-sidemenu-9.png[Color for the Selected/Pressed SideCommand]
+
+The #SidemenuTagline# is just a #SideCommand# style that was slightly adapted. We'll remove the padding and margin because the whole section is wrapped in a side command and we don't want double padding. We'll leave 1mm padding at the top for a bit of spacing from the logo.
+
+.Padding of the SidemenuTagline
+image::img/developer-guide/styled-sidemenu-10.png[Padding of the SidemenuTagline]
+
+We'll also update the font to a smaller size and italic styling so it will feel like a tagline.
+
+.Font for the SideMenuTagline is slightly smaller and italic
+image::img/developer-guide/styled-sidemenu-11.png[Font for the SideMenuTagline is slightly smaller and italic]
+
+The last change for the theme is for the #StatusBarSideMenu# UIID which is a spacing on the top of the sidemenu. This spacing is there for iOS devices which render the clock/battery/reception symbols on top of the app. We'll set the padding to 0.
+
+.StatusBarSideMenu padding for the top of the side menu
+image::img/developer-guide/styled-sidemenu-11.png[StatusBarSideMenu padding for the top of the side menu]
+
+Finally, we'll add the icon image (or a logo if you have it) into the theme as a multi image so we can use it within the side menu as a good looking logo. A relatively large icon image works as a 2HD multi-image but you can use many strategies to get a fitting image for this spot.
+
+TIP: Rounded images work well here, you can round images dynamically using masking
+
+These steps produce the UI above as a side menu, they might seem like a long set of steps but each step is pretty simple as you walk thru each one. This does show off the versatility and power of Codename One as a change to one step can create a radically different UI design.
+
 === Converting a PSD To A Theme
 
 Codename One provides extensive support for designing beautiful user interfaces, but it isn't necessarily obvious to new developers how to achieve their desired results.  A common workflow for app design includes a PSD file with mock-ups of the UI, created by a professional designer.
