@@ -169,6 +169,9 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |facebook.appId
 |The application ID for an app that requires native Facebook login integration, this defaults to null which means native Facebook support shouldn't be in the app
 
+|gcm.sender_id
+|The Android/chrome push identifier, see the push section for more details
+
 |ios.bitcode
 |true/false defaults to false. Enables bitcode support for the build.
 
@@ -1172,7 +1175,7 @@ Normally permissions in Codename One are seamless. Codename One traverses the by
 
 However, when accessing native functionality this just won’t work since native code might require specialized permissions and we don’t/can’t run any serious analysis on it (it can be just about anything).
 
-So if you require additional permissions in your Android native code you need to define them in the build arguments using 
+So if you require additional permissions in your Android native code you need to define them in the build arguments using
 `android.permission.<PERMISSION_NAME>=true` for each permission you want to include.  A full list of permissions are listed in Android's https://developer.android.com/reference/android/Manifest.permission.html[Manifest.permission documentation].
 
 E.g.
