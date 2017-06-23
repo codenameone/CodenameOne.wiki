@@ -156,7 +156,11 @@ Container c = BoxLayout.encloseX(new Button("1"),
 ==== Constraint Based Layout Managers
 
 There are two major types of layout managers: +
-Constraint based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] sometimes explicitly and sometimes implicitly. Codename One ships with 5 such layouts https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout], https://www.codenameone.com/javadoc/com/codename1/ui/layouts/TableLayout.html[TableLayout], https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout],  https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout] & https://www.codenameone.com/javadoc/com/codename1/ui/layouts/mig/MigLayout.html[MigLayout].
+Constraint based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] sometimes explicitly and sometimes implicitly. Codename One ships with 6 such layouts https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout],
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout],
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/TableLayout.html[TableLayout], https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout],  https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout] & https://www.codenameone.com/javadoc/com/codename1/ui/layouts/mig/MigLayout.html[MigLayout].
+
+NOTE: https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] can act as a regular layout or a constraint-based layout.  If used as a regular layout, it automatically arranges child components on top of each other in layered.  You can optionally provide constraints that specify insets on each child, and links between children.
 
 A constraint layout _CAN_ accept a value when adding the component to indicate its position. Notice that some layout manager require such a value (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] will throw an exception if a constraint is missing) whereas other constraint based layout managers will fallback to a sensible default (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.html[TableLayout]).
 
@@ -223,7 +227,7 @@ Component.setSameHeight(cmp5, cmp6, cmp7);
 
 .Setting The Preferred Size
 ****
-Codename One has a `setPreferredSize` method that allows developers to explicitly request the size of the component. However, this caused quite a lot of problems since the preferred size should change with device orientation or similar operations. The API also triggered frequent inadvertant hardcoding of UI values. As a result the method was deprecated.
+Codename One has a `setPreferredSize` method that allows developers to explicitly request the size of the component. However, this caused quite a lot of problems since the preferred size should change with device orientation or similar operations. The API also triggered frequent inadvertent hardcoding of UI values. As a result the method was deprecated.
 
 We recommend developers use `setSameWidth`, `setSameHeight` when sizing alignment is needed. `setHidden` when hiding is needed. As a last resort we recommend overriding `calcPreferredSize`.
 ****
@@ -563,12 +567,12 @@ image::img/developer-guide/table-layout-constraints.png[TableLayout.encloseIn() 
 
 ==== Layered Layout
 
-The https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] places the components in order one on top of the other and sizes them all to the size of the largest component. This is useful when trying to create an overlay on top of an existing component. E.g. an “x” button to allow removing the component.
+When used without constraints, the https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] places the components in order one on top of the other and sizes them all to the size of the largest component. This is useful when trying to create an overlay on top of an existing component. E.g. an “x” button to allow removing the component.
 
 .The X on this button was placed there using the layered layout code below
 image::img/developer-guide/layered-layout.png[The X on this button was placed there using the layered layout code below]
 
-The code to generate this UI is slightly complex and contains very little relevant pieces. The only truly relevant piece is this block:
+The code to generate this UI is slightly complex and contains very few relevant pieces. The only truly relevant piece is this block:
 
 [source,java]
 ----
@@ -582,7 +586,7 @@ We are doing three distinct things here:
 . We are creating a layered layout and placing two components within. This would be the equivalent of just creating a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] and invoking `add` twice.
 . We use https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] to position the `X` close button in the right position.
 
-NOTE: The layered layout sizes all components to the exact same size one on top of the other. It usually requires that we use another container within; in order to position the components correctly.
+NOTE: When used without constraints, the layered layout sizes all components to the exact same size one on top of the other. It usually requires that we use another container within; in order to position the components correctly.
 
 This is the full source of the example for completeness:
 
@@ -613,15 +617,132 @@ The layered pane is used internally by components such as https://www.codenameon
 
 TIP: Codename One also includes a GlassPane that resides on top of the layered pane. Its useful if you just want to "draw" on top of elements but is harder to use than layered pane.
 
-// HTML_ONLY_START
-WARNING: Placing native widgets within a layered layout is problematic due to the behavior of peer components. Sample of peer components include the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent], video playback etc. +
-We discuss peer components in the https://www.codenameone.com/manual/advanced-topics.html[advanced topics] section.
-// HTML_ONLY_END
-////
-//PDF_ONLY
-WARNING: Placing native widgets within a layered layout is problematic due to the behavior of peer components. Sample of peer components include the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent], video playback etc. +
-We discuss peer components in the <<native-peer-components,advanced topics>> section.
-////
+[[insets-and-reference-components]]
+===== Insets and Reference Components
+
+As of Codename One 3.7, https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] supports https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.LayeredLayoutConstraint.Inset.html[insets] for its children.  This effectively allows you to position child components precisely where you want them, relative to their container or siblings.  This functionality forms the under-pinnings of the GUI Builder's <<auto-layout-mode,Auto-Layout mode>>.
+
+As an example, suppose you wanted to position a button in the lower right corner of its container.  This can be achieved with https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] as follows:
+
+[source,java]
+----
+Container cnt = new Container(new LayeredLayout());
+Button btn = new Button("Submit");
+LayeredLayout ll = (LayeredLayout)cnt.getLayout();
+cnt.add(btn);
+ll.setInsets(btn, "auto 0 0 auto");
+----
+
+The result is:
+
+image::img/developer-guide/guibuilder-2-insets-1.png[Button positioned in bottom right using insets]
+
+The only thing new here is this line:
+
+[source,java]
+----
+ll.setInsets(btn, "auto 0 0 auto");
+----
+
+This is called after `btn` has already been added to the container.  It says that we want its insets to be "auto" on the top and left, and `0` on the right and bottom.  This *insets* string follows the CSS notation of `top right bottom left` (i.e. start on top and go clockwise), and the values of each inset may be provided in pixels (px), millimetres (mm), percent (%), or the special "auto" value.  Like CSS, you can also specify the insets using a 1, 2, or 3 values.  E.g.
+
+. `"1mm"` - Sets 1mm insets on all sides.
+. `"1mm 2mm"` - Sets 1mm insets on top and bottom; 2mm on left and right.
+. `"1mm 10% 2mm"` - Sets 1mm on top, 10% on left and right, and 2mm on bottom.
+. `"1mm 2mm 1px 50%"` - Sets 1mm on top, 2mm on right, 1px on bottom, and 50% on left.
+
+====== `auto` Insets
+
+The special "auto" inset indicates that it is a flexible inset.  If all insets are set to "auto", then the component will be centered both horizontally and vertically inside its "bounding box".
+
+NOTE: The "inset bounding box" is the containing box from which a component's insets are measured.  If the component's insets are not linked to any other components, then its inset bounding box will be the inner bounds (i.e. taking padding into account) of the component's parent container.
+
+If one inset is fixed (i.e. defined in px, mm, or %), and the opposite inset is "auto", then the "auto" inset will simply allow the component to be its preferred size.  So if you want to position a component to be centered vertically, and 5mm from the left edge, you could do:
+
+[source,java]
+----
+ll.setInsets(btn, "auto auto auto 5mm");
+----
+
+Resulting in:
+
+image::img/developer-guide/guibuilder-2-insets-2.png[Button vertically centered 5mm from left edge]
+
+Move it to the right edge with:
+
+[source,java]
+----
+ll.setInsets(btn, "auto 5mm auto auto");
+----
+
+====== `%` Insets
+
+Percent (%) insets are calculated with respect to the inset bounding box.  A 50% inset is measured as 50% of the length of the bounding box on the inset's axis.  E.g. A 50% inset on top would be 50% of the height of the inset bounding box.  A 50% inset on the right would be 50% of the width of the inset bounding box.
+
+====== Insets, Margin, and Padding
+
+A component's position in a layered layout is determined as follows:  (Assume that `cmp` is the component that we are positioning, and `cnt` is the container (In pseudo-code):
+
+[source]
+----
+x = cnt.paddingLeft + cmp.calculatedInsetLeft + cmp.marginLeft
+y = cnt.paddingTop + cmp.calculatedInsetTop + cmp.marginTop
+w = cnt.width - cnt.verticalScroll.width - cnt.paddingRight - cmp.calculatedInsetRight - cmp.marginRight - x
+h = cnt.height - cnt.horizontalScroll.height - cnt.paddingBottom - cmp.calculatedInsetBottom - cmp.marginBottom - y
+----
+
+IMPORTANT: The `calculatedInsetXXX` values here will be the same as the corresponding provided inset if the inset has no reference component.  If it does have a reference component, then the calculated inset will depend on the position of the reference component.
+
+If no inset is specified, then it is assumed to be 0.  This ensures compatibility with designs that were created before layered layout supported insets.
+
+====== Component References: Linking Components together
+
+If all you need to do is position a component relative to its parent container's bounds, then mere insets provide you with sufficient vocabulary to achieve this.  But most UIs are more complex than this and require another concept: reference components.  In many cases you will want to position a component relative to another child of the same container.  This is also supported.
+
+For example, suppose I want to place a text field in the center of the form (both horizontally and vertically), and have a button placed beside it to the right.  Positioning the text field is trivial (`setInset(textField, "auto")`), but there is no inset that we can provide that would position the button to the right of the text field.  To accomplish our goal, we need to set the text field as a reference component of the button's left inset - so that the button's left inset is "linked" to the text field.  Here is the syntax:
+
+[source,java]
+----
+Container cnt = new Container(new LayeredLayout());
+LayeredLayout ll = (LayeredLayout)cnt.getLayout();
+Button btn = new Button("Submit");
+TextField tf = new TextField();
+cnt.add(tf).add(btn);
+ll.setInsets(tf, "auto")
+  .setInsets(btn, "auto auto auto 0")
+  .setReferenceComponentLeft(btn, tf, 1f);
+----
+
+This would result in:
+
+image::img/developer-guide/guibuilder-2-insets-3.png[Button's left inset linked to text field]
+
+The two active lines here are the last two:
+
+[source,java]
+----
+  .setInsets(btn, "auto auto auto 0") //<1>
+  .setReferenceComponentLeft(btn, tf, 1f); //<2>
+----
+<1> Sets the left inset on `btn` to 0.
+<1> Links `btn`'s left inset to `tf` so that it is measured from the text field.  The third parameter (`1.0`) is the reference position.  This will generally either be `0` (meaning the reference point is the left edge of the text field), or `1` (meaning the reference point is the right edge of the text field).  In this case we set a reference position of `1.0` because we want the button to be aligned to the text field's right edge.
+
+NOTE: The reference position is defined as the distance, expressed as a fraction of the reference component's length on the inset's axis, between the reference component's leading (outer) edge and the point from which the inset is measured.  A reference position of 0 means that the inset is measured from the leading edge of the reference component.  A value of 1.0 means that the inset is measured from the trailing edge of the reference component.  A value of 0.5 means that the inset is measured from the center of the reference component.  Etc...  Any floating point value can be used.  The designer currently only makes use of 0 and 1.
+
+The definition above may make reference components and reference position seem more complex than it is.  Some examples:
+
+. **For a top inset**:
+.. referencePosition == 0 => the inset is measured from the top edge of the reference component.
+.. referencePosition == 1 => the inset is measured from the bottom edge of the reference component.
+. **For a bottom inset**:
+.. referencePosition == 0 => the inset is measured from the *bottom* edge of the reference component.
+.. referencePosition == 1 => the inset is measured from the *top* edge of the reference component.
+. **For a left inset**:
+.. referencePosition == 0 => the inset is measured from the *left* edge of the reference component.
+.. referencePosition == 1 => the inset is measured from the *right* edge of the reference component.
+. **For a right inset**:
+.. referencePosition == 0 => the inset is measured from the *right* edge of the reference component.
+.. referencePosition == 1 => the inset is measured from the *left* edge of the reference component.
 
 ==== GridBag Layout
 
@@ -828,6 +949,11 @@ image::img/developer-guide/old-gui-builder-sample.png[The old GUI builder]
 
 .The same UI in the new GUI builder
 image::img/developer-guide/new-gui-builder-sample.png[The new GUI builder]
+
+As of version 3.7, the new GUI Builder also supports an auto layout mode which allows you to freely position and resize components on a canvas.  This mode is now the default for new GUI forms, and it always uses LayeredLayout as the root layout manager.
+
+.The new GUI builder in auto-layout mode
+image::img/developer-guide/guibuilder-2-screenshot.png[The new GUI builder auto layout mode]
 
 ****
 
@@ -1119,57 +1245,85 @@ run the app while others will generate it as you save the GUI in the builder.
 You can write code freely within the class both by using the event mechanism, by writing code in the
 constructors or thru overriding functionality in the base class.
 
-=== Static Global Context
+[[auto-layout-mode]]
+==== Auto-Layout Mode
 
-The `CN` class provides a better approach for doing the things we do today in `Display`, `NetworkManager`, `Storage`, `FileSystemStorage` etc. with one class. It also adds common methods & constants from several other classes so Codename One code will feel more terse e.g. we can do:
+As of version 3.7, new forms created with the new GUI Builder will use auto-layout mode.  In this mode you can move and resize your components exactly as you see fit.  You aren't constrained to the positions dictated by the form's layout manager.
 
-[source,java]
-----
-import static com.codename1.ui.CN.*;
-----
+NOTE: Auto-Layout Mode is built upon the new inset support in LayeredLayout.  All forms designed in auto-layout mode use LayeredLayout.  Component positioning uses <<insets-and-reference-components,insets and reference components>>, not absolute positioning.
 
-TIP: That's optional, if you don't like static imports you can just write `CN.` for every element
 
-From that point on you can write code that looks like this:
+As an example, let's drag a button onto a blank form and see what happens.  The button will be "selected" initially after adding, it so you'll see its outline, and resize handles for adjusting its size and position.  You'll also see four floating labels (above, below, to the left, and to the right) that show the corresponding side's inset values and allow you to adjust them.
 
-[source,java]
-----
-callSerially(() -> runThisOnTheEDT());
-----
+.A button selected on the canvas in auto-layout mode.  You can drag it to reposition it, or resize it using the resize handles.
+image::img/developer-guide/guibuilder-2-designer-selected-cmp.png[Selected component in designer allows you to freely drag it to a new position, or resize using the resize handles.]
 
-Instead of:
+Press the mouse inside the bounds of the button and drag it around to reposition it.  You will notice that the inset labels change to reflect the new inset values.  If you drag the button close to the edge of the form, the corresponding inset value will change to millimetres.  If you move farther away from the edge, it will change to percentage values.
 
-[source,java]
-----
-Display.getInstance().callSerially(() -> runThisOnTheEDT());
-----
+===== The Inset Control
 
-The same applies for most network manager calls e.g.:
+Let's take a closer look at the inset control (the inset controls are the black buttons that appear to the top, bottom, left, and right of the selected component).
 
-[source,java]
-----
-addToQueue(myConnectionRequest);
-----
+.The inset control allows you to change the inset size and units, toggle it between fixed and flexible, and link it to another component.
+image::img/developer-guide/guibuilder-2-inset-control.png[Inset control]
 
-Some things were changed so we won't have too many conflicts e.g.  `Log.p` or `Log.e` would have been problematic so we now have:
+Each control has three sections:
 
-[source,java]
-----
-log("my log message");
-log(myException);
-----
+1. **The inset value drop-down menu**.  This shows the current value of the inset (e.g. 0mm, 25%, auto, etc...).  If you click on this, it will open a menu that will allow you to change the units.  If the inset is currently in millimetres, it will have options for pixels, and percent.  If the inset is in percent, it will have options for pixels and millimetres. Etc..  It also includes a text field to enter a an inset value explicitly.
++
+image::img/developer-guide/guibuilder-2-insets-dropdown-menu.png[Inset drop-down menu]
+2. **The "Link" Button** image:img/developer-guide/guibuilder-2-link-button-unselected.png[Link button] - If the inset is linked to a reference component, then this button will be highlighted "blue", and hovering over it will highlight the reference component in the UI so that you can clearly see which component it is linked to.  Clicking on this button will open a dialog that will allow you to "break" this link.   You can drag this button over any component in the form to "link".
+3. **The "Lock" Button"** image:img/developer-guide/guibuilder-2-inset-fixed-button.png[Inset fixed button] - This button allows you to toggle the inset between "flexible" (i.e. auto) and "fixed" (i.e. millimetres or percent).
 
-Instead of `Display.getInstance().getCurrent()` we now have `getCurrentForm()` since `getCurrent()` is too generic. But for most methods you should just be able to remove the `NetworkManager` or `Display` access and it should "just work".
+===== Auto Snap
 
-I ported the Kitchen Sink to use this new convention, to see a sample of how this can cut down on code clutter check of this https://github.com/codenameone/KitchenSink/commit/6c4ed67579ec8cbbe3a3da67d30224688c9fe602[diff of my commit].
+Notice the "auto-snap" checkbox that appears in the top-right corner of the designer.
 
-The motivation for this is three fold:
+image::img/developer-guide/guibuilder-2-smart-insets-auto-snap-checkboxes.png[Auto-snap checkbox]
 
-- Terse code
-- Small performance gain
-- Cleaner API without some of the baggage in `Display` or `NetworkManager`
+Auto-snap does exactly what it sounds like:  It automatically snaps two components together when you drag them near each other.  This is handy for linking components together without having to explicitly link them (using the "link" button).  This feature is turned on by default.  If auto-snap is turned off, you can still initiate a "snap" by holding down the ALT/Option key on your keyboard during the drag.
 
-Some of our samples in this guide might rely on that static import being in place.
+===== Smart Insets
+
+Beside the "auto-snap" checkbox is another checkbox named "Smart Insets".
+
+image::img/developer-guide/guibuilder-2-smart-insets-auto-snap-checkboxes.png[Smart insets checkbox]
+
+Smart Insets is an experimental feature at this point.  It uses some heuristics during a drag to try to determine how the insets should be linked.  Currently the heuristics are quite basic (it tries to link to the nearest neighbour component in most cases), but we will be working on improving this for future releases.  This feature is turned off by default while it is still being refined.  The goal is to improve this to the point where it *always* makes the correct link choices - at which time you will be able to use the designer without having any knowledge of insets or reference components.  It will *just work*.  In the current version, I generally work with auto-snap "on", and explicitly assign links myself using the "link" button.  This gives me full control of my UI and how it will be resized.  Once you get used to insets and how the links work, it becomes quite easy.
+
+===== The Widget Control Pad
+
+image::img/developer-guide/guibuilder-2-widget-control-pad.png[Widget control pad]
+
+When a component is selected, you should see a black floating panel appear in the lower right of the screen.
+
+This is the widget control pad, and it provides an alternative view of the component's links.  It also provides a useful list of incoming links (i.e. components that "depend on" this component's positioning).  In some cases, you may want to disconnect incoming links so that you can drag the component without affecting the position of dependent components.
+
+This control pad also includes game-pad-like controls (up, down, left, right), that allow you to "tab" the component to the next guide in that direction.  Tab positions exist at component edges in the form.  This is useful for aligning components with each other.
+
+===== Keyboard Short-Cuts
+
+1. **Arrow Keys** - Use the up/down/left/right arrow keys to nudge the currently selected component a little bit at a time.  This is a convenient way to move the component to a position that is more precise than can easily be achieved with a mouse drag.
+2. **Arrow Keys + SHIFT** - Hold down the SHIFT key while pressing an arrow key and it will "tab" the component to the next tab marker.  The form has implicit tab markers at the edge of each component on the form.
+3. **ALT/Option Key + Click or Drag** - Holding down the option/alt key while clicking or dragging a component will resulting in "snapping" behaviour even if auto-snap is turned off.
+
+===== Sub-Containers
+
+In some cases, you may need to add sub-containers to your form to aid in grouping your components together.  You can drag a container onto your form using the "Container" palette item (under "Core Components").  The default layout the subcontainer will be LayeredLayout so that you are able to position components within the sub-container with precision, just like on the root container.
+
+You can also change the layout of subcontainers to another classical layout manager (e.g. grid layout, box layout, etc..) and drag components directly into it just as you did with the old designer.  This is very useful if parts of your form lend themselves.  As an example, let's drag a container onto the canvas that uses BoxLayout Y.  (You can find this under the "Containers" section of the component palette).
+
+Drag the button (that was previously on the form) over that container, and you should see a drop-zone become highlighted.
+
+image::img/developer-guide/guibuilder-2-subcontainer-add-child.png[Dropping container on child container with box layout y]
+
+You can drop the button directly there.  You can As you drag more components into the sub-container, you'll see them automatically laid out vertically.
+
+image::img/developer-guide/guibuilder-2-subcontainer-add-child-2.png[Box Layout Y dropping 2nd child]
+
+===== The Canvas Resize Tool
+
+When designing a UI with the new designer it is *very* important that you periodically test the form's "resizing" behaviour so that you know how it will behave on different devices.  Components may appear to be positioned correctly when the canvas is one size, but become out of whack when the container is resized.  After nearly every manipulation you perform, it is good practice to drag the canvas resize tool (the button in the lower right corner of the designer) smaller and bigger so you can see how the positions are changed.  If things grow out of whack, you may need to toggle an inset between fixed and auto, or add a link between some of the components so that the resizing behaviour matches your expectations.
 
 === Track Designer & GUI Builder Issues
 
@@ -1223,3 +1377,56 @@ There are several reasons for this and we try to address them with newer release
 The important attributes here are `file` and `javaFile`. The former represents the XML gui file and the latter represents the Java source file related to that. If the path is invalid the GUI builder won't find the right files and won't know what to do.
 
 The content of the `.gui` file might also be important if the GUI builder suddently stops working for a specific file.
+
+
+=== Static Global Context
+
+The `CN` class provides a better approach for doing the things we do today in `Display`, `NetworkManager`, `Storage`, `FileSystemStorage` etc. with one class. It also adds common methods & constants from several other classes so Codename One code will feel more terse e.g. we can do:
+
+[source,java]
+----
+import static com.codename1.ui.CN.*;
+----
+
+TIP: That's optional, if you don't like static imports you can just write `CN.` for every element
+
+From that point on you can write code that looks like this:
+
+[source,java]
+----
+callSerially(() -> runThisOnTheEDT());
+----
+
+Instead of:
+
+[source,java]
+----
+Display.getInstance().callSerially(() -> runThisOnTheEDT());
+----
+
+The same applies for most network manager calls e.g.:
+
+[source,java]
+----
+addToQueue(myConnectionRequest);
+----
+
+Some things were changed so we won't have too many conflicts e.g.  `Log.p` or `Log.e` would have been problematic so we now have:
+
+[source,java]
+----
+log("my log message");
+log(myException);
+----
+
+Instead of `Display.getInstance().getCurrent()` we now have `getCurrentForm()` since `getCurrent()` is too generic. But for most methods you should just be able to remove the `NetworkManager` or `Display` access and it should "just work".
+
+I ported the Kitchen Sink to use this new convention, to see a sample of how this can cut down on code clutter check of this https://github.com/codenameone/KitchenSink/commit/6c4ed67579ec8cbbe3a3da67d30224688c9fe602[diff of my commit].
+
+The motivation for this is three fold:
+
+- Terse code
+- Small performance gain
+- Cleaner API without some of the baggage in `Display` or `NetworkManager`
+
+Some of our samples in this guide might rely on that static import being in place.
