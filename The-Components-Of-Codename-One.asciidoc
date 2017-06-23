@@ -526,6 +526,27 @@ tf.putClientProperty("iosHideToolbar", Boolean.TRUE);
 
 This will hide the toolbar for that given field.
 
+==== Clearable Text Field
+
+iOS has a convention where an X can be placed after the text field to clear it. Some Android apps have it but there is no native support for that as of this writing.
+
+You can wrap a `TextField` with a clearable wrapper to get this effect on all platforms. E.g. replace this:
+
+[source,java]
+----
+cnt.add(myTextField);
+----
+
+With this:
+
+[source,java]
+----
+cnt.add(ClearableTextField.wrap(myTextField));
+----
+
+You can also specify the size of the clear icon if you wish. This is technically just a `Container` with the text field style and a button to clear the text at the edge.
+
+
 [[button-section]]
 === Button
 
