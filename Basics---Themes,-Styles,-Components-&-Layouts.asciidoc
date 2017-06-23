@@ -929,7 +929,7 @@ It should be reasonably easy to port MiG code but you should notice the followin
 
 === GUI Builder
 
-IMPORTANT: The GUI builder is still in heavy development at this time, it shouldn't be confused with the old GUI builder that is a part of the Codename One designer tool. The section below is somewhat out of date
+IMPORTANT: The GUI builder is still in heavy development at this time, it shouldn't be confused with the old GUI builder that is a part of the Codename One designer tool
 
 The GUI builder allows us to arrange components visually within a UI using drag & drop, property sheets etc. With the GUI builder we can create elaborate, rich UI's without writing the layout code.
 
