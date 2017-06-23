@@ -156,7 +156,7 @@ Container c = BoxLayout.encloseX(new Button("1"),
 ==== Constraint Based Layout Managers
 
 There are two major types of layout managers: +
-Constraint based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] sometimes explicitly and sometimes implicitly. Codename One ships with 6 such layouts https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout], 
+Constraint based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] sometimes explicitly and sometimes implicitly. Codename One ships with 6 such layouts https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout],
 https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout],
 https://www.codenameone.com/javadoc/com/codename1/ui/layouts/TableLayout.html[TableLayout], https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout],  https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout] & https://www.codenameone.com/javadoc/com/codename1/ui/layouts/mig/MigLayout.html[MigLayout].
 
@@ -227,7 +227,7 @@ Component.setSameHeight(cmp5, cmp6, cmp7);
 
 .Setting The Preferred Size
 ****
-Codename One has a `setPreferredSize` method that allows developers to explicitly request the size of the component. However, this caused quite a lot of problems since the preferred size should change with device orientation or similar operations. The API also triggered frequent inadvertant hardcoding of UI values. As a result the method was deprecated.
+Codename One has a `setPreferredSize` method that allows developers to explicitly request the size of the component. However, this caused quite a lot of problems since the preferred size should change with device orientation or similar operations. The API also triggered frequent inadvertent hardcoding of UI values. As a result the method was deprecated.
 
 We recommend developers use `setSameWidth`, `setSameHeight` when sizing alignment is needed. `setHidden` when hiding is needed. As a last resort we recommend overriding `calcPreferredSize`.
 ****
@@ -617,16 +617,6 @@ The layered pane is used internally by components such as https://www.codenameon
 
 TIP: Codename One also includes a GlassPane that resides on top of the layered pane. Its useful if you just want to "draw" on top of elements but is harder to use than layered pane.
 
-// HTML_ONLY_START
-WARNING: Placing native widgets within a layered layout is problematic due to the behavior of peer components. Sample of peer components include the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent], video playback etc. +
-We discuss peer components in the https://www.codenameone.com/manual/advanced-topics.html[advanced topics] section.
-// HTML_ONLY_END
-////
-//PDF_ONLY
-WARNING: Placing native widgets within a layered layout is problematic due to the behavior of peer components. Sample of peer components include the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent], video playback etc. +
-We discuss peer components in the <<native-peer-components,advanced topics>> section.
-////
-
 ===== Insets and Reference Components
 
 As of Codename One 3.7, LayeredLayout supports insets for its children.  This effectively allows you to position child components precisely where you want them, relative to their container or siblings.  This functionality forms the under-pinnings of the Codename One GUI Builder.
@@ -653,7 +643,7 @@ The only thing new here is this line:
 ll.setInsets(btn, "auto 0 0 auto");
 ----
 
-This is called after `btn` has already been added to the container.  It says that we want its insets to be "auto" on the top and left, and `0` on the right and bottom.  This insets string follows the CSS notation of `top right bottom left` (i.e. start on top and go clockwise), and the values of each inset may be provided in pixels (px), millimetres (mm), percent (%), or the special "auto" value.  Like CSS, you can also specify the insets using a 1, 2, or 3 values.  E.g.
+This is called after `btn` has already been added to the container.  It says that we want its insets to be "auto" on the top and left, and `0` on the right and bottom.  This *insets* string follows the CSS notation of `top right bottom left` (i.e. start on top and go clockwise), and the values of each inset may be provided in pixels (px), millimetres (mm), percent (%), or the special "auto" value.  Like CSS, you can also specify the insets using a 1, 2, or 3 values.  E.g.
 
 . `"1mm"` - Sets 1mm insets on all sides.
 . `"1mm 2mm"` - Sets 1mm insets on top and bottom; 2mm on left and right.
@@ -664,7 +654,7 @@ This is called after `btn` has already been added to the container.  It says tha
 
 The special "auto" inset indicates that it is a flexible inset.  If all insets are set to "auto", then the component will be centered both horizontally and vertically inside its "bounding box".
 
-NOTE: The "inset bounding box" is the containing box from which a component's insets are measured.  If the component's insets are not linked to any other components, then its inset bounding box will be bounds of the component's parent container.
+NOTE: The "inset bounding box" is the containing box from which a component's insets are measured.  If the component's insets are not linked to any other components, then its inset bounding box will be the inner bounds (i.e. taking padding into account) of the component's parent container.
 
 If one inset is fixed (i.e. defined in px, mm, or %), and the opposite inset is "auto", then the "auto" inset will simply allow the component to be its preferred size.  So if you want to position a component to be centered vertically, and 5mm from the left edge, you could do:
 
@@ -965,6 +955,11 @@ image::img/developer-guide/old-gui-builder-sample.png[The old GUI builder]
 .The same UI in the new GUI builder
 image::img/developer-guide/new-gui-builder-sample.png[The new GUI builder]
 
+As of version 3.7, the new GUI Builder also supports an auto layout mode which allows you to freely position and resize components on a canvas.  This mode is now the default for new GUI forms, and it always uses LayeredLayout as the root layout manager.
+
+.The new GUI builder in auto-layout mode
+image::img/developer-guide/guibuilder-2-screenshot.png[The new GUI builder auto layout mode]
+
 ****
 
 ==== Hello World
@@ -1254,3 +1249,79 @@ run the app while others will generate it as you save the GUI in the builder.
 
 You can write code freely within the class both by using the event mechanism, by writing code in the
 constructors or thru overriding functionality in the base class.
+
+==== Auto-Layout Mode
+
+As of version 3.7, new forms created with the new GUI Builder will use auto-layout mode.  In this mode you can move and resize your components exactly as you see fit.  You aren't constrained to the positions dictated by the form's layout manager.
+
+As an example, let's drag a button onto a blank form and see what happens.  The button will be "selected" initially after adding, it so you'll see its outline, and resize handles for adjusting its size and position.  You'll also see four floating labels (above, below, to the left, and to the right) that show the corresponding side's inset values and allow you to adjust them.
+
+.A button selected on the canvas in auto-layout mode.  You can drag it to reposition it, or resize it using the resize handles.
+image::img/developer-guide/guibuilder-2-designer-selected-cmp.png[Selected component in designer allows you to freely drag it to a new position, or resize using the resize handles.]
+
+Press the mouse inside the bounds of the button and drag it around to reposition it.  You will notice that the inset labels change to reflect the new inset values.  If you drag the button close to the edge of the form, the corresponding inset value will change to millimetres.  If you move farther away from the edge, it will change to percentage values.
+
+===== The Inset Control
+
+Let's take a closer look at the inset control (the inset controls are the black buttons that appear to the top, bottom, left, and right of the selected component).
+
+.The inset control allows you to change the inset size and units, toggle it between fixed and flexible, and link it to another component.
+image::img/developer-guide/guibuilder-2-inset-control.png[Inset control]
+
+Each control has three sections:
+
+1. **The inset value drop-down menu**.  This shows the current value of the inset (e.g. 0mm, 25%, auto, etc...).  If you click on this, it will open a menu that will allow you to change the units.  If the inset is currently in millimetres, it will have options for pixels, and percent.  If the inset is in percent, it will have options for pixels and millimetres. Etc..  It also includes a text field to enter a an inset value explicitly.
++
+image::img/developer-guide/guibuilder-2-insets-dropdown-menu.png[Inset drop-down menu]
+2. **The "Link" Button** image:img/developer-guide/guibuilder-2-link-button-unselected.png[Link button] - If the inset is linked to a reference component, then this button will be highlighted "blue", and hovering over it will highlight the reference component in the UI so that you can clearly see which component it is linked to.  Clicking on this button will open a dialog that will allow you to "break" this link.   You can drag this button over any component in the form to "link".
+3. **The "Lock" Button"** image:img/developer-guide/guibuilder-2-inset-fixed-button.png[Inset fixed button] - This button allows you to toggle the inset between "flexible" (i.e. auto) and "fixed" (i.e. millimetres or percent).
+
+===== Auto Snap
+
+Notice the "auto-snap" checkbox that appears in the top-right corner of the designer.
+
+image::img/developer-guide/guibuilder-2-smart-insets-auto-snap-checkboxes.png[Auto-snap checkbox]
+
+Auto-snap does exactly what it sounds like:  It automatically snaps two components together when you drag them near each other.  This is handy for linking components together without having to explicitly link them (using the "link" button).  This feature is turned on by default.  If auto-snap is turned off, you can still initiate a "snap" by holding down the ALT/Option key on your keyboard during the drag.
+
+===== Smart Insets
+
+Beside the "auto-snap" checkbox is another checkbox named "Smart Insets".
+
+image::img/developer-guide/guibuilder-2-smart-insets-auto-snap-checkboxes.png[Smart insets checkbox]
+
+Smart Insets is an experimental feature at this point.  It uses some heuristics during a drag to try to determine how the insets should be linked.  Currently the heuristics are quite basic (it tries to link to the nearest neighbour component in most cases), but we will be working on improving this for future releases.  This feature is turned off by default while it is still being refined.  The goal is to improve this to the point where it *always* makes the correct link choices - at which time you will be able to use the designer without having any knowledge of insets or reference components.  It will *just work*.  In the current version, I generally work with auto-snap "on", and explicitly assign links myself using the "link" button.  This gives me full control of my UI and how it will be resized.  Once you get used to insets and how the links work, it becomes quite easy.
+
+===== The Widget Control Pad
+
+image::img/developer-guide/guibuilder-2-widget-control-pad.png[Widget control pad]
+
+When a component is selected, you should see a black floating panel appear in the lower right of the screen.
+
+This is the widget control pad, and it provides an alternative view of the component's links.  It also provides a useful list of incoming links (i.e. components that "depend on" this component's positioning).  In some cases, you may want to disconnect incoming links so that you can drag the component without affecting the position of dependent components.
+
+This control pad also includes game-pad-like controls (up, down, left, right), that allow you to "tab" the component to the next guide in that direction.  Tab positions exist at component edges in the form.  This is useful for aligning components with each other.
+
+===== Keyboard Short-Cuts
+
+1. **Arrow Keys** - Use the up/down/left/right arrow keys to nudge the currently selected component a little bit at a time.  This is a convenient way to move the component to a position that is more precise than can easily be achieved with a mouse drag.
+2. **Arrow Keys + SHIFT** - Hold down the SHIFT key while pressing an arrow key and it will "tab" the component to the next tab marker.  The form has implicit tab markers at the edge of each component on the form.
+3. **ALT/Option Key + Click or Drag** - Holding down the option/alt key while clicking or dragging a component will resulting in "snapping" behaviour even if auto-snap is turned off.
+
+===== Sub-Containers
+
+In some cases, you may need to add sub-containers to your form to aid in grouping your components together.  You can drag a container onto your form using the "Container" palette item (under "Core Components").  The default layout the subcontainer will be LayeredLayout so that you are able to position components within the sub-container with precision, just like on the root container.
+
+You can also change the layout of subcontainers to another classical layout manager (e.g. grid layout, box layout, etc..) and drag components directly into it just as you did with the old designer.  This is very useful if parts of your form lend themselves.  As an example, let's drag a container onto the canvas that uses BoxLayout Y.  (You can find this under the "Containers" section of the component palette).
+
+Drag the button (that was previously on the form) over that container, and you should see a drop-zone become highlighted.
+
+image::img/developer-guide/guibuilder-2-subcontainer-add-child.png[Dropping container on child container with box layout y]
+
+You can drop the button directly there.  You can As you drag more components into the sub-container, you'll see them automatically laid out vertically.
+
+image::img/developer-guide/guibuilder-2-subcontainer-add-child-2.png[Box Layout Y dropping 2nd child]
+
+===== The Canvas Resize Tool
+
+When designing a UI with the new designer it is *very* important that you periodically test the form's "resizing" behaviour so that you know how it will behave on different devices.  Components may appear to be positioned correctly when the canvas is one size, but become out of whack when the container is resized.  After nearly every manipulation you perform, it is good practice to drag the canvas resize tool (the button in the lower right corner of the designer) smaller and bigger so you can see how the positions are changed.  If things grow out of whack, you may need to toggle an inset between fixed and auto, or add a link between some of the components so that the resizing behaviour matches your expectations.
