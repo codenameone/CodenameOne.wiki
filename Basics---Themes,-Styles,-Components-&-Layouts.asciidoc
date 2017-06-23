@@ -617,6 +617,7 @@ The layered pane is used internally by components such as https://www.codenameon
 
 TIP: Codename One also includes a GlassPane that resides on top of the layered pane. Its useful if you just want to "draw" on top of elements but is harder to use than layered pane.
 
+[[insets-and-reference-components]]
 ===== Insets and Reference Components
 
 As of Codename One 3.7, LayeredLayout supports insets for its children.  This effectively allows you to position child components precisely where you want them, relative to their container or siblings.  This functionality forms the under-pinnings of the Codename One GUI Builder.
@@ -1253,6 +1254,9 @@ constructors or thru overriding functionality in the base class.
 ==== Auto-Layout Mode
 
 As of version 3.7, new forms created with the new GUI Builder will use auto-layout mode.  In this mode you can move and resize your components exactly as you see fit.  You aren't constrained to the positions dictated by the form's layout manager.
+
+NOTE: Auto-Layout Mode is built upon the new inset support in LayeredLayout.  All forms designed in auto-layout mode use LayeredLayout.  Component positioning uses <<insets-and-reference-components,insets and reference components>>, not absolute positioning.
+
 
 As an example, let's drag a button onto a blank form and see what happens.  The button will be "selected" initially after adding, it so you'll see its outline, and resize handles for adjusting its size and position.  You'll also see four floating labels (above, below, to the left, and to the right) that show the corresponding side's inset values and allow you to adjust them.
 
