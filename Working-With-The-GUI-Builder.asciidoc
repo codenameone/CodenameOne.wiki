@@ -1,4 +1,5 @@
-NOTE: This section refers to the "old" GUI builder. Codename One is in the process of replacing the GUI builder with a new version that uses a radically different architecture.
+IMPORTANT: This section refers to the "old" GUI builder. Codename One is in the process of replacing the GUI builder with a new version that uses a radically different architecture. We recommend migrating to the new GUI builder and don't recommend starting new projects with this tool. +
+We are leaving this section for reference at this time
 
 === Basic Concepts
 

@@ -340,6 +340,42 @@ TIP: <<SpanLabel,SpanLabel>> supports multiple lines with a single label, notice
 
 Labels support tickering and the ability to end with “...” if there isn't enough space to render the label. Developers can determine the placement of the label relatively to its icon in quite a few powerful ways.
 
+==== Autosizing Labels
+
+One of the common requests we received over the years is a way to let text "fit" into the allocated space so the font will match almost exactly the width available. In some designs this is very important but it's also very tricky. Measuring the width of a String is a surprisingly expensive operation on some OS's. Unfortunately, there is no other way other than trial & error to find the "best size".
+
+Still despite the fact that something is "slow" we might still want to use it for some cases, this isn't something you should use in a renderer, infinite scroll etc. and we recommend minimizing the usage of this feature as much as possible.
+
+This feature is only applicable to `Label` and its subclasses (e.g. `Button`), with components such as `TextArea` (e.g. `SpanButton`) the choice between shrinking and line break would require some complex logic.
+
+To activate this feature just use `setAutoSizeMode(true)` e.g.:
+
+[source,java]
+----
+Form hi = new Form("AutoSize", BoxLayout.y());
+
+Label a = new Label("Short Text");
+a.setAutoSizeMode(true);
+Label b = new Label("Much Longer Text than the previous line...");
+b.setAutoSizeMode(true);
+Label c = new Label("MUCH MUCH MUCH Much Longer Text than the previous line by a pretty big margin...");
+c.setAutoSizeMode(true);
+
+Label a1 = new Button("Short Text");
+a1.setAutoSizeMode(true);
+Label b1 = new Button("Much Longer Text than the previous line...");
+b1.setAutoSizeMode(true);
+Label c1 = new Button("MUCH MUCH MUCH Much Longer Text than the previous line by a pretty big margin...");
+c1.setAutoSizeMode(true);
+hi.addAll(a, b, c, a1, b1, c1);
+
+hi.show();
+----
+
+.Automatically sizes the fonts of the buttons/labels based on text and available space
+image::img/developer-guide/autosize.png[Automatically sizes the fonts of the buttons/labels based on text and available space]
+
+
 === TextField & TextArea
 
 The https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] class derives from the https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea] class, and both are used for text input in
@@ -2810,6 +2846,81 @@ String[] searchLocations(String text) {
 image::img/developer-guide/dynamic-autocomplete.png[Autocomplete Text Field with a webservice]
 
 
+==== Using Images In AutoCompleteTextField
+
+One question I got a few times is "How do you customize the results of the auto complete field"?
+
+This sounds difficult to most people as we can only work with Strings so how do we represent additional data or format the date correctly?
+
+The answer is actually pretty simple, we still need to work with Strings because auto-complete is first and foremost a text field. However, that doesn't preclude our custom renderer from fetching data that might be placed in a different location and associated with the result.
+
+The following source code presents an auto-complete text field with images in the completion popup and two lines for every entry:
+
+[source,java]
+----
+final String[] characters = { "Tyrion Lannister", "Jaime Lannister", "Cersei Lannister", "Daenerys Targaryen",
+    "Jon Snow", "Petyr Baelish", "Jorah Mormont", "Sansa Stark", "Arya Stark", "Theon Greyjoy"
+    // snipped the rest for clarity
+};
+
+Form current = new Form("AutoComplete", BoxLayout.y());
+
+AutoCompleteTextField ac = new AutoCompleteTextField(characters);
+
+final int size = Display.getInstance().convertToPixels(7);
+final EncodedImage placeholder = EncodedImage.createFromImage(Image.createImage(size, size, 0xffcccccc), true);
+
+final String[] actors = { "Peter Dinklage", "Nikolaj Coster-Waldau", "Lena Headey"}; // <1>
+final Image[] pictures = {
+    URLImage.createToStorage(placeholder, "tyrion","http://i.lv3.hbo.com/assets/images/series/game-of-thrones/character/s5/tyrion-lannister-512x512.jpg"),
+    URLImage.createToStorage(placeholder, "jaime","http://i.lv3.hbo.com/assets/images/series/game-of-thrones/character/s5/jamie-lannister-512x512.jpg"),
+    URLImage.createToStorage(placeholder, "cersei","http://i.lv3.hbo.com/assets/images/series/game-of-thrones/character/s5/cersei-lannister-512x512.jpg")
+};
+
+ac.setCompletionRenderer(new ListCellRenderer() {
+    private final Label focus = new Label(); // <2>
+    private final Label line1 = new Label(characters[0]);
+    private final Label line2 = new Label(actors[0]);
+    private final Label icon = new Label(pictures[0]);
+    private final Container selection = BorderLayout.center(
+            BoxLayout.encloseY(line1, line2)).add(BorderLayout.EAST, icon);
+
+    @Override
+    public Component getListCellRendererComponent(com.codename1.ui.List list, Object value, int index, boolean isSelected) {
+        for(int iter = 0 ; iter < characters.length ; iter++) {
+            if(characters[iter].equals(value)) {
+                line1.setText(characters[iter]);
+                if(actors.length > iter) {
+                    line2.setText(actors[iter]);
+                    icon.setIcon(pictures[iter]);
+                } else {
+                    line2.setText(""); // <3>
+                    icon.setIcon(placeholder);
+                }
+                break;
+            }
+        }
+        return selection;
+    }
+
+    @Override
+    public Component getListFocusComponent(com.codename1.ui.List list) {
+        return focus;
+    }
+});
+current.add(ac);
+
+current.show();
+----
+
+<1> We have duplicate arrays that are only partial for clarity. This is a separate list of data element but you can fetch the additional data from anywhere
+<2> We create the renderer UI instantly in the fields with the helper methods for wrapping elements which is pretty cool & terse
+<3> In a renderer it's important to always set the value especially if you don't have a value in place
+
+.Auto complete with images
+image::img/developer-guide/auto-complete-with-pictures.png[Auto complete with images]
+
+
 [[picker-section]]
 === Picker
 
@@ -3299,8 +3410,35 @@ status.clear();
 .ToastBar with a multiline message
 image::img/developer-guide/components-statusbar-multiline.png[ToastBar with a multiline message]
 
-=== SignatureComponent
 
+==== Actions In ToastBar
+
+Probably the best usage example for actions in toast is in the gmail style undo. If you are not a gmail user then the gmail app essentially never prompts for confirmation!
+
+It just does whatever you ask and pops a "toast message" with an option to undo. So if you clicked by mistake you have 3-4 seconds to take that back.
+
+This simple example shows you how you can undo any addition to the UI in a similar way to gmail:
+
+[source,java]
+----
+Form hi = new Form("Undo", BoxLayout.y());
+Button add = new Button("Add");
+
+add.addActionListener(e -> {
+    Label l = new Label("Added this");
+    hi.add(l);
+    hi.revalidate();
+    ToastBar.showMessage("Added, click here to undo...", FontImage.MATERIAL_UNDO,
+            ee -> {
+                l.remove();
+                hi.revalidate();
+            });
+});
+hi.add(add);
+hi.show();
+----
+
+=== SignatureComponent
 
 The https://www.codenameone.com/javadoc/com/codename1/components/SignatureComponent.html[SignatureComponent] provides a widget that allows users to draw their signature in the app.
 
@@ -3433,3 +3571,45 @@ The code above results in this, notice you can type into the text field to chang
 
 .Badge floating button in action
 image::img/developer-guide/badge-floating-button.png[Badge floating button in action]
+
+=== SplitPane
+
+The split pane component is a bit desktop specific but works reasonably well on devices. To get the image below we changed `SalesDemo.java` in the kitchen sink by changing this:
+
+[source,java]
+----
+private Container encloseInMaximizableGrid(Component cmp1, Component cmp2) {
+    GridLayout gl = new GridLayout(2, 1);
+    Container grid = new Container(gl);
+    gl.setHideZeroSized(true);
+
+    grid.add(encloseInMaximize(grid, cmp1)).
+            add(encloseInMaximize(grid, cmp2));
+    return grid;
+}
+----
+
+To:
+
+[source,java]
+----
+private Container encloseInMaximizableGrid(Component cmp1, Component cmp2) {
+    return new SplitPane(SplitPane.VERTICAL_SPLIT, cmp1, cmp2, "25%", "50%", "75%");
+}
+----
+
+.Split Pane in the Kitchen Sink Demo
+image::img/developer-guide/splitpane.png[Split Pane in the Kitchen Sink Demo]
+
+This is mostly self explanatory but only "mostly". We have 5 arguments the first 3 make sense:
+
+- Split orientation
+- Components to split
+
+The last 3 arguments seem weird but they also make sense once you understand them, they are:
+
+- The minimum position of the split - 1/4 of available space
+- The default position of the split - middle of the screen
+- The maximum position of the split - 3/4 of available space
+
+The units don't have to be percentages they can be mm (millimeters) or px (pixels).

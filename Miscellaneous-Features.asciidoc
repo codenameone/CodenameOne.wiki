@@ -1122,3 +1122,98 @@ if(can != null && can) {
     Display.getInstance().execute("http://www.imdb.com");
 }
 ----
+
+=== Automatic Build Hint Configuration
+
+We try to make Codename One "seamless", this expresses itself in small details such as the automatic detection of permissions on Android etc. The build servers go a long way in setting up the environment as intuitive. But it's not enough, build hints are often confusing and obscure. It's hard to abstract the mess that is native mobile OS's and the odd policies from Apple/Google...
+
+A good example for a common problem developers face is location code that doesn't work in iOS. This is due to the `ios.locationUsageDescription` build hint that's required. The reason that build hint was added is a requirement by Apple to provide a description for every app that uses the location service.
+
+To solve this sort of used case we have two API's in `Display`:
+
+[source,java]
+----
+/**
+ * Returns the build hints for the simulator, this will only work in the debug environment and it's
+ * designed to allow extensions/API's to verify user settings/build hints exist
+ * @return map of the build hints that isn't modified without the codename1.arg. prefix
+ */
+public Map<String, String> getProjectBuildHints() {}
+
+/**
+ * Sets a build hint into the settings while overwriting any previous value. This will only work in the
+ * debug environment and it's designed to allow extensions/API's to verify user settings/build hints exist.
+ * Important: this will throw an exception outside of the simulator!
+ * @param key the build hint without the codename1.arg. prefix
+ * @param value the value for the hint
+ */
+public void setProjectBuildHint(String key, String value) {}
+----
+
+Both of these allow you to detect if a build hint is set and if not (or if it's set incorrectly) set its value...
+
+So if you will use the location API from the simulator and you didn't define `ios.locationUsageDescription` Codename One will implicitly define a string there. The cool thing is that you will now see that string in your settings and you would be able to customize it easily.
+
+However, this gets way better than just that trivial example!
+
+The real value is for 3rd party cn1lib authors. E.g. Google Maps or Parse. They can inspect the build hints in the simulator and show an error in case of a misconfiguration. They can even show a setup UI. Demos that need special keys in place can force the developer to set them up properly before continuing.
+
+
+=== Easy Thread
+
+Working with threads is usually ranked as one of the least intuitive and painful tasks in programming. This is such an error prone task that some platforms/languages took the route of avoiding threads entirely. I needed to convert some code to work on a separate thread but I still wanted the ability to communicate and transfer data from that thread.
+
+This is possible in Java but non-trivial, the thing is that this is relatively easy to do in Codename One with tools such as `callSerially` I can let arbitrary code run on the EDT. Why not offer that to any random thread?
+
+That's why I created `EasyThread` which takes some of the concepts of Codeame One's threading and makes them more accessible to an arbitrary thread. This way you can move things like resource loading into a separate thread and easily synchronize the data back into the EDT as needed...
+
+Easy thread can be created like this:
+
+[source,java]
+----
+EasyThread e = EasyThread.start("ThreadName");
+----
+
+You can just send a task to the thread using:
+
+[source,java]
+----
+e.run(() -> doThisOnTheThread());
+----
+
+But it gets better, say you want to return a value:
+
+[source,java]
+----
+e.run((success) -> success.onSuccess(doThisOnTheThread()), (myResult) -> onEDTGotResult(myRsult));
+----
+
+Lets break that down... We ran the thread with the success callback on the new thread then the callback got invoked on the EDT as a result. So this code `(success) -> success.onSuccess(doThisOnTheThread())` ran off the EDT in the thread and when we invoked the `onSuccess` callback it sent it asynchronously to the EDT here: `(myResult) -> onEDTGotResult(myRsult)`.
+
+These asynchronous calls make things a bit painful to wade thru so instead I chose to wrap them in a simplified synchronous version:
+
+[source,java]
+----
+EasyThread e = EasyThread.start("Hi");
+int result = e.run(() -> {
+    System.out.println("This is a thread");
+    return 3;
+});
+----
+
+There are a few other variants like `runAndWait` and there is a `kill()` method which stops a thread and releases its resources.
+
+=== Mouse Cursor
+
+Codename one can change the mouse cursor when hovering over specific areas to indicate resizability, movability etc. For obvious reasons this feature is only available in the desktop and JavaScript ports as the other ports rely mostly on touch interaction. The feature is off by default and needs to be enabled on a `Form` by using `Form.setEnableCursors(true);`. If you are writing a custom component that can use cursors such as `SplitPane` you can use:
+
+[source,java]
+----
+@Override
+protected void initComponent() {
+    super.initComponent();
+    getComponentForm().setEnableCursors(true);
+}
+----
+
+Once this is enabled you can set the cursor over a specific region using `cmp.setCursor()` which accepts one of the cursor constants defined in `Component`.
