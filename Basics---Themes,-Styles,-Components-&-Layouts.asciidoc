@@ -666,6 +666,7 @@ ll.setInsets(btn, "auto auto auto 5mm");
 
 Resulting in:
 
+.Button vertically centered 5mm from left edge
 image::img/developer-guide/guibuilder-2-insets-2.png[Button vertically centered 5mm from left edge]
 
 Move it to the right edge with:
@@ -715,6 +716,7 @@ ll.setInsets(tf, "auto")
 
 This would result in:
 
+.Button's left inset linked to text field
 image::img/developer-guide/guibuilder-2-insets-3.png[Button's left inset linked to text field]
 
 The two active lines here are the last two:
@@ -1335,7 +1337,7 @@ Once you locate the home directory peak inside, you should see two files: `desig
 
 NOTE: Both will only exist if you opened the designer and GUI builder, also notice that the `_1` part of the file name might be missing and that's fine
 
-=== Command Line
+==== Command Line
 
 You can launch both tools from Command Line. These tools write errors to the system console and you would see errors if they occur. Notice that both tools need Java 8 to work... To launch the designer use:
 
