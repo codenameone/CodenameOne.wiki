@@ -1,0 +1,227 @@
+=== Google Sign-In
+
+Google Login is a bit of a moving target, as they are regularly creating new APIs and deprecating old ones.  Codename One 3.7 and earlier used the Google+ API for sign-in, which is now deprecated.  While this API still works, it is no longer useful on iOS as it redirects to Safari to perform login, and Apple no longer allows this practice.
+
+The new, approved API is called Google Sign-In.  Rather than using Safari to handle login (on iOS), it uses an embedded web view, which *is* permitted by Apple.
+
+The process involves four parts:
+
+. <<ios-setup>>
+. <<android-setup>>
+. <<oauth-setup>>
+. <<the-code>>
+
+*OAuth Setup* is required for using Google Sign-In in the simulator, and for accessing other Google APIs in Android.
+
+
+[[ios-setup]]
+==== iOS Setup Instructions
+
+**Short Version**
+
+Go to https://developers.google.com/mobile/add[the Google Developer Portal], follow the steps to create an App, and enable Google Sign-In, and download the GoogleService-Info.plist file.  Then copy this file into your project's native/ios directory.
+
+**Long Version**
+
+Point your browser to https://developers.google.com/mobile/add[this page].
+
+.Set up mobile app form on Google
+image::img/developer-guide/google-signin-ios-setup.png[Google Setup Mobile App Form]
+
+Click on the "Getting Started" button.
+
+image::img/developer-guide/google-signin-ios-getting-started-button.png[Getting started button]
+
+Then click "iOS App"
+
+image::img/developer-guide/google-signin-ios-pick-a-platform.png[Pick a platform]
+
+Now enter an app name and the bundle ID for your app on the form below.  The app name doesn't necessary need to match your app's name, but the bundle ID should match the package name of your app.
+
+image::img/developer-guide/google-signin-ios-create-or-choose-app.png[Create or Choose App]
+
+Select your country, and then click the "Choose and Configure Services" button.
+
+image::img/developer-guide/google-signin-ios-choose-and-configure-services-btn.png[Choose and Configure Services]
+
+You'll be presented with the following screen
+
+image::img/developer-guide/google-signin-ios-choose-and-configure-services-form.png[Choose and Configure Services form]
+
+Click on "Google Sign-In".
+
+Then press the "Enable Google Sign-In" button that appears.
+
+image::img/developer-guide/google-signin-ios-enable-google-signin-btn.png[Enable Google Sign-In]
+
+You should then be presented with another button to "Generate Configuration Files" as shown below
+
+image::img/developer-guide/google-signin-ios-generate-configuration-files-button.png[Generate Configuration Files]
+
+Finally you will be presented with a button to "Download GoogleServices-Info.plist".
+
+image::img/developer-guide/google-signin-ios-download-googleservice-infoplist-btn.png[Download GoogleService-Info.plist file]
+
+Press this button to download the GoogleService-Info.plist file.  Then copy this into the "native/ios" directory of your Codename One project.
+
+.Project file structure after placing the GoogleService-Info.plist into the native/ios directory
+image::img/developer-guide/google-signin-ios-google-service-info-plist-file-structure.png[Project structure]
+
+At this point, your app should be able to use Google Sign-In.  Notice that we don't require any build hints.  Only that the GoogleService-Info.plist file is added to the project's native/ios directory.
+
+[[android-setup]]
+==== Android Setup Instructions
+
+**Short Version**
+
+Go to https://developers.google.com/mobile/add[the Google Developer Portal], follow the steps to create an App, and enable Google Sign-In, and download the google-services.json file.  Then copy this file into your project's native/android directory.
+
+**Long Version**
+
+Point your browser to https://developers.google.com/mobile/add[this page].
+
+.Set up mobile app form on Google
+image::img/developer-guide/google-signin-ios-setup.png[Google Setup Mobile App Form]
+
+Click on the "Getting Started" button.
+
+image::img/developer-guide/google-signin-ios-getting-started-button.png[Getting started button]
+
+Then click "Android App"
+
+image::img/developer-guide/google-signin-ios-pick-a-platform.png[Pick a platform]
+
+Now enter an app name and the platform for your app on the form below.  The app name doesn't necessary need to match your app's name, but the package name should match the package name of your app.
+
+image::img/developer-guide/google-signin-android-create-or-choose-app.png[Create or Choose App]
+
+Select your country, and then click the "Choose and Configure Services" button.
+
+image::img/developer-guide/google-signin-android-choose-and-configure-services-btn.png[Choose and Configure Services]
+
+Click on "Google Sign-In"
+
+Then you'll be presented with a field to enter the Android Signing Certificate SHA-1.
+
+image::img/developer-guide/google-signin-android-signing-sha1.png[Android Signing Certifiate SHA-1]
+
+The value that you enter here should be obtained from the certificate that you are using to build your app.  You an use the *keytool* app that is distributed with the JDK to extract this value
+
+[source,bash]
+----
+$ keytool -exportcert -alias myAlias -keystore /path/to/my-keystore.keystore -list -v
+----
+
+The snippet above assumes that your keystore is located at `/path/to/my-keystore.keystore`, and the certificate alias is "myAlias".  You'll be prompted to enter the password for your keystore, then the output will look something like:
+
+----
+Alias name: myAlias
+Creation date: 22-Jan-2014
+Entry type: PrivateKeyEntry
+Certificate chain length: 1
+Certificate[1]:
+Owner: CN=My Own Company Corp., OU=, O=, L=Vancouver, ST=British Columbia, C=CA
+Issuer: CN=My Own Company Corp., OU=, O=, L=Vancouver, ST=British Columbia, C=CA
+Serial number: 56b2fd42
+Valid from: Wed Jan 22 12:23:50 PST 2014 until: Tue Feb 16 12:23:50 PST 2055
+Certificate fingerprints:
+	 MD5:  98:F9:34:5B:B5:1A:14:2D:3C:5D:F4:92:D2:73:30:6B
+	 SHA1: 76:BA:AA:11:A9:22:42:24:93:82:6D:33:7E:48:BC:AF:45:4D:79:B0
+	 SHA256: 3D:04:33:67:6A:13:FF:4F:EE:E8:C9:7D:D2:CC:DF:70:33:E1:90:44:BF:22:B6:96:11:C7:00:67:8D:CD:53:BC
+	 Signature algorithm name: SHA256withRSA
+	 Version: 3
+
+Extensions:
+
+#1: ObjectId: 2.5.29.14 Criticality=false
+SubjectKeyIdentifier [
+KeyIdentifier [
+0000: C2 A0 48 AA 60 BA DD E3   0C 3F 00 B4 2C D5 92 A5  ..H.`.......D...
+0010: 31 16 EF A2                                        1...
+]
+]
+----
+
+You will be interested in SHA1 fingerprint.  In the snippet above, the SHA1 fingerprint is:
+
+----
+76:BA:AA:11:A9:22:42:24:93:82:6D:33:7E:48:BC:AF:45:4D:79:B0
+----
+
+You would paste this value into the "Android Signing Certificate SHA-1" field in the web form.
+
+After pasting that in, you'll see a new button with label "Enable Google Sign-in"
+
+image::img/developer-guide/google-signin-ios-enable-google-signin-btn.png[Enable Google Sign-In]
+
+Press this button and you'll be presented with another button to "Generate Configuration Files" as shown below
+
+image::img/developer-guide/google-signin-ios-generate-configuration-files-button.png[Generate Configuration Files]
+
+Finally you will be presented with a button to "Download google-services.json".
+
+image::img/developer-guide/google-signin-android-download-googleservices-json-btn.png[Download google-services.json file]
+
+Press this button to download the google-services.json file.  Then copy this into the "native/android" directory of your Codename One project.
+
+.Project file structure after placing the GoogleService-Info.plist into the native/android directory
+image::img/google-signin-android-google-services-json-file-structure.png[Project structure]
+
+At this point, your app should be able to use Google Sign-In.  Notice that we don't require any build hints.  Only that the google-services.json file is added to the project's native/android directory.
+
+IMPORTANT: If you want to access additional information about the logged in user using Google's REST APIs, you will require an OAuth2.0 client ID of type Web Application for this project as well.  See <<oauth-setup>> for details.
+
+[[oauth-setup]]
+==== OAuth Setup (Simulator and REST API Access)
+
+Getting Google Sign-In to work in the Codename One simulator requires an additional step after you've set up iOS and/or Android apps.  The Simulator can't use the native Google Sign-In APIs, so it uses the standard Web Application OAuth2.0 API.  In addition, the Android App requires a Web Application OAuth2.0  client ID to access additional Google REST APIs.
+
+If you've set up the Google Sign-In API for either Android or iOS, then Google will have already automatically generated a Web Application OAuth2.0 client ID for you.  You just need to provide the ClientID and ClientSecret to the `GoogleConnect` instance (in your java code).
+
+===== Client ID, Client Secret and Redirect URL
+
+. Log into https://console.cloud.google.com/apis[the Google Cloud Platform API console].
+. Select your app from the drop-down-menu in the top bar
+. Click on "Credentials" in the left menu.  You'll see a screen like this
++
+image::img/developer-guide/google-sign-in-google-cloud-platform-credentials.png[Credentials]
+. Under the "OAuth2.0 Client IDs", find the row with "Web application" listed in the type column
+. Click the "Edit icon for that row.
+. Make note of the "Client ID" and "Client Secret" on this page, as you'll need to add them to your Java source in the next step.
+. In the "Authorized redirect URIs" section, you will need to enter the URL to the page that the user will be sent to after a successful login.  This page will only appear in the simulator for a split second, as Codename One's BrowserComponent will intercept this request to obtain the access token upon successful login.  You can use any URL you like here, but it must match the value you give to `GoogleConnect.setRedirectURL()` in <<the-code>>.
++
+image::img/developer-guide/google-sign-in-oauth-setup-redirect-url.png[Redirect RL]
+
+[[the-code]]
+==== The Code
+
+[source,java]
+----
+Login gc = GoogleConnect.getInstance();
+gc.setClientId("*****************.apps.googleusercontent.com");
+gc.setRedirectURI("https://yourURL.com/");
+gc.setClientSecret("-------------------");
+
+// Sets a LoginCallback listener
+gc.setCallback(new LoginCallback() {
+    public void loginSuccessful() {
+        // we can now start fetching stuff from Google+!
+    }
+
+    public void loginFailed(String errorMessage) {}
+});
+
+// trigger the login if not already logged in
+if(!gc.isUserLoggedIn()){
+    gc.doLogin();
+} else {
+    // get the token and now you can query the Google API
+    String token = gc.getAccessToken().getToken();
+      // NOTE: On Android, this token will be null unless you provide valid
+      // client ID and secrets.
+}
+----
+
+NOTE: The client ID and client secret values here are the ones from your <<oauth-setup, OAuth2.0 Web Application>>.
+
+IMPORTANT: The *Client ID* and *Client Secret* values are used on both the Simulator and on Android.  On simulator these values are required for login to work at all.  On Android these values are required to obtain an access token to query the Google API further using its various REST APIs.  If you do not include these values on Android, login will still work, but `gc.getAccessToken().getToken()` will return `null`.
