@@ -165,7 +165,7 @@ image::img/developer-guide/google-signin-android-download-googleservices-json-bt
 Press this button to download the google-services.json file.  Then copy this into the "native/android" directory of your Codename One project.
 
 .Project file structure after placing the GoogleService-Info.plist into the native/android directory
-image::img/google-signin-android-google-services-json-file-structure.png[Project structure]
+image::img/developer-guide/google-signin-android-google-services-json-file-structure.png[Project structure]
 
 At this point, your app should be able to use Google Sign-In.  Notice that we don't require any build hints.  Only that the google-services.json file is added to the project's native/android directory.
 
