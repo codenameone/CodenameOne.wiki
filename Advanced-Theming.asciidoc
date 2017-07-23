@@ -116,6 +116,12 @@ Codename One, we try to keep this list up to date but the very nature of theme c
 |backUsesTitleBool
 |Indicates to the GUI builder that the back command should use the title of the previous form and not just the word "Back"
 
+|buttonRippleBool
+|`true` to activate the material design ripple effect on the buttons. This effect draws a growing circle from the point of touch onwards. This is `false` by default except for Android where it defaults to `true`. This is equivalent to `Button.setButtonRippleEffectDefault(boolean)`
+
+|capsButtonTextBool
+|`true` to activate the caps text mode in the buttons. When activated `setText` on `Button` and all the constructors will invoke `upcase()` on all the strings effectively making the application buttons use uppercase exclusively. This is `false` by default except for Android where it defaults to `true`. It's equivalent to `Button.setCapsTextDefault(boolean)` and can be tuned to an individual `Component` via `Component.setRippleEffect(boolean)`
+
 |defaultCommandImage
 |Image to give a command with no icon
 
