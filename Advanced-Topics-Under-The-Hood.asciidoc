@@ -205,6 +205,9 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |ios.project_type
 |one of ios, ipad, iphone (defaults to ios). Indicates whether the resulting binary is targeted to the iphone only or ipad only. Notice that the IDE plugin has a "Project Type" combo box you *should* use under the iOS section.
 
+|ios.rpmalloc
+|`true`/`false` Use https://github.com/rampantpixels/rpmalloc[rpmalloc] instead of malloc/free for memory allocation in ParparVM. This will cause the deployment target to be changed to a minimum of iOS 8.0.
+
 |ios.statusbar_hidden
 |true/false defaults to false. Hides the iOS status bar if set to true.
 
@@ -328,7 +331,7 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 | Sets the Cocoapods 'platform' for the Cocoapods.  Some Cocoapods require a minimum platform level.  E.g. `ios.pods.platform=7.0`.
 
 | ios.deployment_target
-| Sets the deployment target for iOS builds.  This is the minimum version of iOS required by a device to install the app.  E.g. `ios.deployment_target=8.0`.  Default is '6.0'
+| Sets the deployment target for iOS builds.  This is the minimum version of iOS required by a device to install the app.  E.g. `ios.deployment_target=8.0`.  Default is '6.0'.  Note: This build hint interacts with the `ios.rpmalloc` build hint.  If `ios.deployment_target` is 8.0 or higher, ParparVM will use https://github.com/rampantpixels/rpmalloc[rpmalloc] by default.  You can disable this default and revert back to using malloc/free by setting the `ios.rpmalloc=false` build hint.
 
 |ios.bundleVersion
 |Indicates the version number of the bundle, this is useful if you want to create a minor version number change for the beta testing support
