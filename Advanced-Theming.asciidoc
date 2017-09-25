@@ -417,6 +417,9 @@ SoftKey, Touch, Bar, Title, Right, Native
 |rightSideMenuPressImage
 |Same as sideMenuPressImage only for the right side, optional and defaults to sideMenuPressImage
 
+|scrollVisibleBool
+|`true`/`false` default is platform dependent. Toggles whether the scroll bar is visible
+
 |showBackCommandOnTitleBool
 |Used by the https://www.codenameone.com/javadoc/com/codename1/ui/Toolbar.html[Toolbar] API to indicate whether the back button should appear on the title
 
