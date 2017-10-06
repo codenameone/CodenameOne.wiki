@@ -1088,21 +1088,27 @@ It also possible to do some more complex expressions.  We’ll use the following
 [source,xml]
 ----
 <rankings type="aus" gender="male" date="2011-12-31">
-    <player id="1036" coretennisid="6752" rank="1" delta="0" singlespoints="485000" doublespoints="675" deductedpoints="0" totalpoints="485675">
+    <player id="1036" coretennisid="6752" rank="1"
+       delta="0" singlespoints="485000" doublespoints="675"
+       deductedpoints="0" totalpoints="485675">
         <firstname>Bernard</firstname>
         <lastname>Tomic</lastname>
         <town>SOUTHPORT</town>
         <state>QLD</state>
         <dob>1992-10-21</dob>
     </player>
-    <player id="2585" coretennisid="1500" rank="2" delta="0" singlespoints="313500" doublespoints="12630" deductedpoints="0" totalpoints="326130">
+    <player id="2585" coretennisid="1500" rank="2"
+       delta="0" singlespoints="313500" doublespoints="12630"
+       deductedpoints="0" totalpoints="326130">
         <firstname>Mathew</firstname>
         <lastname>Ebden</lastname>
         <town>CHURCHLANDS</town>
         <state>WA</state>
         <dob>1987-11-26</dob>
     </player>
-    <player id="6457" coretennisid="287" rank="3" delta="0" singlespoints="132500" doublespoints="1500" deductedpoints="0" totalpoints="134000">
+    <player id="6457" coretennisid="287" rank="3"
+        delta="0" singlespoints="132500" doublespoints="1500"
+        deductedpoints="0" totalpoints="134000">
        <firstname>Lleyton</firstname>
        <lastname>Hewitt</lastname>
        <town>EXETER</town>
@@ -1212,7 +1218,8 @@ The https://www.codenameone.com/javadoc/com/codename1/io/Util.html[Util] class h
 
 These all delegate to a feature in https://www.codenameone.com/javadoc/com/codename1/io/ConnectionRequest.html[ConnectionRequest]:
 
-`ConnectionRequest.setDestinationStorage(fileName)`/`ConnectionRequest.setDestinationFile(fileName)`;
+`ConnectionRequest.setDestinationStorage(fileName)` & 
+`ConnectionRequest.setDestinationFile(fileName)`;
 
 Both of which simplify the whole process of downloading a file.
 

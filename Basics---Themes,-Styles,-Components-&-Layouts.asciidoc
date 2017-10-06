@@ -1154,7 +1154,8 @@ label code looks like this:
 ----
 <?xml version="1.0" encoding="UTF-8"?>
 
-<component type="Form" layout="FlowLayout" flowLayoutFillRows="false" flowLayoutAlign="1" flowLayoutValign="0"  title="My new title" name="MyForm">
+<component type="Form" layout="FlowLayout" flowLayoutFillRows="false" flowLayoutAlign="1"
+flowLayoutValign="0"  title="My new title" name="MyForm">
   <component type="Button" text="Button" name="Button_1" actionEvent="true">
   </component>
   <component type="Label" text="Hi World" name="Label_1">

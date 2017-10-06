@@ -221,7 +221,7 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |true/false (defaults to false). Indicates whether the application should exit immediately on home button press. The default is to exit, leaving the application running is only partially tested at the moment.
 
 |ios.applicationQueriesSchemes
-|Comma separated list of url schemes that `canExecute` will respect on iOS. If the url scheme isn't mentioned here `canExecute` will return false starting with iOS 9. Notice that this collides with `ios.plistInject=<key>LSApplicationQueriesSchemes</key>...` so you should use one or the other. E.g. to enable `canExecute` for a url like `myurl://xys` you can use: `myurl,myotherurl`
+|Comma separated list of url schemes that `canExecute` will respect on iOS. If the url scheme isn't mentioned here `canExecute` will return false starting with iOS 9. Notice that this collides with `ios.plistInject` when used with the `<key>LSApplicationQueriesSchemes</key>...` value so you should use one or the other. E.g. to enable `canExecute` for a url like `myurl://xys` you can use: `myurl,myotherurl`
 
 |ios.themeMode
 |default/legacy/modern/auto (defaults to default). Default means you don't define a theme mode. Currently this is equivalent to legacy. In the future we will switch this to be equivalent to auto. legacy - this will behave like iOS 6 regardless of the device you are running on. modern - this will behave like iOS 7 regardless of the device you are running on. auto - this will behave like iOS 6 on older devices and iOS 7 on newer devices.
@@ -320,9 +320,6 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 
 |ios.locationUsageDescription
 |This flag is required for iOS 8 and newer if you are using the location API. It needs to include a description of the reason for which you need access to the users location
-
-|ios.NSXXXUsageDescription
-|Privacy flags used only when building sources offline using Xcode 8.  Not currently used by the build server (as of Sept. 2017) since it uses Xcode 7.  E.g. `ios.NSCameraUsageDescription`, `ios.NSPhotoLibraryUsageDescription`, etc..  The value shoudl be a human-readable string that is shown to the user when the app tries to access the corresponding API.  Full list of NSXXXUsageDescription options is available on https://developer.apple.com/library/content/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html[Apple's site].
 
 |ios.add_libs
 |A semicolon separated list of libraries that should be linked to the app in order to build it
@@ -1193,25 +1190,25 @@ Several rules govern the creation of NativeInterfaces and we only briefly covere
 .NativeInterface Supported Types
 [cols="6*",options="header"]
 |====
-| Java         | Android   | RIM       | JavaSE    | Obj-C     | C#
-|byte          | byte      | byte      | byte      | char      | sbyte
-|boolean       | boolean   | boolean   | boolean   | BOOL      | bool
-|char          | char      | char      | char      | int       | char
-|short         | short     | short     | short     | short     | short
-|int           | int       | int       | int       | int       | int
-|long          | long      | long      | long      | long long | long
-|float         | float     | float     | float     | float     | float
-|double        | double    | double    | double    | double    | double
-|String        | String    | String    | String    | NSString* | String
-|byte[]        | byte[]    | byte[]    | byte[]    | NSSData*  | sbyte[]
-|boolean[]     | boolean[] | boolean[] | boolean[] | NSData*   | bool[]
-|char[]        | char[]    | char[]    | char[]    | NSData    | char[]
-|short[]       | short[]   | short[]   | short[]   | NSData*   | short[]
-|int[]         | int[]     | int[]     | int[]     | NSData*   | int[]
-|long[]        | long[]    | long[]    | long[]    | NSData*   | long[]
-|float[]       | float[]   | float[]   | float[]   | NSData*   | float[]
-|double[]      | double[]  | double[]  | double[]  | NSData*   | double[]
-|PeerComponent | android.view.View    | net.rim.device.api.ui.Field    | PeerComponent    | void* | FrameworkElement
+| Java         | Android   | JavaSE    | Obj-C     | C#
+|byte          | byte      | byte      | char      | sbyte
+|boolean       | boolean   | boolean   | BOOL      | bool
+|char          | char      | char      | int       | char
+|short         | short     | short     | short     | short
+|int           | int       | int       | int       | int
+|long          | long      | long      | long long | long
+|float         | float     | float     | float     | float
+|double        | double    | double    | double    | double
+|String        | String    | String    | NSString* | String
+|byte[]        | byte[]    | byte[]    | NSSData*  | sbyte[]
+|boolean[]     | boolean[] | boolean[] | NSData*   | bool[]
+|char[]        | char[]    | char[]    | NSData    | char[]
+|short[]       | short[]   | short[]   | NSData*   | short[]
+|int[]         | int[]     | int[]     | NSData*   | int[]
+|long[]        | long[]    | long[]    | NSData*   | long[]
+|float[]       | float[]   | float[]   | NSData*   | float[]
+|double[]      | double[]  | double[]  | NSData*   | double[]
+|PeerComponent | android.view.View    | PeerComponent    | void* | FrameworkElement
 |====
 
 TIP: JavaScript is excluded from the table above as it isn't a type safe language and thus has no such type mapping
@@ -1223,29 +1220,49 @@ The examples below demonstrate the signatures for this method on all platforms:
 .NativeInterface definition
 [source,java]
 ----
-public void test(byte b, boolean boo, char c, short s, int i, long l, float f, double d, String ss,
-        byte[] ba, boolean[] booa, char[] ca, short[] sa, int[] ia, long[] la, float[] fa, double[] da,
-        PeerComponent cmp);
+public void test(byte b, boolean boo, char c, short s,
+    int i, long l, float f, double d, String ss,
+    byte[] ba, boolean[] booa, char[] ca, short[] sa, int[] ia,
+    long[] la, float[] fa, double[] da,
+    PeerComponent cmp);
 ----
 
 .Android Version
 [source,java]
 ----
-public void test(byte param, boolean param1, char param2, short param3, int param4, long param5, float param6, double param7, String param8, byte[] param9, boolean[] param10, char[] param11, short[] param12, int[] param13, long[] param14, float[] param15, double[] param16, android.view.View param17) {
+public void test(byte param, boolean param1, char param2,
+    short param3, int param4, long param5, float param6,
+    double param7, String param8, byte[] param9,
+    boolean[] param10, char[] param11, short[] param12,
+    int[] param13, long[] param14, float[] param15,
+    double[] param16, android.view.View param17) {
 }
 ----
 
 .iOS Version
 [source,objective-c]
 ----
--(void)test:(char)param param1:(BOOL)param1 param2:(int)param2 param3:(short)param3 param4:(int)param4 param5:(long long)param5 param6:(float)param6 param7:(double)param7 param8:(NSString*)param8 param9:(NSData*)param9 param10:(NSData*)param10 param11:(NSData*)param11 param12:(NSData*)param12 param13:(NSData*)param13 param14:(NSData*)param14 param15:(NSData*)param15 param16:(NSData*)param16 param17:(void*)param17;
+-(void)test:(char)param param1:(BOOL)param1
+    param2:(int)param2 param3:(short)param3 param4:(int)param4
+    param5:(long long)param5 param6:(float)param6
+    param7:(double)param7 param8:(NSString*)param8
+    param9:(NSData*)param9 param10:(NSData*)param10
+    param11:(NSData*)param11 param12:(NSData*)param12
+    param13:(NSData*)param13 param14:(NSData*)param14
+    param15:(NSData*)param15 param16:(NSData*)param16
+    param17:(void*)param17;
 }
 ----
+
+NOTE: We had to break lines for the print version, the JavaScript version is a really long method name that literally broke the book!
 
 .JavaScript Version
 [source,javascript]
 ----
-o.test__byte_boolean_char_short_int_long_float_double_java_lang_String_byte_1ARRAY_boolean_1ARRAY_char_1ARRAY_short_1ARRAY_int_1ARRAY_long_1ARRAY_float_1ARRAY_double_1ARRAY_com_codename1_ui_PeerComponent = function(param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14, param15, param16, param17, param18, callback) {
+o.test__byte_boolean_char_short_int_long_float_double
+_java_lang_String_byte_1ARRAY_boolean_1ARRAY_char_1ARRAY
+_short_1ARRAY_int_1ARRAY_long_1ARRAY_float_1ARRAY_double
+_1ARRAY_com_codename1_ui_PeerComponent = function(param1, param2, param3, param4, param5, param6, param7, param8, param9, param10, param11, param12, param13, param14, param15, param16, param17, param18, callback) {
     callback.error(new Error("Not implemented yet"));
 };
 ----
@@ -1254,20 +1271,6 @@ o.test__byte_boolean_char_short_int_long_float_double_java_lang_String_byte_1ARR
 [source,java]
 ----
 public void test(byte param, boolean param1, char param2, short param3, int param4, long param5, float param6, double param7, String param8, byte[] param9, boolean[] param10, char[] param11, short[] param12, int[] param13, long[] param14, float[] param15, double[] param16, com.codename1.ui.PeerComponent param17) {
-}
-----
-
-.RIM/Blackberry Version
-[source,java]
-----
-public void test(byte param, boolean param1, char param2, short param3, int param4, long param5, float param6, double param7, String param8, byte[] param9, boolean[] param10, char[] param11, short[] param12, int[] param13, long[] param14, float[] param15, double[] param16, net.rim.device.api.ui.Field param17) {
-}
-----
-
-.Java ME Version
-[source,java]
-----
-public void test(byte param, boolean param1, char param2, short param3, int param4, long param5, float param6, double param7, String param8, byte[] param9, boolean[] param10, char[] param11, short[] param12, int[] param13, long[] param14, float[] param15, double[] param16, Object param17) {
 }
 ----
 
