@@ -155,7 +155,7 @@ Display.getInstance().scheduleLocalNotification(
 The resulting notification will look like
 
 .Resulting notification in iOS
-image::img/developer-guide/f7200840-677e-11e5-8fd7-41eb027f8a6c.png[Resulting notification in iOS]
+image::img/developer-guide/f7200840-677e-11e5-8fd7-41eb027f8a6c.png[Resulting notification in iOS,scaledwidth=20%]
 
 
 ==== Receiving Notifications
@@ -314,7 +314,7 @@ They are *completely different certificates* that have nothing to do with the bu
 The certificate wizard can generate these additional push certificates and do quite a few other things if you just check this flag in the end of the wizard:
 
 .Enable Push in the certificate wizard
-image::img/developer-guide/certificate-wizard-enable-push.png[Enable Push in the certificate wizard]
+image::img/developer-guide/certificate-wizard-enable-push.png[Enable Push in the certificate wizard,scaledwidth=40%]
 
 IMPORTANT: If you already have signing certificated defined for your app just skip the certificate generation phase (answer no) the rest will work as usual.
 
@@ -364,15 +364,18 @@ Once you have registered your app in the Windows Store, and completed the corres
 
 Navigate to the App overview page for your app inside the Windows store dashboard.  Under the "Services" menu (left side), select "Push notifications".
 
-image::img/developer-guide/windows-store-push-notications-menu.png[Push notifications menu item in Windows Store dashboard]
+.Push notifications menu item in Windows Store dashboard
+image::img/developer-guide/windows-store-push-notications-menu.png[Push notifications menu item in Windows Store dashboard,scaledwidth=10%]
 
 Then, select the "WNS/MPNS" option that appears in the left menu under "Push notifications"
 
-image::img/developer-guide/windows-store-wns-menu-item.png[WNS menu item in Windows Store dashboard]
+.WNS menu item in Windows Store dashboard
+image::img/developer-guide/windows-store-wns-menu-item.png[WNS menu item in Windows Store dashboard,scaledwidth=10%]
 
 This will bring you to a page with information about WNS push notifications.  You'll be interested in the paragraph shown here:
 
-image::img/developer-guide/wns-live-services-link.png[Live services link]
+.Live services link
+image::img/developer-guide/wns-live-services-link.png[Live services link,scaledwidth=20%]
 
 Click on the "Live Services Site" link.
 
@@ -380,11 +383,13 @@ You'll be prompted to log in using your Windows Store account.  Then you'll be t
 
 Package SID.  (It will be of the form "ms-app://XXXXXXXXXXX...")
 
-image::img/developer-guide/wns-package-id.png[WNS Package SID]
+.WNS Package SID
+image::img/developer-guide/wns-package-id.png[WNS Package SID,scaledwidth=20%]
 
 Client Secret.  This will be listed in a section called "Application Secrets"
 
-image::img/developer-guide/wns-client-secret.png[WNS Client secret]
+.WNS Client secret
+image::img/developer-guide/wns-client-secret.png[WNS Client secret,scaledwidth=20%]
 
 You will use these two values for sending push notifications to your app.
 

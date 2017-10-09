@@ -23,7 +23,7 @@ Codename One unifies several technologies and concepts into a single facade:
 
 [[cn1-toolchain]]
 .The Codename One tool-chain
-image::img/developer-guide/cn1-toolchain.png[The Codename One tool-chain]
+image::img/developer-guide/cn1-toolchain.png[The Codename One tool-chain,scaledwidth=70%]
 
 ==== Why Build Servers?
 
@@ -105,7 +105,7 @@ When a version of Codename One is released the version number refers to the libr
 === History
 
 .LWUIT App Screenshot circa 2007
-image::img/developer-guide/lwuit-screenshot.png[LWUIT App Screenshot,float="right"]
+image::img/developer-guide/lwuit-screenshot.png[LWUIT App Screenshot,scaledwidth=15%]
 
 Codename One was started by Chen Fishbein & Shai Almog who authored the Open Source LWUIT  project at Sun Microsystems starting at 2007. The LWUIT project aimed at solving the fragmentation within J2ME/Blackberry devices by creating a higher standard of user interface than the common baseline at the time. LWUIT received critical acclaim and traction within multiple industries but was limited by the declining feature phone market. It was forked by several companies including Nokia, it was used as the base standard for DTV in Brazil. Another fork has brought a LWUIT fork into high end cars from Toyota and other companies. This fork later adapted Codename One as well.
 
@@ -129,12 +129,12 @@ image::img/developer-guide/tools-plugins-install.png[Tools->Plugin menu option,w
 - Check The CodenameOne Plugin
 
 .Netbeans Plugin Install Wizard
-image::img/developer-guide/nb-plugin-install-wizard.png[Netbeans Plugin Install Wizard]
+image::img/developer-guide/nb-plugin-install-wizard.png[Netbeans Plugin Install Wizard,scaledwidth=50%]
 
 - click the #install# button below. Follow the Wizard instructions to install the plugin
 
 .Netbeans Plugin Install Wizard step 2
-image::img/developer-guide/nb-plugin-install-wizard-2.png[Netbeans Plugin Install Wizard step 2]
+image::img/developer-guide/nb-plugin-install-wizard-2.png[Netbeans Plugin Install Wizard step 2,scaledwidth=50%]
 
 [[installing-codename-one-in-eclipse]]
 ==== Installing Codename One In Eclipse
@@ -142,19 +142,19 @@ image::img/developer-guide/nb-plugin-install-wizard-2.png[Netbeans Plugin Instal
 Startup Eclipse and click `Help`->`Install New Software`. You should get this dialog
 
 .Eclipse Install New Software
-image::img/developer-guide/eclipse-install-new-software.png[Eclipse Install New Software]
+image::img/developer-guide/eclipse-install-new-software.png[Eclipse Install New Software,scaledwidth=50%]
 
 Click the #Add# button on the right side & fill out the entries
 
 .Eclipse Add Repository Dialog
-image::img/developer-guide/eclipse-add-repository.png[Eclipse Add Repository Dialog]
+image::img/developer-guide/eclipse-add-repository.png[Eclipse Add Repository Dialog,scaledwidth=25%]
 
 Enter #Codename One# for the name and `https://www.codenameone.com/files/eclipse/site.xml` for the location.
 
 Select the entries & follow the wizard to install
 
 .Eclipse Install Wizard select entries
-image::img/developer-guide/eclipse-install-wizard-1.png[Eclipse Install Wizard select entries]
+image::img/developer-guide/eclipse-install-wizard-1.png[Eclipse Install Wizard select entries,scaledwidth=50%]
 
 ==== Installing Codename One In IntelliJ IDEA
 
@@ -171,18 +171,18 @@ This hello world application uses NetBeans but it should work just as well for E
 Start by selecting the new project button (or menu item) in the IDE and selecting the Codename One project option.
 
 .New Project
-image::img/developer-guide/nb-new-project.png[New Project]
+image::img/developer-guide/nb-new-project.png[New Project,scaledwidth=25%]
 
 .New Project Dialog
-image::img/developer-guide/nb-new-project-dialog.png[New Project Dialog]
+image::img/developer-guide/nb-new-project-dialog.png[New Project Dialog,scaledwidth=50%]
 
 .New Project Dialog Step 2 - Select the project name/location
-image::img/developer-guide/nb-new-project-dialog-step-2.png[New Project Dialog Step 2 - Select the project name/location]
+image::img/developer-guide/nb-new-project-dialog-step-2.png[New Project Dialog Step 2 - Select the project name/location,scaledwidth=50%]
 
 IMPORTANT: Use a proper package name for the project!
 
 .Setting a proper package name
-image::img/developer-guide/nb-proper-package-name.png[Setting a proper package name]
+image::img/developer-guide/nb-proper-package-name.png[Setting a proper package name,scaledwidth=50%]
 
 [[sidebar-package-names-unique-ids]]
 .Package Names & Unique Id's
@@ -206,7 +206,7 @@ By default a nice looking hello world project is created. We
 will maintain this default for the purpose of this walk-thru.
 
 .Default project structure
-image::img/developer-guide/nb-default-project-structure.png[Default project structure]
+image::img/developer-guide/nb-default-project-structure.png[Default project structure,scaledwidth=25%]
 
 There are two important files that are generated:
 
@@ -224,7 +224,7 @@ We will cover this further in <<basics-section>>. We will also dig deeper into t
 ////
 
 .The default theme created in the hello world wizard
-image::img/developer-guide/hello-world-default-blue-theme.png[The default theme created in the hello world wizard]
+image::img/developer-guide/hello-world-default-blue-theme.png[The default theme created in the hello world wizard,scaledwidth=50%]
 
 To run the application just press the IDE's play button and you should see something similar to <<new-hello-world-app>>
 
@@ -445,7 +445,7 @@ The https://www.codenameone.com/javadoc/com/codename1/ui/Component.html#setUIID-
 To understand what that would look like just double click the `theme.res` file and select the theme. Then double click the "GetStarted" entry in the list, you should see something like this:
 
 .The GetStarted UIID in the theme file
-image::img/developer-guide/theme-get-started-uiid.png[The GetStarted UIID in the theme file]
+image::img/developer-guide/theme-get-started-uiid.png[The GetStarted UIID in the theme file,scaledwidth=50%]
 
 // HTML_ONLY_START
 We will discuss theming further in the https://www.codenameone.com/manual/basics.html[basics] section.
@@ -503,13 +503,14 @@ TIP: You can gain insight into the Codename One component hierarchy by running t
 
 [[hello-world-getting-started-hierarchy]]
 .Component hierarchy for the getting started hello world app
-image::img/developer-guide/hello-world-getting-started-hierarchy.png[]
+image::img/developer-guide/hello-world-getting-started-hierarchy.png[Component hierarchy for the getting started hello world app,scaledwidth=30%]
 
 [source,java]
 ----
-getStarted.addActionListener((e) -> {
-    Display.getInstance().execute("https://www.codenameone.com/developers.html");
-});
+getStarted.addActionListener(e ->
+    Display.getInstance().
+        execute("https://www.codenameone.com/developers.html")
+);
 ----
 
 We can use event callbacks to perform actions within a Codename One application. In this case we are launching the browser to the Codename One website.
@@ -521,7 +522,8 @@ NOTE: This code snippet uses Java 8 lambda syntax for simplicity. It is function
 ----
 getStarted.addActionListener(new ActionListenr() {
     public void actionPerformed(ActionEvent e) {
-        Display.getInstance().execute("https://www.codenameone.com/developers.html");
+        Display.getInstance().
+          execute("https://www.codenameone.com/developers.html");
     }
 });
 ----
@@ -546,7 +548,7 @@ We'll come back to the body of the https://www.codenameone.com/javadoc/com/coden
 
 The `UITimer` class allows us to receive a callback within a fixed period of time. Here we schedule the timer to repeat (the `true` argument) every `2200` milliseconds. We need to bind this timer to the parent form, when we navigate to a different form it will no longer be active.
 
-TIP: Java contains a `Timer` class within the `java.util` package. However it's invoke within a separate thread which can cause issues when dealing with UI. The `UITimer` class can be used to handle UI in a seamless way.
+TIP: Java contains a `Timer` class within the `java.util` package. However it's invoked in a separate thread which can cause issues when dealing with UI. The `UITimer` class can be used to handle UI seamlessly
 
 As the final line of code in this demo we just show the form which should be self explanatory.
 
@@ -576,7 +578,7 @@ the parent container for `apple` will become `null`.
 
 [[getting-started-project-settings]]
 .Codename One Settings
-image::img/developer-guide/codenameone-settings-home.png[Codename One Settings]
+image::img/developer-guide/codenameone-settings-home.png[Codename One Settings,scaledwidth=50%]
 
 You can use the <<getting-started-project-settings,project settings>>
 to configure almost anything. Specifically, the application title, application version, application icon etc. are all found in the project properties in the right click menu of your IDE.
@@ -627,7 +629,7 @@ monthly and a jar size limit. This are in place to prevent
 excessive build server resource consumption.
 
 .Right click menu options for sending device builds
-image::img/developer-guide/getting-started-right-click-menu.png[Right click menu options for sending device builds]
+image::img/developer-guide/getting-started-right-click-menu.png[Right click menu options for sending device builds,scaledwidth=50%]
 
 Once the build is sent successfully you can get the result at
 https://www.codenameone.com/build-server.html

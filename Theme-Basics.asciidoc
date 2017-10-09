@@ -62,7 +62,7 @@ image::img/developer-guide/theme-default-view.png[Theme default view]
 There are several interesting things to notice here the preview section allows us to instantly see the changes we make to the theme data.
 
 .Theme preview section
-image::img/developer-guide/theme-preview-section.png[Theme preview section]
+image::img/developer-guide/theme-preview-section.png[Theme preview section,scaledwidth=50%]
 
 The theme state tabs and constant tabs allow us to pass between the various editing modes for the theme & also add theme constants.
 
@@ -74,21 +74,21 @@ We'll discuss theme constants in-depth soon but styles are probably more importa
 - Disabled - used when the developer has invoked `setEnabled(false)` on the component. This indicates the component is inaccessible.
 
 .You can use these tabs to add the various types of styles and theme constants
-image::img/developer-guide/theme-state-tabs.png[You can use these tabs to add the various types of styles and theme constants]
+image::img/developer-guide/theme-state-tabs.png[You can use these tabs to add the various types of styles and theme constants,scaledwidth=50%]
 
 The most important section is the style section. It allows us to add/edit/remove style UIID's.
 
 Notice the #Default Style# section, it allows us to customize global defaults for the styles. Use it with caution as changes here can have wide implications.
 
 .The theme selection area allows us to add, edit and delete entries. Notice the default style entry which is a unique special case
-image::img/developer-guide/theme-style-selection-pane.png[The theme selection area allows us to add, edit and delete entries. Notice the default style entry which is a unique special case]
+image::img/developer-guide/theme-style-selection-pane.png[The theme selection area allows us to add, edit and delete entries. Notice the default style entry which is a unique special case,scaledwidth=50%]
 
 When we add an entry to the style we can just type the desired UIID into the box at the top of the dialog. We can also pick a UIID from the combo box but that might not include all potential options.
 
 TIP: You can use the Component Inspector tool in the simulator to locate a component and its UIID in a specific https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form].
 
 .When pressing the Add/Edit entry we can edit a specific style entry UIID
-image::/Users/shai/dev/CodenameOne.wiki/img/developer-guide/theme-add-edit-entry.png[When pressing the Add/Edit entry we can edit a specific style entry UIID]
+image::/Users/shai/dev/CodenameOne.wiki/img/developer-guide/theme-add-edit-entry.png[When pressing the Add/Edit entry we can edit a specific style entry UIID,scaledwidth=50%]
 
 When we add/edit an entry an important piece of the puzzle is the #Derive# check box that appears next to all of the UIID entries. All styles derive from the base style and usually from the native theme defaults, so when this flag is checked the defaults will be used.
 
@@ -104,7 +104,7 @@ The title is a great target for customization since it includes a few interestin
 The `Title` is surrounded by a `TitleArea` container that encloses it, above the title you will also see the `StatusBar` UIID that prevents the status details from drawing on top of the title text.
 
 .Title Area UIID's
-image::img/developer-guide/theme-title-area-UIIDs.png[Title Area UIID's]
+image::img/developer-guide/theme-title-area-UIIDs.png[Title Area UIID's,scaledwidth=50%]
 
 TIP: The `StatusBar` UIID is a special case that is only there on iOS. In iOS the application needs to render the section under the status bar (which isn't the case for other OS's) and the `StatusBar` UIID was added so developers can ignore that behavior.
 
@@ -229,7 +229,7 @@ WARNING: Aligning text components to anything other than the default alignment m
 Padding and margin are concepts derived from the CSS box model. They are slightly different in Codename One, where the border spacing is part of the padding, but other than that they are pretty similar:
 
 .Padding & Margin/Box Model
-image::img/developer-guide/padding.png[Padding and Margin]
+image::img/developer-guide/padding.png[Padding and Margin,scaledwidth=50%]
 
 In the above diagram, we can see the component represented in yellow occupying its preferred size. The padding portion in gray effectively increases the components size. The margin is the space between components, it allows us to keep whitespace between multiple components. Margin is represented in red in the diagram.
 
@@ -279,10 +279,10 @@ You can change the values of the top/bottom/left/right spinners to move the posi
 - The top and bottom lines have exactly one pixel between them. This is to avoid breaking the gradient. E.g. if we set the lines further apart we will end up with this:
 
 .This is why it's important to keep the lines close when a gradient is involved, notice the tiling effect...
-image::img/developer-guide/theme-entry-9-piece-wizard-stage2-bad-border.png[This is why it's important to keep the lines close when a gradient is involved, notice the tiling effect...]
+image::img/developer-guide/theme-entry-9-piece-wizard-stage2-bad-border.png[This is why it's important to keep the lines close when a gradient is involved, notice the tiling effect...,scaledwidth=30%]
 
 .When the lines are close together the gradient effect grows more effectively
-image::img/developer-guide/theme-entry-9-piece-wizard-stage2-better-border.png[When the lines are close together the gradient effect grows more effectively]
+image::img/developer-guide/theme-entry-9-piece-wizard-stage2-better-border.png[When the lines are close together the gradient effect grows more effectively,scaledwidth=30%]
 
 - The elements on the right hand side include the #Generate Multi Image# options. Here you can indicate the density of the source image you are using (e.g. if its for iPhone 5 class device pick Very High). You can then select in the checkboxes below the densities that should be generated automatically for you. This allows fine detail on the border to be maintained in the various high/low resolution devices.
 
@@ -364,7 +364,7 @@ To make matters worse the round border has a ridiculous number of features/confi
 
 
 .Round Border
-image::img/developer-guide/round-border-theme.png[Round Border]
+image::img/developer-guide/round-border-theme.png[Round Border,scaledwidth=50%]
 
 ==== Bevel/Etched Borders
 
@@ -501,8 +501,11 @@ public void showForm() {
   Font largeItalicProportionalFont = Font.createSystemFont(Font.FACE_PROPORTIONAL, Font.STYLE_ITALIC, Font.SIZE_LARGE);
 
   String[] nativeFontTypes = {
-      "native:MainThin", "native:MainLight", "native:MainRegular", "native:MainBold", "native:MainBlack",
-      "native:ItalicThin", "native:ItalicLight", "native:ItalicRegular", "native:ItalicBold", "native:ItalicBlack"};
+      "native:MainThin", "native:MainLight",
+      "native:MainRegular", "native:MainBold",
+      "native:MainBlack", "native:ItalicThin",
+      "native:ItalicLight", "native:ItalicRegular",
+      "native:ItalicBold", "native:ItalicBlack"};
 
   for(String s : nativeFontTypes) {
       Font tt  = Font.createTrueTypeFont(s, s).derive(fontSize, Font.STYLE_PLAIN);
@@ -545,10 +548,10 @@ public void showForm() {
 ----
 
 .The fonts running on the ipad simulator on a Mac, notice that this will look different on a PC
-image::img/developer-guide/theme-font-catalog.png[The fonts running on the ipad simulator on a Mac, notice that this will look different on a PC]
+image::img/developer-guide/theme-font-catalog.png[The fonts running on the ipad simulator on a Mac, notice that this will look different on a PC,scaledwidth=60%]
 
 .The same demo running on a OnePlus One device with Android 5.1
-image::img/developer-guide/theme-font-catalog-opo.png[The same demo running on a OnePlus One device with Android 5.1]
+image::img/developer-guide/theme-font-catalog-opo.png[The same demo running on a OnePlus One device with Android 5.1,scaledwidth=60%]
 
 
 ===== Font Effects

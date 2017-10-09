@@ -7,14 +7,14 @@ TIP: Images will take up 95-99% of the resource file size; everything else pales
 Like every optimization the first rule is to reduce the size of the biggest images which will provide your biggest improvements, for this purpose we introduced the ability to see image sizes in kilobytes. To launch that feature use the menu item #Images# -> #Image Sizes (KB)# in the designer.
 
 .Image sizes window that allows us to find the biggest impact on our RAM/Storage
-image::img/developer-guide/performance-image-sizes.png[Image sizes window that allows us to find the biggest impact on our RAM/Storage]
+image::img/developer-guide/performance-image-sizes.png[Image sizes window that allows us to find the biggest impact on our RAM/Storage,scaledwidth=20%]
 
 This produces a list of images sorted by size with their sizes. Often the top entries will be multi-images, which include HD resolution values that can be pretty large. These very high-resolution images take up a significant amount of space!
 
 Just going to the multi-images, selecting the unnecessary resolutions & deleting these images can saves significant amounts of space:
 
 .Removing unused DPI's
-image::img/developer-guide/performance-image-remove-dpi.png[Removing unused DPI's]
+image::img/developer-guide/performance-image-remove-dpi.png[Removing unused DPI's,scaledwidth=50%]
 
 TIP: You can see the size in KB at the top right side in the designers image viewer
 
@@ -70,7 +70,7 @@ TIP: Android devices have a very nice overdraw debugging tool
 === Network Speed
 
 .Network speed tool
-image::img/developer-guide/network-speed.png[Network speed tool]
+image::img/developer-guide/network-speed.png[Network speed tool,scaledwidth=10%]
 
 This feature is actually more useful for general debugging however it's sometimes useful to simulate a slow/disconnected network to see how this affects performance.
 
@@ -102,12 +102,12 @@ Codename One includes a built in testing framework and test recorder tool as par
 To get started with the testing framework, launch the application and open the test recorder in the simulator menu.
 
 .The test recorder tool in the simulator
-image::img/developer-guide/test-recorder-blank.png[The test recorder tool in the simulator]
+image::img/developer-guide/test-recorder-blank.png[The test recorder tool in the simulator,scaledwidth=50%]
 
 Once you press record a test will be generate for you as you use the application.
 
 .Test recording in progress, when done just press the save icon
-image::img/developer-guide/test-recorder-in-progress.png[Test recording in progress, when done just press the save icon]
+image::img/developer-guide/test-recorder-in-progress.png[Test recording in progress, when done just press the save icon,scaledwidth=50%]
 
 You can build tests using the Codename One testing package to manipulate the Codename One UI programmatically and perform various assertions.
 
@@ -119,7 +119,7 @@ Unlike frameworks such as JUnit which assign a method per test, the Codename One
 Handling errors or exceptions in a deployed product is pretty difficult, most users would just throw away your app and some would give it a negative rating without providing you with the opportunity to actually fix the bug that might have happened.
 
 .Default error dialog
-image::img/developer-guide/error-dialog.png[Default error dialog]
+image::img/developer-guide/error-dialog.png[Default error dialog,scaledwidth=10%]
 
 Google improved on this a bit by allowing users to submit stack traces for failures on Android devices but this requires the users approval for sending personal data which you might not need if you only want to receive the stack trace and maybe some basic application state (without violating user privacy).
 

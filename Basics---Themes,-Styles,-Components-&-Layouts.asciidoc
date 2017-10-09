@@ -41,7 +41,7 @@ TIP: To preview the look of your theme in the various platforms use the #Native 
 
 [[designer-native-theme-menu]]
 .The native theme menu option
-image::img/developer-guide/designer-native-theme-menu.png[The native theme menu option]
+image::img/developer-guide/designer-native-theme-menu.png[The native theme menu option,scaledwidth=30%]
 
 You can easily create deep customizations that span across
 all themes by adding a UIID or changing an existing UIID.
@@ -105,14 +105,14 @@ image::img/developer-guide/get-started-theme-font.png[The font tab for the get s
 
 [[component-hierarchy]]
 .Codename One Simplified Component Hierarchy
-image::img/developer-guide/component-hierarchy.png[Codename One Simplified Component Hierarchy]
+image::img/developer-guide/component-hierarchy.png[Codename One Simplified Component Hierarchy,scaledwidth=50%]
 
 The component class is the basis of all UI widgets in Codename One, to arrange multiple components together we use the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class which itself “IS A” https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] subclass.
 The `Container` is a `Component` that contains Components effectively allowing us to nest Containers infinitely to build any type of visual hierarchy we want by nesting Containers.
 
 [[component-uml]]
 .Component UML
-image::img/developer-guide/component-uml.png[Component UML]
+image::img/developer-guide/component-uml.png[Component UML,scaledwidth=50%]
 
 [[basics-layout-managers-section,Layout Managers]]
 === Layout Managers
@@ -236,7 +236,7 @@ We recommend developers use `setSameWidth`, `setSameHeight` when sizing alignmen
 
 [[flow-layout]]
 .Flow Layout
-image::img/developer-guide/flow-layout.png[Flow Layout]
+image::img/developer-guide/flow-layout.png[Flow Layout,scaledwidth=20%]
 
 link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[Flow layout] can be
 used to just let the components “flow” horizontally and break a line when reaching the edge of the container.
@@ -270,15 +270,15 @@ Flow layout can be aligned to the left (the default), to the <<flow-layout-cente
 
 [[flow-layout-center]]
 .Flow layout aligned to the center
-image::img/developer-guide/flow-layout-center.png[Flow layout aligned to the center]
+image::img/developer-guide/flow-layout-center.png[Flow layout aligned to the center,scaledwidth=20%]
 
 [[flow-layout-right]]
 .Flow layout aligned to the right
-image::img/developer-guide/flow-layout-right.png[Flow layout aligned to the right]
+image::img/developer-guide/flow-layout-right.png[Flow layout aligned to the right,scaledwidth=20%]
 
 [[flow-layout-center-middle]]
 .Flow layout aligned to the center horizontally & the middle vertically
-image::img/developer-guide/flow-layout-center-middle.png[Flow layout aligned to the center horizontally & the middle vertically]
+image::img/developer-guide/flow-layout-center-middle.png[Flow layout aligned to the center horizontally & the middle vertically,scaledwidth=20%]
 
 Components within the flow layout get their natural preferred size by default and are not stretched in any axis.
 
@@ -306,7 +306,7 @@ Which results in <<box-layout-y,this>>
 
 [[box-layout-y]]
 .BoxLayout Y
-image::img/developer-guide/box-layout-y.png[BoxLayout Y]
+image::img/developer-guide/box-layout-y.png[BoxLayout Y,scaledwidth=20%]
 
 Box layout also supports a shorter terse notation which we use here to <<box-layout-x,demonstrate the X axis box>>.
 
@@ -321,7 +321,7 @@ Container box = BoxLayout.encloseX(new Label("First"),
 
 [[box-layout-x]]
 .BoxLayout X
-image::img/developer-guide/box-layout-x.png[BoxLayout X]
+image::img/developer-guide/box-layout-x.png[BoxLayout X,scaledwidth=20%]
 
 The box layout keeps the preferred size of its destination orientation and scales elements on the other axis. Specifically `X_AXIS` will keep the preferred width of the component while growing all the components vertically to match in size. Its `Y_AXIS` counterpart keeps the preferred height
 while growing the components horizontally.
@@ -331,7 +331,7 @@ This behavior is very useful since it allows elements to align as they would all
 In some cases the growing behavior in the X axis is undesired, for these cases we can use the `X_AXIS_NO_GROW` variant.
 
 .BoxLayout X_AXIS_NO_GROW
-image::img/developer-guide/box-layout-x-no-grow.png[BoxLayout X_AXIS_NO_GROW]
+image::img/developer-guide/box-layout-x-no-grow.png[BoxLayout X_AXIS_NO_GROW,scaledwidth=20%]
 
 TIP: Comparing `FlowLayout` & `BoxLayout` - There are quite a few differences between `FlowLayout` and `BoxLayout`. When it doesn't
 matter to you we recommend `BoxLayout` as it acts more consistently in all situations & is far simpler. Another advantage of `BoxLayout` is the fact that it grows and thus aligns nicely.
@@ -339,7 +339,7 @@ matter to you we recommend `BoxLayout` as it acts more consistently in all situa
 ==== Border Layout
 
 .Border Layout
-image::img/developer-guide/border-layout.png[Border Layout]
+image::img/developer-guide/border-layout.png[Border Layout,scaledwidth=20%]
 
 link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[Border layout] is quite
 unique, it’s a constraint-based layout that can place up to 5 components in one of the 5 positions: `NORTH`, `SOUTH`,
@@ -375,7 +375,7 @@ hi.show();
 Results in:
 
 .Border Layout with CENTER_BEHAVIOR_CENTER
-image::img/developer-guide/border-layout-center.png[Border Layout with CENTER_BEHAVIOR_CENTER]
+image::img/developer-guide/border-layout-center.png[Border Layout with CENTER_BEHAVIOR_CENTER,scaledwidth=20%]
 
 NOTE: Because of its scaling behavior scrolling a border
 layout makes no sense. However it is a common mistake to
@@ -385,7 +385,7 @@ to make a border layout scrollable. That is why `Container`  explicitly blocks s
 In the case of RTL footnote:[RTL = Right To Left or Bidi = bi-directional. A common term used for languages such as Hebrew or Arabic that are written from the right to left direction hence all the UI needs to be "reversed". Bidi denotes the fact that while the language is written from right to left, the numbers are still written in the other direction hence two directions...] the EAST and WEST values are implicitly reversed as shown in this image:
 
 .Border Layout in RTL mode
-image::img/developer-guide/border-layout-RTL.png[Border Layout in RTL mode]
+image::img/developer-guide/border-layout-RTL.png[Border Layout in RTL mode,scaledwidth=20%]
 
 IMPORTANT: The preferred size of the center component doesn't matter in border layout but the preferred size of the sides is. E.g. If you place an very large component in the `SOUTH` it will take up the entire screen and won't leave room for anything.
 
@@ -413,12 +413,12 @@ hi.add(new Label("First")).
 ----
 
 .Grid Layout 2x2
-image::img/developer-guide/grid-layout-2x2.png[Grid Layout 2x2]
+image::img/developer-guide/grid-layout-2x2.png[Grid Layout 2x2,scaledwidth=20%]
 
 When we use a 2x4 size ratio we would see elements getting cropped as we do here. The grid layout uses the grid size first and doesn't pay too much attention to the preferred size of the components it holds.
 
 .Grid Layout 2x4
-image::img/developer-guide/grid-layout-2x4.png[Grid Layout 2x4]
+image::img/developer-guide/grid-layout-2x4.png[Grid Layout 2x4,scaledwidth=20%]
 
 Grid also has an autoFit attribute that can be used to automatically calculate the column count based on
 available space and preferred width. This is really useful for working with UI's where the device orientation
@@ -438,10 +438,10 @@ GridLayout.encloseIn(new Label("First"),
 ----
 
 .Grid Layout autofit portrait
-image::img/developer-guide/grid-layout-autofit-portrait.png[Grid Layout autofit portrait]
+image::img/developer-guide/grid-layout-autofit-portrait.png[Grid Layout autofit portrait,scaledwidth=20%]
 
 .Grid Layout autofit landscape
-image::img/developer-guide/grid-layout-autofit-landscape.png[Grid Layout autofit landscape]
+image::img/developer-guide/grid-layout-autofit-landscape.png[Grid Layout autofit landscape,scaledwidth=20%]
 
 [[table-layout-section]]
 ==== Table Layout
@@ -467,7 +467,7 @@ hi.show();
 ----
 
 .2x2 TableLayout with 5 elements, notice that the last element is missing
-image::img/developer-guide/table-layout-2x2.png[2x2 TableLayout with 5 elements, notice that the last element is missing]
+image::img/developer-guide/table-layout-2x2.png[2x2 TableLayout with 5 elements, notice that the last element is missing,scaledwidth=20%]
 
 Table layout supports the ability to grow the last column which can be enabled using the `setGrowHorizontally` method. You can also use a shortened terse syntax to construct a table layout however since the table layout is a constraint based layout you won't be able to utilize its full power with this syntax.
 
@@ -483,7 +483,7 @@ Container tl = TableLayout.encloseIn(2, new Label("First"),
 ----
 
 .TableLayout.encloseIn() with default behavior of growing the last column
-image::img/developer-guide/table-layout-enclose.png[TableLayout.encloseIn() with default behavior of growing the last column]
+image::img/developer-guide/table-layout-enclose.png[TableLayout.encloseIn() with default behavior of growing the last column,scaledwidth=20%]
 
 ===== The Full Potential
 
@@ -562,15 +562,15 @@ hi.add(cn, new Label("AAA")).
 
 
 [[table-layout-constraints]]
-.TableLayout constraints can be used to create very el
-image::img/developer-guide/table-layout-constraints.png[TableLayout.encloseIn() with default behavior of growing the last column]
+.TableLayout constraints can be used to create very elaborate UI's
+image::img/developer-guide/table-layout-constraints.png[TableLayout constraints can be used to create very elaborate UI's,scaledwidth=20%]
 
 ==== Layered Layout
 
 When used without constraints, the https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] places the components in order one on top of the other and sizes them all to the size of the largest component. This is useful when trying to create an overlay on top of an existing component. E.g. an “x” button to allow removing the component.
 
 .The X on this button was placed there using the layered layout code below
-image::img/developer-guide/layered-layout.png[The X on this button was placed there using the layered layout code below]
+image::img/developer-guide/layered-layout.png[The X on this button was placed there using the layered layout code below,scaledwidth=20%]
 
 The code to generate this UI is slightly complex and contains very few relevant pieces. The only truly relevant piece is this block:
 
@@ -635,7 +635,7 @@ ll.setInsets(btn, "auto 0 0 auto");
 
 The result is:
 
-image::img/developer-guide/guibuilder-2-insets-1.png[Button positioned in bottom right using insets]
+image::img/developer-guide/guibuilder-2-insets-1.png[Button positioned in bottom right using insets,scaledwidth=20%]
 
 The only thing new here is this line:
 
@@ -667,7 +667,7 @@ ll.setInsets(btn, "auto auto auto 5mm");
 Resulting in:
 
 .Button vertically centered 5mm from left edge
-image::img/developer-guide/guibuilder-2-insets-2.png[Button vertically centered 5mm from left edge]
+image::img/developer-guide/guibuilder-2-insets-2.png[Button vertically centered 5mm from left edge,scaledwidth=20%]
 
 Move it to the right edge with:
 
@@ -717,7 +717,7 @@ ll.setInsets(tf, "auto")
 This would result in:
 
 .Button's left inset linked to text field
-image::img/developer-guide/guibuilder-2-insets-3.png[Button's left inset linked to text field]
+image::img/developer-guide/guibuilder-2-insets-3.png[Button's left inset linked to text field,scaledwidth=50%]
 
 The two active lines here are the last two:
 
@@ -808,7 +808,7 @@ hi.addComponent(c, button);
 Notice that because of the way gridbag works we didn't provide any terse syntax API for it although it should be possible.
 
 .GridbagLayout sample from the Java tutorial running on Codename One
-image::img/developer-guide/gridbag-layout.png[GridbagLayout sample from the Java tutorial running on Codename One]
+image::img/developer-guide/gridbag-layout.png[GridbagLayout sample from the Java tutorial running on Codename One,scaledwidth=20%]
 
 ==== Group Layout
 
@@ -889,7 +889,7 @@ layout.setVerticalGroup(
 ----
 
 .GroupLayout Matisse generated UI running in Codename One
-image::img/developer-guide/group-layout.png[GroupLayout Matisse generated UI running in Codename One]
+image::img/developer-guide/group-layout.png[GroupLayout Matisse generated UI running in Codename One,scaledwidth=20%]
 
 If you are porting newer Matisse code there are simple changes you can do:
 
@@ -921,7 +921,7 @@ hi.show();
 ----
 
 .MiG layout sample ported to Codename One
-image::img/developer-guide/mig-layout.png[MiG layout sample ported to Codename One]
+image::img/developer-guide/mig-layout.png[MiG layout sample ported to Codename One,scaledwidth=20%]
 
 It should be reasonably easy to port MiG code but you should notice the following:
 
@@ -947,15 +947,15 @@ It generates a `Statemachine` class that contains all the main user GUI interact
 The new GUI builder is a standalone application that you launch from the right click menu by selecting a form as explained below. Here are screenshots of both to help you differentiate:
 
 .The old GUI builder
-image::img/developer-guide/old-gui-builder-sample.png[The old GUI builder]
+image::img/developer-guide/old-gui-builder-sample.png[The old GUI builder,scaledwidth=50%]
 
 .The same UI in the new GUI builder
-image::img/developer-guide/new-gui-builder-sample.png[The new GUI builder]
+image::img/developer-guide/new-gui-builder-sample.png[The new GUI builder,scaledwidth=50%]
 
 As of version 3.7, the new GUI Builder also supports an auto layout mode which allows you to freely position and resize components on a canvas.  This mode is now the default for new GUI forms, and it always uses LayeredLayout as the root layout manager.
 
 .The new GUI builder in auto-layout mode
-image::img/developer-guide/guibuilder-2-screenshot.png[The new GUI builder auto layout mode]
+image::img/developer-guide/guibuilder-2-screenshot.png[The new GUI builder auto layout mode,scaledwidth=50%]
 
 ****
 
@@ -981,45 +981,45 @@ application.
 In NetBeans you need to follow these 4 steps:
 
 .Right click the package select #New# -> #Other#
-image::img/developer-guide/netbeans-gui-builder-step-1.png[Right click the package select New -> Other]
+image::img/developer-guide/netbeans-gui-builder-step-1.png[Right click the package select New -> Other,scaledwidth=50%]
 
 .In the Codename One section select the GUI builder form
-image::img/developer-guide/netbeans-gui-builder-step-2.png[In the Codename One section select the GUI builder form]
+image::img/developer-guide/netbeans-gui-builder-step-2.png[In the Codename One section select the GUI builder form,scaledwidth=50%]
 
 .Type in the name of the form and click finish, you can change the type to be a Container or Dialog
-image::img/developer-guide/netbeans-gui-builder-step-3.png[Type in the name of the form and click finish, you can change the type to be a Container or Dialog]
+image::img/developer-guide/netbeans-gui-builder-step-3.png[Type in the name of the form and click finish, you can change the type to be a Container or Dialog,scaledwidth=50%]
 
 .Launch the GUI builder thru the right click menu on the newly created file
-image::img/developer-guide/netbeans-gui-builder-step-4.png[Launch the GUI builder thru the right click menu on the newly created file]
+image::img/developer-guide/netbeans-gui-builder-step-4.png[Launch the GUI builder thru the right click menu on the newly created file,scaledwidth=50%]
 
 ===== IntelliJ/IDEA
 
 In IntelliJ you need to follow these 3 steps:
 
 .Right click the package select #New# -> #Codename One Form# (or Dialog/Container)
-image::img/developer-guide/intellij-gui-builder-step-1.png[Right click the package select New -> Codename One Form (or Dialog/Container)]
+image::img/developer-guide/intellij-gui-builder-step-1.png[Right click the package select New -> Codename One Form (or Dialog/Container),scaledwidth=50%]
 
 .Type in a name for the new form
-image::img/developer-guide/intellij-gui-builder-step-2.png[Type in a name for the new form]
+image::img/developer-guide/intellij-gui-builder-step-2.png[Type in a name for the new form,scaledwidth=50%]
 
 .Launch the GUI builder thru the right click menu on the newly created file
-image::img/developer-guide/intellij-gui-builder-step-3.png[Launch the GUI builder thru the right click menu on the newly created file]
+image::img/developer-guide/intellij-gui-builder-step-3.png[Launch the GUI builder thru the right click menu on the newly created file,scaledwidth=50%]
 
 ===== Eclipse
 
 In Eclipse you need to follow these 4 steps:
 
 .Right click the package select #New# -> #Other#
-image::img/developer-guide/eclipse-gui-builder-step-1.png[Right click the package select New -> Other]
+image::img/developer-guide/eclipse-gui-builder-step-1.png[Right click the package select New -> Other,scaledwidth=50%]
 
 .In the Codename One section select the GUI builder option
-image::img/developer-guide/eclipse-gui-builder-step-2.png[In the Codename One section select the GUI builder option]
+image::img/developer-guide/eclipse-gui-builder-step-2.png[In the Codename One section select the GUI builder option,scaledwidth=50%]
 
 .Type in the name of the form and click finish, you can change the type to be a Container or Dialog
-image::img/developer-guide/eclipse-gui-builder-step-3.png[Type in the name of the form and click finish, you can change the type to be a Container or Dialog]
+image::img/developer-guide/eclipse-gui-builder-step-3.png[Type in the name of the form and click finish, you can change the type to be a Container or Dialog,scaledwidth=50%]
 
 .Launch the GUI builder thru the right click menu on the newly created file
-image::img/developer-guide/eclipse-gui-builder-step-4.png[Launch the GUI builder thru the right click menu on the newly created file]
+image::img/developer-guide/eclipse-gui-builder-step-4.png[Launch the GUI builder thru the right click menu on the newly created file,scaledwidth=50%]
 
 
 ===== Basic Usage
@@ -1031,17 +1031,17 @@ The GUI builder is controlled via it's main toolbar, notice that your changes wi
 the #Save# button on the right:
 
 .The features of the main toolbar
-image::img/developer-guide/gui-builder-main-toolbar.png[The features of the main toolbar]
+image::img/developer-guide/gui-builder-main-toolbar.png[The features of the main toolbar,scaledwidth=50%]
 
 The sidebar includes the functionality we will be working with most of the time:
 
 .The sidebar options
-image::img/developer-guide/gui-builder-sidebar.png[The sidebar options]
+image::img/developer-guide/gui-builder-sidebar.png[The sidebar options,scaledwidth=50%]
 
 We'll start by selecting the #Component Palette# and dragging a button into the UI:
 
 .You can drag any component you want from the sidebar to the main UI
-image::img/developer-guide/gui-builder-drag-button-1.png[You can drag any component you want from the sidebar to the main UI]
+image::img/developer-guide/gui-builder-drag-button-1.png[You can drag any component you want from the sidebar to the main UI,scaledwidth=50%]
 
 You can then re-arrange the order of the components but since they use the default `FlowLayout` you can't
 position them anywhere you want. We'll discuss arrangement and layout managers in the GUI builder below.
@@ -1050,13 +1050,13 @@ You should have a UI that looks like this when you select the button you placed,
 can modify and the events that you can bind:
 
 .Properties allow you to customize everything about a component
-image::img/developer-guide/gui-builder-properties.png[Properties allow you to customize everything about a component]
+image::img/developer-guide/gui-builder-properties.png[Properties allow you to customize everything about a component,scaledwidth=50%]
 
 You can edit any property by clicking it, this launches the appropriate UI. E.g. for image properties you will
 be presented with an image dialog that allows you to pick an image from the resource file:
 
 .You can edit properties such as the icon property by clicking it, this opens the image selection dialog
-image::img/developer-guide/gui-builder-image-dialog.png[You can edit properties such as the icon property by clicking it, this opens the image selection dialog]
+image::img/developer-guide/gui-builder-image-dialog.png[You can edit properties such as the icon property by clicking it, this opens the image selection dialog,scaledwidth=50%]
 
 TIP: You can add an image to the resource file using the designer tool as covered in
 http://www.codenameone.com/how-do-i---fetch-an-image-from-the-resource-file---add-a-multiimage.html[this video]
@@ -1065,7 +1065,7 @@ For things like setting the text on the component we can use a convenient "long 
 edit the text in place as such:
 
 .Use the long click to edit the text "in place"
-image::img/developer-guide/gui-builder-in-place-edit.png[Use the long click to edit the text "in place"]
+image::img/developer-guide/gui-builder-in-place-edit.png[Use the long click to edit the text "in place",scaledwidth=50%]
 
 ===== Events
 
@@ -1073,7 +1073,7 @@ When a component supports broadcasting events you can bind such events by select
 the events tab and clicking the button matching the event type
 
 .The events tab is listed below supported event types can be bound above
-image::img/developer-guide/gui-builder-events.png[The events tab is listed below supported event types can be bound above]
+image::img/developer-guide/gui-builder-events.png[The events tab is listed below supported event types can be bound above,scaledwidth=50%]
 
 Once an event is bound the IDE will open to the event code e.g.:
 
@@ -1107,33 +1107,33 @@ different layout manager, this allows you to construct very elaborate layouts.
 You can pick a layout manager using this UI:
 
 .Layouts can be picked via the GUI builder UI
-image::img/developer-guide/gui-builder-layouts.png[Layouts can be picked via the GUI builder UI]
+image::img/developer-guide/gui-builder-layouts.png[Layouts can be picked via the GUI builder UI,scaledwidth=50%]
 
 Most layouts support settings that allow you to configure their behavior, e.g. `FlowLayout` supports
 settings such as these that allow you to align the components within it to various locations:
 
 .FlowLayout settings
-image::img/developer-guide/gui-builder-layouts-settings-flowlayout.png[FlowLayout settings]
+image::img/developer-guide/gui-builder-layouts-settings-flowlayout.png[FlowLayout settings,scaledwidth=30%]
 
 `BorderLayout` & `TableLayout` support constraints that allow you to provide additional hints about the components
 within the layout:
 
 .Border layout constraints
-image::img/developer-guide/gui-builder-layouts-constraints-border.png[Border layout constraints]
+image::img/developer-guide/gui-builder-layouts-constraints-border.png[Border layout constraints,scaledwidth=50%]
 
 Mixing these layouts in a hierarchy allows you to produce most UI's.
 
 E.g. one of the most powerful tricks in the new GUI builder is the multi selection mode:
 
 .Multi selection icon
-image::img/developer-guide/gui-builder-multi-select-off.png[Multi selection icon]
+image::img/developer-guide/gui-builder-multi-select-off.png[Multi selection icon,scaledwidth=3%]
 
 When this mode is turned on the icon turns into a cancel icon to cancel that mode. When it's turned on you can
 select multiple components and perform operations on all of them such as changing a property on multiple
 components or enclosing them in a container e.g.:
 
 .When we toggle on multi-select mode and select several components we can then enclose them in a Container
-image::img/developer-guide/gui-builder-enclose-option.png[When we toggle on multi-select mode and select several components we can then enclose them in a Container]
+image::img/developer-guide/gui-builder-enclose-option.png[When we toggle on multi-select mode and select several components we can then enclose them in a Container,scaledwidth=50%]
 
 ===== Underlying XML
 
@@ -1141,7 +1141,7 @@ Saving the project generates an XML file representing the UI into the res direct
 is created in a matching hierarchy in the project under the res/guibuilder directory:
 
 .The java and GUI files in the hierarchy
-image::img/developer-guide/gui-builder-java-and-gui-files.png[The java and GUI files in the hierarchy]
+image::img/developer-guide/gui-builder-java-and-gui-files.png[The java and GUI files in the hierarchy,scaledwidth=50%]
 
 IMPORTANT: If you refactor (rename or move) the java file it's connection with the GUI file will break. You need
 to move/rename both
@@ -1259,7 +1259,7 @@ NOTE: Auto-Layout Mode is built upon the new inset support in LayeredLayout.  Al
 As an example, let's drag a button onto a blank form and see what happens.  The button will be "selected" initially after adding, it so you'll see its outline, and resize handles for adjusting its size and position.  You'll also see four floating labels (above, below, to the left, and to the right) that show the corresponding side's inset values and allow you to adjust them.
 
 .A button selected on the canvas in auto-layout mode.  You can drag it to reposition it, or resize it using the resize handles.
-image::img/developer-guide/guibuilder-2-designer-selected-cmp.png[Selected component in designer allows you to freely drag it to a new position, or resize using the resize handles.]
+image::img/developer-guide/guibuilder-2-designer-selected-cmp.png[Selected component in designer allows you to freely drag it to a new position, or resize using the resize handles.,scaledwidth=20%]
 
 Press the mouse inside the bounds of the button and drag it around to reposition it.  You will notice that the inset labels change to reflect the new inset values.  If you drag the button close to the edge of the form, the corresponding inset value will change to millimetres.  If you move farther away from the edge, it will change to percentage values.
 
@@ -1268,21 +1268,21 @@ Press the mouse inside the bounds of the button and drag it around to reposition
 Let's take a closer look at the inset control (the inset controls are the black buttons that appear to the top, bottom, left, and right of the selected component).
 
 .The inset control allows you to change the inset size and units, toggle it between fixed and flexible, and link it to another component.
-image::img/developer-guide/guibuilder-2-inset-control.png[Inset control]
+image::img/developer-guide/guibuilder-2-inset-control.png[Inset control,scaledwidth=5%]
 
 Each control has three sections:
 
 1. **The inset value drop-down menu**.  This shows the current value of the inset (e.g. 0mm, 25%, auto, etc...).  If you click on this, it will open a menu that will allow you to change the units.  If the inset is currently in millimetres, it will have options for pixels, and percent.  If the inset is in percent, it will have options for pixels and millimetres. Etc..  It also includes a text field to enter a an inset value explicitly.
 +
-image::img/developer-guide/guibuilder-2-insets-dropdown-menu.png[Inset drop-down menu]
-2. **The "Link" Button** image:img/developer-guide/guibuilder-2-link-button-unselected.png[Link button] - If the inset is linked to a reference component, then this button will be highlighted "blue", and hovering over it will highlight the reference component in the UI so that you can clearly see which component it is linked to.  Clicking on this button will open a dialog that will allow you to "break" this link.   You can drag this button over any component in the form to "link".
-3. **The "Lock" Button"** image:img/developer-guide/guibuilder-2-inset-fixed-button.png[Inset fixed button] - This button allows you to toggle the inset between "flexible" (i.e. auto) and "fixed" (i.e. millimetres or percent).
+image::img/developer-guide/guibuilder-2-insets-dropdown-menu.png[Inset drop-down menu,scaledwidth=6%]
+2. **The "Link" Button** image:img/developer-guide/guibuilder-2-link-button-unselected.png[Link button,scaledwidth=6%] - If the inset is linked to a reference component, then this button will be highlighted "blue", and hovering over it will highlight the reference component in the UI so that you can clearly see which component it is linked to.  Clicking on this button will open a dialog that will allow you to "break" this link.   You can drag this button over any component in the form to "link".
+3. **The "Lock" Button"** image:img/developer-guide/guibuilder-2-inset-fixed-button.png[Inset fixed button,scaledwidth=6%] - This button allows you to toggle the inset between "flexible" (i.e. auto) and "fixed" (i.e. millimetres or percent).
 
 ===== Auto Snap
 
 Notice the "auto-snap" checkbox that appears in the top-right corner of the designer.
 
-image::img/developer-guide/guibuilder-2-smart-insets-auto-snap-checkboxes.png[Auto-snap checkbox]
+image::img/developer-guide/guibuilder-2-smart-insets-auto-snap-checkboxes.png[Auto-snap checkbox,scaledwidth=10%]
 
 Auto-snap does exactly what it sounds like:  It automatically snaps two components together when you drag them near each other.  This is handy for linking components together without having to explicitly link them (using the "link" button).  This feature is turned on by default.  If auto-snap is turned off, you can still initiate a "snap" by holding down the ALT/Option key on your keyboard during the drag.
 
@@ -1290,13 +1290,13 @@ Auto-snap does exactly what it sounds like:  It automatically snaps two componen
 
 Beside the "auto-snap" checkbox is another checkbox named "Smart Insets".
 
-image::img/developer-guide/guibuilder-2-smart-insets-auto-snap-checkboxes.png[Smart insets checkbox]
+image::img/developer-guide/guibuilder-2-smart-insets-auto-snap-checkboxes.png[Smart insets checkbox,scaledwidth=10%]
 
 Smart Insets is an experimental feature at this point.  It uses some heuristics during a drag to try to determine how the insets should be linked.  Currently the heuristics are quite basic (it tries to link to the nearest neighbour component in most cases), but we will be working on improving this for future releases.  This feature is turned off by default while it is still being refined.  The goal is to improve this to the point where it *always* makes the correct link choices - at which time you will be able to use the designer without having any knowledge of insets or reference components.  It will *just work*.  In the current version, I generally work with auto-snap "on", and explicitly assign links myself using the "link" button.  This gives me full control of my UI and how it will be resized.  Once you get used to insets and how the links work, it becomes quite easy.
 
 ===== The Widget Control Pad
 
-image::img/developer-guide/guibuilder-2-widget-control-pad.png[Widget control pad]
+image::img/developer-guide/guibuilder-2-widget-control-pad.png[Widget control pad,scaledwidth=10%]
 
 When a component is selected, you should see a black floating panel appear in the lower right of the screen.
 
@@ -1318,11 +1318,11 @@ You can also change the layout of subcontainers to another classical layout mana
 
 Drag the button (that was previously on the form) over that container, and you should see a drop-zone become highlighted.
 
-image::img/developer-guide/guibuilder-2-subcontainer-add-child.png[Dropping container on child container with box layout y]
+image::img/developer-guide/guibuilder-2-subcontainer-add-child.png[Dropping container on child container with box layout y,scaledwidth=25%]
 
 You can drop the button directly there.  You can As you drag more components into the sub-container, you'll see them automatically laid out vertically.
 
-image::img/developer-guide/guibuilder-2-subcontainer-add-child-2.png[Box Layout Y dropping 2nd child]
+image::img/developer-guide/guibuilder-2-subcontainer-add-child-2.png[Box Layout Y dropping 2nd child,scaledwidth=25%]
 
 ===== The Canvas Resize Tool
 

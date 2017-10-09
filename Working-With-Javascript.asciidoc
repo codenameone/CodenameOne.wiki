@@ -245,7 +245,7 @@ If your application crashes and you don't have a clue where to begin, follow the
 4. Step through each exception until you reach the one you are interested in.  Chrome will then show you a stack trace that includes the name of the Java source file and line numbers.
 +
 .Debugging using Chrome tools
-image::img/developer-guide/chrome-debugger.png[Debugging using Chrome tools]
+image::img/developer-guide/chrome-debugger.png[Debugging using Chrome tools,scaledwidth=50%]
 
 
 [id="third_party_libs", reftext="Including Third-Party Javascript Libraries"]
