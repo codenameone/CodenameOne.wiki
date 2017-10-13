@@ -159,7 +159,7 @@ Codename One, we try to keep this list up to date but the very nature of theme c
 |Combo image to use instead of Codename One drawing it on its own
 
 |commandBehavior
-|Indicates how commands should act, as a touch menu, native menu etc. Possible values:
+|Deprecated: Don't use this constant as it conflicts with the `Toolbar`. Indicates how commands should act, as a touch menu, native menu etc. Possible values:
 SoftKey, Touch, Bar, Title, Right, Native
 
 |ComponentGroupBool
