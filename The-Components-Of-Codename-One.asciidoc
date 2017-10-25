@@ -2973,6 +2973,12 @@ Picker timePicker = new Picker();
 timePicker.setType(Display.PICKER_TYPE_TIME);
 Picker stringPicker = new Picker();
 stringPicker.setType(Display.PICKER_TYPE_STRINGS);
+Picker durationPicker = new Picker();
+durationPicker.setType(Display.PICKER_TYPE_DURATION);
+Picker minuteDurationPicker = new Picker();
+minuteDurationPicker.setType(Display.PICKER_TYPE_DURATION_MINUTES);
+Picker hourDurationPicker = new Picker();
+hourDurationPicker.setType(Display.PICKER_TYPE_DURATION_HOURS);
 
 datePicker.setDate(new Date());
 dateTimePicker.setDate(new Date());
@@ -2981,7 +2987,9 @@ stringPicker.setStrings("A Game of Thrones", "A Clash Of Kings", "A Storm Of Swo
         "A Dance With Dragons", "The Winds of Winter", "A Dream of Spring");
 stringPicker.setSelectedString("A Game of Thrones");
 
-hi.add(datePicker).add(dateTimePicker).add(timePicker).add(stringPicker);
+hi.add(datePicker).add(dateTimePicker).add(timePicker)
+  .add(stringPicker).add(durationPicker)
+  .add(minuteDurationPicker).add(hourDurationPicker);
 hi.show();
 ----
 
@@ -3006,6 +3014,15 @@ image::img/developer-guide/components-picker-strings-android.png[String picker o
 
 .Time picker on the Android device
 image::img/developer-guide/components-picker-time-android.png[Time picker on the Android device,scaledwidth=20%]
+
+.Duration picker on Android device
+image::img/developer-guide/components-picker-duration-android.png[Duration picker on Android device,scaledwidth=20%]
+
+.Hours Duration picker on Android device
+image::img/developer-guide/components-picker-duration-hours-android.png[Hours Duration picker on Android device,scaledwidth=20%]
+
+.Minutes Duration picker on Android device
+image::img/developer-guide/components-picker-duration-minutes-android.png[Minutes Duration picker on Android device,scaledwidth=20%]
 
 The text displayed by the picker on selection is generated automatically by the `updateValue()` method. You can override it to display a custom formatted value and call `setText(String)` with the correct display string.
 
