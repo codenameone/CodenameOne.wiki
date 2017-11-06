@@ -28,7 +28,7 @@ Here is the current list of supported arguments, notice that build hints are add
 |Maps to android:installLocation manifest entry defaults to auto. Can also be set to internalOnly or preferExternal.
 
 |android.gradle
-|true/false defaults to false prior to 3.3 and true after. Uses Gradle instead of Ant to build the Android app
+|Deprecated, this mode is no longer supported. true/false defaults to false prior to 3.3 and true after. Uses Gradle instead of Ant to build the Android app
 
 |android.xapplication
 |defaults to an empty string. Allows developers of native Android code to add text within the application block to define things such as widgets, services etc.
