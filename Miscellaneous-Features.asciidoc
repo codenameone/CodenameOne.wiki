@@ -1458,7 +1458,3 @@ native/internal_tmp/
 /out/
 atlassian-ide-plugin.xml
 ----
-
-=== Finally
-
-This is by no means the final version of this. These sort of files tend to change over time as more functionality (e.g. Kotlin support) makes its way into Codename One or the respective IDE's. This can also be impacted by your OS or IDE plugin. Notice I excluded `.DS_Store` which is a file Mac OS sometimes creates but I didn't exclude `Thumbs.db` because I don't use Windows as much.
