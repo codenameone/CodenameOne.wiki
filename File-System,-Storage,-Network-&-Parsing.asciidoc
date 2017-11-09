@@ -52,7 +52,7 @@ The sample code below demonstrates listing the content of the storage, adding/vi
 ----
 Toolbar.setGlobalToolbar(true);
 Form hi = new Form("Storage", new BoxLayout(BoxLayout.Y_AXIS));
-hi.getToolbar().addCommandToRightBar("+", null, (e) -> {
+hi.getToolbar().addCommandToRightBar("+", null, e -> {
     TextField tf = new TextField("", "File Name", 20, TextField.ANY);
     TextArea body = new TextArea(5, 20);
     body.setHint("File Body");
@@ -60,7 +60,7 @@ hi.getToolbar().addCommandToRightBar("+", null, (e) -> {
     Command cancel = new Command("Cancel");
     Command result = Dialog.show("File Name", BorderLayout.north(tf).add(BorderLayout.CENTER, body), ok, cancel);
     if(ok == result) {
-        try(OutputStream os = Storage.getInstance().createOutputStream(tf.getText())) {
+        try(OutputStream os = Storage.getInstance().createOutputStream(tf.getText());) {
             os.write(body.getText().getBytes("UTF-8"));
             createFileEntry(hi, tf.getText());
             hi.getContentPane().animateLayout(250);
@@ -69,7 +69,6 @@ hi.getToolbar().addCommandToRightBar("+", null, (e) -> {
         }
     }
 });
-
 for(String file : Storage.getInstance().listEntries()) {
     createFileEntry(hi, file);
 }
@@ -84,15 +83,15 @@ private void createFileEntry(Form hi, String file) {
    Container content = BorderLayout.center(fileField);
    int size = Storage.getInstance().entrySize(file);
    content.add(BorderLayout.EAST, BoxLayout.encloseX(new Label(size + "bytes"), delete, view));
-   delete.addActionListener((e) -> {
+   delete.addActionListener(e -> {
        Storage.getInstance().deleteStorageFile(file);
        content.setY(hi.getWidth());
        hi.getContentPane().animateUnlayoutAndWait(150, 255);
        hi.removeComponent(content);
        hi.getContentPane().animateLayout(150);
    });
-   view.addActionListener((e) -> {
-       try(InputStream is = Storage.getInstance().createInputStream(file)) {
+   view.addActionListener(e -> {
+       try(InputStream is = Storage.getInstance().createInputStream(file);) {
            String s = Util.readToString(is, "UTF-8");
            Dialog.show(file, s, "OK", null);
        } catch(IOException err) {
@@ -102,7 +101,6 @@ private void createFileEntry(Form hi, String file) {
    hi.add(content);
 }
 ----
-
 
 .List of files within the storage
 image::img/developer-guide/storage-list.png[List of files within the storage,scaledwidth=20%]
@@ -642,7 +640,7 @@ public class UploadServlet extends HttpServlet {
             throws ServletException, IOException {
         Collection<Part> parts = req.getParts();
         Part data = parts.iterator().next();
-        try(InputStream is = data.getInputStream()) {}
+        try(InputStream is = data.getInputStream();) {}
             // store or do something with the input stream
         }
     }
@@ -666,7 +664,7 @@ To parse a CSV just use the https://www.codenameone.com/javadoc/com/codename1/io
 ----
 Form hi = new Form("CSV Parsing", new BorderLayout());
 CSVParser parser = new CSVParser();
-try(Reader r = new CharArrayReader("1997,Ford,E350,\"Super, \"\"luxurious\"\" truck\"".toCharArray())) {
+try(Reader r = new CharArrayReader("1997,Ford,E350,\"Super, \"\"luxurious\"\" truck\"".toCharArray());) {
     String[][] data = parser.parse(r);
     String[] columnNames = new String[data[0].length];
     for(int iter=  0 ; iter < columnNames.length ; iter++) {
@@ -788,7 +786,7 @@ We will place that into a file named "anapioficeandfire.json" in the src directo
 ----
 Form hi = new Form("JSON Parsing", new BoxLayout(BoxLayout.Y_AXIS));
 JSONParser json = new JSONParser();
-try(Reader r = new InputStreamReader(Display.getInstance().getResourceAsStream(getClass(), "/anapioficeandfire.json"), "UTF-8")) {
+try(Reader r = new InputStreamReader(Display.getInstance().getResourceAsStream(getClass(), "/anapioficeandfire.json"), "UTF-8");) {
     Map<String, Object> data = json.parseJSON(r);
     java.util.List<Map<String, Object>> content = (java.util.List<Map<String, Object>>)data.get("root"); // <1>
     for(Map<String, Object> obj : content) { // <2>
@@ -1270,6 +1268,121 @@ Since this is implemented natively in JavaScript we need a different abstraction
 - It doesn't support image adapters and instead uses a simplified resize rule. Image adapters work on `URLImage` since we have a lot of control in that class. However, in the browser our control is limited and so an adapter won't work.
 
 If you do use this approach it would be far more efficient when running in the JavaScript port and will make better use of caching in most OS's.
+
+=== Rest API
+
+The `Rest` API makes it easy to invoke a restfull webservice without many of the nuances of `ConnectionRequest`. You can use it to define the HTTP method and start building based on that. So if I want to get a parsed JSON result from a URL you could do:
+
+[source,java]
+----
+Map<String, Object> jsonData = Rest.get(myUrl).getAsJsonMap();
+----
+
+For a lot of REST requests this will fail because we need to add an HTTP header indicating that we accept JSON results. We have a special case support for that:
+
+[source,java]
+----
+Map<String, Object> jsonData = Rest.get(myUrl).acceptJson().getAsJsonMap();
+----
+
+We can also do POST requests just as easily:
+
+[source,java]
+----
+Map<String, Object> jsonData = Rest.post(myUrl).body(bodyValueAsString).getAsJsonMap();
+----
+
+Notice the usage of post and the body builder method. There are MANY methods in the builder class that cover pretty much everything you would expect and then some when it comes to the needs of rest services.
+
+I changed the code in the kitchen sink webservice sample to use this API. I was able to make it shorter and more readable without sacrificing anything.
+
+==== Rest in Practice - Twilio
+
+The best way to explain the usage of this API is via a concrete "real world" example. Twilio provides many great telephony oriented webservices to developers. One of those is an SMS sending webservice which can be useful for things such as "device activation".
+
+To get started you would need to signup to http://twillo.com/[Twilio] and have the following 3 variable values:
+
+[source,java]
+----
+String accountSID = "----------------";
+String authToken = "---------------";
+String fromPhone = "your Twilio phone number here";
+----
+
+TIP: You can open a trial Twilio account and it just tags all of your SMS's. Notice you would need to use a US based number if you don't want to pay
+
+We can now send hello world as an SMS to the end user. Once this is in place sending an SMS via REST is just a matter of using the `Rest` API:
+
+[source,java]
+----
+Response<Map> result = Rest.post("https://api.twilio.com/2010-04-01/Accounts/" + accountSID + "/Messages.json").
+        queryParam("To", destinationPhone).
+        queryParam("From", fromPhone).
+        queryParam("Body", "Hello World").
+        basicAuth(accountSID, authToken)).
+        getAsJsonMap();
+----
+
+Notice that this is equivalent of this "curl" command:
+
+----
+curl 'https://api.twilio.com/2010-04-01/Accounts/[accountSID]/Messages.json' -X POST \
+--data-urlencode 'To=[destinationPhone]' \
+--data-urlencode 'From=[fromPhone]' \
+--data-urlencode 'Body=Hello World' \
+-u [accountSID]:[AuthToken]
+----
+
+That's pretty cool as the curl command maps almost directly to the `Rest` API call!
+
+What we do here is actually pretty trivial, we open a connection the the api messages URL. We add arguments to the body of the post request and define the basic authentication data.
+
+The result is in JSON form we mostly ignore it since it isn't that important but it might be useful for error handling. This is a sample response (redacted keys):
+
+[source,javascript]
+----
+{
+    "sid": "[sid value]",
+    "date_created": "Sat, 09 Sep 2017 19:47:30 +0000",
+    "date_updated": "Sat, 09 Sep 2017 19:47:30 +0000",
+    "date_sent": null,
+    "account_sid": "[sid value]",
+    "to": "[to phone number]",
+    "from": "[from phone number]",
+    "messaging_service_sid": null,
+    "body": "Sent from your Twilio trial account - Hello World",
+    "status": "queued",
+    "num_segments": "1",
+    "num_media": "0",
+    "direction": "outbound-api",
+    "api_version": "2010-04-01",
+    "price": null,
+    "price_unit": "USD",
+    "error_code": null,
+    "error_message": null,
+    "uri": "/2010-04-01/Accounts/[sid value]/Messages/SMe802d86b9f2246989c7c66e74b2d84ef.json",
+    "subresource_uris": {
+        "media": "/2010-04-01/Accounts/[sid value]/Messages/[message value]/Media.json"
+    }
+}
+----
+
+Notice the error message entry which is null meaning there was no error, if there was an error we'd have a message there or an error code that isn't in the 200-210 range.
+
+This should display an error message to the user if there was a problem sending the SMS:
+
+[source,java]
+----
+if(result.getResponseData() != null) {
+    String error = (String)result.getResponseData().get("error_message");
+    if(error != null) {
+        ToastBar.showErrorMessage(error);
+    }
+} else {
+    ToastBar.showErrorMessage("Error sending SMS: " + result.getResponseCode());
+}
+----
+
 
 === Webservice Wizard
 

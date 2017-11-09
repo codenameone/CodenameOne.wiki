@@ -685,3 +685,153 @@ The behavior of the app during its suspended state is very OS specific but all O
 This means you should stop all of the "expensive" operations such as networking, GPS etc. when the `stop()` method is invoked and potentially restore them when `start()` is invoked.
 
 You can simulate suspend/resume in the simulator menu, this won't simulate the OS killing of your app but will allow you to debug the logic in the `start()`/`stop()` methods.
+
+
+=== Kotlin
+
+Codename One is primarily geared to Java developers. However, in recent years Kotlin has shown itself as an interesting option for developers especially within the Android community. With that in mind we decided to integrate support for Kotlin into Codename One.
+
+NOTE: Kotlin support is still in beta. It should be stable as Kotlin compiles to Java bytcode and thus benefits from years of development in Codename One
+
+To use Kotlin with Codename One you will need the following:
+
+- You need to use IntelliJ/IDEA - Currently only the IDEA version of the Codename One plugin has Kotlin support
+- You need to install the Kotlin support libraries from the extension manager tool in Codename One Preferences
+- Don't use the project conversion tools or accept the warning that the project isn't a Kotlin project. We do our own build process
+- Warnings and errors aren't listed correctly and a build that claimed to have 2 errors actually passed...
+- This will increase your jar size by roughly 730kb which might make it harder for free tier users
+
+You can install the Kotlin libraries which are required for compilation by using the extension manager.
+
+In the right click menu select #Codename One# -> #Codename One Preferences#.
+
+Select #Extensions# type in `kotlin` and install. Then right click the project select #Codename One# -> #Refresh Libs#.
+
+==== Hello Kotlin
+
+Due to the way Kotlin works you can just create a regular Java project and convert sources to Kotlin. You can mix Java and Kotlin code without a problem and Codename One would "just work".
+
+The hello world Java source file looks like this (removed some comments and whitespace):
+
+[source,java]
+----
+public class MyApplication {
+    private Form current;
+    private Resources theme;
+
+    public void init(Object context) {
+        theme = UIManager.initFirstTheme("/theme");
+        Toolbar.setGlobalToolbar(true);
+        Log.bindCrashProtection(true);
+    }
+
+    public void start() {
+        if(current != null){
+            current.show();
+            return;
+        }
+        Form hi = new Form("Hi World", BoxLayout.y());
+        hi.add(new Label("Hi World"));
+        hi.show();
+    }
+
+    public void stop() {
+        current = getCurrentForm();
+        if(current instanceof Dialog) {
+            ((Dialog)current).dispose();
+            current = getCurrentForm();
+        }
+    }
+
+    public void destroy() {
+    }
+}
+----
+
+When you select that file and select the menu option #Code# -> #Convert Java file to Kotlin File# you should get this:
+
+[source,kotlin]
+----
+class MyApplication {
+    private var current: Form? = null
+    private var theme: Resources? = null
+
+    fun init(context: Any) {
+        theme = UIManager.initFirstTheme("/theme")
+        Toolbar.setGlobalToolbar(true)
+        Log.bindCrashProtection(true)
+    }
+
+    fun start() {
+        if (current != null) {
+            current!!.show()
+            return
+        }
+        val hi = Form("Hi World", BoxLayout.y())
+        hi.add(Label("Hi World"))
+        hi.show()
+    }
+
+    fun stop() {
+        current = getCurrentForm()
+        if (current is Dialog) {
+            (current as Dialog).dispose()
+            current = getCurrentForm()
+        }
+    }
+
+    fun destroy() {
+    }
+}
+----
+
+That's pretty familiar. The problem is that there are two bugs in the automatic conversion... That is the code for Kotlin behaves differently from standard Java.
+
+The first problem is that Kotlin classes are final unless declared otherwise so we need to add the open keyword before the class declaration as such:
+
+[source,kotlin]
+----
+open class MyApplication
+----
+
+This is essential as the build server will fail with weird errors related to instanceof so pay attention...
+
+The second problem is that arguments are non-null by default. The `init` method might have a null argument which isn't used... So this fails with an exception. The solution is to add a question mark to the end of the call: `fun init(context: Any?)`.
+
+So the full working sample is:
+
+[source,kotlin]
+----
+open class MyApplication {
+    private var current: Form? = null
+    private var theme: Resources? = null
+    fun init(context: Any?) {
+        theme = UIManager.initFirstTheme("/theme")
+        Toolbar.setGlobalToolbar(true)
+        Log.bindCrashProtection(true)
+    }
+
+    fun start() {
+        if (current != null) {
+            current!!.show()
+            return
+        }
+        val hi = Form("Hi World", BoxLayout.y())
+        hi.add(Label("Hi World"))
+        hi.show()
+    }
+
+    fun stop() {
+        current = getCurrentForm()
+        if (current is Dialog) {
+            (current as Dialog).dispose()
+            current = getCurrentForm()
+        }
+    }
+
+    fun destroy() {
+    }
+}
+----
+
+Once all of that is in place Kotlin should just work. This should be possible for additional JVM languages in the future.

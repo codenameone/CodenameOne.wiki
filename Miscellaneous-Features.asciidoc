@@ -1344,3 +1344,121 @@ protected void initComponent() {
 ----
 
 Once this is enabled you can set the cursor over a specific region using `cmp.setCursor()` which accepts one of the cursor constants defined in `Component`.
+
+
+=== Working With GIT
+
+Working with GIT for storing Codename One projects isn't exactly a feature but since it is so ubiquitous we think it's important to have a common guideline.
+
+When we first started committing to git we used something like this for netbeans projects:
+
+----
+
+*.jar
+nbproject/private/
+build/
+dist/
+lib/CodenameOne_SRC.zip
+----
+
+Removing the jars, build, private folder etc. makes a lot of sense but there are a few nuances that are missing here...
+
+==== cn1lib's
+
+You will notice we excluded the jars which are stored under lib and we exclude the Codename One source zip. But I didn't exclude cn1libs... That was an omission since the original project we committed didn't have cn1libs. But should we commit a binary file to git?
+
+I don't know.  Generally git isn't very good with binaries but cn1libs make sense. In another project that did have a cn1lib I did this:
+
+----
+
+*.jar
+nbproject/private/
+build/
+dist/
+lib/CodenameOne_SRC.zip
+lib/impl/
+native/internal_tmp/
+----
+
+The important lines are `lib/impl/` and  `native/internal_tmp/`. Technically cn1libs are just zips. When you do a refresh libs they unzip into the right directories under `lib/impl` and `native/internal_tmp`. By excluding these directories we can remove duplicates that can result in conflicts.
+
+==== Resource Files
+
+Committing the res file is a matter of personal choice. It is committed in the git ignore files above but you can remove it. The res file is at risk of corruption and in that case having a history we can refer to, matters a lot.
+
+But the resource file is a bit of a problematic file. As a binary file if we have a team working with it the conflicts can be a major blocker. This was far worse with the old GUI builder, that was one of the big motivations of moving into the new GUI builder which works better for teams.
+
+Still, if you want to keep an eye of every change in the resource file you can switch on the #File# -> #XML Team Mode# which should be on by default. This mode creates a file hierarchy under the `res` directory to match the res file you opened. E.g. if you have a file named `src/theme.res` it will create a matching `res/theme.xml` and also nest all the images and resources you use in the res directory.
+
+That's very useful as you can edit the files directly and keep track of every file in git. However, this has two big drawbacks:
+
+- It's flaky - while this mode works it never reached the stability of the regular res file mode
+- It conflicts - the simulator/device are oblivious to this mode. So if you fetch an update you also need to update the res file and you might still have conflicts related to that file
+
+Ultimately both of these issues shouldn't be a deal breaker. Even though this mode is a bit flaky it's better than the alternative as you can literally "see" the content of the resource file. You can easily revert and reapply your changes to the res file when merging from git, it's tedious but again not a deal breaker.
+
+==== Eclipse Version
+
+Building on the gitignore we have for NetBeans the eclipse version should look like this:
+
+----
+
+.DS_Store
+*.jar
+build/
+dist/
+lib/impl/
+native/internal_tmp/
+.metadata
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*.zip
+*~.nib
+local.properties
+.settings/
+.loadpath
+.recommenders
+.externalToolBuilders/
+*.launch
+*.pydevproject
+.cproject
+.factorypath
+.buildpath
+.project
+.classpath
+----
+
+==== IntelliJ/IDEA
+
+----
+
+.DS_Store
+*.jar
+build/
+dist/
+lib/impl/
+native/internal_tmp/
+*.zip
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/dictionaries
+.idea/**/dataSources/
+.idea/**/dataSources.ids
+.idea/**/dataSources.xml
+.idea/**/dataSources.local.xml
+.idea/**/sqlDataSources.xml
+.idea/**/dynamic.xml
+.idea/**/uiDesigner.xml
+.idea/**/gradle.xml
+.idea/**/libraries
+*.iws
+/out/
+atlassian-ide-plugin.xml
+----
+
+=== Finally
+
+This is by no means the final version of this. These sort of files tend to change over time as more functionality (e.g. Kotlin support) makes its way into Codename One or the respective IDE's. This can also be impacted by your OS or IDE plugin. Notice I excluded `.DS_Store` which is a file Mac OS sometimes creates but I didn't exclude `Thumbs.db` because I don't use Windows as much.

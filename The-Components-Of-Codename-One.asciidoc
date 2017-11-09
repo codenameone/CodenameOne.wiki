@@ -546,6 +546,137 @@ cnt.add(ClearableTextField.wrap(myTextField));
 
 You can also specify the size of the clear icon if you wish. This is technically just a `Container` with the text field style and a button to clear the text at the edge.
 
+=== TextComponent
+
+When building input forms we sometimes want to adapt to the native OS behavior and create a UI that's a bit more distinct to the native OS. `TextField` and `TextArea` are very low level, you can create an Android style UI with such components but it might look out of place in iOS.
+
+E.g. this is how most of us would expect the UI to look on iOS and Android respectively:
+
+.Text Input on iOS
+image::img/developer-guide/pixel-perfect-text-field-reasonable-on-ios.png[TextModeLayout on iOS,scaledwidth=30%]
+
+.Text Input on Android
+image::img/developer-guide/pixel-perfect-text-field-android-codenameone-font.png[TextModeLayout on Android with the same code,scaledwidth=30%]
+
+Doing this with text fields is possible but would require code that looks a bit different and jumps through hoops. `TextComponent` allows this exact UI without forcing developers to write OS specific code:
+
+[source,java]
+----
+TextModeLayout tl = new TextModeLayout(3, 2);
+Form f = new Form("Pixel Perfect", tl);
+TextComponent title = new TextComponent().label("Title");
+TextComponent price = new TextComponent().label("Price");
+TextComponent location = new TextComponent().label("Location");
+TextComponent description = new TextComponent().label("Description").multiline(true);
+
+f.add(tl.createConstraint().horizontalSpan(2), title);
+f.add(tl.createConstraint().widthPercentage(30), price);
+f.add(tl.createConstraint().widthPercentage(70), location);
+f.add(tl.createConstraint().horizontalSpan(2), description);
+f.setEditOnShow(title.getField());
+f.show();
+----
+
+TIP: This code uses the `TextModeLayout` which is discussed in the layouts section
+
+The text component uses a builder approach to set various values e.g.:
+
+[source,java]
+----
+TextComponent t = new TextComponent().
+    text("This appears in the text field").
+    hint("This is the hint").
+    label("This is the label").
+    multiline(true);
+----
+
+The code is pretty self explanatory and more convenient than typical setters/getters. It automatically handles the floating hint style of animation when running on Android.
+
+==== Error Handling
+
+The validator class supports text component and it should "just work". But the cool thing is that it uses the material design convention for error handling!
+
+So if we add to the sample above a `Validator`:
+
+[source,java]
+----
+Validator val = new Validator();
+val.addConstraint(title, new LengthConstraint(2));
+val.addConstraint(price, new NumericConstraint(true));
+----
+
+You would see something that looks like this on Android:
+
+.Error handling when the text is blank
+image::img/developer-guide/pixel-perfect-text-field-error-handling-blank.png[Error handling when the text is blank,scaledwidth=30%]
+
+.Error handling when there is some input (notice red title label)
+image::img/developer-guide/pixel-perfect-text-field-error-handling-text.png[Error handling when there is some input (notice red title label),scaledwidth=30%]
+
+.On iOS the situation hasn't changed much yet
+image::img/developer-guide/pixel-perfect-text-field-error-handling-on-ios.png[On iOS the situation hasn't changed much yet,scaledwidth=30%]
+
+The underlying system is the `errorMessage` method which you can chain like the other methods on `TextComponent` as such:
+
+[source,java]
+----
+TextComponent tc = new TextComponent().
+    label("Input Required").
+    errorMessage("Input is essential in this field");
+----
+
+
+==== InputComponent & PickerComponent
+
+To keep the code common and generic we use the `InputComponent` abstract base class and derive the other classes from that. `PickerComponent` is currently the only other option.
+
+A picker can work with our existing sample using code like this:
+
+[source,java]
+----
+TextModeLayout tl = new TextModeLayout(3, 2);
+Form f = new Form("Pixel Perfect", tl);
+TextComponent title = new TextComponent().label("Title");
+TextComponent price = new TextComponent().label("Price");
+TextComponent location = new TextComponent().label("Location");
+PickerComponent date = PickerComponent.createDate(new Date()).label("Date");
+TextComponent description = new TextComponent().label("Description").multiline(true);
+Validator val = new Validator();
+val.addConstraint(title, new LengthConstraint(2));
+val.addConstraint(price, new NumericConstraint(true));
+f.add(tl.createConstraint().widthPercentage(60), title);
+f.add(tl.createConstraint().widthPercentage(40), date);
+f.add(location);
+f.add(price);
+f.add(tl.createConstraint().horizontalSpan(2), description);
+f.setEditOnShow(title.getField());
+f.show();
+----
+
+This produces the following which looks pretty standard:
+
+.Picker component taking place in iOS
+image::img/developer-guide/pixel-perfect-text-field-picker-ios.png[Picker component taking place in iOS,scaledwidth=30%]
+
+.And in Android
+image::img/developer-guide/pixel-perfect-text-field-picker-android.png[And in Android,scaledwidth=30%]
+
+The one tiny thing you should notice with the `PickerComponent` is that we don't construct the picker component using `new PickerComponent()`. Instead we use create methods such as `PickerComponent.createDate(new Date())`. The reason for that is that we have many types of pickers and it wouldn't make sense to have one constructor.
+
+==== Underlying Theme Constants & UIID's
+
+These varying looks are implemented via a combination of layouts, theme constants and UIID's. The most important UIID's are: `TextComponent`, `FloatingHint` & `TextHint`.
+
+There are several theme constants related that can manipulate some pieces of this functionality:
+
+- `textComponentErrorColor` a hex RGB color which defaults to null in which case this has no effect. When defined this will change the color of the border and label to the given color to match the material design styling. This implements the red border underline in cases of error and the label text color change
+
+- `textComponentOnTopBool` toggles the on top mode which makes things look like they do on Android. This defaults to true on Android and false on other OS's. This can also be manipulated via the `onTopMode(boolean)` method in `InputComponent` however the layout will only use the theme constant
+
+- `textComponentAnimBool` toggles the animation mode which again can be manipulated by a method in `InputComponent`. If you want to keep the UI static without the floating hint effect set this to false. Notice this defaults to true only on Android
+
+ - `textComponentFieldUIID`  sets the UIID of the text field to something other than `TextField` this is useful for platforms such as iOS where the look of the text field is different within the text component. This allows us to make the background of the text field transparent when it's within the `TextComponent` and make it different from the regular text field
+
 
 [[button-section]]
 === Button
@@ -587,9 +718,62 @@ hi.add(b);
 b.addActionListener((e) -> Log.p("Clicked"));
 ----
 
-
 .Button styled to look like a link
 image::img/developer-guide/components-link-button.png[Button styled to look like a link,scaledwidth=40%]
+
+==== Uppercase Buttons
+
+Buttons on Android's material design UI use upper case styling which isn't the case for iOS. To solve this we have the method `setCapsText(boolean)` in `Button` which has the corresponding `isCapsText`, `isCapsTextDefault` & `setCapsTextDefault(boolean)`. This is pretty core to Codename One so to prevent this from impacting everything unless you explicitly invoke `setCapsText(boolean)` the default value of `true` will only apply when the UIID is `Button`, `RaisedButton` or for the builtin `Dialog` buttons.
+
+We also have a theme constant: `capsButtonTextBool`. This constant controls caps text behavior from the theme and is set to true in the Android native theme.
+
+==== Raised Button
+
+Raised button is a style of button that's available on Android and used to highlight an important action within a form. To confirm with the material design UI guidelines you might want to leverage a raised button UI element on Android but use a regular button everywhere else.
+
+First we need to know whether a raised button exists in the theme. So on Android this will return true but on other OS's it will return false. A potential future update might make another platform true based on UI guidelines in other OS's.
+
+For this purpose we've got the theme constant `hasRaisedButtonBool` which will return true on Android but will be false elsewhere. You can use it like this:
+
+[source,java]
+----
+if(UIManager.getInstance().isThemeConstant("hasRaisedButtonBool", false)) {
+    // that means we can use a raised button
+}
+----
+
+To enable this we have the `RaisedButton` UIID that derives from `Button` and will act like it except for the places where `hasRaisedButtonBool` is true in which case it will look like this:
+
+.Raised and flat button in simulator
+image::img/developer-guide/raised-flat-buttons.png[Raised and flat button in simulator]
+
+Notice that you can easily customize the colors of these buttons now since the border respects user colors...
+
+In this case I just set the background color to purple and the foreground to white:
+
+.Purple raised button
+image::img/developer-guide/raised-flat-buttons-purple.png[Purple raised button]
+
+[source,java]
+----
+Form f = new Form("Pixel Perfect", BoxLayout.y());
+Button b = new Button("Raised Button", "RaisedButton");
+Button r = new Button("Flat Button");
+f.add(b);
+f.add(r);
+f.show();
+----
+
+==== Ripple Effect
+
+The ripple effect in material design highlights the location of the finger and grows as a circle to occupy the full area of the component as the user presses the button.
+
+We have the ability to perform a ripple effect by darkening the touched area and growing that in a quick animation.
+
+Ripple effect can be applied to any component but we currently only have it turned on for buttons on Android which also applies to things like title commands, side menu elements etc. This might not apply at this moment to lead components like multi-buttons but that might change in the future.
+
+`Component` has a property to enable the ripple effect `setRippleEffect(boolean)` and the corresponding `isRippleEffect()`. You can turn it on or off individually in the component level. However, `Button` has static `setButtonRippleEffectDefault(boolean)` and `isButtonRippleEffectDefault()`. These allow us to define the default behavior for all the buttons and that can be configured via the theme constant `buttonRippleBool` which is currently on by default on the native Android theme.
+
 
 === CheckBox/RadioButton
 
@@ -1811,6 +1995,28 @@ image::img/developer-guide/components-table-multiline-portrait.png[Multiline tab
 
 .Multiline table cell in landscape mode. Notice the cell row count adapts seamlessly
 image::img/developer-guide/components-table-multiline-landscape.png[Multiline table cell in landscape mode. Notice the cell row count adapts seamlessly,scaledwidth=20%]
+
+==== Sorting Tables
+
+Sorting tables by clicking the titles is something that should generally work out of the box by using an API like `setSortSupported(true)`.
+
+[source,java]
+----
+Form hi = new Form("Table", new BorderLayout());
+TableModel model = new DefaultTableModel(new String[] {"Col 1", "Col 2", "Col 3"}, new Object[][] {
+    {"Row 1", "Row A", 1},
+    {"Row 2", "Row B", 4},
+    {"Row 3", "Row C", 7.5},
+    {"Row 4", "Row D", 2.24},
+    });
+Table table = new Table(model);
+table.setSortSupported(true);
+hi.add(BorderLayout.CENTER, table);
+hi.add(NORTH, new Button("Button"));
+hi.show();
+----
+
+Notice this works with numbers, Strings and might work with dates but you can generally support any object type by overriding the method `protected Comparator createColumnSortComparator(int column)` which should return a comparator for your custom object type in the column.
 
 [[tree-section]]
 === Tree

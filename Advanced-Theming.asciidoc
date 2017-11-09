@@ -243,6 +243,9 @@ SoftKey, Touch, Bar, Title, Right, Native
 |globalToobarBool
 |Indicates that the Toolbar API should be on/off by default for all forms
 
+|hasRaisedButtonBool
+|Is true in platforms where the theme has the `RaisedButton` UIID defined. This is currently only true in the native Android theme to allow some material design guidelines
+
 |hideBackCommandBool
 |Hides the back command from the side menu when possible
 
@@ -521,6 +524,18 @@ SoftKey, Touch, Bar, Title, Right, Native
 
 |textCmpVAlignInt
 |The vertical alignment of the text component: TOP = 0, CENTER = 4, BOTTOM = 2
+
+|textComponentErrorColor
+|A hex RGB color which defaults to null in which case this has no effect. When defined this will change the color of the border and label to the given color to match the material design styling. This implements the red border underline in cases of error and the label text color change
+
+|textComponentOnTopBool
+|Toggles the on top mode which makes things look like they do on Android. This defaults to true on Android and false on other OS's. This can also be manipulated via the `onTopMode(boolean)` method in `InputComponent` however the layout will only use the theme constant
+
+|textComponentAnimBool
+|toggles the animation mode which again can be manipulated by a method in `InputComponent`. If you want to keep the UI static without the floating hint effect set this to false. Notice this defaults to true only on Android
+
+|textComponentFieldUIID
+|sets the UIID of the text field to something other than `TextField` this is useful for platforms such as iOS where the look of the text field is different within the text component. This allows us to make the background of the text field transparent when it's within the `TextComponent` and make it different from the regular text field
 
 |textFieldCursorColorInt
 |The color of the cursor as an integer (not hex)

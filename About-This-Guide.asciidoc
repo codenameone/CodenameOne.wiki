@@ -2,11 +2,13 @@ This developer guide is automatically generated from the wiki pages at https://g
 
 You can edit any page within the wiki pages using AsciiDoc and your changes might make it after review into the  official documentation available on the web here: https://www.codenameone.com/manual/ and available as a PDF file here: https://www.codenameone.com/files/developer-guide.pdf[https://www.codenameone.com/files/developer-guide.pdf].
 
+Occasionally this book is updated to the print edition available here: https://www.amazon.com/dp/1549910035
+
 We also recommend that you check out the full https://www.codenameone.com/javadoc/[JavaDoc] reference for Codename One which is very complete.
 
 You can download the full Codename One source code from the https://github.com/codenameone/CodenameOne/[Codename One git repository] where you can also edit the JavaDocs and submit pull requests to https://www.codenameone.com/blog/how-to-use-the-codename-one-sources.html[include new features into Codename One].
 
-<<<<
+<<<
 
 **Authors**
 
@@ -19,7 +21,7 @@ This document includes content from multiple authors and community wiki edits. I
 - http://github.com/shannah/[Steve Hannah]
 - https://github.com/kheops37[Matt]
 
-<<<<
+<<<
 
 **Rights & Licensing**
 
