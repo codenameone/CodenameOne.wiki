@@ -102,6 +102,10 @@ Then go to https://travis-ci.org, and you should see your repository listed in t
 
 image::img/developer-guide/travis-build-status.png[Travis build status]
 
-== Writing Unit Tests
+=== Writing Unit Tests
 
 In order to make the most out of continuous integration, you'll want to write unit tests for your app.  See https://www.codenameone.com/blog/test-it.html[this video/post] for a light introduction to Codename One unit testing, and also check out the https://www.codenameone.com/javadoc/com/codename1/testing/package-summary.html[javadocs for the com.codename1.testing package].
+
+==== Disabling Travis
+
+If you want to disable travis, or start fresh with a new travis script, you can simply delete the `.travis` directory and `.travis.yml` file from your project.  If you want to reactivate travis later, you can do so through the Codename One settings using the same procedure as described above.  That will re-download the latest travis script from the https://github.com/shannah/cn1-travis-template[online template].
