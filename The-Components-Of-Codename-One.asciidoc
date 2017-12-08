@@ -745,14 +745,14 @@ if(UIManager.getInstance().isThemeConstant("hasRaisedButtonBool", false)) {
 To enable this we have the `RaisedButton` UIID that derives from `Button` and will act like it except for the places where `hasRaisedButtonBool` is true in which case it will look like this:
 
 .Raised and flat button in simulator
-image::img/developer-guide/raised-flat-buttons.png[Raised and flat button in simulator]
+image::img/developer-guide/raised-flat-buttons.png[Raised and flat button in simulator,scaledwidth=40%]
 
 Notice that you can easily customize the colors of these buttons now since the border respects user colors...
 
 In this case I just set the background color to purple and the foreground to white:
 
 .Purple raised button
-image::img/developer-guide/raised-flat-buttons-purple.png[Purple raised button]
+image::img/developer-guide/raised-flat-buttons-purple.png[Purple raised button,scaledwidth=40%]
 
 [source,java]
 ----

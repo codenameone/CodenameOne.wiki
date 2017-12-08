@@ -264,6 +264,9 @@ SoftKey, Touch, Bar, Title, Right, Native
 |includeNativeBool
 |True to derive from the platform native theme, false to create a blank theme that only uses the basic defaults
 
+|labelGap
+|Positive floating point value representing the default gap value between the label text and the icon in millimeters
+
 |listItemGapInt
 |Built-in item gap in the list, this defaults to 2, which predated padding/margin in Codename One
 
@@ -440,6 +443,9 @@ SoftKey, Touch, Bar, Title, Right, Native
 
 |sideMenuPressImage
 |Optional pressed version of the sideMenuImage
+
+|sideMenuScrollVisibleBool
+|Indicates whether the scroll bar on the side menu should be visible or not, defaults to hidden
 
 |sideMenuShadowBool
 |Indicates whether the shadow for the side menu should be drawn

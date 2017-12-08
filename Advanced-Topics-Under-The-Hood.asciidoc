@@ -738,6 +738,8 @@ You might not need to repeat the whole thing with every build. E.g. it might be 
 
 Sometimes you may wish to use an API that is unsupported by Codename One or integrate with a 3rd party library/framework that isn't supported. These are achievable tasks when writing native code and Codename One lets you encapsulate such native code using native interfaces.
 
+==== Introduction
+
 Notice that when we say "native" we do not mean C/C++ always but rather the platforms "native" environment. So in the case of Android the Java code will be invoked with full access to the Android API, in case of iOS an Objective-C message would be sent and so forth.
 
 TIP: You can still access C code under Android either by using JNI from the Android native code or by using a library
@@ -825,16 +827,16 @@ We can implement the Android version using code similar to this:
 ----
 package com.mycompany.myapp;
 
-import android.util.Log;<1>
+import android.util.Log; // <1>
 
-public class MyNativeImpl { <2>
-    <3>
+public class MyNativeImpl { // <2>
+    // <3>
     public String helloWorld(String param) {
         Log.d("MyApp", param);
         return "Tada";
     }
 
-    public boolean isSupported() { <3>
+    public boolean isSupported() { // <4>
         return true;
     }
 }
