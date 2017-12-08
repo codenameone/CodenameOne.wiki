@@ -512,11 +512,13 @@ Out of the box, your app is ready to be deployed as a progressive web app (PWA).
 
 Below is a screenshot from Chrome for Android where the browser is prompting the user to add the app to their home screen.
 
-image::img/developer-guide/javascript-pwa-add-app-banner.png[Add app to homescreen banner]
+.Add app to homescreen banner
+image::img/developer-guide/javascript-pwa-add-app-banner.png[Add app to homescreen banner,scaledwidth=50%]
 
 If the app is available as a native app, in the Play store, you can indicate this using the `javascript.manifest.related_applications` and `javascript.manifest.prefer_related_applications` build hints.  Then, instead of prompting the user to add the web app to their home screen, they'll be prompted to install the native app from the Play store, as shown below.
 
-image::img/developer-guide/javascript-pwa-add-native-app-banner.png[Add native app banner]
+.Add native app banner
+image::img/developer-guide/javascript-pwa-add-native-app-banner.png[Add native app banner,scaledwidth=50%]
 
 
 NOTE:  The PWA standard requires that you host your app on over HTTPS.  For testing purposes, it will also work when accessed at a `localhost` address.  You can use the https://developers.google.com/web/ilt/pwa/lighthouse-pwa-analysis-tool[Lighthoust PWA analysis tool] to ensure compliance.
@@ -553,14 +555,17 @@ Chrome and Firefox both support PWAs on desktop and on Android.  iOS doesn't sup
 
 On the desktop, Chrome provides an analogous feature to "add to your homescreen":  "Add to shelf".  If it looks like the user is using the app on a regular basis, and it isn't yet installed, it will show a banner at the top of the page asking the user if they want to add to their shelf.
 
-image::img/developer-guide/javascript-pwa-add-to-shelf-banner.png[Add to shelf banner]
+.Add to shelf banner
+image::img/developer-guide/javascript-pwa-add-to-shelf-banner.png[Add to shelf banner,scaledwidth=50%]
 
 Clicking the "Add button" prompts the user for the name they wish the app to appear as:
 
-image::img/developer-guide/javascript-pwa-add-to-shelf-prompt.png[Add to shelf prompt]
+.Add to shelf prompt
+image::img/developer-guide/javascript-pwa-add-to-shelf-prompt.png[Add to shelf prompt,scaledwidth=50%]
 
 Upon submission, Chrome will generate a real application (on Mac, it will be a ".app", on Windows, an "exe", etc..) which the user can double click to open the app directly in the Chrome.  And, importantly, the app will still work when the user is offline.
 
 The app will also appear in their "Shelf" which you can always access at `chrome://apps`, or by opening the "Chrome App Launcher" app.
 
-image::img/developer-guide/javascript-pwa-chrome-app-launcher.png[Chrome App Launcher]
+.Chrome App Launcher
+image::img/developer-guide/javascript-pwa-chrome-app-launcher.png[Chrome App Launcher,scaledwidth=50%]
