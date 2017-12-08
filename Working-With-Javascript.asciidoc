@@ -565,7 +565,9 @@ image::img/developer-guide/javascript-pwa-add-to-shelf-prompt.png[Add to shelf p
 
 Upon submission, Chrome will generate a real application (on Mac, it will be a ".app", on Windows, an "exe", etc..) which the user can double click to open the app directly in the Chrome.  And, importantly, the app will still work when the user is offline.
 
-The app will also appear in their "Shelf" which you can always access at `chrome://apps`, or by opening the "Chrome App Launcher" app.
+The app will also appear in their "Shelf" which you can always access at `chrome://apps`, or by opening the "Chrome App Launcher" app (on OS X this is located in "~/Applications/Chrome Apps/Application Launcher").
 
 .Chrome App Launcher
 image::img/developer-guide/javascript-pwa-chrome-app-launcher.png[Chrome App Launcher,scaledwidth=50%]
+
+NOTE: The Chrome App Launcher lists apps installed both via the Chrome Web Store and via the "Add to Shelf" feature that we discuss here.  The features we describe in this article are orthogonal to the Chrome Web Store and will not be affected by its closure.
