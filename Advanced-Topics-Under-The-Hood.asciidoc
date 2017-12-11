@@ -324,6 +324,9 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 |ios.locationUsageDescription
 |This flag is required for iOS 8 and newer if you are using the location API. It needs to include a description of the reason for which you need access to the users location
 
+|ios.NSXXXUsageDescription
+|iOS privacy flags for using certain APIs.  Starting with Xcode 8, you are required to add usage description strings for certain APIs.  Find a full list of the available keys in https://developer.apple.com/library/content/documentation/General/Reference/InfoPlistKeyReference/Articles/CocoaKeys.html[Apple's docs].  Some relevant ones include `ios.NSCameraUsageDescription`, `ios.NSContactsUsageDescription`, `ios.NSLocationAlwaysUsageDescription`, `NSLocationUsageDescription`, `ios.NSMicrophoneUsageDescription`, `ios.NSPhotoLibraryAddUsageDescription`, `ios.NSSpeechRecognitionUsageDescription`, `ios.NSSiriUsageDescription`
+
 |ios.add_libs
 |A semicolon separated list of libraries that should be linked to the app in order to build it
 
