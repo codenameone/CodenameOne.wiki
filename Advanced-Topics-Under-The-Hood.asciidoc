@@ -220,6 +220,12 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |ios.prerendered_icon
 |true/false defaults to false. The iOS build process adapts the submitted icon for iOS conventions (adding an overlay) that might not be appropriate on some icons. Setting this to true leaves the icon unchanged (only scaled).
 
+|ios.app_groups
+|Space-delimited list of app groups that this app belongs to as described in https://developer.apple.com/library/content/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/EnablingAppSandbox.html#//apple_ref/doc/uid/TP40011195-CH4-SW19[Apple's documentation].  These are added to the entitlements file with key `com.apple.security.application-groups`.
+
+|ios.keychain_access_groups
+|Space-delimited list of keychain access groups that this app has access to as described in https://developer.apple.com/library/content/documentation/Security/Conceptual/keychainServConcepts/02concepts/concepts.html#//apple_ref/doc/uid/TP30000897-CH204-SW11[Apple's documentation].  These are added to the entitlements file with the key `keychain-access-groups`.
+
 |ios.application_exits
 |true/false (defaults to false). Indicates whether the application should exit immediately on home button press. The default is to exit, leaving the application running is only partially tested at the moment.
 
