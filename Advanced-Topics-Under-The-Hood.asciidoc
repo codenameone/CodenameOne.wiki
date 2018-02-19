@@ -241,6 +241,9 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |ios.xcode_version
 |The version of xcode used on the server. Defaults to 4.5; currently accepts 5.0 as an option and nothing else.
 
+|ios.multitasking
+|Set to true to enable iOS multitasking and split-screen support. This only works if `ios.xcode_verson=9.2`.
+
 |java.version
 |Valid values include 5 or 8. Indicates the JVM version that should be used for server compilation, this is defined by default for newly created apps based on the Java 8 mode selection
 
