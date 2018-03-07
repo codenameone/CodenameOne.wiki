@@ -37,7 +37,7 @@ TIP: You can disable the screenshot process entirely with the `ios.fastBuild=tru
 The screenshot process was a pretty clever workaround but as Apple introduced the retina display `640x960` it required
 a higher resolution `Default@2x.png` file, then it added the iPad, iPad Retina and iPhone 5 footnote:[slightly larger screen and different aspect ratio] iPhone 6 & 6+ all of which required images of their own.
 
-To make matters worse iPad apps (and iPhone 6+ apps) can be launched in landscape mode so that's two more resolutions for the horizontal orientation iPad. Overall as of this writing (or until Apple adds more resolutions) we need 10 screenshots for a typical iOS app:
+To make matters worse iPad apps (and iPhone 6+ apps) can be launched in landscape mode so that's two more resolutions for the horizontal orientation iPad. Overall as of this writing (or until Apple adds more resolutions) we need 16 screenshots for a typical iOS app:
 
 .iOS Device Screenshot Resolutions
 |===
@@ -82,13 +82,37 @@ To make matters worse iPad apps (and iPhone 6+ apps) can be launched in landscap
 |2208x1242
 |`Default-736h-Landscape@3x.png`
 |iPhone 6 Plus Landscape
+
+|2048×2732
+|`Default-iPadPro@2.png`
+|iPad Pro Portrait
+
+|2732x2048
+|`Default-iPadPro-Landscape@2.png`
+|iPad Pro Landscape
+
+|1668×2224
+|`Default-iPadProSmall@2.png`
+|10.5" iPad Pro Portrait
+
+|2224x1668
+|`Default-iPadProSmall-Landscape@2.png`
+|10.5" iPad Pro Landscape
+
+|1125×2436
+|`Default-iPhoneX@3.png`
+|iPhone X Portrait
+
+|2436x1125
+|`Default-iPhoneX-Landscape@3.png`
+|iPhone X Landscape
 |===
 
 TIP: You can predefine any of these files within the `native/ios` directory in your project. If the build server sees a file matching that exact name it will not generate a screenshot for that resolution
 
-Native iOS developers literally run their applications 10 times with blank data to grab these screenshots every time they change something in the first view of their application!
+Native iOS developers can run their applications 16 times with blank data to grab these screenshots every time they change something in the first view of their application!
 
-With Codename One this will not be feasible since the fonts and behavior might not match the device. Thus Codename One runs the application 10 times in the build servers, grabs the right sized screenshots in the simulator and then builds the app!
+With Codename One this will not be feasible since the fonts and behavior might not match the device. Thus Codename One runs the application 16 times in the build servers, grabs the right sized screenshots in the simulator and then builds the app!
 
 This means the process of the iPhone splash screen is almost seamless to the developer, however like every abstraction this too leaks.
 
