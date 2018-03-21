@@ -2357,6 +2357,29 @@ As mentioned above, we don't cache anything and there might be a collision if yo
 
 That means you need to pay attention to the way you cache objects to avoid a case of a modified version of an object kept with an older version.
 
+===== Preferences Binding
+
+Some objects make sense as global objects, we can just use the `Preferences` API to store that data directly but then we don't have the type safety that property objects bring to the table. That's where the binding of property objects to preferences makes sense. E.g. say we have a global `Settings` property object we can just bind it to preferences using:
+
+[source,java]
+----
+PreferencesObject.create(settingsInstance).bind();
+----
+
+So if settings has a property called `companyName` it would bind into `Preferences` under the `Settings.companyName` entry.
+
+We can do some more elaborate bindings such as:
+
+[source,java]
+----
+PreferencesObject.create(settingsInstance).
+    setPrefix("MySettings-").
+    setName(settingsInstance.companyName, "company").
+    bind();
+----
+
+This would customize all entry keys to start with `MySettings-` instead of `Settings.`. This would also set the company name entry to `company` so in this case instead of `Settings.companyName` we'd have `MySettings-company`.
+
 ===== UI Binding
 
 One of the bigger features of properties are their ability to bind UI to a property. E.g. if we continue the sample above with the `Contact` class let's say we have a text field on the form and we want the property (which we mapped to the database) to have the value of the text field. We could do something like this:
@@ -2364,7 +2387,7 @@ One of the bigger features of properties are their ability to bind UI to a prope
 [source,java]
 ----
 myNameTextField.setText(myNameTextField.getText());
-myNameTextField.addActionListener(e -> myContact.name.set(myNameTextField.getText());
+myNameTextField.addActionListener(e -> myContact.name.set(myNameTextField.getText()));
 ----
 
 That would work nicely but what if we changed the property value, that wouldn't be reflected back into the text field?

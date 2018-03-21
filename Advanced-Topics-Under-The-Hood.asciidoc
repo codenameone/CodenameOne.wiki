@@ -3683,3 +3683,71 @@ For both the Kotlin and Mirah support, we wanted integration to be seamless.  We
 And it would automatically handle Kotlin and Java files together:  Seamlessly.  There are a few places in a Codename One's build.xml file where we call "javac" so we just needed to inject these tags in those places.  This injection is performed automatically by the Codename One IntelliJ plugin.
 
 For Mirah, Steve developed his own https://github.com/shannah/mirah-ant[ANT plugins] and https://github.com/shannah/mirah-nbm[Netbeans module] that do something similar in Netbeans.
+
+=== Update Framework
+
+When we launched Codename One in 2012 we needed a way to ship updates and fixes faster than the plugin update system. So we built the client lib update system. Then we needed a way to update the designer tool (resource editor), the GUI builder & the skins... We also needed a system to update the builtin builder code (`CodeNameOneBuildClient.jar` so we built a tool for that too).
+
+The https://github.com/codenameone/UpdateCodenameOne[Update Framework] solves several problems in the old systems:
+
+- Download once - if you have multiple projects the library will only download once to the `.codenameone` directory. All the projects will update from local storage
+
+- Skins update automatically - this is hugely important. When we change a theme we need to update it in the skins and if you don't update the skin you might see a difference between the simulator and the device
+
+- Update of settings/designer without IDE plugin update - The IDE plugin update process is slow and tedious. This way we can push out a bug fix for the GUI builder without going through the process of releasing a new plugin version
+
+For the most part this framework should be seamless. You should no longer see the "downloading" message whenever we push an update after your build client is updated. Your system would just poll for a new version daily and update when new updates are available.
+
+You can also use the usual method of #Codename One Settings# -> #Basic# -> #Update Client Libs# which will force an update check. Notice that the UI will look a bit different after this update.
+
+==== How does it Work?
+
+You can see the full code https://github.com/codenameone/UpdateCodenameOne[here] the gist of it is very simple. We create a jar called `UpdateCodenameOne.jar` under `~/.codenameone` (`~` represents the users home directory).
+
+An update happens by running this tool with a path to a Codename One project e.g.:
+
+[source,bash]
+----
+java -jar ~/.codenameone/UpdateCodenameOne.jar path_to_my_codenameone_project
+----
+
+E.g.:
+
+----
+java -jar ~/.codenameone/UpdateCodenameOne.jar ~/dev/AccordionDemo
+Checking: JavaSE.jar
+Checking: CodeNameOneBuildClient.jar
+Checking: CLDC11.jar
+Checking: CodenameOne.jar
+Checking: CodenameOne_SRC.jar
+Checking: designer_1.jar
+Checking: guibuilder_1.jar
+Updating the file: /Users/shai/dev/AccordionDemo/JavaSE.jar
+Updating the file: /Users/shai/dev/AccordionDemo/CodeNameOneBuildClient.jar
+Updating the file: /Users/shai/dev/AccordionDemo/lib/CLDC11.jar
+Updating the file: /Users/shai/dev/AccordionDemo/lib/CodenameOne.jar
+Updated project files
+----
+
+Notice that no download happened since the files were up to date. You can also force a check against the server by adding the force argument as such:
+
+[source,bash]
+----
+java -jar ~/.codenameone/UpdateCodenameOne.jar path_to_my_codenameone_project
+----
+
+The way this works under the hood is thought a `Versions.properties` within your directory that lists the versions of local files. That way we know what should be updated.
+
+TIP: Exclude `Versions.properties` from Git
+
+Under the `~/.codenameone` directory we have a more detailed `UpdateStatus.properties` file that includes versions of the locally downloaded files. Notice you can delete this file and it will be recreated as all the jars get downloaded over again.
+
+==== What isn't Covered
+
+You will notice 3 big things that aren't covered in this unified framework:
+
+- We don't update cn1libs - I'm not sure if this is something we would like to update automatically
+
+- Versioned builds - there is a lot of complexity in the versioned build system. This might be something we address in the future but for now I wanted to keep the framework simple.
+
+- Offline builds - Offline builds work through manual download and aren't subjected to this framework

@@ -340,6 +340,14 @@ TIP: <<SpanLabel,SpanLabel>> supports multiple lines with a single label, notice
 
 Labels support tickering and the ability to end with “...” if there isn't enough space to render the label. Developers can determine the placement of the label relatively to its icon in quite a few powerful ways.
 
+==== Label Gap
+
+The gap between the label text & the icon defaults to 2 pixels due to legacy settings. The `setGap` method of `Label` accepts a gap size in pixels.
+
+Two pixels is low for most cases & it's hard to customize for each `Label`.
+
+You can use the theme constant `labelGap` which is a floating point value you can specify in millimeters that will allow you to determine the default gap for a label. You can also customize this manually using the method `Label.setDefaultGap(int)` which determines the default gap in pixels.
+
 ==== Autosizing Labels
 
 One of the common requests we received over the years is a way to let text "fit" into the allocated space so the font will match almost exactly the width available. In some designs this is very important but it's also very tricky. Measuring the width of a String is a surprisingly expensive operation on some OS's. Unfortunately, there is no other way other than trial & error to find the "best size".
@@ -477,6 +485,8 @@ private void automoveToNext(final TextField current, final TextField next) {
     });
 }
 ----
+
+Notice we can invoke `stopEditing(Runnable)` where we receive a callback as editing is stopped.
 
 
 ==== The Virtual Keyboard
@@ -2079,7 +2089,7 @@ A more practical "real world" example would be working with XML data. We can use
 ----
 Form hi = new Form("XML Tree", new BorderLayout());
 InputStream is = Display.getInstance().getResourceAsStream(getClass(), "/build.xml");
-try(Reader r = new InputStreamReader(is, "UTF-8")) {
+try(Reader r = new InputStreamReader(is, "UTF-8");) {
     Element e = new XMLParser().parse(r);
     Tree xmlTree = new Tree(new XMLTreeModel(e)) {
         @Override
@@ -2156,7 +2166,7 @@ hi.setVisible(true);
 hi.paintComponent(screenshot.getGraphics(), true);
 
 String imageFile = FileSystemStorage.getInstance().getAppHomePath() + "screenshot.png";
-try(OutputStream os = FileSystemStorage.getInstance().openOutputStream(imageFile)) {
+try(OutputStream os = FileSystemStorage.getInstance().openOutputStream(imageFile);) {
     ImageIO.getImageIO().save(screenshot, os, ImageIO.FORMAT_PNG, 1);
 } catch(IOException err) {
     Log.e(err);
@@ -2668,6 +2678,20 @@ hi.getToolbar().addSearchCommand(e -> {
 hi.show();
 ----
 
+==== South Component
+
+A common feature in side menu bar is the ability to add a component to the "south" part of the side menu.
+
+Notice that this feature only works with the on-top and permanent versions of the side menu and not with the legacy versions:
+
+[source,java]
+----
+toolbar.setComponentToSideMenuSouth(myComponent);
+----
+
+This places the component below the side menu bar. Notice that this component controls its entire UIID & is separate from the `SideNavigationPanel` UIID so if you set that component you might want to place it within a container that has the `SideNavigationPanel` UIID so it will blend with the rest of the UI.
+
+
 [[title-animations-section]]
 ==== Title Animations
 
@@ -2841,6 +2865,158 @@ NOTE: The JavaScript Bridge is implemented on top of the `BrowserNavigationCallb
 
 TIP: The JavaScript bridge is sometimes confused with the JavaScript Port. The JavaScript bridge allows us to communicate with JavaScript from Java (and visa versa). The JavaScript port allows you to compile the Codename One application into a JavaScript application that runs in a standard web browser without code changes (think GWT without source changes and with thread support).+
 We discuss the JavaScript port further later in the guide.
+
+Codename One 4.0 introduced a new API for interacting with Javascript in Codename One. This API is part of the `BrowserComponent` class, and effectively replaces the https://www.codenameone.com/javadoc/com/codename1/javascript/package-summary.html[com.codename1.javascript package], which is now deprecated.
+
+===== So what was wrong with the old API?
+
+The old API provided a synchronous wrapper around an inherently asynchronous process, and made extensive use of `invokeAndBlock()` underneath the covers.  This resulted in a very nice API with high-level abstractions that played nicely with a synchronous programming model, but it came with a price-tag in terms of performance, complexity, and predictability.  Let’s take a simple example,   getting a reference to the “window” object:
+
+[source,java]
+----
+JSObject window = ctx.get("window");
+----
+
+This code looks harmless enough, but this is actually quite expensive.  It issues a command to the `BrowserComponent`, and uses `invokeAndBlock()` to wait for the command to go through and send back a response.  `invokeAndBlock()` is a magical tool that allows you to “block” without blocking the EDT, but it has its costs, and shouldn’t be overused.  Most of the Codename One APIs that use `invokeAndBlock()` indicate this in their name.  E.g. `Component.animateLayoutAndWait()`.   This gives you the expectation that this call could take some time, and helps to alert you to the underlying cost.
+
+The problem with the `ctx.get("window")` call is that it looks the same as a call to `Map.get(key)`.  There’s no indication that this call is expensive and could take time.  One call like this probably isn’t a big deal, but it doesn’t take long before you have dozens or even hundreds of calls like this littered throughout your codebase, and they can be hard to pick out.
+
+===== The New API
+
+The new API fully embraces the asynchronous nature of Javascript.  It uses callbacks instead of return values, and provides convenience wrappers with the appropriate “AndWait()” naming convention to allow for synchronous usage.  Let’s look at a simple example:
+
+NOTE: In all of the sample code below, you can assume that variables named `bc` represent an instance of https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html[BrowserComponent].
+
+[source,java]
+----
+bc.execute(
+    "callback.onSuccess(3+4)",
+    res -> Log.p("The result was "+res.getInt())
+);
+----
+
+This code should output “The result was 7” to the console.  It is fully asynchronous, so you can include this code anywhere without worrying about it “bogging down” your code.  The full signature of this form of the https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html#execute-java.lang.String-com.codename1.util.SuccessCallback-[execute()] method is:
+
+[source,java]
+----
+public void execute(String js, SuccessCallback<JSRef> callback)
+----
+
+The first parameter is just a javascript expression.   This javascript *MUST* call either `callback.onSuccess(result)` or `callback.onError(message, errCode)` at some point in order for your callback to be called.
+
+The second parameter is your callback that is executed from the javascript side, when `callback.onSuccess(res)` is called.   The callback takes a single parameter of type https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.JSRef.html[JSRef] which is a generic wrapper around a javascript variable.   JSRef has accessors to retrieve the value as some of the primitive types.  E.g. `getBoolean()`, `getDouble()`, `getInt()`, `toString()`, and it provides some introspection via the `getType()` method.
+
+NOTE: It is worth noting that the callback method can only take a single parameter.  If you need to pass multiple parameters, you may consider including them in a single string which you parse in your callback.
+
+===== Synchronous Wrappers
+
+As mentioned before, the new API also provides an `executeAndWait()` wrapper for `execute()` that will work synchronously.  It, as its name suggests, uses `invokeAndBlock` under the hood so as not to block the EDT while it is waiting.
+
+E.g.
+
+[source, java]
+----
+JSRef res = bc.executeAndWait("callback.onSuccess(3+4)");
+Log.p("The result was "+res.Int());
+----
+
+Prints “The result was 7”.
+
+IMPORTANT:  When using the `andWait()` variant, it is *extremely* important that your Javascript calls your callback method at some point - otherwise it will block *indefinitely*.    We provide variants of executeAndWait() that include a timeout in case you want to hedge against this possibility.
+
+===== Multi-use Callbacks
+
+The callbacks you pass to `execute()` and `executeAndWait()` are single-use callbacks.  You can’t, for example, store the `callback` variable on the javascript side for later use (e.g. to respond to a button click event).  If you need a “multi-use” callback, you should use the `addJSCallback()` method instead.  Its usage looks identical to `execute()`, the only difference is that the callback will life on after its first use.  E.g.  Consider the following code:
+
+[source,java]
+----
+bc.execute(
+    "$('#somebutton').click(function(){callback.onSuccess('Button was clicked')})",
+    res -> Log.p(res.toString())
+);
+----
+
+The above example, assumes that jQuery is loaded in the webpage that we are interacting with, and we are adding a click handler to a button with ID “somebutton”.  The click handler calls our callback.
+
+If you run this example, the first time the button is clicked, you’ll see “Button was clicked” printed to the console as expected.  However, the 2nd time, you’ll just get an exception.  This is because the callback passed to `execute()` is only single-use.
+
+We need to modify this code to use the `addJSCallback()` method as follows:
+
+[source,java]
+----
+bc.addJSCallback(
+    "$('#somebutton').click(function(){callback.onSuccess('Button was clicked')})",
+    res -> Log.p(res.toString())
+);
+----
+
+Now it will work no matter how many times the button is clicked.
+
+===== Passing Parameters to Javascript
+
+In many cases, the javascript expressions that you execute will include parameters from your java code.  Properly escaping these parameters is tricky at worst, and annoying at best.  E.g. If you’re passing a string, you need to make sure that it escapes quotes and new lines properly or it will cause the javascript to have a syntax error.  Luckily we provide variants of `execute()` and https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.html#addJSCallback-java.lang.String-com.codename1.util.SuccessCallback-[addJSCallback()] that allow you to pass your parameters and have them automatically escaped.
+
+For example, suppose we want to pass a string with text to set in a textarea within the webpage.  We can do something like:
+
+[source,java]
+----
+bc.execute(
+    "jQuery('#bio').text(${0}); jQuery('#age').text(${1})",
+    new Object[]{
+       "A multi-line\n string with \"quotes\"",
+       27
+    }
+);
+----
+
+The gist is that you embed placeholders in the javascript expression that are replaced by the corresponding entry in an array of parameters.  The `${0}` placeholder is replaced by the first item in the parameters array, the `${1}` placeholder is replaced by the 2nd, and so on.
+
+===== Proxy Objects
+
+The new API also includes a https://www.codenameone.com/javadoc/com/codename1/ui/BrowserComponent.JSProxy.html[JSProxy] class that encapsulates a Javascript object simplify the getting and setting of properties on Javascript objects - and the calling of their methods.  It provides essentially three core methods, along with several variants of each to allow for async or synchronous usages, parameters, and timeouts.
+
+E.g. We might want to create a proxy for the https://developer.mozilla.org/en-US/docs/Web/API/Window/location[window.location] object so that we can access its properties more easily from Java.
+
+[source,java]
+----
+JSProxy location = bc.createJSProxy("window.location");
+----
+
+Then we can retrieve its properties using the `get()` method:
+
+[source,java]
+----
+location.get("href", res -> Log.p("location.href="+res));
+----
+
+Or synchronously:
+
+[source,java]
+----
+JSRef href = location.getAndWait("href");
+Log.p("location.href="+href);
+----
+
+We can also set its properties:
+
+[source,java]
+----
+location.set("href", "http://www.google.com");
+----
+
+And call its methods:
+
+[source,java]
+----
+location.call("replace", new Object[]{"http://www.google.com"},
+    res -> Log.p("Return value was "+res)
+);
+----
+
+
+===== Legacy JSObject Support
+
+This section describes the now deprecated `JSObject` approach. It's here for reference by developers working with older code. We suggest using the new API when starting a new project.
 
 `BrowserComponent` can communicate with the HTML code using JavaScript calls. E.g. we can create HTML like this:
 
