@@ -474,13 +474,12 @@ Then implement the method `automoveToNext` as:
 [source,java]
 ----
 private void automoveToNext(final TextField current, final TextField next) {
-    current.addDataChangeListener((type, index) -> {
+    current.addDataChangedListener((type, index) -> {
         if(current.getText().length() == 5) {
             current.stopEditing();
-            String val = current.getText();
             current.setText(val.substring(0, 4));
             next.setText(val.substring(4));
-            next.startEditing();
+            next.startEditingAsync();
         }
     });
 }
