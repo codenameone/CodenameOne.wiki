@@ -144,6 +144,22 @@ obviously can't be rendered properly by our servers.
 
 The workaround for such issues is to have a splash screen that doesn't include any of the above. Its OK to show it for a very brief amount of time since the screenshot process is pretty fast.
 
+=== Launch Screen Storyboards
+
+With the shift to Xcode 9, which is the default version on the Codename One build servers as of https://www.codenameone.com/blog/xcode-9-on-by-default.html[February 2018], it is now possible to use a launch-screen storyboard as the splash screen instead of launch images.  This will potentially solve the issue of the proliferation of screenshots, as you can supply a single storyboard which will work on all devices.  Launch storyboards are disabled by default (as of April 2018), but will likely become the default at some point in the future, since this is the direction that Apple is moving.  You can enable the LaunchScreen storyboard by adding the `ios.multitasking=true` build hint.
+
+The build hint is called "multitasking", because iOS' split-screen and multi-tasking feature *requires* that the app uses a launch storyboard rather than launch images.
+
+==== Launch Storyboard vs Launch Images
+
+The key benefit of using a launch storyboard right now is that it allows your app to be used in split-screen mode.  Storyboards, however, work a little bit differently than launch images.  They don't show a screenshot of the first page of your app.  The default Codename One launch storyboard simply shows your app's icon in the middle of the screen. You can customize the launch screen by providing one or more of the following files in your project's native/ios directory
+
+. `Launch.Foreground.png` - Will be shown instead of your app's icon in the center of the screen.
+. `Launch.Background.png` - Will fill the background of the screen.
+. `LaunchScreen.storyboard` - A custom storyboard developed in Xcode, that will be used instead of the default storyboard.
+
+IMPORTANT: Make sure to add the `ios.multitasking=true` build hint, or your launch storyboard will not be used.
+
 === Local Notifications on iOS and Android
 
 Local notifications are similar to push notifications, except that they are initiated locally by the app, rather than remotely.  They are useful for communicating information to the user while the app is running in the background, since they manifest themselves as pop-up notifications on supported devices.
