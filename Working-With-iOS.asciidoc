@@ -160,6 +160,8 @@ The key benefit of using a launch storyboard right now is that it allows your ap
 
 IMPORTANT: Make sure to add the `ios.multitasking=true` build hint, or your launch storyboard will not be used.
 
+NOTE: Changes to the launch screen will not take effect until the device has been restarted.  I.e. If you install your app on a device, then you make changes to the launch screen and update the app, the launch screen won't change until the device is restarted.
+
 === Local Notifications on iOS and Android
 
 Local notifications are similar to push notifications, except that they are initiated locally by the app, rather than remotely.  They are useful for communicating information to the user while the app is running in the background, since they manifest themselves as pop-up notifications on supported devices.
