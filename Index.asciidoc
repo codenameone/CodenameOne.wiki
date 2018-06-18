@@ -59,7 +59,7 @@ The old Windows Phone port used XMLVM to translate the Java bytecode to C#. Noti
 
 NOTE: The old Windows Phone port was deprecated and is no longer supported, the UWP port is the main focus
 
-Codename One now targets UWP by leveraging a modified version of iKVM to build native Windows Universal Applications.
+Codename One now targets UWP by leveraging a https://github.com/shannah/cn1-ikvm-uwp[modified version of iKVM] to build native Windows Universal Applications.
 
 iKVM uses a bytecode to CLR translation process that effectively converts Java bytecode directly to the .net equivalent. This is paired with a port of the Codename One API's that was built for the UWP environment.
 
