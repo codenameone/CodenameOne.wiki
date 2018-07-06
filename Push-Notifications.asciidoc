@@ -280,7 +280,7 @@ The message body should be an XML string.  A minimal example of a push type 99 t
 [source,xml]
 ----
 <push type="1" body="Hello World"><img src="https://exmaple.com/myimage.jpg"/></push>
-____
+----
 
 IMPORTANT: The image URL *must* be a secure URL (i.e. start with "https:" and not "http:", otherwise, iOS will simply ignore it.
 
