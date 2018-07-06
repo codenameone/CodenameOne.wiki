@@ -231,9 +231,6 @@ Push type 100 just expects an integer in the message body.  This is interpreted 
 .Push type 100 on iOS, setting the badge to "5"
 image::img/developer-guide/push-type-100-example-5-ios.png[Push type 100 with badge set to 5 on iOS]
 
-.Push type 100 on Windows, setting the badge to "5"
-image::img/developer-guide/push-type-100-example-5-win.png[Push type 100 with badge set to 5 on Windows]
-
 Push type 100 should not trigger the `push()` callback.
 
 ==== Example Push Type 101
@@ -243,24 +240,6 @@ Push type 100 should not trigger the `push()` callback.
 Push type 101 combines a badge with an alert message.  The badge number should be the first thing in the payload, followed by a space, and the remainder is the alert message.
 
 On platforms that do not support badges (e.g. Android), Push type 101 will behave exactly as push type 1, except that the badge prefix will be stripped from the message.
-
-.Push type 101 "5 Hello World" message in simulator.
-image::img/developer-guide/push-type-101-hello-world-simulator-paused.png[Push popup when app paused]
-
-.Push type 101 "5 Hello World" message in Android when app is in background.
-image::img/developer-guide/push-type-101-example-hello-android.png[Push type 101 on Android]
-
-.Push type 101 "5 Hello World" message in iOS when app is in background.
-image::img/developer-guide/push-type-101-example-hello-ios.png[Push type 101 on iOS]
-
-.Push type 101 "5 Hello World" message in Firefox desktop.
-image::img/developer-guide/push-type-101-example-hello-firefox-desktop.png[Push type 101 on Firefox desktop]
-
-.Push type 101 "5 Hello World" message in Chrome desktop.
-image::img/developer-guide/push-type-101-example-hello-chrome-desktop.png[Push type 101 on Chrome desktop]
-
-.Push type 101 "5 Hello World" message in Chrome Android.
-image::img/developer-guide/push-type-101-example-hello-chrome-android.png[Push type 101 on Chrome android]
 
 The `push()` callback will be called only if the user taps the notification.  `Display.getInstance().getProperty("pushType")` will return "1" for this type.
 
