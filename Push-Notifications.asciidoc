@@ -387,55 +387,71 @@ So, you've implemented the Push callback in your app, and tested it in the push 
 
 TIP: To set the push icon place a 24x24 icon named `ic_stat_notify.png` under the `native/android` folder of the app. The icon can be white with transparency areas
 
-Android Push goes thru Google servers and to do that we need to register with Google to get keys for server usage.
+Android Push goes thru Google servers and to do that we need to register with Google to get keys for server usage.  Google uses Firebase for its cloud messaging, so we'll begin by creating a Firebase project.
 
-We need two important values: `GCM_SENDER_ID` & `GCM_SERVER_API_KEY`. The former is used in the client and the latter value is used to push from the server code.
+Go to https://console.firebase.google.com/ and click #Add project#:
 
-// HTML_ONLY_START
-To generate these values we need a Google cloud project. We go over the process of generating a cloud project in the Google+ login section https://www.codenameone.com/manual/misc-features.html#google-login-section[here].
-// HTML_ONLY_END
-////
-//PDF_ONLY
-To generate these values we need a Google cloud project. We go over the process of generating a cloud project in the Google+ login section <<google-login-section, here>>.
-////
+.Click "Add project"
+image::img/developer-guide/push-android-firebase-console-1.png[Click "click Add project"]
 
-To generate those just go to https://developers.google.com/mobile/add and click #pick a platform#:
+This will open a form as shown here:
 
-.Click "pick a platform"
-image::img/developer-guide/chat-app-tutorial-gcm-1.png[Click "pick a platform"]
+.Enter project name
+image::img/developer-guide/push-fcm-add-project.png[Enter project name]
+
+Enter the project name, select your country, read/accept their terms, and press "Create Project".
+
+Once the project has been created (should take only a few seconds), you'll be sent to your new project's dashboard.
+
+.Firebase Project Dashboard
+image::img/developer-guide/push-fcm-dashboard.png[Firebase project dashboard]
+
+Expand the "Grow" section of the left menu bar, then click on the "Cloud Messaging" link.
+
+.Expand "Grow" Section and select "Cloud Messaging"
+image::img/developer-guide/push-fcm-grow-menu.png[Expand Grow section and select Cloud Messaging]
+
+On the next screen, click on the Android icon where is says "Add an app to get started".
+
+.Click on the "Android" icon to add an Android App to the project
+image::img/developer-guide/push-fcm-enable-notifications.png[Click on the Android icon]
+
+This will bring us to the "Add Application Form", which visually shows us the remainder of the steps.
+
+Fill in the Android package name with the package name of your project, and the app nickname with your app's name.
+
+The Debug signing certificate SHA-1 is optional, but you can paste the SHA-1 from your app's certificate here if you like.
+
+.Fill in the package name
+image::img/developer-guide/push-fcm-add-app-form.png[Fill in the package name]
+
+Press "Register app" once you have filled in the required fields.
+
+This will expand "Step 2" of this form: "Download config file".
+
+.Download the google-services.json file
+image::img/developer-guide/push-fcm-download-config-file.png[Download google-services.json]
+
+All we need to do here is press the "Download google-services.json" file, then copy the file into your project's native/android directory.
+
+IMPORTANT: Firebase console directs you to copy the google-services.json file into the "app" directory of your project.  Ignore this direction as it only applies for Android studio projects.  For Codename One, this file goes into the #native/android# directory of your project.
 
 
-Select #Android App#
+There is one last piece of information that we need so that we can *send* push notifications to our app: The `FCM_SERVER_API_KEY` value.
 
-.Select "Android App"
-image::img/developer-guide/chat-app-tutorial-gcm-2.png[Select "Android App"]
+Go to your project dashboard in Firebase console.  Then click the "Settings" menu (the "Gear" icon next to "Project Overview" in the upper left):
 
-NOTE: Google introduced support for sending GCM messages to iOS applications, this has nothing to do with the iOS native push we discuss below
+.Select "Project settings"
+image::img/developer-guide/push-fcm-project-settings-context-menu.png[Press Project Settings]
 
-Enter the details for the app and the package
+Then select the "Cloud Messaging" tab.
 
-.Enter the details for the app and the package
-image::img/developer-guide/chat-app-tutorial-gcm-3.png[Enter the details for the app and the package]
+The "Server Key" displayed here is the `FCM_SERVER_API_KEY` that we refer to throughout this document.  It will be used to send push notifications to your app from a server, or from another device. You can copy and paste this value now, or you can retrieve it later by logging into the Firebase console.
 
-Click the #Cloud Messaging# option then click the #Enable Google Cloud Messaging# button
+.Save the Server key for later use.
+image::img/developer-guide/push-fcm-server-key.png[Save the Server Key for later use]
 
-.Click the "Cloud Messaging" option then click the "Enable Google Cloud Messaging" button
-image::img/developer-guide/chat-app-tutorial-gcm-4.png[Click the "Cloud Messaging" option then click the "Enable Google Cloud Messaging" button]
-
-You should now have the values for both `GCM_SENDER_ID` & `GCM_SERVER_API_KEY` as illustrated below. Notice that the sender id is the numeric key whereas the api key is the alpha-numeric key:
-
-.You should now have the values for both `GCM_SENDER_ID` & `GCM_SERVER_API_KEY`
-image::img/developer-guide/chat-app-tutorial-gcm-5.png[You should now have the values for both `GCM_SENDER_ID` & `GCM_SERVER_API_KEY`]
-
-Now, in your Codename One project, you should add the `gcm.sender_id` build hint with the value of your `GCM_SENDER_ID`
-
-e.g.
-
-----
-gcm.sender_id=<YOUR GCM_SENDER_ID>
-----
-
-NOTE: The `gcm.sender_id` build was added after the Codename One 3.6 release.  If you are performing a versioned build for 3.6 or earlier, this build hint will be ignored.
+NOTE: The Sender ID shown in the above is not required for our Android app, however it it is helpful/required to support Push notifications in Javascript builds (in Chrome).  This value is referred to elsewhere in this document as `GCM_SENDER_ID`.
 
 [[push-bureaucracy-ios-section]]
 ==== The Push Bureaucracy - iOS
@@ -540,12 +556,11 @@ Codename One apps support push in browsers that implement the Web Push API.  At 
 * Chrome (Version 49)
 * Opera (Version 42)
 * Chrome for Android (Version 56)
-
-Push support is currently under development in MS Edge, so should also be available soon.
+* MS Edge
 
 Firefox doesn't require any special setup for Push.  If your main class implements the `PushCallback` interface, it should *just work*.
 
-Chrome uses GCM for its push notifications - the same system that Android uses. The directions for setting up a GCM account are the same as provided <<push-bureaucracy-android-section,here>>, and you can reuse the same `GCM_SENDER_ID` and `GCM_SERVER_KEY` values.  You need to add the `gcm.sender_id` build hint so that the GCM_SENDER_ID will be added to the app's manifest file:
+Chrome uses FCM for its push notifications - the same system that Android uses. The directions for setting up a FCM account are the same as provided <<push-bureaucracy-android-section,here>>, and you can reuse the same `GCM_SENDER_ID` and `FCM_API_SERVER_KEY` values.  For Chrome push support you will need to add the `GCM_SENDER_ID` in the `gcm.sender_id` build hint so that the GCM_SENDER_ID will be added to the app's manifest file:
 
 ----
 gcm.sender_id=GCM_SENDER_ID
@@ -577,7 +592,7 @@ The instructions for extracting the API key for Google are <<push-bureaucracy-an
 
 [source,java]
 -----
-private static final String GCM_SERVER_API_KEY = "******************-********************";
+private static final String FCM_SERVER_API_KEY = "******************-********************";
 -----
 
 The instructions for extracting the SID and Client Secret for Windows are <<push-bureaucracy-uwp-section,listed above>>.
@@ -631,7 +646,7 @@ if(ITUNES_PRODUCTION_PUSH) {
 }
 new Push(PUSH_TOKEN, "Hello World", deviceKey)
     .apnsAuth(cert, pass, ITUNES_PRODUCTION_PUSH)
-    .gcmAuth(GCM_SERVER_API_KEY)
+    .gcmAuth(FCM_SERVER_API_KEY)
     .wnsAuth(WNS_SID, WNS_CLIENT_SECRET)
     .send();
 -----
@@ -641,7 +656,7 @@ The "builder" style API used in the above sample was added post Codename One 3.6
 [source,java]
 ----
 Push.sendPushMessage(PUSH_TOKEN, "Hello World",
-         ITUNES_PRODUCTION_PUSH, GCM_SERVER_API_KEY, cert, pass, 1, deviceKey));
+         ITUNES_PRODUCTION_PUSH, FCM_SERVER_API_KEY, cert, pass, 1, deviceKey));
 ----
 
 This will send the push message "Hello World" to the device with the key `deviceKey`. The `1` argument represents the standard push message type, we discuss push message types <<push-message-types-section,below>>.
@@ -656,7 +671,7 @@ We can send a push message as an HTTP `POST` request to https://push.codenameone
 - *device* - one or more device keys to send the push to. You can send push to up to 500 devices with a single request -
 - *type* - the message type identical to the old set of supported types in the old push servers
 - *body* - the body of the message
-- *auth*  - the Google push auth key - `GCM_SERVER_API_KEY` (also used for sending to Chrome Javascript Apps)
+- *auth*  - the Google push auth key - `FCM_SERVER_API_KEY` (also used for sending to Chrome Javascript Apps)
 - *production* - `true`/`false` whether to push to production or sandbox environment in iOS - `ITUNES_PRODUCTION_PUSH`
 - *certPassword* - password for the push certificate in iOS push - `ITUNES_DEVELOPMENT_PUSH_CERT_PASSWORD` or `ITUNES_PRODUCTION_PUSH_CERT_PASSWORD`
 - *cert* - http or https URL containing the push certificate for an iOS push - `ITUNES_DEVELOPMENT_PUSH_CERT` or `ITUNES_PRODUCTION_PUSH_CERT`
@@ -682,7 +697,7 @@ String query = "token="  + PUSH_TOKEN +
     "&device=" + URLEncoder.encode(deviceId2, "UTF-8") +
     "&device=" + URLEncoder.encode(deviceId3, "UTF-8") +
     "&type=1" +
-    "&auth=" + URLEncoder.encode(GCM_SERVER_API_KEY, "UTF-8") +
+    "&auth=" + URLEncoder.encode(FCM_SERVER_API_KEY, "UTF-8") +
     "&certPassword=" + URLEncoder.encode(pass, "UTF-8") +
     "&cert=" + URLEncoder.encode(cert, "UTF-8") +
     "&body=" + URLEncoder.encode(MESSAGE_BODY, "UTF-8") +
