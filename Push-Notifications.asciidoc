@@ -1,7 +1,7 @@
 [[push-notifications-section,Codename One Push Notifications]]
 This chapter discusses push support in Codename One applications. It covers how to set up push on the various platforms, how to respond to push notifications in your app, and how to send push notifications to your app.
 
-NOTE: Push notifications require a Codename One Pro account or higher.
+NOTE: Push notifications require a Codename One Pro account or higher. You must register your app to receive push notification using `Display.getInstance().registerPush();`
 
 === Understanding Push Notifications
 
