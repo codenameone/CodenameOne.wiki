@@ -535,6 +535,8 @@ tf.putClientProperty("iosHideToolbar", Boolean.TRUE);
 
 This will hide the toolbar for that given field.
 
+NOTE: You can customize the color of the #Done# button in the toolbar by setting the `ios.doneButtonColor` display property.  E.g. To change the color to red, you could do `Display.getInstance().setProperty("ios.doneButtonColor", String.valueOf(0xff0000))`.  `@since 5.0`
+
 ==== Clearable Text Field
 
 iOS has a convention where an X can be placed after the text field to clear it. Some Android apps have it but there is no native support for that as of this writing.
