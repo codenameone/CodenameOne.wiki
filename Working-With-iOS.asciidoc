@@ -26,6 +26,8 @@ Notice that this might be problematic if you use overly generic package names as
 [[section-ios-screenshots]]
 === The iOS Screenshot/Splash Screen Process
 
+NOTE: As of version 5.0 (September 2018), screenshot generation is no longer enabled by default.  Instead, the launch storyboard is used.  Therefore much of the following section is no longer relevant.
+
 iOS apps seem to start almost instantly in comparison to Android apps. +
 There is a trick to that, iOS applications have a file traditionally called `Default.png` that includes a `320x480` pixel
 image of the first screen of the application. This creates an "illusion" of the application instantly coming to life and
@@ -146,9 +148,7 @@ The workaround for such issues is to have a splash screen that doesn't include a
 
 === Launch Screen Storyboards
 
-With the shift to Xcode 9, which is the default version on the Codename One build servers as of https://www.codenameone.com/blog/xcode-9-on-by-default.html[February 2018], it is now possible to use a launch-screen storyboard as the splash screen instead of launch images.  This will potentially solve the issue of the proliferation of screenshots, as you can supply a single storyboard which will work on all devices.  Launch storyboards are disabled by default (as of April 2018), but will likely become the default at some point in the future, since this is the direction that Apple is moving.  You can enable the LaunchScreen storyboard by adding the `ios.multitasking=true` build hint.
-
-The build hint is called "multitasking", because iOS' split-screen and multi-tasking feature *requires* that the app uses a launch storyboard rather than launch images.
+With the shift to Xcode 9, which is the default version on the Codename One build servers as of https://www.codenameone.com/blog/xcode-9-on-by-default.html[February 2018], it is now possible to use a launch-screen storyboard as the splash screen instead of launch images.  This will potentially solve the issue of the proliferation of screenshots, as you can supply a single storyboard which will work on all devices.  Launch screen storyboards are enabled by default (as of version 5.0/September 2018).  You can disable them by adding the `ios.generateSplashScreens=true` build hint.
 
 ==== Launch Storyboard vs Launch Images
 
