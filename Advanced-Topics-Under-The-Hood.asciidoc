@@ -360,6 +360,9 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 |ios.testFlight
 |Boolean true/false defaults to false and works only for pro accounts. Enables the testflight support in the release binaries for easy beta testing. Notice that the IDE plugin has a "Test Flight" check box you *should* use under the iOS section.
 
+|ios.generateSplashScreens
+|Boolean true/false defaults to false as of 5.0.  Enable legacy generation of splash screen images for use when launching the app.  These have been replaced now by the new launch storyboards.
+
 |desktop.width
 |Width in pixels for the form in desktop builds, will be doubled for retina grade displays. Defaults to 800.
 
