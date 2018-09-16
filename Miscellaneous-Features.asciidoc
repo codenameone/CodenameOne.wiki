@@ -1,3 +1,5 @@
+== Miscellaneous Features
+
 === Phone Functions
 
 Most of the low level phone functionality is accessible in the https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class. Think of it as a global central class covering your access to the "system".

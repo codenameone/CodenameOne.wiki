@@ -1,3 +1,5 @@
+== Working with Mac OS X
+
 === Mac OS Desktop Build Options
 
 You can configure Desktop Mac OS build settings, by opening Codename One Settings, and clicking the "Mac Desktop Settings" button:

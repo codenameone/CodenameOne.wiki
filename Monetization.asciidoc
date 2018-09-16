@@ -1,3 +1,5 @@
+== Monetization
+
 Codename One tries to make the lives of software developers easier by integrating several forms of built-in monetization solutions such as ad network support, in-app-purchase etc.
 
 A lot of the monetization options are available as 3rd party https://www.codenameone.com/cn1libs.html[cn1lib's] that you can install thru the Codename One website.
@@ -647,10 +649,10 @@ create TABLE RECEIPTS
 ----
 3. Open the "persistence.xml" file in the server netbeans project.
 +
-image::/img/blog/iap3-persistence-file.png[Persistence File,scaledwidth=40%]
+image::img/developer-guide/iap3-persistence-file.png[Persistence File,scaledwidth=40%]
 4. Change the data source to the database you just created.
 +
-image::/img/blog/iap3-persistence-file.png[Edit persistence.xml file data source,scaledwidth=40%]
+image::img/developer-guide/iap3-persistence-file.png[Edit persistence.xml file data source,scaledwidth=40%]
 
 If you're not sure how to create a data source, see my https://www.codenameone.com/blog/connecting-to-a-mysql-database-part-2.html[previous tutorial on connecting to a MySQL database].
 

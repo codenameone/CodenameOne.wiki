@@ -1,3 +1,5 @@
+== File System, Storage, Network & Parsing
+
 === Jar Resources
 
 Resources that are packaged within the "JAR" don't really belong in this section of the developer guide but since they are often confused with `Storage`/`FileSystemStorage` this might be the best place to clarify what they are.

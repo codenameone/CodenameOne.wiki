@@ -1,3 +1,5 @@
+== Travis CI Integration
+
 This page includes instructions on setting up continuous integration for Codename One applications using GitHub and Travis-CI.
 
 [quote, Wikipedia]
@@ -11,7 +13,7 @@ ____
 
 Codename One provides single-click integration with Travis-CI via the Codename One Settings tool.  Once integration is set up, Travis will automatically build your project and run unit tests following each commit of your project to GitHub.
 
-== Quick Start
+=== Quick Start
 
 Assuming you already have a Codename One project, you only need to do three things to enable Travis:
 
@@ -21,7 +23,7 @@ Assuming you already have a Codename One project, you only need to do three thin
 
 NOTE: Travis CI is free for public Github repositories.  If your repository is private, then you'll need a https://travis-ci.com/[travis-ci.com] account.  See their https://travis-ci.com/plans[plans and pricing here].
 
-=== Enabling Travis
+==== Enabling Travis
 
 Open Codename One settings by right clicking the project, and selecting "Codename One" > Codename One Settings"
 
@@ -42,7 +44,7 @@ This will install some travis scripts from the https://github.com/shannah/cn1-tr
 . **.travis.yml** - A travis script that is set up to build your project and run its unit tests.
 . **.travis/** - A directory containing some utility shell scripts that are used the `.travis.yml` script.
 
-==== Activating/Deactivating Jobs
+===== Activating/Deactivating Jobs
 
 The `.travis.yml` script that was installed in the previous step includes jobs for testing your app on many different platforms.  Currently JavaSE (the Codename One simulator), and a selection of iOS and Android versions are included, but we will be adding more platforms as time goes on.  The goal is to provide jobs for every platform that Codename One supports.
 
@@ -54,13 +56,13 @@ NOTE: Only the JavaSE job is available for non-enterprise subscribers.  If you d
 
 IMPORTANT: On-device jobs such as Android and iOS require that you have the `CN1USER` and `CN1PASS` environment variables set in your Travis settings.  These are used to build your project on the build server.
 
-=== Pushing to GitHub
+==== Pushing to GitHub
 
 The process of setting up a Github repository is beyond the scope of this document.  Please refer to https://guides.github.com/activities/hello-world/[github's documentation] for details on this process.
 
 TIP: Add a .gitignore file to your project to prevent you from committing all of your .jar files along with your project.  Take a look at the https://github.com/codenameone/KitchenSink/blob/master/.gitignore[.gitignore file from the Kitchen Sink demo app] for a sample .gitignore file that is suitable for a typical Codename One project.
 
-=== Activate Repository On Travis
+==== Activate Repository On Travis
 
 Now that your project is in a Github repository, you just need to activate the repository within Travis.  For this part, you'll need an account on travis-ci.org (for public repositories) or travis-ci.com (for private repositories).
 
@@ -76,7 +78,7 @@ image::img/developer-guide/travis-profile-button.png[Travis profile button]
 image::img/developer-guide/travis-profile-form.png[Travis profile form]
 
 
-=== Setting Environment Variables
+==== Setting Environment Variables
 
 If you have any Android or iOS jobs activated in your travis script, you'll need to set the `CN1PASS` and `CN1USER` environment variables in Travis.  Do this by first clicking on the repository, then select "More Options" in the upper right, and "Settings".
 
@@ -87,7 +89,7 @@ The settings form will allow you to enter environment variables.
 image::img/developer-guide/travis-environment-vars.png[Travis environment variables]
 
 
-=== Testing Travis Script
+==== Testing Travis Script
 
 To test the travis script, all you need to do is commit a change to your project in it, then push it to github.
 
@@ -102,10 +104,10 @@ Then go to https://travis-ci.org, and you should see your repository listed in t
 
 image::img/developer-guide/travis-build-status.png[Travis build status]
 
-=== Writing Unit Tests
+==== Writing Unit Tests
 
 In order to make the most out of continuous integration, you'll want to write unit tests for your app.  See https://www.codenameone.com/blog/test-it.html[this video/post] for a light introduction to Codename One unit testing, and also check out the https://www.codenameone.com/javadoc/com/codename1/testing/package-summary.html[javadocs for the com.codename1.testing package].
 
-==== Disabling Travis
+===== Disabling Travis
 
 If you want to disable travis, or start fresh with a new travis script, you can simply delete the `.travis` directory and `.travis.yml` file from your project.  If you want to reactivate travis later, you can do so through the Codename One settings using the same procedure as described above.  That will re-download the latest travis script from the https://github.com/shannah/cn1-travis-template[online template].

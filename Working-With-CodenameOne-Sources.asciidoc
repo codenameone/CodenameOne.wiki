@@ -1,5 +1,6 @@
+== Working with Codename One Sources
 
-== Checking out the Sources
+=== Checking out the Sources
 
 [source,bash]
 ----
@@ -10,7 +11,7 @@ $ git clone https://github.com/codenameone/CodenameOne
 
 NOTE: Creating a clean "workspace" directory is optional, and there is nothing special about the name "workspace".  It is just recommended to create a clean directory into which you check out Codename One, because building Codename One will check out a few dependent projects and place then at the same level as the CodenameOne folder, so having a clean workspace will make it easier to manage.
 
-== Building Sources
+=== Building Sources
 
 [source,bash]
 ----
@@ -20,7 +21,7 @@ $ ant
 
 NOTE: The `cd CodenameOne` command should take you to the root project directory which contains subfolders "CodenameOne", "Ports", etc.. - not the subfolder named "CodenameOne".
 
-== Running Unit Tests
+=== Running Unit Tests
 
 You can run the unit test suite locally in the Codename One simulator using the "test-javase" ant target.
 
@@ -30,7 +31,7 @@ $ ant test-javase
 ----
 
 
-== Running iOS Unit Tests
+=== Running iOS Unit Tests
 
 NOTE: Running iOS Unit tests is currently limited to interal use only by Codename One.
 
@@ -47,11 +48,11 @@ This assumes the following requirements
 2. You have npm installed and in your environment PATH.
 3. You have appium installed and running.
 
-=== Installing npm
+==== Installing npm
 
 Either download the installer from https://nodejs.org/en/ OR run `brew install node` from terminal.
 
-=== Installing and Running Appium
+==== Installing and Running Appium
 
 Open a new terminal window, then
 
@@ -66,7 +67,7 @@ $ ./node_modules/.bin/appium
 NOTE: You may want to run the last command `./node_modules/.bin/appium` as a daemon so that you can continue to use the same terminal window.  E.g. `./node_modules/.bin/appium &`
 
 
-=== Running the Unit tests
+==== Running the Unit tests
 
 [source,bash]
 ----
@@ -74,7 +75,7 @@ $ cd CodenameOne
 $ ant test-ios
 ----
 
-=== Overriding the Codename One Build Server Target
+==== Overriding the Codename One Build Server Target
 
 [source,bash]
 ----

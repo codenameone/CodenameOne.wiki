@@ -1,3 +1,5 @@
+== Push Notifications
+
 [[push-notifications-section,Codename One Push Notifications]]
 This chapter discusses push support in Codename One applications. It covers how to set up push on the various platforms, how to respond to push notifications in your app, and how to send push notifications to your app.
 
@@ -5,7 +7,7 @@ NOTE: Push notifications require a Codename One Pro account or higher. You must 
 
 === Understanding Push Notifications
 
-Push notifications provide a way to inform users that something of interest has taken place.  It is one of the few mechanisms available to interact with the user *even when the app isn't running.*  If your app is registered to receive push notifications, then you can send messages to the user's device via REST API either from another device, or, as is usually the case, from a web server.  
+Push notifications provide a way to inform users that something of interest has taken place.  It is one of the few mechanisms available to interact with the user *even when the app isn't running*.  If your app is registered to receive push notifications, then you can send messages to the user's device via REST API either from another device, or, as is usually the case, from a web server.
 
 Messages may contain a short title and text body that will be displayed to the user in their device's messages stream.  They may also specify a badge to display on the app's icon (e.g. that red circle on your mail app icon that indicates how many unread messages you have), a sound to play then the message arrives, an image attachment, and a set of "actions" that the user can perform directly in the push notification.
 
@@ -21,26 +23,26 @@ Enabling push support in your application is just a matter of implementing the `
 public class MyApplication implements PushCallback {
 
     // ....
-    
+
     /**
      * Invoked when the push notification occurs
-     * 
+     *
      * @param value the value of the push notification
      */
     public void push(String value) {
         System.out.println("Received push message: "+value);
     }
-    
+
     /**
      * Invoked when push registration is complete to pass the device ID to the application.
-     * 
+     *
      * @param deviceId OS native push id you should not use this value and instead use <code>Push.getPushKey()</code>
-     * @see Push#getPushKey() 
+     * @see Push#getPushKey()
      */
     public void registeredForPush(String deviceId) {
         System.out.println("The Push ID for this device is "+Push.getPushKey());
     }
-    
+
     /**
      * Invoked to indicate an error occurred during registration for push notification
      * @param error descriptive error string
@@ -57,23 +59,23 @@ There will be additional steps required to deploy to each platform (e.g. iOS req
 
 === The Push Lifecycle
 
-Let's take minute to go over the three callbacks in our application.  
+Let's take minute to go over the three callbacks in our application.
 
-**Registration**
+==== Registration
 
 When your application first opens, it needs to register with the platform's central cloud messaging infrastructure.  On Android this involves a call to their GCM/FCM server; on iOS, the call will be to the APNS server, on Windows (UWP) the call will be to the WNS server.  And so on.  That server will return a unique device ID that can be used to send push notifications to the device.  This device ID will then be passed to your `registeredForPush()` method as the `deviceId` parameter so that you can save it somewhere.  Typically you would send this value to your own web service so that you can use it to send notifications to the device later on.  The device ID will generally not change unless you uninstall and reinstall the app, but you will receive the callback every time the app starts.
 
-IMPORTANT: The `deviceId` parameter cannot be used directly when sending push messages via the Codename One push service.  It needs to be prefixed with a platform identifier so the that push server knows which messaging service to route the message through.  You can obtain the complete device ID, including the platform prefix, by calling `Push.getPushKey()`.
+IMPORTANT: The `deviceId` parameter cannot be used directly when sending push messages via the Codename One push service.  It needs to be prefixed with a platform identifier so the that push server knows which messaging service to route the message through.  You can obtain the complete device ID, including the platform prefix, by calling `Push.getPushKey()`
 
 If the registration failed for some reason, the the `pushRegistrationError()` callback will be fired instead.
 
-Notice that all of this happens seamlessly behind the scenes when your app loads.  You don't need to initiate any of this workflow. 
+Notice that all of this happens seamlessly behind the scenes when your app loads.  You don't need to initiate any of this workflow.
 
-**Sending a Push Notification**
+==== Sending a Push Notification
 
 Codename One provides a secure REST API for sending push notifications.  As an HTTP API, it is language agnostic.  You can send push notifications to your app using Java, PHP, Python, Ruby, or even by hand using something like curl.  Each HTTP request can contain a push message and a list of device IDs to which the message should be sent.  You don't need to worry about whether your app is running on Android, iOS, Windows, or the web.  A single HTTP request can send a message to many devices at once.
 
-**Receiving a Push Notification**
+==== Receiving a Push Notification
 
 There are two different scenarios to be aware of when it comes to receiving push notifications.  If your app is running in the foreground when the message arrives, then it will be passed directly to your `push()` callback.  If your app is either in the background, or not running, then the notification will be displayed in your device's notifications.  If the user then taps the notification, it will open your app, and the `push()` callback will be run with the contents of the message.
 
@@ -91,7 +93,7 @@ image::img/developer-guide/push-push-simulation-menuitem.png[Push simulation men
 
 The "Registered Successfully" button will trigger your app's `registeredForPush()` method, and the "Registration Error" button will trigger your app's `pushRegistrationError()` method.
 
-The "Send" button will trigger the `push()` callback with the message body that you place in the "Send Message" field.  
+The "Send" button will trigger the `push()` callback with the message body that you place in the "Send Message" field.
 
 The "Push Type" drop-down allows you to select the "type" of the push message.  This dictates how the message body (i.e. the contents of the "Send Message" field) is interpreted.  Some push types simply pass the message to the device verbatim, while others assume that the message contains structure that is meant to be parsed by the client to extract such things as badges, sounds, images, and actions that are associated with the message.  We'll go over the available push types in a moment, but for now, we'll keep it simple by just using a push type of "1" - which just sends the message verbatim.
 
@@ -110,9 +112,11 @@ public void push(String value) {
 ----
 
 You should see the following output in your console:
-    
-    Received push message: Hello World
-    
+
+----
+Received push message: Hello World
+----
+
 This experiment simulated a push notification while the app is running in the foreground.  Now let's simulate the case where the app is not running, or running in the background.  We can simulate this by pausing the app.  Return to the Codename One simulator window, and select "Pause App" from the "Simulate" menu as shown below.
 
 .Pausing the app in the simulator so we can simulate push notifications while app is in the background.
@@ -214,7 +218,7 @@ image::img/developer-guide/push-type-4-example-hello-firefox-desktop.png[Push ty
 
 With this push type, the `push()` callback will be fired only if the user taps/opens the notification, and the argument will contain the entire message ("Title;Body").
 
-NOTE: On some platforms, the argument of the `push()` callback will only include the "body" portion of the payload, and in other platforms it will include the full "Title;Body" payload.  
+NOTE: On some platforms, the argument of the `push()` callback will only include the "body" portion of the payload, and in other platforms it will include the full "Title;Body" payload.
 
 ==== Example Push Type 5
 
@@ -244,9 +248,20 @@ On platforms that do not support badges (e.g. Android), Push type 101 will behav
 The `push()` callback will be called only if the user taps the notification.  `Display.getInstance().getProperty("pushType")` will return "1" for this type.
 
 
+.Badging on iOS
+****
+The badge number can be set thru code as well, this is useful if you want the badge to represent the unread count within your application.
+
+To do this we have two methods in the https://www.codenameone.com/javadoc/com/codename1/ui/Display.html[Display] class: `isBadgingSupported()` and `setBadgeNumber(int)`.
+Notice that even if `isBadgingSupported` will return `true`, it will not work unless you activate push support!
+
+To truly utilize this you might need to disable the clearing of the badges on startup which you can do with the
+build hint `ios.enableBadgeClear=false`.
+****
+
 === Rich Push Notifications
 
-Rich push notifications refer to push notifications that include functionality above and beyond simply displaying an alert message to the user.  Codename One's support for rich notifications includes image attachments and push actions. 
+Rich push notifications refer to push notifications that include functionality above and beyond simply displaying an alert message to the user.  Codename One's support for rich notifications includes image attachments and push actions.
 
 ==== Image Attachment Support
 
@@ -297,7 +312,7 @@ WARNING: Make sure to only call `PushContent.get()` *once* inside your `push()` 
 When you include actions in a push notification, the user will be presented with buttons as part of the notification on supported platforms.  E.g. if the notification is intended to invite the user to an event, you might want to include buttons/actions like "Attending", "Not Attending", "Maybe", so that the user can respond quickly to the notification and not necessarily have to open your app.
 
  You can determine whether the user has pressed a particular button on the notification using the `PushContent.getActionId()` method inside your `push()` callback.
- 
+
 **How it works**
 
 Your app defines which action categories it supports, and associates a set of actions with each category.  If a push notification includes a "category" attribute, then the notification will be presented with the associated actions manifested as buttons.
@@ -318,7 +333,7 @@ import com.codename1.push.PushActionsProvider;
 public class MyApplication implements PushCallback, PushActionsProvider {
 
     ...
-    
+
     @Override
     public PushActionCategory[] getPushActionCategories() {
         return new PushActionCategory[]{
@@ -327,7 +342,7 @@ public class MyApplication implements PushCallback, PushActionsProvider {
                 new PushAction("no", "No"),
                 new PushAction("maybe", "Maybe")
             })
-            
+
         };
     }
 }
@@ -746,4 +761,3 @@ There are several things to notice in the responses above:
 IMPORTANT: APNS (Apple's push service) returns uppercase key results. This means that code for managing the keys in your database must be case insensitive
 
 TIP: Apple doesn't always send back a result for a device being inactive and might fail silently
-

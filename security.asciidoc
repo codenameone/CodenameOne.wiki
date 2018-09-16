@@ -1,3 +1,5 @@
+== Security
+
 Security is a "big word". It implies many things and that is also true for the mobile app development so before we get started lets try to define the scope of security.
 
 We will deal only with application security and its communication mechanisms while ignoring everything beyond that scope. Let's start with a simple fact:

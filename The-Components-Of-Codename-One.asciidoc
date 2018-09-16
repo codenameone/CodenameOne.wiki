@@ -1,3 +1,5 @@
+== The Components of Codename One
+
 This chapter covers the components of Codename One. Not all components are covered, but it tries to go deeper than the link:https://www.codenameone.com/javadoc/[JavaDocs].
 
 === Container
@@ -174,7 +176,7 @@ https://www.codenameone.com/javadoc/com/codename1/ui/Dialog.html#setDialogUIID-j
 
 The reason for this is that the `Dialog` is really a `Form` that takes up the whole screen. The `Form` that is visible behind the `Dialog` is rendered as a screenshot. So customizing the actual `UIID` of the `Dialog` won't produce the desired results.
 
-==== Tint & Blurring
+==== Tint and Blurring
 
 By default a `Dialog` uses a platform specific tint color when it is showing e.g. notice the background in the image below is tinted:
 
@@ -384,7 +386,7 @@ hi.show();
 image::img/developer-guide/autosize.png[Automatically sizes the fonts of the buttons/labels based on text and available space,scaledwidth=20%]
 
 
-=== TextField & TextArea
+=== TextField and TextArea
 
 The https://www.codenameone.com/javadoc/com/codename1/ui/TextField.html[TextField] class derives from the https://www.codenameone.com/javadoc/com/codename1/ui/TextArea.html[TextArea] class, and both are used for text input in
 Codename One.
@@ -512,7 +514,7 @@ goTextField.putClientProperty("goButton", Boolean.TRUE);
 
 This will adapt the icon for the action on the keys.
 
-===== Next & Done on iOS
+===== Next and Done on iOS
 
 We try to hide a lot of the platform differences in Codename One, input is **very** different between OS's. A common reliance is the ability to send the "Done" event when the user presses the #Done# button. Unfortunately this button doesn't always exist e.g. if there is an #Enter# button (due to multiline input) or if there is a #Next# button in that place.
 
@@ -637,7 +639,7 @@ TextComponent tc = new TextComponent().
 ----
 
 
-==== InputComponent & PickerComponent
+==== InputComponent and PickerComponent
 
 To keep the code common and generic we use the `InputComponent` abstract base class and derive the other classes from that. `PickerComponent` is currently the only other option.
 
@@ -674,7 +676,7 @@ image::img/developer-guide/pixel-perfect-text-field-picker-android.png[And in An
 
 The one tiny thing you should notice with the `PickerComponent` is that we don't construct the picker component using `new PickerComponent()`. Instead we use create methods such as `PickerComponent.createDate(new Date())`. The reason for that is that we have many types of pickers and it wouldn't make sense to have one constructor.
 
-==== Underlying Theme Constants & UIID's
+==== Underlying Theme Constants and UIID's
 
 These varying looks are implemented via a combination of layouts, theme constants and UIID's. The most important UIID's are: `TextComponent`, `FloatingHint` & `TextHint`.
 
@@ -1098,7 +1100,7 @@ The image used in the `InfiniteProgress` animation is defined by the native them
 NOTE: Despite the name of the method `setAnimation` expects a static image that will be rotated internally. Don't use an animated image.
 
 
-=== InfiniteScrollAdapter & InfiniteContainer
+=== InfiniteScrollAdapter and InfiniteContainer
 
 https://www.codenameone.com/javadoc/com/codename1/components/InfiniteScrollAdapter.html[InfiniteScrollAdapter] & https://www.codenameone.com/javadoc/com/codename1/ui/InfiniteContainer.html[InfiniteContainer] allow us to create a scrolling effect that "never" ends with the typical `Container`/`Component` paradigm.
 

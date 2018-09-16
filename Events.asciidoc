@@ -1,3 +1,5 @@
+== Events
+
 [[events-top-level-section,Events Section]]
 Most events in Codename One are routed via the high level events (e.g. action listener) but sometimes we need
 access to low level events (e.g. when drawing via Graphics) that provide more fine grained access.  Typically

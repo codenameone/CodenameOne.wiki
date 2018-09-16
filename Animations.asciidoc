@@ -1,3 +1,5 @@
+== Animations
+
 There are many ways to animate and liven the data within a Codename One application, layout animations are probably chief among them. But first we need to understand some basics such as layout reflows.
 
 [[layout-reflows]]
@@ -185,7 +187,7 @@ hi.getContentPane().animateUnlayout(20000, 255, () -> {
 });
 ----
 
-===== Animation Fade & Hierarchy
+===== Animation Fade and Hierarchy
 
 There are several additional variations on the standard animate methods. Several methods accept a numeric `fade` argument. This is useful to fade out an element in an "unlayout" operation or fade in a regular animation.
 
@@ -471,7 +473,7 @@ image::img/developer-guide/transition-cover.jpg[With cover transitions the sourc
 .Uncover is the inverse of cover. The destination form stays in place while the departing form moves away
 image::img/developer-guide/transition-uncover.jpg[Uncover is the inverse of cover. The destination form stays in place while the departing form moves away,scaledwidth=70%]
 
-==== Fade & Flip Transitions
+==== Fade and Flip Transitions
 
 The fade transition is pretty trivial and only accepts a time value since it has no directional context.
 
@@ -591,155 +593,6 @@ f.setTransitionOutAnimator(
         "DemoLabel"));
 demoForm.show();
 ----
-
-// Commented out this section as its pretty old and I'm not sure the subject matter is relevant to most developers
-////
-==== Building Your Own Transition
-
-In addition we can implement our own transitions, e.g. the following code demonstrates an explosion transition
-in which an explosion animation is displayed on every component as the explode one by one while we move
-from one screen to the next.
-
-.Explode transition
-image::img/developer-guide/explode-transition.png[Explode transition]
-
-[source,java]
-----
-public class ExplosionTransition extends Transition {
-    private int duration;
-    private Image[] explosions;
-    private Motion anim;
-    private Class[] classes;
-    private boolean done;
-    private int[] locationX;
-    private int[] locationY;
-    private Vector components;
-    private Vector sequence;
-    private boolean sequential;
-    private int seqLocation;
-    public ExplosionTransition(int duration, Class[] classes, boolean sequential) {
-        this.duration = duration;
-        this.classes = classes;
-        this.sequential  = sequential;
-    }
-
-    public void initTransition() {
-        try {
-            explosions = new Image[] {
-                Image.createImage("/explosion1.png"),
-                Image.createImage("/explosion2.png"),
-                Image.createImage("/explosion3.png"),
-                Image.createImage("/explosion4.png"),
-                Image.createImage("/explosion5.png"),
-                Image.createImage("/explosion6.png"),
-                Image.createImage("/explosion7.png"),
-                Image.createImage("/explosion8.png")
-            };
-            done = false;
-            Container c = (Container)getSource();
-            components = new Vector();
-            addComponentsOfClasses(c, components);
-            if(components.size() == 0) {
-                return;
-            }
-            locationX = new int[components.size()];
-            locationY = new int[components.size()];
-            int w = explosions[0].getWidth();
-            int h = explosions[0].getHeight();
-            for(int iter = 0 ; iter < locationX.length ; iter++) {
-                Component current = (Component)components.elementAt(iter);
-                locationX[iter] = current.getAbsoluteX() + current.getWidth() / 2 - w / 2;
-                locationY[iter] = current.getAbsoluteY() + current.getHeight() / 2 - h / 2;
-            }
-            if(sequential) {
-                anim = Motion.createSplineMotion(0, explosions.length - 1, duration / locationX.length);
-                sequence = new Vector();
-            } else {
-                anim = Motion.createSplineMotion(0, explosions.length - 1, duration);
-            }
-            anim.start();
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
-    }
-
-    private void addComponentsOfClasses(Container c, Vector result) {
-        for(int iter = 0 ; iter < c.getComponentCount() ; iter++) {
-            Component current = c.getComponentAt(iter);
-            if(current instanceof Container) {
-                addComponentsOfClasses((Container)current, result);
-            }
-            for(int ci = 0 ; ci < classes.length ; ci++) {
-                if(current.getClass() == classes[ci]) {
-                    result.addElement(current);
-                    break;
-                }
-            }
-        }
-    }
-
-    public void cleanup() {
-        super.cleanup();
-        explosions = null;
-        if(sequential) {
-            components = sequence;
-        }
-        if(components != null) {
-            for(int iter = 0 ; iter < components.size() ; iter++) {
-                ((Component)components.elementAt(iter)).setVisible(true);
-            }
-            components.removeAllElements();
-        }
-    }
-
-    public Transition copy() {
-        return new ExplosionTransition(duration, classes, sequential);
-    }
-
-    public boolean animate() {
-        if(sequential) {
-            if(anim != null && anim.isFinished() && components.size() > 0) {
-                Component c = (Component)components.elementAt(0);
-                components.removeElementAt(0);
-                sequence.addElement(c);
-                c.setVisible(false);
-                if(components.size() > 0) {
-                    seqLocation++;
-                    anim.start();
-                }
-
-                return true;
-            }
-            return components.size() > 0;
-        }
-        if(anim != null && anim.isFinished() && !done) {
-            // allows us to animate the last frame, we should animate once more when
-            // finished == true
-            done = true;
-            return true;
-        }
-        return !done;
-    }
-
-    public void paint(Graphics g) {
-        getSource().paintComponent(g);
-        int offset = anim.getValue();
-        if(sequential) {
-            g.drawImage(explosions[offset], locationX[seqLocation], locationY[seqLocation]);
-            return;
-        }
-        for(int iter = 0 ; iter < locationX.length ; iter++) {
-            g.drawImage(explosions[offset], locationX[iter], locationY[iter]);
-        }
-        if(offset > 4) {
-            for(int iter = 0 ; iter < components.size() ; iter++) {
-                ((Component)components.elementAt(iter)).setVisible(false);
-            }
-        }
-    }
-}
-----
-////
 
 ==== SwipeBackSupport
 

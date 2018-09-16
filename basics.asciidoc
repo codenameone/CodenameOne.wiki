@@ -1,247 +1,231 @@
+== Basics: Themes, Styles, Components & Layouts
+
+Let's start with a brief overview of the ideas within Codename One. We'll dig deeper into these ideas as we move forward.
+
 [[basics-section,Basics Of Codename One]]
-=== What Is A Theme, What Is A Style & What Is a Component?
+=== Components
 
-Every visual element within Codename One is a
-https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component],
-the button on the screen is a `Component` and so is the
-https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form]
-in which it's placed. This is all represented within the `Component`, which is probably the most central class in Codename One.
+Every button, label or element you see on the screen in a Codename One application is a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component]. This is a highly simplified version of this class hierarchy:
 
-Every component has 4 standard style objects associated with it:
-`Selected`, `Unselected`, `Disabled` & `Pressed`.
+.The Core Component Class Hierarchy
+image::img/developer-guide/codenameone-class-diagram.png[The Core Component Class Hierarchy]
 
-TIP: If you wish to set a value to all component states you can
-use `getAllStyles()` which implicitly sets all the
-different styles. Notice that you must use it for write operations (`set`) and never use it for read operations (`get`).
 
-Only one style is applicable at any given time and it can be queried via the `getStyle()` method. A style contains the colors, fonts, border and spacing information relating to how the component is presented to the user.
-
-NOTE: You should not use `getStyle()` in normal execution but
-instead use `getUnselectedStyle()`, `getSelectedStyle()`,
-`getPressedStyle()` & `getDisabledStyle()`. The reasoning is
-simple, `getStyle()` might return any one of those 4
-depending on component state and you might not get the
-result you want. You should only use`getStyle()` when
-painting the component (e.g. in the `paint` callback method)
-to query information and not to set information.
-
-A theme allows the designer to define the styles externally via a set of UIID’s (User Interface ID’s), the themes are created via the Codename One Designer tool and allow developers to separate the look of the component from the application logic.
-
-=== Native Theme
-
-By default Codename One applications are created with a theme
-that derives from the builtin OS native theme. You can add
-additional themes into the resource file by pressing the #Add
-A New Theme# button. You can also create multiple themes and
-ship them with your app or download them dynamically.
-
-You can create a theme from scratch or customize one of the Codename one themes to any look you desire.
-
-TIP: To preview the look of your theme in the various platforms use the #Native Theme# <<designer-native-theme-menu,menu option>> in the designer.
-
-[[designer-native-theme-menu]]
-.The native theme menu option
-image::img/developer-guide/designer-native-theme-menu.png[The native theme menu option,scaledwidth=30%]
-
-You can easily create deep customizations that span across
-all themes by adding a UIID or changing an existing UIID.
-E.g. going back to our original hello world application the
-"GetStarted" UIID is defined within the designer as:
-
-- A green background
-- White forground
-- A thin medium sized font
-- Center aligned text
-- A small amount of spacing between the text and the edges
-
-To achieve the colors we <<get-started-theme-color,define them in the color tab>>.
-
-IMPORTANT: We define the transparency to 255 which means the
-background will be a solid green color. This is important since
-the native OS's might vary with the default value for background
-transparency so this should be defined explicitly.
-
-[[get-started-theme-color]]
-.The Color tab for the get started button theme settings
-image::img/developer-guide/get-started-theme-color.png[The Color tab for the get started button theme settings]
-
-The alignment of the text is pretty simple, notice that the
-alignment style attribute applies to text and doesn't apply
-to other elements. To align other elements we use layout manager logic.
-
-.The alignment tab for the get started button theme settings
-image::img/developer-guide/get-started-theme-alignment.png[The alignment tab for the get started button theme settings]
-
-Padding can be expressed in pixels, millimeters (approximate)
-or percentages of the screen size.
-
-TIP: We recommend using millimeters for all measurements to
-keep the code portable for various device DPI's.
-
-.The padding tab for the get started button theme settings
-image::img/developer-guide/get-started-theme-padding.png[The padding tab for the get started button theme settings]
-
-The font uses native OS light font but has a fallback for
-older OS's that don't support truetype fonts. The "True Type"
-font will be applicable for most modern OS's. In the case of
-the "native:" fonts Android devices will use #Roboto# whereas
-iOS devices will use #Helvetica Neue#. You can supply your
-own TTF and work with that.
-
-IMPORTANT: Since Codename One cannot legally ship
-#Helvetica Neue# fonts the simulator will fallback to #Roboto#
-on PC's.
-
-WARNING: At the time of this writing the desktop/simulator
-version of the Roboto font doesn't support many common character
-sets (languages). This will have no effect on an Android
-device where thenative font works properly.
-
-.The font tab for the get started button theme settings
-image::img/developer-guide/get-started-theme-font.png[The font tab for the get started button theme settings]
-
-[[component-container-hierarchy,Component -> Container Hierarchy]]
-=== Component/Container Hierarchy
-
-[[component-hierarchy]]
-.Codename One Simplified Component Hierarchy
-image::img/developer-guide/component-hierarchy.png[Codename One Simplified Component Hierarchy,scaledwidth=50%]
-
-The component class is the basis of all UI widgets in Codename One, to arrange multiple components together we use the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] class which itself “IS A” https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] subclass.
-The `Container` is a `Component` that contains Components effectively allowing us to nest Containers infinitely to build any type of visual hierarchy we want by nesting Containers.
+The https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form] is a special case `Component`. It's the root component that you can show to the user. `Container` is a `Component` type that can hold other components within it. This lets us create elaborate hierarchies by nesting `Container` instances.
 
 [[component-uml]]
 .Component UML
 image::img/developer-guide/component-uml.png[Component UML,scaledwidth=50%]
 
-[[basics-layout-managers-section,Layout Managers]]
-=== Layout Managers
+A Codename One application is effectively a series of forms, only one Form can be shown at a time. The Form includes everything we see on the screen. Under the hood the `Form` is comprised of a few separate pieces:
 
-https://www.codenameone.com/javadoc/com/codename1/ui/layouts/Layout.html[Layout] managers are installed on the `Container` class and effectively position the Components within the given container. The `Layout` class is abstract and allows users to create their own layout managers, however Codename One ships with multiple layout managers allowing for the creation of many layout types.
+[id=StructureOfForm, reftext={chapter}.{counter:figure}]
+.Structure of a Form
+image::img/developer-guide/codenameone-form.png[Structure of a Form,scaledwidth=50%]
 
-The layout managers are designed to allow developers to build user interfaces that seamlessly adapt to all resolutions and thus don’t state the component size/position but rather the intended layout behavior.
+* Content Pane - this is literally the body of the `Form`. When we `add` a `Component` into the `Form` it goes into the content pane. Notice that Content Pane is scrollable by default on the Y axis!
 
-To install a layout manager one does something like this:
+* Title Area - we can't add directly into this area. The title area is managed by the `Toolbar` class. `Toolbar` is a special component that resides in the top portion of the form and abstracts the title design. The title area is broken down into two parts:
 
-[source,java]
-----
-Container c = new Container(new BoxLayout(BoxLayout.X_AXIS));
-c.addComponent(new Button("1"));
-c.addComponent(new Button("2"));
-c.addComponent(new Button("3"));
-----
+** Title of the `Form` and its commands (the buttons on the right/left of the title)
 
-This would produce 3 buttons, one next to the other horizontally.
+** Status Bar - on iOS the area on the top includes a special space so the notch, battery, clock etc. can fit. Without this the battery indicator/clock or notch would be on top of the title
 
-This can also be expressed using a shorter syntax since the `add` method returns a container:
+Now that we understand this let's look at the new project we created and open the Java file `TodoApp.java`. In it we should see the lines that setup the UI in the `start()` method:
 
-[source,java]
-----
-Container c = new Container(new BoxLayout(BoxLayout.X_AXIS)).
-    add(new Button("1")).
-    add(new Button("2")).
-    add(new Button("3"));
-----
+==== Layout Managers
 
-TIP: The `add` method can also accept an Image or a String. This will effectively wrap such data in a label so `add("abc")` would be equivalent to `add(new Label("abc"))`.
+A layout manager is an algorithm that decides the size and location of the components within a `Container`. Every `Container` has a layout manager associated with it. The default layout manager is `FlowLayout`.
 
-There is an even shorter version since most layout managers have helper methods to facilitate smaller code sizes e.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[BoxLayout] has https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html#encloseX-com.codename1.ui.Component...-[encloseX(Component...)] that can be used as such:
+To understand layouts we need to understand a basic concept about `Component`. Each component has a "`preferred size`". This is the size in which a component "`wants`" to appear. E.g. for a `Label` the preferred size will be the exact size that fits the label text, icon and padding of the component.
 
-[source,java]
-----
-Container c = BoxLayout.encloseX(new Button("1"),
-                    new Button("2"), new Button("3"));
-----
+.Understanding Preferred Size
+****
+The link:https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] class contains many useful methods. One of the most important ones is `calcPreferredSize()` which is invoked to recalculate the size a component "`wants`" when something changes
 
-==== Constraint Based Layout Managers
+NOTE: By default Codename One invokes the `getPreferredSize()` method and not `calcPreferredSize()` directly. +
+`getPreferredSize()` invokes `calcPreferredSize()` and
+caches the value
 
-There are two major types of layout managers: +
-Constraint based & regular. The regular layout managers like the box layout are just installed on the container and “do their job”. The constraint based layout managers associate a value with a https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] sometimes explicitly and sometimes implicitly. Codename One ships with 6 such layouts https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout],
-https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout],
-https://www.codenameone.com/javadoc/com/codename1/ui/layouts/TableLayout.html[TableLayout], https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout],  https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout] & https://www.codenameone.com/javadoc/com/codename1/ui/layouts/mig/MigLayout.html[MigLayout].
+The preferred size is decided by the component based on internal constraints such as the font size, border sizes, padding etc.
 
-NOTE: https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] can act as a regular layout or a constraint-based layout.  If used as a regular layout, it automatically arranges child components on top of each other in layered.  You can optionally provide constraints that specify insets on each child, and links between children.
+When a layout manager positions and sizes the component, it **MIGHT** take the preferred size into account. Notice that it **MIGHT** ignore it entirely!
 
-A constraint layout _CAN_ accept a value when adding the component to indicate its position. Notice that some layout manager require such a value (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] will throw an exception if a constraint is missing) whereas other constraint based layout managers will fallback to a sensible default (e.g. https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.html[TableLayout]).
-
-You can use a constraint based layout like https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] using syntax like this:
-
-[source,java]
-----
-Container c = new Container(new BorderLayout());
-c.addComponent(BorderLayout.CENTER, new Button("1"));
-c.addComponent(BorderLayout.NORTH, new Button("2"));
-c.addComponent(BorderLayout.SOUTH, new Button("3"));
-----
-
-This will stretch button 1 across the center of the container and buttons 2-3 will be stretched horizontally at the top and bottom of the container.
-
-NOTE: The order to adding doesn’t mean much for most constraint based layouts involved.
-
-Like the above sample code this too can be written using terse syntax e.g.:
-
-[source,java]
-----
-Container c = new Container(new BorderLayout()).
-        add(BorderLayout.CENTER, new Button("1")).
-        add(BorderLayout.NORTH, new Button("2")).
-        add(BorderLayout.SOUTH, new Button("3"));
-----
-
-This can also be written with a helper method from the layout e.g.
-
-[source,java]
-----
-Container c = BorderLayout.center(new Button("1")).
-        add(BorderLayout.NORTH, new Button("2")).
-        add(BorderLayout.SOUTH, new Button("3"));
-----
-
-==== Understanding Preferred Size
-
-The link:https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] class
-contains many useful methods, one of the most important ones is `calcPreferredSize()` which is invoked to
-recalculate the size a component “wants” when something changes
-
-NOTE: By default Codename One invokes the `getPreferredSize()`
-method and not `calcPreferredSize()` directly. +
-`getPreferredSize()` invokes `calcPreferredSize()` &
-caches the value.
-
-The preferred size is decided by the component based on many constraints such as the font size, border sizes,
-padding etc.
-
-When a layout manager positions & sizes the component, it **MIGHT** take the preferred size into account. Notice that it **MIGHT** ignore it entirely!
-
-E.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] always gives components their exact preferred size, yet
-https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] resizes the center component by default (and the other components on one of their axis).
+E.g. https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] always gives components their exact preferred size, yet https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[BorderLayout] resizes the center component by default (and the other components are resized on one of their axis).
 
 You can define a group of components to have the same preferred width or height by using the `setSameWidth`
-& `setSameHeight` methods:
+and `setSameHeight` methods e.g.:
 
-[source,java]
+[source,java,title="setSameWidth/Height"]
 ----
 Component.setSameWidth(cmp1, cmp2, cmp3, cmp4);
 Component.setSameHeight(cmp5, cmp6, cmp7);
 ----
 
-.Setting The Preferred Size
-****
-Codename One has a `setPreferredSize` method that allows developers to explicitly request the size of the component. However, this caused quite a lot of problems since the preferred size should change with device orientation or similar operations. The API also triggered frequent inadvertent hardcoding of UI values. As a result the method was deprecated.
+Codename One has a `setPreferredSize` method that allows developers to explicitly request the size of the component. However, this caused quite a lot of problems. E.g. the preferred size should change with device orientation or similar operations. The API also triggered frequent inadvertent hardcoding of UI values such as forcing pixel sizes for components. As a result the method was deprecated.
 
 We recommend developers use `setSameWidth`, `setSameHeight` when sizing alignment is needed. `setHidden` when hiding is needed. As a last resort we recommend overriding `calcPreferredSize`.
 ****
 
-==== Flow Layout
+
+A layout manager places a component based on its own logic and the preferred size (sometimes referred to as "`natural size`"). A `FlowLayout` will just traverse the components based on the order they were added and size/place them one after the other. When it reaches the end of the row it will go to the new row.
+
+.Use `FlowLayout` Only for Simple Things
+TIP: `FlowLayout` is great for simple things but has issues when components change their sizes dynamically (like a text field). In those cases it can make bad decisions about line breaks and take up too much space
+
+.Layout Manager Primer Part I
+image::img/developer-guide/codenameone-layout-managers-1.png[Layout Manager Primer Part I]
+
+.Layout Manager Primer Part II
+image::img/developer-guide/codenameone-layout-managers-2.png[Layout Manager Primer Part II]
+
+Scrolling doesn't work well for all types of layouts as the positioning algorithm within the layout might break. Scrolling on the Y axis works great for `BoxLayout` Y  which is why I picked it for the `TodoForm`:
+
+.Scrolling in Layout Managers
+[options="header"]
+|===
+| Layout            | Scrollable
+| Flow Layout       | Possible on Y axis only
+| Border Layout     | Scrolling is blocked
+| Box Layout Y      | Scrollable only on the Y axis
+| Box Layout X      | Scrollable only on the X axis
+| Grid Layout       | Scrollable
+| LayeredLayout     | Not scrollable (usually)
+|===
+
+.Nesting Scrollable Containers (((Hierarchy)))
+****
+Only one element can be scrollable within the hierarchy, otherwise if you drag your finger over the `Form` Codename One won't know which element you are trying to scroll. By default form's content pane is scrollable on the Y axis unless you explicitly disable it (setting the layout to `BorderLayout` implicitly disables scrolling).
+
+It's important to notice that it's OK to have non-scrollable layouts, e.g. `BorderLayout`, as items within a scrollable container type. E.g. in the TodoApp we added `TodoItem` which uses `BorderLayout` into a scrollable `BoxLayout` `Form`.
+****
+
+Layouts can be divided into two distinct groups:
+
+* Constraint Based -  `BorderLayout` (and a few others such as `GridBagLayout`, `MigLayout` and `TableLayout`)
+* Regular - All of the other layout managers
+
+When we add a `Component` to a `Container` with a regular layout we do so with a simple add method:
+
+[source,java,title='Adding to a Regular Container']
+----
+Container cnt = new Container(BoxLayout.y());
+cnt.add(new Label("Just Added"));
+----
+
+This works great for regular layouts but might not for constraint based layouts. A constraint based layout accepts another argument. E.g. `BorderLayout` needs a location for the `Component`:
+
+[source,java,title='Adding to a Regular Container']
+----
+cnt.add(NORTH, new Label("Just Added"));
+----
+
+This line assumes you have an `import static com.codename1.ui.CN.*;` in the top of the file. In `BorderLayout` (which is a constraint based layout) placing an item in the `NORTH` places it in the top of the `Container`.
+
+TIP: The `CN` class is a class that contains multiple static helper methods and functions. It's specifically designed for static import in this way to help keep our code terse
+
+.Static Global Context
+****
+The `CN` class is a thin wrapper around features in `Display`, `NetworkManager`, `Storage`, `FileSystemStorage` etc. It also adds common methods and constants from several other classes so Codename One code feels more terse e.g. we can do:
+
+[source,java]
+----
+import static com.codename1.ui.CN.*;
+----
+
+TIP: That's optional, if you don't like static imports you can just write `CN.` for every element
+
+From that point on you can write code that looks like this:
+
+[source,java]
+----
+callSerially(() -> runThisOnTheEDT());
+----
+
+Instead of:
+
+[source,java]
+----
+Display.getInstance().callSerially(() -> runThisOnTheEDT());
+----
+
+The same applies for most network manager calls e.g.:
+
+[source,java]
+----
+addToQueue(myConnectionRequest);
+----
+
+Instead of:
+
+[source,java]
+----
+NetworkManager.getInstance().addToQueue(myConnectionRequest);
+----
+
+Some things were changed so we won't have too many conflicts e.g.  `Log.p` or `Log.e` would have been problematic so we now have:
+
+[source,java]
+----
+log("my log message");
+log(myException);
+----
+
+Instead of `Display.getInstance().getCurrent()` we now have `getCurrentForm()` since `getCurrent()` is too generic. For most methods you should just be able to remove the `NetworkManager` or `Display` access and it should "just work".
+
+The motivation for this is three fold:
+
+- Terse code
+- Small performance gain
+- Cleaner API without some of the baggage in `Display` or `NetworkManager`
+
+Some of our samples in this guide might rely on that static import being in place. This helps us keep the code terse and readable in the code listings.
+****
+
+===== Terse Syntax
+
+Almost every layout allows us to `add` a component using several variants of the add method:
+
+[source,java,title='Versions of add']
+----
+Container cnt = new Container(BoxLayout.y());
+cnt.add(new Label("Just Added")); // <1>
+cnt.addAll(new Label("Adding Multiple"), // <2>
+    new Label("Second One"));
+
+cnt.add(new Label("Chaining")). // <3>
+    add(new Label("Value"));
+----
+
+<1> Regular add
+
+<2> `addAll` accepts several components and adds them in a batch
+
+<3> `add` returns the parent `Container` instance so we can chain calls like that
+
+In the race to make code "`tighter`" we can make this even shorter. Almost all layout managers have their own custom terse syntax style e.g.:
+
+[source,java,title='Terse Syntax']
+----
+Container boxY = BoxLayout.encloseY(cmp1, cmp2); // <1>
+Container boxX = BoxLayout.encloseX(cmp3, cmp4);
+Container flowCenter = FlowLayout. // <2>
+    encloseCenter(cmp5, cmp6);
+----
+
+<1> Most layouts have a version of enclose to encapsulate components within (((Encapsulate)))
+
+<2> `FlowLayout` has variants that support aligning the components on various axis
+
+To sum this up, we can use layout managers and nesting to create elaborate UI's that implicitly adapt to different screen sizes and device orientation.
+
+===== Flow Layout
 
 [[flow-layout]]
 .Flow Layout
 image::img/developer-guide/flow-layout.png[Flow Layout,scaledwidth=20%]
 
-link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[Flow layout] can be
-used to just let the components “flow” horizontally and break a line when reaching the edge of the container.
-It is the default layout manager for containers, but because it is so flexible it is often problematic as it
-can cause the preferred size of the https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] to provide false/misleading information, triggering endless layout reflows.
+link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[Flow layout] lets the components “flow” horizontally and break a line when reaching the edge of the container. It's the default layout manager for containers. Because it's so flexible it's also problematic as it can result in incorrect preferred size values for the parent https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container].  This can create a reflow issue, as a result we recommend using flow layout only for trivial cases. Avoid it for things such as text input etc. As the size of the text input can vary in runtime.
 
 [source,java]
 ----
@@ -284,9 +268,7 @@ Components within the flow layout get their natural preferred size by default an
 
 TIP: The natural sizing behavior is often used to prevent other layout managers from stretching components. E.g. if we have a border layout element in the south and we want it to keep its natural size instead of adding the element to the south directly we can wrap it using `parent.add(BorderLayout.SOUTH, FlowLayout.encloseCenter(dontGrowThisComponent))`.
 
-==== Box Layout
-
-box-layout-x-no-grow
+===== Box Layout
 
 link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[BoxLayout] places elements in a row (`X_AXIS`) or column (`Y_AXIS`) according to box orientation. Box is a very simple and predictable layout that serves as the "workhorse" of component lists in Codename One.
 
@@ -333,16 +315,15 @@ In some cases the growing behavior in the X axis is undesired, for these cases w
 .BoxLayout X_AXIS_NO_GROW
 image::img/developer-guide/box-layout-x-no-grow.png[BoxLayout X_AXIS_NO_GROW,scaledwidth=20%]
 
-TIP: Comparing `FlowLayout` & `BoxLayout` - There are quite a few differences between `FlowLayout` and `BoxLayout`. When it doesn't
-matter to you we recommend `BoxLayout` as it acts more consistently in all situations & is far simpler. Another advantage of `BoxLayout` is the fact that it grows and thus aligns nicely.
+.`FlowLayout` vs. `BoxLayout.X_AXIS`
+TIP: When applicable we recommend `BoxLayout` over `FlowLayout` as it acts more consistently in all situations. Another advantage of `BoxLayout` is the fact that it grows and thus aligns nicely
 
-==== Border Layout
+===== Border Layout
 
 .Border Layout
 image::img/developer-guide/border-layout.png[Border Layout,scaledwidth=20%]
 
-link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[Border layout] is quite
-unique, it’s a constraint-based layout that can place up to 5 components in one of the 5 positions: `NORTH`, `SOUTH`,
+link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BorderLayout.html[Border layout] is quite unique. `BorderLayout` is a constraint-based layout that can place up to five components in one of the five positions: `NORTH`, `SOUTH`,
 `EAST`, `WEST` or `CENTER`.
 
 [source,java]
@@ -355,6 +336,9 @@ hi.add(BorderLayout.CENTER, new Label("Center")).
     add(BorderLayout.WEST, new Label("West"));
 hi.show();
 ----
+
+.The Constraints are Included in the `CN` class
+TIP: You can use the static import of the `CN` class and then the syntax can be `add(SOUTH, new Label("South"))`
 
 The layout always stretches the `NORTH`/`SOUTH` components on the X-axis to completely fill the container and the `EAST`/`WEST` components on the Y-axis. The center component is stretched to fill the remaining area by default. However, the `setCenterBehavior` allows us to manipulate the behavior of the center component so it is placed in the center without stretching.
 
@@ -377,25 +361,30 @@ Results in:
 .Border Layout with CENTER_BEHAVIOR_CENTER
 image::img/developer-guide/border-layout-center.png[Border Layout with CENTER_BEHAVIOR_CENTER,scaledwidth=20%]
 
+.Scrolling is Disabled in Border Layout
 NOTE: Because of its scaling behavior scrolling a border
-layout makes no sense. However it is a common mistake to
-apply a border layout to a scrollable container or trying
-to make a border layout scrollable. That is why `Container`  explicitly blocks scrolling on a border layout.
+layout makes no sense. `Container` implicitly blocks scrolling on a border layout, but it can scroll its parents/children
 
-In the case of RTL footnote:[RTL = Right To Left or Bidi = bi-directional. A common term used for languages such as Hebrew or Arabic that are written from the right to left direction hence all the UI needs to be "reversed". Bidi denotes the fact that while the language is written from right to left, the numbers are still written in the other direction hence two directions...] the EAST and WEST values are implicitly reversed as shown in this image:
+In the case of RTL the EAST and WEST values are implicitly reversed as shown in this image:
 
 .Border Layout in RTL mode
 image::img/developer-guide/border-layout-RTL.png[Border Layout in RTL mode,scaledwidth=20%]
 
-IMPORTANT: The preferred size of the center component doesn't matter in border layout but the preferred size of the sides is. E.g. If you place an very large component in the `SOUTH` it will take up the entire screen and won't leave room for anything.
+.RTL and Bidi
+****
+RTL (Right To Left) or Bidi (bi-directional) are common terms used for languages such as Hebrew, Arabic etc. These languages are written from the right to left direction hence all the UI needs to be "`reversed`". Bidi denotes the fact that while the language is written from right to left, the numbers are still written in the other direction hence two directions...
+****
 
-==== Grid Layout
+.Preferred Size Still Matters
+IMPORTANT: The preferred size of the center component doesn't matter in border layout but the preferred size of the sides is. E.g. If you place an very large component in the `SOUTH` it will take up the entire screen and won't leave room for anything
 
-https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridLayout.html[GridLayout] accepts a predefined grid (rows/columns) and grants all components within it an equal size based on the dimensions of the largest component.
+===== Grid Layout
 
-TIP: The main use case for this layout is a grid of icons e.g. like one would see in the iPhone home screen.
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridLayout.html[GridLayout] accepts a predefined grid (rows/columns) and grants all components within it equal size based on the dimensions of the largest components.
 
-If the number of rows * columns is smaller than the number of components added a new row is implicitly added to the grid.
+TIP: The main use case for this layout is a grid of icons e.g. like one would see in the iPhone home screen
+
+If the number of `rows * columns` is smaller than the number of components added a new row is implicitly added to the grid.
 However, if the number of components is smaller than available cells (won't fill the last row) blank spaces will
 be left in place.
 
@@ -425,7 +414,7 @@ available space and preferred width. This is really useful for working with UI's
 might change.
 
 There is also a terse syntax for working with a grid that has two versions, one that uses the "auto fit" option and
-another that accepts the column names. Heres a sample of the terse syntax coupled with the auto fit screenshots
+another that accepts the number of columns. Here's a sample of the terse syntax coupled with auto fit followed by screenshots
 of the same code in two orientations:
 
 [source,java]
@@ -448,12 +437,13 @@ image::img/developer-guide/grid-layout-autofit-landscape.png[Grid Layout autofit
 
 The https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.html[TableLayout] is a very elaborate **constraint based** layout manager that can arrange elements in rows/columns while defining constraints to control complex behavior such as spanning, alignment/weight etc.
 
-NOTE: The table layout is in the `com.codename1.ui.table` package and not in the layouts package. +
+.Note the Different Package for `TableLayout`
+NOTE: The `TableLayout` is in the `com.codename1.ui.table` package and not in the layouts package. +
 This is due to the fact that `TableLayout` was originally designed for the https://www.codenameone.com/javadoc/com/codename1/ui/table/Table.html[Table] class.
 
-Despite being constraint based the table layout isn't strict about constraints and will implicitly add a constraint when one is missing.
+Despite being constraint based the `TableLayout` isn't strict about constraints and will implicitly add a constraint when one is missing. This is unlike the `BorderLayout` which will throw an exception in this case.
 
-WARNING: Unlike grid layout table layout won't implicitly add a row if the row/column count is incorrect
+WARNING: Unlike `GridLayout` `TableLayout` won't implicitly add a row if the row/column count is incorrect
 
 [source,java]
 ----
@@ -469,9 +459,9 @@ hi.show();
 .2x2 TableLayout with 5 elements, notice that the last element is missing
 image::img/developer-guide/table-layout-2x2.png[2x2 TableLayout with 5 elements, notice that the last element is missing,scaledwidth=20%]
 
-Table layout supports the ability to grow the last column which can be enabled using the `setGrowHorizontally` method. You can also use a shortened terse syntax to construct a table layout however since the table layout is a constraint based layout you won't be able to utilize its full power with this syntax.
+`TableLayout` supports the ability to grow the last column which can be enabled using the `setGrowHorizontally` method. You can also use a shortened terse syntax to construct a `TableLayout` however since the `TableLayout` is a constraint based layout you won't be able to utilize its full power with this syntax.
 
-The default usage of the encloseIn below uses the `setGrowHorizontally` flag.
+The default usage of the `encloseIn` method below uses the `setGrowHorizontally` flag.
 
 [source,java]
 ----
@@ -482,36 +472,34 @@ Container tl = TableLayout.encloseIn(2, new Label("First"),
                 new Label("Fifth")));
 ----
 
-.TableLayout.encloseIn() with default behavior of growing the last column
+.`TableLayout.encloseIn()` with default behavior of growing the last column
 image::img/developer-guide/table-layout-enclose.png[TableLayout.encloseIn() with default behavior of growing the last column,scaledwidth=20%]
 
 ===== The Full Potential
 
-Table layout is a beast, to truly appreciate it we need to use the constraint syntax which allows us to span, align and set width/height for the rows & columns.
+`TableLayout` is a beast, to truly appreciate it we need to use the constraint syntax which allows us to span, align and set width/height for the rows and columns.
 
-Table layout works with a https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.Constraint.html[Constraint] instance that can communicate our intentions into the layout manager. Such constraints can include more than one attribute e.g. span and height.
+`TableLayout` works with a https://www.codenameone.com/javadoc/com/codename1/ui/table/TableLayout.Constraint.html[Constraint] instance that can communicate our intentions into the layout manager. Such constraints can include more than one attribute e.g. span and height.
 
-NOTE: Table layout constraints can't be reused for more than one component.
+WARNING: `TableLayout` constraints can't be reused for more than one component
 
 The constraint class supports the following attributes
 
-.Constraint properties
+.Constraint Properties
 |====================
-| column          | The column for the table cell. This defaults to -1 which will just place the component in the next available cell
-| row             | Similar to column, defaults to -1 as well
-| width           | The column width in percentages, -1 will use the preferred size. -2 for width will take up the rest of the available space
-| height          | Similar to width but doesn't support the -2 value
-| spanHorizontal  | The cells that should be occupied horizontally defaults to 1 and can't exceed the column count - current offset.
-| spanVertical    | Similar to spanHorizontal with the same limitations
-| horizontalAlign | The horizontal alignment of the content within the cell, defaults to the special case -1 value to take up all the cell space can be either `-1`, `Component.LEFT`, `Component.RIGHT` or `Component.CENTER`
-| verticalAlign   | Similar to horizontalAlign can be one of `-1`, `Component.TOP`, `Component.BOTTOM` or `Component.CENTER`
+| `column`          | The column for the table cell. This defaults to -1 which will just place the component in the next available cell
+| `row`             | Similar to column, defaults to -1 as well
+| `width`           | The column width in percentages, -1 will use the preferred size. -2 for width will take up the rest of the available space
+| `height`          | Similar to width but doesn't support the -2 value
+| `spanHorizontal`  | The cells that should be occupied horizontally defaults to 1 and can't exceed the column count - current offset.
+| `spanVertical`    | Similar to spanHorizontal with the same limitations
+| `horizontalAlign` | The horizontal alignment of the content within the cell, defaults to the special case -1 value to take up all the cell space can be either `-1`, `Component.LEFT`, `Component.RIGHT` or `Component.CENTER`
+| `verticalAlign`   | Similar to horizontalAlign can be one of `-1`, `Component.TOP`, `Component.BOTTOM` or `Component.CENTER`
 |====================
 
-TIP: You only need to set `width`/`height` to one cell in a column/row.
+TIP: You only need to set `width`/`height` to one cell in a column/row
 
 The <<table-layout-constraint-sample,table layout constraint sample>> tries to demonstrate some of the unique things you can do with constraints.
-
-IMPORTANT: Due to the complexity of the code below we annotate lines with numbers and follow up on individual lines.
 
 [[table-layout-constraint-sample]]
 [source,java]
@@ -542,13 +530,13 @@ hi.add(tl.createConstraint(). // <3>
                 new Label("DDD"));
 ----
 
-<1> We need the table layout instance to create constraints. A constraint must be created for every component and must be used with the same layout as the parent container.
+<1> We need the `TableLayout` instance to create constraints. A constraint must be created for every component and must be used with the same layout as the parent container
 
-<2> This is rather important. To get the look in the <<table-layout-constraints,screenshot>> we need to turn scrolling off so the height constraint doesn't take up available height. Otherwise it will miscalculate available height due to scrolling. You can scroll a table layout but sizing will be different.
+<2> To get the look in the <<table-layout-constraints,screenshot>> we need to turn scrolling off so the height constraint doesn't take up available height. Otherwise it will miscalculate available height due to scrolling. You can scroll a `TableLayout` but sizing will be different
 
 <3> We create the constraint and instantly apply width to it. This is a shorthand syntax for the <<full-code-tablelayout-constraint, code block below>>
 
-<4> We can chain constraint creation using a call like this so multiple constraints apply to a single cell. Notice that we don't span and set width on the same axis (horizontal span + width), doing something like that would create confusing behavior.
+<4> We can chain constraint creation using a call like this so multiple constraints apply to a single cell. Notice that we don't span and set width on the same axis (horizontal span + width), doing something like that would create confusing behavior
 
 Here is the full code mentioned in item 3:
 
@@ -560,14 +548,13 @@ cn.setWidthPercentage(20);
 hi.add(cn, new Label("AAA")).
 ----
 
-
 [[table-layout-constraints]]
 .TableLayout constraints can be used to create very elaborate UI's
 image::img/developer-guide/table-layout-constraints.png[TableLayout constraints can be used to create very elaborate UI's,scaledwidth=20%]
 
-==== TextMode Layout
+===== TextMode Layout
 
-Text mode layout is a unique layout manager. It acts like table layout on Android and like box Y layout in other platforms. Internally it delegates to one of these two layout managers so in a sense it doesn't have as much functionality of its own.
+`TextModeLayout` is a unique layout manager. It acts like `TableLayout` on Android and like `BoxLayout.Y_AXIS` in other platforms. Internally it delegates to one of these two layout managers so in a sense it doesn't have as much functionality of its own.
 
 E.g. this is a sample usage of `TextModeLayout`:
 
@@ -594,17 +581,17 @@ image::img/developer-guide/pixel-perfect-text-field-reasonable-on-ios.png[TextMo
 .TextModeLayout on Android with the same code
 image::img/developer-guide/pixel-perfect-text-field-android-codenameone-font.png[TextModeLayout on Android with the same code,scaledwidth=30%]
 
-As you can see from the code and samples above there is a lot going on under the hood. On Android we want a layout that's similar to `TableLayout` so we can "pack" the entries. On iOS we want a box layout Y type of layout but we also want the labels/text to align properly...
+As you can see from the code and samples above there is a lot going on under the hood. On Android we want a layout that's similar to `TableLayout` so we can "`pack`" the entries. On iOS we want a box layout Y type of layout but we also want the labels/text to align properly...
 
-The new `TextModeLayout` isn't really a layout as much as it is a delegate. When running in the Android mode (which we refer to as the "on top" mode) the layout is almost an exact synonym of `TableLayout` and in fact delegates to an underlying table layout.  In fact there is a `public final` table instance within the layout that you "can" refer to directly...
+The `TextModeLayout` isn't really a layout as much as it is a delegate. When running in the Android mode (which we refer to as the "`on top`" mode) the layout is almost an exact synonym of `TableLayout` and in fact delegates to an underlying `TableLayout`.  In fact there is a `public final` table instance within the layout that you can refer to directly...
 
 There is one small difference between the `TextModeLayout` and the underlying `TableLayout` and that's our choice to default to align entries to `TOP` with this mode.
 
-TIP: Aligning to TOP is important for error handling for `TextComponent` in Android otherwise the entries "jump"
+TIP: Aligning to TOP is important for error handling for `TextComponent` in Android otherwise the entries "`jump`"
 
-When working in the non-android environment we use a `BoxLayout` on the Y axis as the basis. There is one thing we do here that's different from a default box layout and that's grouping. Grouping allows the labels to align by setting them to the same width, internally it just invokes `Component.setSameWidth()`. Since text components hide the labels there is a special `group` method there that can be used. However, this is implicit with the `TextModeLayout` which is pretty cool.
+When working in the non-android environment we use a `BoxLayout` on the Y axis as the delegate. There's one thing we do here that's different from a default box layout: grouping. Grouping allows the labels to align by setting them to the same width, internally it invokes `Component.setSameWidth()`. Since text components hide the labels there is a special `group` method there that can be used. However, this is implicit with the `TextModeLayout` which is pretty cool.
 
-`TextModeLayout` was created specifically for the `TextComponent` and `InputComponent` so check out the section about them in the components section.
+`TextModeLayout` was created specifically for the `TextComponent` and `InputComponent` so check out the section about them in the components chapter.
 
 ==== Layered Layout
 
@@ -623,11 +610,11 @@ hi.add(LayeredLayout.encloseIn(settingsLabel,
 
 We are doing three distinct things here:
 
-. We are adding a layered layout to the form.
-. We are creating a layered layout and placing two components within. This would be the equivalent of just creating a https://www.codenameone.com/javadoc/com/codename1/ui/layouts/LayeredLayout.html[LayeredLayout] https://www.codenameone.com/javadoc/com/codename1/ui/Container.html[Container] and invoking `add` twice.
-. We use https://www.codenameone.com/javadoc/com/codename1/ui/layouts/FlowLayout.html[FlowLayout] to position the `X` close button in the right position.
+. We are adding a layered layout to the form
+. We are creating a layered layout and placing two components within. This would be the equivalent of just creating a `LayeredLayout` `Container` and invoking `add` twice
+. We use `FlowLayout` to position the `X` close button in the right position
 
-NOTE: When used without constraints, the layered layout sizes all components to the exact same size one on top of the other. It usually requires that we use another container within; in order to position the components correctly.
+NOTE: When used without constraints, the layered layout sizes all components to the exact same size one on top of the other. It usually requires that we use another container within; in order to position the components correctly
 
 This is the full source of the example for completeness:
 
@@ -643,7 +630,6 @@ settingsStyle.setBgColor(0xff00);
 settingsStyle.setBgTransparency(255);
 settingsStyle.setFont(settingsLabel.getUnselectedStyle().getFont().derive(w / 3, Font.STYLE_PLAIN));
 FontImage.setMaterialIcon(settingsLabel, FontImage.MATERIAL_SETTINGS);
-
 Button close = new Button("");
 close.setUIID("Container");
 close.getAllStyles().setFgColor(0xff0000);
@@ -656,7 +642,7 @@ Forms have a built in layered layout that you can access via `getLayeredPane()`,
 
 The layered pane is used internally by components such as https://www.codenameone.com/javadoc/com/codename1/components/InteractionDialog.html[InteractionDialog], https://www.codenameone.com/javadoc/com/codename1/ui/AutoCompleteTextField.html[AutoComplete] etc.
 
-TIP: Codename One also includes a GlassPane that resides on top of the layered pane. Its useful if you just want to "draw" on top of elements but is harder to use than layered pane.
+TIP: Codename One also includes a GlassPane that resides on top of the layered pane. Its useful if you just want to "draw" on top of elements but is harder to use than layered pane
 
 [[insets-and-reference-components]]
 ===== Insets and Reference Components
@@ -692,7 +678,7 @@ This is called after `btn` has already been added to the container.  It says tha
 . `"1mm 10% 2mm"` - Sets 1mm on top, 10% on left and right, and 2mm on bottom.
 . `"1mm 2mm 1px 50%"` - Sets 1mm on top, 2mm on right, 1px on bottom, and 50% on left.
 
-====== `auto` Insets
+===== `auto` Insets
 
 The special "auto" inset indicates that it is a flexible inset.  If all insets are set to "auto", then the component will be centered both horizontally and vertically inside its "bounding box".
 
@@ -717,11 +703,11 @@ Move it to the right edge with:
 ll.setInsets(btn, "auto 5mm auto auto");
 ----
 
-====== `%` Insets
+===== `%` Insets
 
 Percent (%) insets are calculated with respect to the inset bounding box.  A 50% inset is measured as 50% of the length of the bounding box on the inset's axis.  E.g. A 50% inset on top would be 50% of the height of the inset bounding box.  A 50% inset on the right would be 50% of the width of the inset bounding box.
 
-====== Insets, Margin, and Padding
+===== Insets, Margin, and Padding
 
 A component's position in a layered layout is determined as follows:  (Assume that `cmp` is the component that we are positioning, and `cnt` is the container (In pseudo-code):
 
@@ -737,7 +723,7 @@ IMPORTANT: The `calculatedInsetXXX` values here will be the same as the correspo
 
 If no inset is specified, then it is assumed to be 0.  This ensures compatibility with designs that were created before layered layout supported insets.
 
-====== Component References: Linking Components together
+===== Component References: Linking Components together
 
 If all you need to do is position a component relative to its parent container's bounds, then mere insets provide you with sufficient vocabulary to achieve this.  But most UIs are more complex than this and require another concept: reference components.  In many cases you will want to position a component relative to another child of the same container.  This is also supported.
 
@@ -787,13 +773,30 @@ The definition above may make reference components and reference position seem m
 .. referencePosition == 0 => the inset is measured from the *right* edge of the reference component.
 .. referencePosition == 1 => the inset is measured from the *left* edge of the reference component.
 
+.Layers In Codename One
+****
+Codename One allows placing components one on top of the other and we commonly use layered layout to do that. The form class has a builtin `Container` that resides in a layer on top of the content pane of the form.
+
+When you add an element to a form it implicitly goes into the content pane. However, you can use `getLayeredPane()` and add any `Component` there. Such a `Component` will appear above the content pane. Notice that this layer resides below the title area (on the Y axis) and won't draw on top of that.
+
+When Codename One introduced the layered pane it was instantly useful. However, its popularity caused conflicts. Two separate pieces of code using the layered pane could easily collide with one another. Codename One solved it with `getLayeredPane(Class c, boolean top)`. This method allocates a layer for a specific class within the layered pane. This way if two different classes use this method instead of the `getLayeredPane()` method they won't collide. Each will get its own container in a layered layout within the layered pane seamlessly. The `top` flag indicates whether we want the layer to be the top most or bottom most layer within the layered pane (assuming it wasn't created already). This allows you to place a layer that can appear above or below the already installed layers.
+
+We only make use of the layered pane in this book but there are two additional layers on top of it. The form layered pane is identical to the layered pane but spans the entire height of the `Form` (including the title area). As a result the form layered pane is slower as it needs to handle some special cases to support this functionality.
+
+The glass pane is the top most layer, unlike the layered pane it's purely a graphical layer. You can only draw on the glass pane with a `Painter` instance and a `Graphics` object. You can't add components into that layer.
+****
+
+.The Layered Pane
+image::img/developer-guide/layers.png["The Layered Pane",scaledwidth=80%]
+
+
 ==== GridBag Layout
 
 https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GridBagLayout.html[GridBagLayout] was introduced to simplify the process of porting existing Swing/AWT code with a more familiar API. The API for this layout is problematic as it was designed for AWT/Swing where styles were unavailable. As a result it has its own insets API instead of using elements such as padding/margin.
 
 Our recommendation is to <<table-layout-section,use Table>> which is just as powerful but has better Codename One integration.
 
-To demonstrate grid bag layout we ported http://docs.oracle.com/javase/tutorial/uiswing/layout/gridbag.html[the sample from the Java tutorial] to Codename One.
+To demonstrate `GridBagLayout` we ported http://docs.oracle.com/javase/tutorial/uiswing/layout/gridbag.html[the sample from the Java tutorial] to Codename One.
 
 [source,java]
 ----
@@ -802,8 +805,6 @@ hi.setLayout(new GridBagLayout());
 GridBagConstraints c = new GridBagConstraints();
 //natural height, maximum width
 c.fill = GridBagConstraints.HORIZONTAL;
-
-
 button = new Button("Button 1");
 c.weightx = 0.5;
 c.fill = GridBagConstraints.HORIZONTAL;
@@ -853,13 +854,13 @@ image::img/developer-guide/gridbag-layout.png[GridbagLayout sample from the Java
 
 ==== Group Layout
 
-https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout] is a layout that would be familiar to the users of https://netbeans.org/features/java/swing.html[the NetBeans GUI builder (Matisse)]. Its a layout manager that's really hard to use for manual coding but is remarkably powerful for some really elaborate use cases.
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/GroupLayout.html[GroupLayout] is a layout that would be familiar to the users of https://netbeans.org/features/java/swing.html[the NetBeans GUI builder (Matisse)]. Its a layout manager that's really hard to use for manual coding but is powerful for some elaborate use cases. Although `MiGLayout` and `LayeredLayout` might be superior options.
 
-It was originally added during the LWUIT days as part of an internal attempt to port Matisse to LWUIT. It is still useful to this day as developers copy and paste Matisse code into Codename One and produce very elaborate layouts with drag & drop.
+It was originally added during the LWUIT days as part of an internal attempt to port Matisse to LWUIT. It's still useful to this day as developers copy and paste Matisse code into Codename One and produce very elaborate layouts with drag and drop.
 
-Since the layout is based on an older version of group layout some things need to be adapted in the code or you should use the special "compatibility" library for Matisse to get better interaction. We also recommend tweeking Matisse to use import statements instead of full package names, that way if you use `Label` just changing the awt import to a Codename One import will make it use https://www.codenameone.com/javadoc/com/codename1/ui/Label.html[Label].
+Since the layout is based on an older version of `GroupLayout` some things need to be adapted in the code or you should use the special "compatibility" library for Matisse to get better interaction. We also recommend tweaking Matisse to use import statements instead of full package names, that way if you use `Label` just changing the awt import to a Codename One import will make it use work for Codenmae One's `Label`.
 
-Unlike any other layout manager group layout adds the components into the container instead of the standard API. This works nicely for GUI builder code but as you can see from this sample it doesn't make the code very readable:
+Unlike any other layout manager `GroupLayout` adds the components into the container instead of the standard API. This works nicely for GUI builder code but as you can see from this sample it doesn't make the code very readable:
 
 [source,java]
 ----
@@ -966,15 +967,196 @@ image::img/developer-guide/mig-layout.png[MiG layout sample ported to Codename O
 
 It should be reasonably easy to port MiG code but you should notice the following:
 
-- MiG handles a lot of the spacing/padding/margin issues that are missing in Swing/AWT. With Codename One styles we have the padding & margin which are probably a better way to do a lot of the things that MiG does
+- MiG handles a lot of the spacing/padding/margin issues that are missing in Swing/AWT. With Codename One styles we have the padding and margin which are probably a better way to do a lot of the things that MiG does
 - The `add` method in Codename One can be changed as shown in the sample above.
 - The constraint argument for Coedname One `add` calls appears before the `Component` instance.
 
+
+=== Themes and Styles
+
+Next we need to introduce you to 3 important terms in Codename One: Theme, Style and UIID.
+
+Themes are very similar conceptually to CSS, in fact they can be created with CSS syntax as we'll discuss soon. The various Codename One ports ship with a native theme representing the appearance of the native OS UI elements. Every Codename One application has its own theme that derives the native theme and overrides behavior within it.
+
+If the native theme has a button defined, we can override properties of that button in our theme. This allows us to customize the look while retaining some native appearances. This works by merging the themes to one big theme where our application theme overrides the definitions of the native theme. This is pretty similar to the cascading aspect of CSS if you are familiar with that.
+
+Themes consist of a set of UIID definitions. Every component in Codename One has a UIID associated with it. UIID stands for User Interface Identifier. This UIID connects the theme to a specific component. A UIID maps to CSS classes if you are familiar with that concept. However, Codename One doesn't support the complex CSS selector syntax options as those can impact runtime performance.
+
+E.g. see this code where:
+
+[source,java,title='setUIID on TextField']
+----
+nameText.setUIID("Label");
+----
+
+This is a text field component (user input field) but it will look like a `Label`.
+
+Effectively we told the text field that it should use the UIID of `Label` when it's drawing itself. It's very common to do tricks like that in Codename One. E.g. `button.setUIID("Label")` would make a button appear like a label and allow us to track clicks on a "`Label`".
+
+The UIID's translate the theme elements into a set of `Style` objects. These `Style` objects get their initial values from the theme but can be further manipulated after the fact. So if I want to make the text field's foreground color red I could use this code:
+
+[source,java,title='setUIID on TextField']
+----
+nameText.getAllStyles().setFgColor(0xff0000);
+----
+
+The color is in hexadecimal `RRGGBB` format so `0xff00` would be green and `0xff0000` would be red.
+
+`getAllStyles()` returns a `Style` object but why do we need "`all`" styles?
+
+Each component can have one of 4 states and each state has a `Style` object. This means we can have 4 style objects per Component:
+
+* *Unselected* -- used when a component isn't touched and doesn't have focus. You can get that object with `getUnselectedStyle()`.
+
+* *Selected* -- used when a component is touched or if focus is drawn for non-touch devices. You can get that object with `getSelectedStyle()`.
+
+* *Pressed* -- used when a component is pressed. Notice it's only applicable to buttons and button subclasses usually. You can get that object with `getPressedStyle()`.
+
+* *Disabled* -- used when a component is disabled. You can get that object with `getDisabledStyle()`.
+
+The `getAllStyles()` method returns a special case `Style` object that lets you set the values of all 4 styles from one class so the code before would be equivalent to invoking all 4 `setFgColor` methods. However, `getAllStyles()` only works for setting properties not for getting them!
+
+.Don't use `getStyle()` for manipulation
+WARNING: `getStyle()` returns the current `Style` object which means it will behave inconsistently. The paint method uses `getStyle()` as it draws the current state of the `Component` but other code should avoid that method. Use the specific methods instead: `getUnselectedStyle()`, `getSelectedStyle()`, `getPressedStyle()`, `getDisabledStyle()` and `getAllStyles()`
+
+As you can see, it's a bit of a hassle to change styles from code which is why the theme is so appealing.
+
+==== Theme
+
+A theme allows the designer to define the styles externally via a set of UIID’s (User Interface ID’s), the themes are created via the Codename One Designer tool and allow developers to separate the look of the component from the application logic.
+
+TIP: You can customize the theme using CSS which we'll discuss a bit later
+
+The theme is stored in the `theme.res` file in the `src` root of the project. We load the theme file using this line of code in the `init(Object)` method in the main class of the application:
+
+[source,java,title='Theme Loading Code']
+----
+theme = UIManager.initFirstTheme("/theme");
+----
+
+This code is shorthand for resource file loading and for the installation of theme. You could technically have more than one theme in a resource file at which point you could use `initNamedTheme()` instead. The resource file is a special file format that includes inside it several features:
+
+* Themes
+* Images
+* Localization Bundles
+* Data files
+
+It also includes some legacy features such as the old GUI builder.
+
+NOTE: We're mentioning the legacy GUI builder for reference only we won't discuss the old GUI builders in this guide
+
+We can open the designer tool by double clicking the res file. The UI can be a bit overwhelming at first so I'll try to walk slowly through the steps.
+
+.Codename One Designer Feature Map
+image::img/developer-guide/codenameone-designer-feature-map.png[Codename One Designer Feature Map]
+
+TIP: If you end up using CSS this section isn't crucial but it's worth browsing through as using the designer tool helps in tracking CSS issues
+
+There are two crucial features in this tool: theming and images.
+
+.Add a New Image
+image::img/developer-guide/codenameone-add-image.png[Add a New Image]
+
+You will notice there is more than one type of image. We'll discuss multi-images later.
+
+Now we can go back to the theme view in the designer tool and press the Add button in the #Unselected# tab. Notice we have tabs for every state of `Style` as well as a special tabl for theme constants that we will discuss later.
+
+.The Add Button
+image::img/developer-guide/codenameone-add-theme-entry-button.png[The Add Button, scaledwidth=50%]
+
+After pressing that button we should see something that looks like this:
+
+.Add the Theme Entry for the Toolbar
+image::img/developer-guide/codenameone-add-theme-entry.png[Add the Theme Entry for the Toolbar]
+
+TIP: Don't forget to press the save button in the designer after making changes
+
+There are several other options in the add theme entry dialog. Lets go over them and review what we should do for each tab in this UI:
+
+.The Rest of the Add Theme Entry Dialog - Part I
+image::img/developer-guide/codenameone-add-theme-entry-dialog-options-1.png[The Rest of the Add Theme Entry Dialog]
+
+.The Rest of the Add Theme Entry Dialog - Part II
+image::img/developer-guide/codenameone-add-theme-entry-dialog-options-2.png[The Rest of the Add Theme Entry Dialog]
+
+We'll cover these options in-depth in the theming chapters.
+
+===== Native Theme
+
+By default Codename One applications are created with a theme
+that derives from the builtin OS native theme. You can add
+additional themes into the resource file by pressing the #Add
+A New Theme# button. You can also create multiple themes and
+ship them with your app or download them dynamically.
+
+You can create a theme from scratch or customize one of the Codename one themes to any look you desire.
+
+TIP: To preview the look of your theme in the various platforms use the #Native Theme# <<designer-native-theme-menu,menu option>> in the designer
+
+[[designer-native-theme-menu]]
+.The native theme menu option
+image::img/developer-guide/designer-native-theme-menu.png[The native theme menu option,scaledwidth=30%]
+
+You can easily create deep customizations that span across
+all themes by adding a UIID or changing an existing UIID.
+E.g. looking at the getting started application that ships with the plugin you will notice a green button. This button is defined using the "GetStarted" UIID which is defined within the designer as:
+
+- A green background
+- White foreground
+- A thin medium sized font
+- Center aligned text
+- A small amount of spacing between the text and the edges
+
+To achieve the colors we <<get-started-theme-color,define them in the color tab>>.
+
+IMPORTANT: We define the transparency to 255 which means the
+background will be a solid green color. This is important since
+the native OS's might vary with the default value for background
+transparency so this should be defined explicitly
+
+[[get-started-theme-color]]
+.The Color tab for the get started button theme settings
+image::img/developer-guide/get-started-theme-color.png[The Color tab for the get started button theme settings]
+
+The alignment of the text is pretty simple, notice that the
+alignment style attribute applies to text and doesn't apply
+to other elements. To align other elements we use layout manager logic.
+
+.The alignment tab for the get started button theme settings
+image::img/developer-guide/get-started-theme-alignment.png[The alignment tab for the get started button theme settings]
+
+Padding can be expressed in pixels, millimeters (approximate)
+or percentages of the screen size.
+
+TIP: We recommend using millimeters for all measurements to
+keep the code portable for various device DPI's.
+
+.The padding tab for the get started button theme settings
+image::img/developer-guide/get-started-theme-padding.png[The padding tab for the get started button theme settings]
+
+The font uses native OS light font but has a fallback for
+older OS's that don't support truetype fonts. The "True Type"
+font will be applicable for most modern OS's. In the case of
+the "native:" fonts Android devices will use #Roboto# whereas
+iOS devices will use #Helvetica Neue#. You can supply your
+own TTF and work with that.
+
+IMPORTANT: Since Codename One cannot legally ship
+#Helvetica Neue# fonts the simulator will fallback to #Roboto#
+on PC's.
+
+WARNING: At the time of this writing the desktop/simulator
+version of the Roboto font doesn't support many common character
+sets (languages). This will have no effect on an Android
+device where thenative font works properly.
+
+.The font tab for the get started button theme settings
+image::img/developer-guide/get-started-theme-font.png[The font tab for the get started button theme settings]
+
+
 === GUI Builder
 
-IMPORTANT: The GUI builder is still in heavy development at this time, it shouldn't be confused with the old GUI builder that is a part of the Codename One designer tool
-
-The GUI builder allows us to arrange components visually within a UI using drag & drop, property sheets etc. With the GUI builder we can create elaborate, rich UI's without writing the layout code.
+The GUI builder allows us to arrange components visually within a UI using drag and drop, property sheets etc. With the GUI builder we can create elaborate, rich UI's without writing the layout code.
 
 .Why two GUI Builders?
 ****
@@ -1005,13 +1187,7 @@ image::img/developer-guide/guibuilder-2-screenshot.png[The new GUI builder auto 
 Creating a hello world app in the new GUI builder is actually pretty trivial, you need to start with a regular handcoded
 application. Not a GUI builder application as it refers to the old GUI builder!
 
-Creating a new hello world is similar for all IDE's and is covered in all the getting started tutorials for the various IDE's
-specifically in
-http://www.codenameone.com/how-do-i---create-a-basic-hello-world-application--send-it-to-my-device-using-netbeans.html[NetBeans],
-http://www.codenameone.com/how-do-i---create-a-basic-hello-world-application--send-it-to-my-device-using-intellij-idea.html[IntelliJ] &
-http://www.codenameone.com/how-do-i---create-a-basic-hello-world-application--send-it-to-my-device-using-eclipse.html[Eclipse].
-
-IMPORTANT: The new GUI builder requires Java 8. This means the IDE itself needs to run on top of Java 8!
+This is the exact same hello world application we created before...
 
 Following are the instructions for creating a form and launching the GUI builder. While they are similar there
 are minor IDE differences. Usage of the GUI builder is identical in all IDE's as the GUI builder is a separate
@@ -1037,7 +1213,7 @@ image::img/developer-guide/netbeans-gui-builder-step-4.png[Launch the GUI builde
 
 In IntelliJ you need to follow these 3 steps:
 
-.Right click the package select #New# -> #Codename One Form# (or Dialog/Container)
+.Right click the package select #New# -> #Codename One AutoLayout Form# (or Dialog/Container)
 image::img/developer-guide/intellij-gui-builder-step-1.png[Right click the package select New -> Codename One Form (or Dialog/Container),scaledwidth=50%]
 
 .Type in a name for the new form
@@ -1071,36 +1247,49 @@ same.
 The GUI builder is controlled via it's main toolbar, notice that your changes will only be applied when you click
 the #Save# button on the right:
 
-.The features of the main toolbar
-image::img/developer-guide/gui-builder-main-toolbar.png[The features of the main toolbar,scaledwidth=50%]
+.The features of the left toolbar
+image::img/developer-guide/new-gui-builder-left-toolbar.png[The features of the left toolbar,scaledwidth=50%]
 
-The sidebar includes the functionality we will be working with most of the time:
+.The features of the right toolbar
+image::img/developer-guide/new-gui-builder-right-toolbar.png[The features of the right toolbar,scaledwidth=50%]
 
-.The sidebar options
-image::img/developer-guide/gui-builder-sidebar.png[The sidebar options,scaledwidth=50%]
+The main UI includes four important parts:
+
+- #Main Form# -- This is where we place the components of the UI we are building
+
+- #Component Tree# -- This is a logical representation of the component hierarchy within the #Main Form#. It's often easier to pick a component from the tree rather than the form itself
+
+- #Property Inspector# -- When we select an element in the tree or form we can see its details here. We can then edit the various details of the component in this area
+
+- #Palette# -- Components can be dragged from the palette to the #Main Form# and placed in the UI
+
+
+.The four parts of the GUI builder
+image::img/developer-guide/new-gui-builder-component-tree-palette-inspector.png[The four parts of the GUI builder,scaledwidth=50%]
 
 We'll start by selecting the #Component Palette# and dragging a button into the UI:
 
-.You can drag any component you want from the sidebar to the main UI
-image::img/developer-guide/gui-builder-drag-button-1.png[You can drag any component you want from the sidebar to the main UI,scaledwidth=50%]
+.You can drag any component you want from the palette to the main UI
+image::img/developer-guide/new-gui-builder-drag-button.png[You can drag any component you want from the palette to the main UI,scaledwidth=50%]
 
-You can then re-arrange the order of the components but since they use the default `FlowLayout` you can't
-position them anywhere you want. We'll discuss arrangement and layout managers in the GUI builder below.
+By default the auto-layout mode of the GUI builder uses layered layout to position components. Sides can be bound to a component or to the `Form`. We then use distance units to determine the binding behavior. The GUI builder tries to be "smart" and guesses your intention as you drag the components along.
 
-You should have a UI that looks like this when you select the button you placed, it shows the properties that you
-can modify and the events that you can bind:
+When you select the component you placed you can edit the properties of that component:
 
 .Properties allow you to customize everything about a component
-image::img/developer-guide/gui-builder-properties.png[Properties allow you to customize everything about a component,scaledwidth=50%]
+image::img/developer-guide/new-gui-builder-property-sheet.png[Properties allow you to customize everything about a component,scaledwidth=50%]
 
-You can edit any property by clicking it, this launches the appropriate UI. E.g. for image properties you will
-be presented with an image dialog that allows you to pick an image from the resource file:
+There are five property sheets per component:
 
-.You can edit properties such as the icon property by clicking it, this opens the image selection dialog
-image::img/developer-guide/gui-builder-image-dialog.png[You can edit properties such as the icon property by clicking it, this opens the image selection dialog,scaledwidth=50%]
+- #Basic Settings# -- These include the basic configuration for a component e.g. name, icon, text etc.
 
-TIP: You can add an image to the resource file using the designer tool as covered in
-http://www.codenameone.com/how-do-i---fetch-an-image-from-the-resource-file---add-a-multiimage.html[this video]
+- #Advanced Settings# -- These include features that aren't as common such as icon gap, mask etc.
+
+- #Events# -- By clicking a button in this tab a method will be added to the source file with a callback matching your component name. This will let you bind an event to a button, text field etc.
+
+- #Layout# -- You can determine the layout of the parent `Container` here. For auto-layout this should stay as layered layout, however you can nest other layout types in here
+
+- #Style Customization# -- This isn't a theme, if you want to customize the style of a specific component you can do that through this UI. The theme works on a more global/reusable level and this is designed for a specific component only
 
 For things like setting the text on the component we can use a convenient "long click" on the component to
 edit the text in place as such:
@@ -1134,52 +1323,9 @@ UI is represented as:
 private com.codename1.ui.Button gui_Button_1 = new com.codename1.ui.Button();
 ----
 
-===== Layouts
-
-In this section we won't try to discuss layouts in depth as this is a deep and complex subject. You can read
-more about the properties of the various Codename One layouts in
-https://www.codenameone.com/manual/basics.html[the developer guide].
-
-In general layouts define the mathematical logic for component positions that we can then apply to the various
-resolutions supported by the devices. If we didn't have layouts the UI wouldn't fit on the multitude of devices
-where it should work. You can nest layouts by placing containers within the UI and giving any container a
-different layout manager, this allows you to construct very elaborate layouts.
-
-You can pick a layout manager using this UI:
-
-.Layouts can be picked via the GUI builder UI
-image::img/developer-guide/gui-builder-layouts.png[Layouts can be picked via the GUI builder UI,scaledwidth=50%]
-
-Most layouts support settings that allow you to configure their behavior, e.g. `FlowLayout` supports
-settings such as these that allow you to align the components within it to various locations:
-
-.FlowLayout settings
-image::img/developer-guide/gui-builder-layouts-settings-flowlayout.png[FlowLayout settings,scaledwidth=30%]
-
-`BorderLayout` & `TableLayout` support constraints that allow you to provide additional hints about the components
-within the layout:
-
-.Border layout constraints
-image::img/developer-guide/gui-builder-layouts-constraints-border.png[Border layout constraints,scaledwidth=50%]
-
-Mixing these layouts in a hierarchy allows you to produce most UI's.
-
-E.g. one of the most powerful tricks in the new GUI builder is the multi selection mode:
-
-.Multi selection icon
-image::img/developer-guide/gui-builder-multi-select-off.png[Multi selection icon,scaledwidth=3%]
-
-When this mode is turned on the icon turns into a cancel icon to cancel that mode. When it's turned on you can
-select multiple components and perform operations on all of them such as changing a property on multiple
-components or enclosing them in a container e.g.:
-
-.When we toggle on multi-select mode and select several components we can then enclose them in a Container
-image::img/developer-guide/gui-builder-enclose-option.png[When we toggle on multi-select mode and select several components we can then enclose them in a Container,scaledwidth=50%]
-
 ===== Underlying XML
 
-Saving the project generates an XML file representing the UI into the res directory in the project, the GUI file
-is created in a matching hierarchy in the project under the res/guibuilder directory:
+Saving the project generates an XML file representing the UI into the res directory in the project, the GUI file is created in a matching hierarchy in the project under the `res/guibuilder` directory:
 
 .The java and GUI files in the hierarchy
 image::img/developer-guide/gui-builder-java-and-gui-files.png[The java and GUI files in the hierarchy,scaledwidth=50%]
@@ -1187,9 +1333,7 @@ image::img/developer-guide/gui-builder-java-and-gui-files.png[The java and GUI f
 IMPORTANT: If you refactor (rename or move) the java file it's connection with the GUI file will break. You need
 to move/rename both
 
-You can edit the GUI file directly but changes won't map into the GUI builder unless you reopen it. These files
-should be under version control as they are the main files that change. The GUI builder file for the button and
-label code looks like this:
+You can edit the GUI file directly but changes won't map into the GUI builder unless you reopen it. These files should be under version control as they are the main files that change. The GUI builder file for the button and label code looks like this:
 
 [source,xml]
 ----
@@ -1204,8 +1348,7 @@ flowLayoutValign="0"  title="My new title" name="MyForm">
 </component>
 ----
 
-This format is relatively simple and is roughly the same format used by the old GUI builder which makes the migration
-to the new GUI builder possible. This file triggers the following Java source file:
+This format is relatively simple and is roughly the same format used by the old GUI builder which makes the migration to the new GUI builder possible. This file triggers the following Java source file:
 
 [source,java]
 ----
@@ -1282,20 +1425,17 @@ public class MyForm extends com.codename1.ui.Form {
 
 WARNING: Don't touch the code within the DON'T EDIT comments...
 
-The GUI builder uses the "magic comments" approach where code is generated into those areas to match the
-XML defined in the GUI builder. Various IDE's generate that code at different times. Some will generate it when you
-run the app while others will generate it as you save the GUI in the builder.
+The GUI builder uses the "magic comments" approach where code is generated into those areas to match the XML defined in the GUI builder. Various IDE's generate that code at different times. Some will generate it when you run the app while others will generate it as you save the GUI in the builder.
 
-You can write code freely within the class both by using the event mechanism, by writing code in the
-constructors or thru overriding functionality in the base class.
+You can write code freely within the class both by using the event mechanism, by writing code in the constructors or thru overriding functionality in the base class.
 
 [[auto-layout-mode]]
 ==== Auto-Layout Mode
 
-As of version 3.7, new forms created with the new GUI Builder will use auto-layout mode.  In this mode you can move and resize your components exactly as you see fit.  You aren't constrained to the positions dictated by the form's layout manager.
+As of version 3.7, new forms created with the GUI Builder will use auto-layout mode.  In this mode you can move and resize your components exactly as you see fit.  You aren't constrained to the positions dictated by the form's layout manager.
 
-NOTE: Auto-Layout Mode is built upon the new inset support in LayeredLayout.  All forms designed in auto-layout mode use LayeredLayout.  Component positioning uses <<insets-and-reference-components,insets and reference components>>, not absolute positioning.
-
+.All forms designed in auto-layout mode use `LayeredLayout`
+NOTE: Auto-Layout Mode is built upon the inset support in LayeredLayout.  Component positioning uses <<insets-and-reference-components,insets and reference components>>, not absolute positioning
 
 As an example, let's drag a button onto a blank form and see what happens.  The button will be "selected" initially after adding, it so you'll see its outline, and resize handles for adjusting its size and position.  You'll also see four floating labels (above, below, to the left, and to the right) that show the corresponding side's inset values and allow you to adjust them.
 
@@ -1323,6 +1463,7 @@ image::img/developer-guide/guibuilder-2-insets-dropdown-menu.png[Inset drop-down
 
 Notice the "auto-snap" checkbox that appears in the top-right corner of the designer.
 
+.Auto-snap checkbox
 image::img/developer-guide/guibuilder-2-smart-insets-auto-snap-checkboxes.png[Auto-snap checkbox,scaledwidth=10%]
 
 Auto-snap does exactly what it sounds like:  It automatically snaps two components together when you drag them near each other.  This is handy for linking components together without having to explicitly link them (using the "link" button).  This feature is turned on by default.  If auto-snap is turned off, you can still initiate a "snap" by holding down the ALT/Option key on your keyboard during the drag.
@@ -1331,12 +1472,14 @@ Auto-snap does exactly what it sounds like:  It automatically snaps two componen
 
 Beside the "auto-snap" checkbox is another checkbox named "Smart Insets".
 
+.Smart insets checkbox
 image::img/developer-guide/guibuilder-2-smart-insets-auto-snap-checkboxes.png[Smart insets checkbox,scaledwidth=10%]
 
-Smart Insets is an experimental feature at this point.  It uses some heuristics during a drag to try to determine how the insets should be linked.  Currently the heuristics are quite basic (it tries to link to the nearest neighbour component in most cases), but we will be working on improving this for future releases.  This feature is turned off by default while it is still being refined.  The goal is to improve this to the point where it *always* makes the correct link choices - at which time you will be able to use the designer without having any knowledge of insets or reference components.  It will *just work*.  In the current version, I generally work with auto-snap "on", and explicitly assign links myself using the "link" button.  This gives me full control of my UI and how it will be resized.  Once you get used to insets and how the links work, it becomes quite easy.
+Smart Inset uses some heuristics during a drag to try to determine how the insets should be linked.  Currently the heuristics are quite basic (it tries to link to the nearest neighbor component in most cases), but we will be working on improving this for future releases.  This feature is turned off by default while it is still being refined.  The goal is to improve this to the point where it *always* makes the correct link choices - at which time you will be able to use the designer without having any knowledge of insets or reference components.
 
 ===== The Widget Control Pad
 
+.Widget control pad
 image::img/developer-guide/guibuilder-2-widget-control-pad.png[Widget control pad,scaledwidth=10%]
 
 When a component is selected, you should see a black floating panel appear in the lower right of the screen.
@@ -1359,118 +1502,14 @@ You can also change the layout of subcontainers to another classical layout mana
 
 Drag the button (that was previously on the form) over that container, and you should see a drop-zone become highlighted.
 
+.Dropping container on child container with box layout y
 image::img/developer-guide/guibuilder-2-subcontainer-add-child.png[Dropping container on child container with box layout y,scaledwidth=25%]
 
 You can drop the button directly there.  You can As you drag more components into the sub-container, you'll see them automatically laid out vertically.
 
+.Box Layout Y dropping 2nd child
 image::img/developer-guide/guibuilder-2-subcontainer-add-child-2.png[Box Layout Y dropping 2nd child,scaledwidth=25%]
 
 ===== The Canvas Resize Tool
 
-When designing a UI with the new designer it is *very* important that you periodically test the form's "resizing" behaviour so that you know how it will behave on different devices.  Components may appear to be positioned correctly when the canvas is one size, but become out of whack when the container is resized.  After nearly every manipulation you perform, it is good practice to drag the canvas resize tool (the button in the lower right corner of the designer) smaller and bigger so you can see how the positions are changed.  If things grow out of whack, you may need to toggle an inset between fixed and auto, or add a link between some of the components so that the resizing behaviour matches your expectations.
-
-=== Track Designer & GUI Builder Issues
-
-Both of these tools have issues most of which resolve around their connection to the IDE. The reason for this is that they are external tools that aren't a part of the IDE, this allows us to support all 3 IDE's without too much of an effort but also creates some issues that are often hard to debug.
-
-When you open either the designer or the GUI builder we install a JAR file within your system. This JAR file is located under the `.codenameone` directory in your home directory. E.g. on Linux/Mac it would be `~` but for Windows it can be under several hierarchies, see https://en.wikipedia.org/wiki/Home_directory[this].
-
-Once you locate the home directory peak inside, you should see two files: `designer_1.jar` & `guibuilder_1.jar`.
-
-NOTE: Both will only exist if you opened the designer and GUI builder, also notice that the `_1` part of the file name might be missing and that's fine
-
-==== Command Line
-
-You can launch both tools from Command Line. These tools write errors to the system console and you would see errors if they occur. Notice that both tools need Java 8 to work... To launch the designer use:
-
-----
-java -jar designer_1.jar path-to-file.res
-----
-
-To launch the GUI builder use:
-
-----
-java -jar guibuilder_1.jar
-----
-
-If you see errors please look them over and let us know what the full set of errors is.
-
-==== Problem: Designer Won't Launch
-
-This happens to some Eclipse users. The designer will launch from command line but not from Eclipse. Despite many attempts we failed to reproduce this.
-
-Our current working theory is that Java home and the Java in the system path are incompatible maybe due to 64/32 bit modes or an older version of Java. Another theory is that a path with spaces or invalid characters is causing this issue.
-
-If you are experiencing this issue please review your environment:
-
-- The bin directory of the JDK (important, the JDK **not** the JRE) must be first in the system path. Before anything else! Especially before Windows as some versions of the JDK stick Java into the system directory
-- `JAVA_HOME` *must* point at the JDK directory
-- You should have administrator privileges, I'm not sure if this is essential but please test this
-- Look in eclipse.ini and verify that the JDK listed there matches the JDK from the path
-
-==== GUI Builder Issues
-
-There are several reasons for this and we try to address them with newer releases. To understand how this works check out the `.guiBuilder` directory in your home directory. In this directory you should see a file called `guibuilder.input` which is responsible for picking the right file to edit. This is mine:
-
-[source,xml]
-----
-<?xml version="1.0" encoding="UTF-8"?>
-<con name="GuiBuilderTutorial" formName="MyGuiForm"  file="file:/Users/shai/temp/GuiBuilderTutorial/res/guibuilder/com/mycompany/myapp/MyGuiForm.gui" javaFile="file:/Users/shai/temp/GuiBuilderTutorial/src/com/mycompany/myapp/MyGuiForm.java" resFile="file:/Users/shai/temp/GuiBuilderTutorial/src/theme.res" outputFile="file:/Users/shai/.guiBuilder/733a5319-ceeb-458c-abad-6e2a6a061e05.ouput" running="file:/Users/shai/.guiBuilder/733a5319-ceeb-458c-abad-6e2a6a061e05" />
-----
-
-The important attributes here are `file` and `javaFile`. The former represents the XML gui file and the latter represents the Java source file related to that. If the path is invalid the GUI builder won't find the right files and won't know what to do.
-
-The content of the `.gui` file might also be important if the GUI builder suddently stops working for a specific file.
-
-
-=== Static Global Context
-
-The `CN` class provides a better approach for doing the things we do today in `Display`, `NetworkManager`, `Storage`, `FileSystemStorage` etc. with one class. It also adds common methods & constants from several other classes so Codename One code will feel more terse e.g. we can do:
-
-[source,java]
-----
-import static com.codename1.ui.CN.*;
-----
-
-TIP: That's optional, if you don't like static imports you can just write `CN.` for every element
-
-From that point on you can write code that looks like this:
-
-[source,java]
-----
-callSerially(() -> runThisOnTheEDT());
-----
-
-Instead of:
-
-[source,java]
-----
-Display.getInstance().callSerially(() -> runThisOnTheEDT());
-----
-
-The same applies for most network manager calls e.g.:
-
-[source,java]
-----
-addToQueue(myConnectionRequest);
-----
-
-Some things were changed so we won't have too many conflicts e.g.  `Log.p` or `Log.e` would have been problematic so we now have:
-
-[source,java]
-----
-log("my log message");
-log(myException);
-----
-
-Instead of `Display.getInstance().getCurrent()` we now have `getCurrentForm()` since `getCurrent()` is too generic. But for most methods you should just be able to remove the `NetworkManager` or `Display` access and it should "just work".
-
-I ported the Kitchen Sink to use this new convention, to see a sample of how this can cut down on code clutter check of this https://github.com/codenameone/KitchenSink/commit/6c4ed67579ec8cbbe3a3da67d30224688c9fe602[diff of my commit].
-
-The motivation for this is three fold:
-
-- Terse code
-- Small performance gain
-- Cleaner API without some of the baggage in `Display` or `NetworkManager`
-
-Some of our samples in this guide might rely on that static import being in place.
+When designing a UI with the new designer it is *very* important that you periodically test the form's "resizing" behavior so that you know how it will behave on different devices.  Components may appear to be positioned correctly when the canvas is one size, but become out of whack when the container is resized.  After nearly every manipulation you perform, it is good practice to drag the canvas resize tool (the button in the lower right corner of the designer) smaller and bigger so you can see how the positions are changed.  If things grow out of whack, you may need to toggle an inset between fixed and auto, or add a link between some of the components so that the resizing behavior matches your expectations.

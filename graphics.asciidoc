@@ -1,3 +1,5 @@
+== Graphics, Drawing, Images & Fonts
+
 WARNING: Drawing is considered a low level API that might introduce some platform fragmentation.
 
 === Basics - Where & How Do I Draw Manually?
@@ -811,7 +813,7 @@ libraries) and places the origin in the upper left corner of the screen.  X-valu
 grow downward as illustrated below:
 
 .The Codename One graphics coordinate space
-image::img/developer-guide/coordinate_system.gif[The Codename One graphics coordinate space,scaledwidth=20%]
+image::img/developer-guide/coordinate_system.png[The Codename One graphics coordinate space,scaledwidth=20%]
 
 Therefore the screen origin is at the top left corner of the screen.  Given this information, consider the method
 call on the https://www.codenameone.com/javadoc/com/codename1/ui/Graphics.html[Graphics] context `g`:

@@ -1,20 +1,21 @@
+== Theme Basics
+
 [[theme-basics-section,Codename One Theme Basics]]
-This chapter covers the creation of a simple hello world style theme and its visual customization. It uses the Codename One Designer tool to demonstrate basic concepts in theme creation such as 9-piece borders, selectors and style types.
+This chapter covers the creation of a simple hello world style theme and its visual customization. It uses the Codename One Designer tool to demonstrate basic concepts in theme creation such as 9-piece borders, selectors and style types. We would recommend reviewing this even if you end up using CSS.
 
 === Understanding Codename One Themes
 
-Codename One themes are pluggable CSS like elements that allow developers to determine/switch the look of the application in runtime. A theme can be installed via the link:https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager class] and themes can be layered one on top of the other (like CSS).
+Codename One themes are pluggable CSS like elements that allow developers to determine/switch the look of the application in runtime. A theme can be installed via the link:https://www.codenameone.com/javadoc/com/codename1/ui/plaf/UIManager.html[UIManager class] and themes can be layered one on top of the other (like CSS). A theme can be generated from CSS as well, we'll cover this (and the supported CSS syntax) soon.
 
 By default, Codename One themes derive the native operating system themes, although this behavior is entirely optional.
 
 A theme initializes the https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] objects,
 which are then used by the components to render themselves or by the
-https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel] &
+https://www.codenameone.com/javadoc/com/codename1/ui/plaf/LookAndFeel.html[LookAndFeel] and
 https://www.codenameone.com/javadoc/com/codename1/ui/plaf/DefaultLookAndFeel.html[DefaultLookAndFeel]
 classes to create the appearance of the application.
 
-Codename One themes have some built-in defaults, e.g. borders for buttons and padding/margin/opacity for various components. These are a set of “common sense” defaults that can be overridden within the theme.
-
+Codename One themes have some built-in defaults. E.g. borders for buttons and padding/margin/opacity for various components. These are a set of "`common sense`" defaults that can be overridden within the theme.
 
 Codename One themes are effectively a set of UIID's mapped to a https://www.codenameone.com/javadoc/com/codename1/ui/plaf/Style.html[Style] object. Codename One applications always have a theme, you can modify it to suit your needs and you can add multiple themes within the main resource file.
 
@@ -41,11 +42,6 @@ try {
 }
 ----
 
-In GUI builder application themes get loaded internally by the state machine. You can override their loading via the `initTheme` method, this is discussed in the old GUI builder section.
-
-IMPORTANT: The paragraph above refers to the old GUI builder. The new GUI builder which is currently in alpha stages uses the standard manual application structure.
-
-
 === Customizing Your Theme
 
 We can launch the designer tool by double clicking on the `theme.res` file found in typical Codename One applications.
@@ -64,14 +60,9 @@ There are several interesting things to notice here the preview section allows u
 .Theme preview section
 image::img/developer-guide/theme-preview-section.png[Theme preview section,scaledwidth=50%]
 
-The theme state tabs and constant tabs allow us to pass between the various editing modes for the theme & also add theme constants.
+The theme state tabs and constant tabs allow us to pass between the various editing modes for the theme and also add theme constants.
 
-We'll discuss theme constants in-depth soon but styles are probably more important. Codename One has 4 builtin styles that every component can use:
-
-- Unselected - normally this is what you will see when you style a component. This is the default view of the designer.
-- Selected - when the component has focus or is being touched you will see this style. Notice that on touch devices focus is only shown when the screen is touched.
-- Pressed - only applies to buttons, tabs. Represents the look of a component when its pressed.
-- Disabled - used when the developer has invoked `setEnabled(false)` on the component. This indicates the component is inaccessible.
+We discussed styles before, you can pick the right style mode through the tabs.
 
 .You can use these tabs to add the various types of styles and theme constants
 image::img/developer-guide/theme-state-tabs.png[You can use these tabs to add the various types of styles and theme constants,scaledwidth=50%]
@@ -85,7 +76,7 @@ image::img/developer-guide/theme-style-selection-pane.png[The theme selection ar
 
 When we add an entry to the style we can just type the desired UIID into the box at the top of the dialog. We can also pick a UIID from the combo box but that might not include all potential options.
 
-TIP: You can use the Component Inspector tool in the simulator to locate a component and its UIID in a specific https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form].
+TIP: You can use the Component Inspector tool in the simulator to locate a component and its UIID in a specific https://www.codenameone.com/javadoc/com/codename1/ui/Form.html[Form]
 
 .When pressing the Add/Edit entry we can edit a specific style entry UIID
 image::/Users/shai/dev/CodenameOne.wiki/img/developer-guide/theme-add-edit-entry.png[When pressing the Add/Edit entry we can edit a specific style entry UIID,scaledwidth=50%]
@@ -94,7 +85,7 @@ When we add/edit an entry an important piece of the puzzle is the #Derive# check
 
 When you uncheck that checkbox the fields below it become editable and you can override the default behavior. To restore the default just recheck that flag.
 
-NOTE: A common oddity for developers is that when they press #Add# and don't derive any entry nothing is actually added. The entries in the theme are essentially key/value pairs so when you don't add anything there are no keys so the entry doesn't show up.
+NOTE: A common oddity for developers is that when they press #Add# and don't derive any entry nothing is actually added. The entries in the theme are essentially key/value pairs so when you don't add anything there are no keys so the entry doesn't show up
 
 
 === Customizing The Title
@@ -108,26 +99,24 @@ image::img/developer-guide/theme-title-area-UIIDs.png[Title Area UIID's,scaledwi
 
 TIP: The `StatusBar` UIID is a special case that is only there on iOS. In iOS the application needs to render the section under the status bar (which isn't the case for other OS's) and the `StatusBar` UIID was added so developers can ignore that behavior.
 
-==== Background Priorities & Types
+==== Background Priorities and Types
 
 A slightly confusing aspects of styles in Codename One is the priorities of backgrounds. When you define a specific type of background it will override prior definitions, this even applies to inheritance.
 
-E.g. if the theme defined an image border for the `Button` UIID (a very common case) if you will try to define the background image or the background color of `Button` those will be ignored!
+E.g. if the theme defined a border for the `Button` UIID (a very common case) if you will try to define the background image or the background color of `Button` those will be ignored!
 
-TIP: The solution is to derive the border and select the `Empty` border type.
+TIP: The solution is to derive the border and select the `Empty` border type
 
 [[background-priorities-list]]
 The order for UIID settings for background is as follows:
 
 1. Border - if the component has a border it can override everything. Image borders always override all background settings you might have.
 
-2. Image - a scaled image background overrides background color/transparency settings.
+2. Image or gradient - an image or gradient background overrides background color/transparency settings.
 
 3. Background Color/Transparency - If transparency is larger than 0 then this takes effect.
 
-IMPORTANT: Gradients sit at a higher position than background color. However, their performance is abysmal at the time of this writing and we strongly recommend avoiding their usage.
-
-==== The Background Behavior & Image
+==== The Background Behavior and Image
 
 Lets start in the first page of the style entry, we'll customize the background behavior for the `Title` UIID and demonstrate/explain some of the behaviors.
 
@@ -139,7 +128,7 @@ image::img/developer-guide/theme-background-image-scaled.png[IMAGE_SCALED scales
 .IMAGE_SCALED_FILL scales the image while preserving aspect ratio so it fills the entire space of the component
 image::img/developer-guide/theme-background-image-scaled-fill.png[IMAGE_SCALED_FILL scales the image while preserving aspect ratio so it fills the entire space of the component]
 
-TIP: Aspect ratio is the ratio between the width and the right of the image. E.g. if the image is `100x50` pixels and we want the width to be 200 pixels preserving the aspect ratio will require the height to also double to `200x100`. +
+TIP: Aspect ratio is the ratio between the width and the height of the image. E.g. if the image is `100x50` pixels and we want the width to be 200 pixels preserving the aspect ratio will require the height to also double to `200x100`. +
 We highly recommend preserving the aspect ratio to keep images more "natural".
 
 .IMAGE_SCALED_FIT scales the image while preserving aspect ratio so it fits within the component
@@ -193,8 +182,6 @@ image::img/developer-guide/theme-background-image-aligned-bottom-right.png[IMAGE
 .IMAGE_ALIGNED_CENTER places the image in the middle of the component
 image::img/developer-guide/theme-background-image-aligned-center.png[IMAGE_ALIGNED_CENTER places the image in the middle of the component]
 
-IMPORTANT: The UI also supports setting gradients but we recommend that you avoid using them as they are less portable than images/borders and perform poorly.
-
 ==== The Color Settings
 
 The color settings are much simpler than the background behavior. As explained <<background-priorities-list,above>> the priority for color is at the bottom so if you have a border, image or gradient defined the background color settings will be ignored.
@@ -223,22 +210,23 @@ image::img/developer-guide/theme-entry-align.png[Alignment of the text within so
 
 WARNING: Aligning text components to anything other than the default alignment might be a problem if they are editable. The native editing capabilities might collide with the alignment behavior.
 
+NOTE: Bidi/RtL layout reverses the alignment value so left becomes right and visa versa
 
-==== Padding & Margin
+==== Padding and Margin
 
 Padding and margin are concepts derived from the CSS box model. They are slightly different in Codename One, where the border spacing is part of the padding, but other than that they are pretty similar:
 
-.Padding & Margin/Box Model
+.Padding and Margin/Box Model
 image::img/developer-guide/padding.png[Padding and Margin,scaledwidth=50%]
 
-In the above diagram, we can see the component represented in yellow occupying its preferred size. The padding portion in gray effectively increases the components size. The margin is the space between components, it allows us to keep whitespace between multiple components. Margin is represented in red in the diagram.
+In the diagram, we can see the component represented in yellow occupying its preferred size. The padding portion in gray effectively increases the components size. The margin is the space between components, it allows us to keep whitespace between multiple components. Margin is represented in red in the diagram.
 
 The theme allows us to customize the padding/margin, and specify them for all 4 sides of a component. They can be specified in pixels, millimeters/dips, or screen percentage:
 
 .Padding tab
 image::img/developer-guide/theme-entry-padding.png[Padding tab]
 
-TIP: We recommend using millimeters for all spacing to make it look good for all device densities. Percentages make sense only in very extreme cases.
+TIP: We recommend using millimeters for all spacing to make it look good for all device densities. Percentages make sense only in very extreme cases
 
 ==== Borders
 
@@ -249,22 +237,22 @@ image::img/developer-guide/theme-entry-border-settings.png[Border entry in the t
 
 ==== 9-Piece Image Border
 
-The most common border by far is the 9-piece image border, to facilitate that border type we have a special #Image Border Wizard#.
+A common border type is the 9-piece image border, to facilitate that border type we have a special #Image Border Wizard#.
 
 A 9 piece image border is a common convention in UI theming that divides a border into 9 pieces 4 representing corners, 4 representing the sides and one representing the middle.
 
-TIP: Android uses a common variation on the 9-piece border: 9-patch. The main difference between the 9-piece border & 9-patch is that 9-piece borders tile the sides/center whereas 9-patch scales them.
+TIP: Android uses a common variation on the 9-piece border: 9-patch. The main difference between the 9-piece border and 9-patch is that 9-piece borders tile the sides/center whereas 9-patch scales them
 
 9-piece image borders work better than background images for many use cases where the background needs to "grow/shrink" extensively and might need to change aspect ratio.
 
-They don't work well in cases where the image is a-symetric on both axis. E.g. a radial gradient image. 9-piece images in general don't work very well with complex gradients.
+They don't work well in cases where the image is asymmetric on both axis. E.g. a radial gradient image. 9-piece images in general don't work very well with complex gradients.
 
 The image border wizard simplifies the process of generating a 9-piece image border using a 3 stage process.
 
 .Stage 1: create or pick an image from an existing PNG file that we will convert to a 9-piece image
 image::img/developer-guide/theme-entry-9-piece-wizard-stage1.png[Stage 1: create or pick an image from an existing PNG file that we will convert to a 9-piece image]
 
-TIP: Use an image that's designed for a high DPI device e.g. iPhone 6+.
+TIP: Use an image that's designed for a high DPI device
 
 For your convenience you can create a rudimentary image with the create image stage but for a professional looking application you would usually want to use a design by a professional designer.
 
@@ -276,6 +264,7 @@ The second stage is probably the hardest and most important one in this wizard!
 You can change the values of the top/bottom/left/right spinners to move the position of the guide lines that indicate the various 9 pieces. The image shows the correct cut for this image type with special attention to the following:
 
 - The left/right position is high enough to fit in the rounded corners in their entirety. Notice that we didn't just leave 1 pixel as that performs badly, we want to leave as much space as possible!
+
 - The top and bottom lines have exactly one pixel between them. This is to avoid breaking the gradient. E.g. if we set the lines further apart we will end up with this:
 
 .This is why it's important to keep the lines close when a gradient is involved, notice the tiling effect...
@@ -299,7 +288,7 @@ You can define the same border for multiple UIIDs from here though.
 *****
 A common oddity when using the image borders is the fact that even when padding is removed the component might take a larger size than the height of the text within it.
 
-The reason for that is the border. Because of the way borders are implemented they just can't be drawn to be smaller than the sum of their corners. E.g. the minimum height of a border would be the height of the bottom corner + the height of the top corner. The minimum width would be the width of the left + right corners.
+The reason for that is the border. Because of the way borders are implemented they can't be drawn to be smaller than the sum of their corners. E.g. the minimum height of a border would be the height of the bottom corner + the height of the top corner. The minimum width would be the width of the left + right corners.
 
 This is coded into the common preferred size methods in Codename One and components generally don't shrink below the size of the image border even if padding is 0.
 *****
@@ -332,9 +321,9 @@ NOTE: Don't confuse the 3-image mode for the 9-piece border with the horizontal/
 
 ==== Horizontal/Vertical Image Border
 
-The 9-piece border is the workhorse of borders in Codename One, however there are some edge cases of UI elements that should grow on one axis and not on another. A perfect example of this is the iOS style back button. If we tried to cut it into a 9-piece border the arrow effect would be broken.
+The 9-piece border is the workhorse of borders in Codename One, however there are some edge cases of UI elements that should grow on one axis and not on another. A perfect example of this is the iOS 6 style back button. If we tried to cut it into a 9-piece border the arrow effect would be broken.
 
-.Horizontal image border is commonly used for UI's that can't grow vertically e.g. the iOS style back button
+.Horizontal image border is commonly used for UI's that can't grow vertically e.g. the iOS 6 style back button
 image::img/developer-guide/theme-entry-border-edit-horizontal-image.png[Horizontal image border is commonly used for UI's that can't grow vertically e.g. the iOS style back button]
 
 The horizontal and vertical image borders accept 3 images of their respective AXIS and build the border by placing one image on each side and tiling the center image between them. E.g. A horizontal border will never grow vertically.
@@ -347,7 +336,7 @@ Empty borders enforce the removal of a border. This is important if you would li
 
 E.g. Buttons have borders by default. If you would like to create a https://www.codenameone.com/javadoc/com/codename1/ui/Button.html[Button] that is strictly of solid color you could just define the border to be empty and then use the solid color as you see fit.
 
-IMPORTANT: There is a null border which is often confused with an empty border. You should use empty border and not null border.
+IMPORTANT: There is a null border which is often confused with an empty border. You should use empty border and not null border
 
 ==== Round Border
 
@@ -365,6 +354,18 @@ To make matters worse the round border has a ridiculous number of features/confi
 
 .Round Border
 image::img/developer-guide/round-border-theme.png[Round Border,scaledwidth=50%]
+
+==== Rounded Rectangle Border
+
+The `RoundRectBorder` was developed based on the `RoundBorder` and has similar features. It produces a rounded rectangle UI.
+
+TIP: Don't confuse the Rounded Rectangle border with the deprecated `Rounded` border...
+
+It's a pretty simple border type akin to the `RoundBorder`.
+
+.Rounded Rectangle Border
+image::img/developer-guide/rounded-rectangle-border.png[Rounded Rectangle Border,scaledwidth=50%]
+
 
 ==== Bevel/Etched Borders
 
@@ -409,15 +410,15 @@ To avoid this always inherit only from UIID's you defined e.g. `MyButton`.
 
 Codename One currently supports 3 font types:
 
-- System fonts - these are very simplistic builtin fonts. They work on all platforms and come in one of 3 sizes. However, they are ubiquitous and work in every platform in all languages.
+- *System fonts* -- these are very simplistic builtin fonts. They work on all platforms and come in one of 3 sizes. However, they are ubiquitous and work in every platform in all languages.
 
-- TTF files - you can just place a TTF file in the src directory of the project and it will appear in the #True Type# combo box.
+- *TTF files* -- you can just place a TTF file in the src directory of the project and it will appear in the #True Type# combo box.
 
-- Native fonts - these aren't supported on all platforms but generally they allow you to use a set of platform native good looking fonts. E.g. on Android the devices Roboto font will be used and on iOS Helvetica Neue will be used.
+- *Native fonts* -- these aren't supported on all platforms but generally they allow you to use a set of platform native good looking fonts. E.g. on Android the devices Roboto font will be used and on iOS San Francisco or Helvetica Neue will be used. *This is the recommended font type we suggest for most use cases!*
 
 WARNING: If you use a TTF file **MAKE SURE** not to delete the file when there **MIGHT** be a reference to it. This can cause hard to track down issues!
 
-IMPORTANT: Notice that a TTF file must have the ".ttf" extension, otherwise the build server won't be able to recognize the file as a font and set it up accordingly (devices need fonts to be defined in very specific ways). Once you do that, you can use the font from code or from the theme.
+IMPORTANT: Notice that a TTF file must have the ".ttf" extension, otherwise the build server won't be able to recognize the file as a font and set it up accordingly (devices need fonts to be defined in very specific ways). Once you do that, you can use the font from code or from the theme
 
 .Font Theme Entry
 image::img/developer-guide/theme-entry-fonts.png[Font Theme Entry]
@@ -426,13 +427,15 @@ NOTE: System fonts are always defined even if you use a TTF or native font. If t
 
 You can size native/TTF fonts either via pixels, millimeters or based on the size of the equivalent system fonts:
 
-1.	*System font size* - the truetype font will have the same size as a small, medium or large system font. This allows the developer to size the font based on the device DPI.
-2.	*Millimeter size* - allows sizing the font in a more DPI aware size.
-3.	*Pixels* - useful for some unique cases, but highly problematic in multi-DPI scenarios.
+1.	*System font size* - the truetype font will have the same size as a small, medium or large system font. This allows the developer to size the font based on the device DPI
 
-NOTE: You should notice that font sizing is very inconsistent between platforms.
+2.	*Millimeter size* - allows sizing the font in a more DPI aware size
 
-To use fonts from code, you can use:
+3.	*Pixels* - useful for some unique cases, but highly problematic in multi-DPI scenarios
+
+NOTE: You should notice that font sizing is very inconsistent between platforms we recommend using millimeters for sizing
+
+You can load a truetype font from code using:
 
 [source,java]
 ----
@@ -443,11 +446,11 @@ if(Font.isTrueTypeFileSupported()) {
 }
 ----
 
-Notice that, in code, only pixel sizes are supported, so it’s up to you to decide how to convert that. You also need to derive the font with the proper size, unless you want a 0 sized font which probably isn't very useful.
+Notice that, in code, only pixel sizes are supported, so it’s up to you to decide how to convert that. We recommend using millimeters with the `convertToPixels` method. You also need to derive the font with the proper size, unless you want a 0 sized font which isn't very useful.
 
 The font name is the difficult bit, iOS requires the name of the font in order to load the font. This font name doesn't always correlate to the file name making this task rather "tricky". The actual font name is sometimes viewable within a font viewer. It isn't always intuitive, so be sure to test that on the device to make sure you got it right.
 
-IMPORTANT: due to copyright restrictions we cannot distribute Helvetica and thus can't simulate it. In the simulator you will see Roboto and not the device font unless you are running on a Mac.
+IMPORTANT: due to copyright restrictions we cannot distribute Helvetica and thus can't simulate it. In the simulator you will see Roboto and not the device font unless you are running on a Mac
 
 The code below demonstrates all the major fonts available in Codename One with the handlee ttf file posing as a standin for arbitrary TTF:
 

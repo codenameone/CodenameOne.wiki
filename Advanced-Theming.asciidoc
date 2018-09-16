@@ -1,3 +1,7 @@
+== Advanced Theming
+
+Before we go into CSS there are a few advanced theme concepts. Notice this still applies to CSS as features such as theme constants are used there as well...
+
 === Working With UIID's
 
 UIID’s (User Interface IDentifier) are unique qualifiers given to UI components that associate a set of theme definitions with a specific set of components. E.g. we can associate the `Button` UIID with a component and then define the look for the `Button` in the theme.
@@ -11,11 +15,11 @@ t.setUIID("Label");
 t.setEditable(false);
 ----
 
-TIP: This is pretty much how components such as https://www.codenameone.com/javadoc/com/codename1/components/SpanLabel.html[SpanLabel] are implemented internally.
+TIP: This is pretty much how components such as https://www.codenameone.com/javadoc/com/codename1/components/SpanLabel.html[SpanLabel] are implemented internally
 
-UIID's can be customized via the GUI builder and allows for powerful customization of individual components.
+UIID's can be customized via the GUI builder and allow for powerful customization of individual components.
 
-NOTE: The class name of the component is commonly the same as the UIID, but they are in essence separate entities.
+NOTE: The class name of the component is commonly the same as the UIID, but they are in essence separate entities
 
 [[theme-layering-section]]
 === Theme Layering
@@ -52,7 +56,7 @@ NOTE: This assumes the name of your main theme is "Theme" (not the layer theme y
 
 The original code relies on the theme being in the 0 position in the theme name array which might not be the case!
 
-When you want to add the theme layer just use:
+When you want to add the theme layer use:
 
 [source,java]
 ----
@@ -88,8 +92,7 @@ You can then click the green checkbox to define that this resource is specific t
 === Theme Constants
 
 The Codename One Designer has a tab for creating constants which can be used to add global values of various
-types and behavior hints to Codename One and its components. Constants are always strings, there are some
-conventions that allow the UI to adapt to input various types more easily e.g. if a constant ends with the word Bool it is treated as a boolean (true/false) value and will be displayed as a checkbox. Similarly `Int` will display a numeric picker and `Image` will show a combo box to pick an image.
+types and behavior hints to Codename One and its components. Constants are always strings. There are some conventions that allow the UI to adapt to input types e.g. if a constant ends with the word Bool it is treated as a boolean (true/false) value. Such a value will display as a checkbox. Similarly an `Int` suffix will display a numeric picker and an `Image` suffix will show a combo box to pick an image.
 
 IMPORTANT: The combo box in the designer for adding a theme constant is editable, you can just type in any value you
 want!
@@ -606,8 +609,8 @@ Codename One uses a theme constant called `includeNativeBool`, when that constan
 
 By avoiding this flag you can create themes that look _EXACTLY_ the same on all platforms.
 
-WARNING: If you avoid the native theming you you might be on your own. A few small device oddities such as the iOS status bar
-are abstracted by native theming. Without it you will need to do everything from scratch.
+WARNING: If you avoid the native theming you might be on your own. A few small device oddities such as the iOS status bar
+are abstracted by native theming. Without it you will need to do everything from scratch
 
 You can simulate different OS platforms by using the native theme menu option
 
@@ -616,7 +619,7 @@ image::img/developer-guide/designer-native-theme-menu.png[The native theme menu 
 
 Developers can pick the platform of their liking and see how the theme will appear in that particular platform by selecting it and having the preview update on the fly.
 
-=== How Does A theme Work?
+=== Under the Hood of the Theme Engine
 
 To truly understand a theme we need to understand what it is. Internally a theme is just a `Hashtable` key/value pair between UIID based keys and their respective values. E.g. the key:
 
@@ -672,7 +675,7 @@ Display.getInstance().getCurrent().refreshTheme();
 ----
 
 [[understanding-images-and-multi-images]]
-=== Understanding Images & Multi-Images
+=== Understanding Images and Multi-Images
 
 // HTML_ONLY_START
 NOTE: This section provides a very high level overview of images. We dive deeper into the various types of images in the https://www.codenameone.com/manual/graphics.html#deep-into-images-section[graphics section].
@@ -684,17 +687,7 @@ NOTE: This section provides a very high level overview of images. We dive deeper
 
 When working with a theme, we often use images for borders or backgrounds. We also use images within the GUI for various purposes and most such images will be extracted from the resource file.
 
-Adding a standard JPEG/PNG image to the resource file is straight forward, and the resulting image can be viewed within the images section. However, due to the wide difference between device types, an image that would be appropriate in size for an iPhone 3gs would not be appropriate in size for a Nexus device or an iPhone 4 (but perhaps, surprisingly, it will be just right for iPad 1 & iPad 2).
-
-[[DPI-explanation-sidebar]]
-.Device Density: DPI/PPI
-****
-DPI (Dots Per Inch) & PPI (Pixels Per Inch) are two shorthand terms used to discuss the variety of device densities. Densities are confusing for first time Codename One developers who struggle with the notion that an iPad might get the same resolution image as a phone.
-
-A first generation the iPad 2 device had a 160 PPI (160 pixels per inch density). The much smaller iPhone 4 from the same era had 320 PPI and modern devices already exceed 600+ PPI values. The contrast is staggering especially when compared to the desktop.
-
-Mobile UI's are expected to use all available pixels to their full extent. In that sense when an application runs on a tablet you don't want it to just provide a larger image for the icons but rather have it cram more information into a single form. So we need to rethink image sizing not just in pixels but in millimeters/inches.
-****
+Adding a standard JPEG/PNG image to the resource file is straight forward, and the resulting image can be viewed within the images section. However, due to the wide difference between device types, an image that would be appropriate in size for an iPhone 3gs would not be appropriate in size for a Nexus device or an iPhone 4 (but perhaps, surprisingly, it will be just right for iPad 1 and iPad 2).
 
 The density of the devices varies significantly and Codename One tries to simplify the process by unifying everything into one set of values to indicate density. For simplicity's sake, density is sometimes expressed in terms of pixels, however it is mapped internally to actual screen measurements where possible.
 
@@ -703,7 +696,7 @@ densities. Since scaling on the device can’t interpolate the data (due to perf
 
 From the programming perspective this is mostly seamless, a developer just accesses one image and has no ability to access the images in the different resolutions. Within the designer, however, we can explicitly define images for multiple resolutions and perform high quality scaling so the “right” image is available.
 
-We can use two basic methods to add a multi-image: quick add & standard add.
+We can use two basic methods to add a multi-image: quick add and standard add.
 
 Both methods rely on understanding the source resolution of the image, e.g. if you have an icon that you expect to be
 128x128 pixels on iPhone 4, 102x102 on nexus one and 64x64 on iPhone 3gs. You can provide the source image
@@ -712,7 +705,7 @@ as the 128 pixel image and just perform a quick add option while picking the #Ve
 This will indicate to the algorithm that your source image is designed for the "very high" density and it will scale for
 the rest of the densities accordingly.
 
-TIP: This relies on the common use case of asking your designer to design for one high end device (e.g. iPhone 6+) then you can just take the resources and add them as "HD" resources and they will automatically adapt to the lower resolutions.
+TIP: This relies on the common use case of asking your designer to design for one high end device (e.g. iPhone X) then you can take the resources and add them as "HD" resources. They will automatically adapt to the lower resolutions
 
 Alternatively, you can use the standard add multi-image dialog and set it like this:
 
@@ -744,7 +737,7 @@ method. This will return one of:
 | `Density.DENSITY_4K` | ~ 1250ppi |
 |=====
 
-=== Use Millimeters for Padding/Margin & Font Sizes
+=== Use Millimeters for Padding/Margin and Font Sizes
 
 When configuring your styles, you should almost never use "Pixels" as the unit for padding, margins, font size,
 and border thickness because the results will be inconsistent on different densities. Instead, you should use

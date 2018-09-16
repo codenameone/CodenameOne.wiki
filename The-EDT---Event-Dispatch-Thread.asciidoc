@@ -1,3 +1,5 @@
+== The EDT - Event Dispatch Thread
+
 [[edt-section]]
 === What Is The EDT
 
@@ -41,7 +43,7 @@ Codename One includes 3 methods in the https://www.codenameone.com/javadoc/com/c
 
 `callSerially(Runnable)` should normally be called off the EDT (in a separate thread), the run method within the submitted runnable will be invoked on the EDT.
 
-IMPORTANT: The Runnable passed to the `callSerially` & `callSeriallyAndWait` methods is not a `Thread`. We just use the `Runnable` interface as a convenient callback interface.
+IMPORTANT: The Runnable passed to the `callSerially` and `callSeriallyAndWait` methods is not a `Thread`. We just use the `Runnable` interface as a convenient callback interface.
 
 [source,java]
 ----

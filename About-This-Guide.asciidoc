@@ -1,6 +1,10 @@
+toc::[]
+
+== Preface
+
 This developer guide is automatically generated from the wiki pages at https://github.com/codenameone/CodenameOne/wiki[https://github.com/codenameone/CodenameOne/wiki].
 
-You can edit any page within the wiki pages using AsciiDoc and your changes might make it after review into the  official documentation available on the web here: https://www.codenameone.com/manual/ and available as a PDF file here: https://www.codenameone.com/files/developer-guide.pdf[https://www.codenameone.com/files/developer-guide.pdf].
+You can edit any page within the wiki pages using AsciiDoc. Your changes might make it (after review) into the  official documentation available on the web here: https://www.codenameone.com/manual/ and available as a PDF file here: https://www.codenameone.com/files/developer-guide.pdf[https://www.codenameone.com/files/developer-guide.pdf].
 
 Occasionally this book is updated to the print edition available here: https://www.amazon.com/dp/1549910035
 
@@ -25,7 +29,7 @@ This document includes content from multiple authors and community wiki edits. I
 
 **Rights & Licensing**
 
-You may copy/redistribute/print this document without prior permission from Codename One. However, you may not charge for the document itself although charging for costs such as printing would be OK.
+You may copy/redistribute/print this document without prior permission from Codename One. However, you may not charge for the document itself although charging for costs such as printing is permitted.
 
 Notice that while you can print and reproduce sections arbitrarily such changes must explicitly and clearly state that this is a modified copy and link to the original source at https://www.codenameone.com/manual/ in a clear way!
 
@@ -40,7 +44,7 @@ flow we use a sidebar as such:
 
 .Sidebar
 ****
-Dig deeper into some details that don't quite fit into the current flow.
+Dig deeper into some details that don't quite fit into the current flow. We use sidebars for things that are an important detour, you can skip them while reading but you might want to come back and read them later.
 ****
 
 Here are common conventions for highlighting notes:
@@ -56,16 +60,11 @@ WARNING: This is a warning something we should pay attention to
 #This# convention is used when we refer to a button or a widget to press in the UI. E.g. press the button labeled #Press Here#.
 
 Quotes are presented as:
-[quote]
+[quote,By Author]
 ____
 This is a quote
 ____
 
 *Bold* is used for light emphasis on a specific word or two within a sentence.
-
-.Sidebar
-****
-We use sidebars for things that are an important detour, you can skip them while reading but you might want to come back and read them later...
-****
 
 <<<<
