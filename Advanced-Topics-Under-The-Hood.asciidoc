@@ -3211,7 +3211,7 @@ image::img/developer-guide/65e31df8-620c-11e5-87ff-6b926a3f2090.png[iOS's "add l
 
 I.e. we just list the framework names separated by semicolons.   Notice that my list in the above image doesn't include all of the frameworks that they list because many of the frameworks are already included by default (I obtained the default list by simply building the project with "include sources" checked, then looked at the frameworks that were included).
 
-=== Part 3 : Packaging as a .cn1lib
+=== Part 3 : Packaging as a cn1lib
 
 During the initial development, I generally find it easier to use a regular Codename One project so that I can run and test as I go.  But once it is stabilized, and I want to distribute the library to other developers, I will transfer it over to a Codename One library project.   This general process involves:
 

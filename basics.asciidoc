@@ -1,4 +1,4 @@
-== Basics: Themes, Styles, Components & Layouts
+== Basics: Themes, Styles, Components and Layouts
 
 Let's start with a brief overview of the ideas within Codename One. We'll dig deeper into these ideas as we move forward.
 

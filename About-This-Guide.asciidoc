@@ -1,5 +1,6 @@
 toc::[]
 
+[preface]
 == Preface
 
 This developer guide is automatically generated from the wiki pages at https://github.com/codenameone/CodenameOne/wiki[https://github.com/codenameone/CodenameOne/wiki].
