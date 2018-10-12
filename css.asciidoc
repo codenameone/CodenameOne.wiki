@@ -293,7 +293,6 @@ PillBorderFilled {
 RoundRectLabel {
     background-color: red;
     border-radius: 2mm;
-
 }
 ----
 

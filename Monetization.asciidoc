@@ -6,7 +6,7 @@ A lot of the monetization options are available as 3rd party https://www.codenam
 
 === Google Play Ads
 
-The most effective network is the simplest banner ad support. To enable mobile ads just link:https://apps.admob.com/?pli=1#monetize/adunit:create[create an ad unit] in Admob's website, you should end up with the key similar to this:
+The most effective network is the simplest banner ad support. To enable mobile ads just https://apps.admob.com/?pli=1#monetize/adunit:create[create an ad unit] in Admob's website, you should end up with the key similar to this:
 
 `ca-app-pub-8610616152754010/3413603324`
 
@@ -286,7 +286,7 @@ A basic receipt store needs to implement just two methods:
 . `fetchReceipts`
 . `submitReceipt`
 
-Generally we'll register it in our app's init() method so that it is always available.
+Generally we'll register it in our app's init() method so that it's always available.
 
 [source,java]
 ----
@@ -308,7 +308,7 @@ public void init(Object context) {
 }
 ----
 
-These methods are designed to be asynchronous since real-world apps will always be connecting to some sort of network service.  Therefore, instead of returning a value, both of these methods are passed instances of the `SuccessCallback` class.  It is important to make sure to call `callback.onSuccess()` *ALWAYS* when the methods have completed, even if there is an error, or the Purchase class will just assume that you're taking a long time to complete the task, and will continue to wait for you to finish.
+These methods are designed to be asynchronous since real-world apps will always be connecting to some sort of network service.  Therefore, instead of returning a value, both of these methods are passed instances of the `SuccessCallback` class.  It's important to make sure to call `callback.onSuccess()` *ALWAYS* when the methods have completed, even if there is an error, or the Purchase class will just assume that you're taking a long time to complete the task, and will continue to wait for you to finish.
 
 Once implemented, our `fetchReceipts()` method will look like:
 
@@ -406,11 +406,11 @@ public void submitReceipt(Receipt receipt, SuccessCallback<Boolean> callback) {
 }
 ----
 
-The main logic of this method involves iterating through all of the existing receipts to find the *latest* current expiry date, so that when the user purchases a subscription, it is added onto the end of the current subscription (if one exists) rather than going from today's date.  This enables users to safely renew their subscription before the subscription has expired.
+The main logic of this method involves iterating through all of the existing receipts to find the *latest* current expiry date, so that when the user purchases a subscription, it's added onto the end of the current subscription (if one exists) rather than going from today's date.  This enables users to safely renew their subscription before the subscription has expired.
 
 In the real-world, we would implement this logic on the server-side.
 
-NOTE: The iTunes store and Play store have no knowledge of your subscription durations.  This is why it is up to you to set the expiry date in the `submitReceipt` method.  Non-renewable subscriptions are essentially no different than regular consumable products.  It is up to you to manage the subscription logic - and Apple, in particular, requires you to do so using a server.
+NOTE: The iTunes store and Play store have no knowledge of your subscription durations.  This is why it's up to you to set the expiry date in the `submitReceipt` method.  Non-renewable subscriptions are essentially no different than regular consumable products.  It's up to you to manage the subscription logic - and Apple, in particular, requires you to do so using a server.
 
 ===== Synchronizing Receipts
 
@@ -418,8 +418,8 @@ In order for your app to provide you with current data about the user's subscrip
 
 The following methods can be used for synchronization:
 
-. `synchronizeReceipts()` - Asynchronously synchronizes receipts in the background.  You won't be notified when it is complete.
-. `synchronizeReceiptsSync()` - Synchronously synchronizes receipts, and blocks until it is complete.  This is safe to use on the EDT as it employs `invokeAndBlock` under the covers.
+. `synchronizeReceipts()` - Asynchronously synchronizes receipts in the background.  You won't be notified when it's complete.
+. `synchronizeReceiptsSync()` - Synchronously synchronizes receipts, and blocks until it's complete.  This is safe to use on the EDT as it employs `invokeAndBlock` under the covers.
 . `synchronizeReceipts(final long ifOlderThanMs, final SuccessCallback<Boolean> callback)` - Asynchronously synchronizes receipts, but only if they haven't been synchronized in the specified time period.  E.g. In your start() method you might decide that you only want to synchronize receipts once per day.  This also includes a callback that will be called when synchronization is complete.
 . `synchronizeReceiptsSync(long ifOlderThanMs)` - A synchronous version that will only refetch if data is older than given time.
 
@@ -571,7 +571,7 @@ image::img/developer-guide/in-app-purchase-subscription-toastbar-success.png[Upo
 
 ==== Summary
 
-This section demonstrated how to set up an app to use non-renewable subscriptions using in-app purchase.  Non-renewable subscriptions are the same as regular consumable products except for the fact that they are shared by all of the user's devices, and thus, require a server component.  The app store has no knowledge of the duration of your non-renewable subscriptions.  It is up to you to specify the expiry date of purchased subscriptions on their receipts when they are submitted.  Google play doesn't formally have a "non-renewable" subscription product type.  To implement them in Google play, you would just set up a regular product.  It is how you handle it internally that makes it a subscription, and not just a regular product.
+This section demonstrated how to set up an app to use non-renewable subscriptions using in-app purchase.  Non-renewable subscriptions are the same as regular consumable products except for the fact that they are shared by all of the user's devices, and thus, require a server component.  The app store has no knowledge of the duration of your non-renewable subscriptions.  It's up to you to specify the expiry date of purchased subscriptions on their receipts when they are submitted.  Google play doesn't formally have a "non-renewable" subscription product type.  To implement them in Google play, you would just set up a regular product.  It's how you handle it internally that makes it a subscription, and not just a regular product.
 
 Codename One uses the `Receipt` class as the foundation for its subscriptions infrastructure.  You, as the developer, are responsible for implementing the `ReceiptStore` interface to provide the receipts.  The `Purchase` instance will load receipts from your ReceiptStore, and use them to determine whether the user is currently subscribed to a subscription, and when the subscription expires.
 
@@ -658,7 +658,7 @@ If you're not sure how to create a data source, see my https://www.codenameone.c
 
 ===== Testing the Project
 
-At this point we should be able to test out the project in the Codename One simulator to make sure it is working.
+At this point we should be able to test out the project in the Codename One simulator to make sure it's working.
 
 1. Build and Run the server project in Netbeans.  You may need to tell it which application server you wish to run it on.  I am running it on the Glassfish 4.1 that comes bundled with Netbeans.
 2. Build and run the client project in Netbeans.  This should open the Codename One simulator.
@@ -697,7 +697,7 @@ image::img/developer-guide/iap3-table-view.png[Table view,scaledwidth=40%]
 
 A few things to mention here:
 
-1. The "username" was provided by the client.  It is hard-coded to "admin", but the idea is that you would have the user log in and you would have access to their real username.
+1. The "username" was provided by the client.  It's hard-coded to "admin", but the idea is that you would have the user log in and you would have access to their real username.
 2. All dates are stored as unix timestamps in milliseconds.
 
 If you delete the receipt from your database, then press the "Synchronize Receipts" button in your app, the app will again say "No subscriptions."  Similarly if you wait 5 minutes and hit "Synchronize receipts" the app will say no subscriptions found, and the "ads" will be back.
@@ -846,11 +846,11 @@ public class ReceiptsFacadeREST extends AbstractFacade<Receipts> {
 }
 ----
 
-The magic happens inside that `validateAndSaveReceipt()` method, which I'll cover in detail later on in this post.
+The magic happens inside that `validateAndSaveReceipt()` method, which I'll cover in detail soon.
 
 ====== Notifications
 
-It is important to note that you will not be notified by apple or google when changes are made to subscriptions.  It is up to you to periodically "poll" their web service to find if any changes have been made.  Changes we would be interested in are primarily renewals and cancellations.  In order to deal with this, set up a method to run periodically (once-per day might be enough).  For testing, I actually set it up to run once per minute as shown below:
+It's important to note that you will not be notified by apple or google when changes are made to subscriptions.  It's up to you to periodically "poll" their web service to find if any changes have been made.  Changes we would be interested in are primarily renewals and cancellations.  In order to deal with this, set up a method to run periodically (once-per day might be enough).  For testing, I actually set it up to run once per minute as shown below:
 
 [source,java]
 ----
@@ -913,7 +913,7 @@ As you can see from this snippet, the complexity of receipt validation has been 
 2. `GOOGLE_DEVELOPER_API_CLIENT_ID` - A client ID that you'll get from the google developer API console when you set up your API service credentials.
 3. `GOOGLE_DEVELOPER_PRIVATE_KEY` - A PKCS8 encoded string with an RSA private key that you'll receive at the same time as the `GOOGLE_DEVELOPER_API_CLIENT_ID`.
 
-I will go through the steps to obtain these values later on in this post.
+I will go through the steps to obtain these values soon.
 
 ==== The `validateAndSaveReceipt()` Method
 
@@ -949,7 +949,7 @@ private Receipts[] validateAndSaveReceipt(Receipts receipt) {
             return new Receipts[]{managedReceipt};
         }
     } else {
-        // It is not a simulator receipt
+        // It's not a simulator receipt
         IAPValidator validator = IAPValidator.getValidatorForPlatform(receipt.getStoreCode());
         if (validator == null) {
             // Receipt must have come from a platform other than iTunes or Play
@@ -1055,7 +1055,7 @@ private Receipts[] validateAndSaveReceipt(Receipts receipt) {
 as a non-renewable receipt, and we'll calculate the expiry date using an "accelerated" clock to assist in testing.
 
 
-NOTE:  In many of the code snippets for the Server-side code, you'll see references to both a `Receipts` class and a `Receipt` class.  I know this is slightly confusing.  The `Receipts` class is a JPA entity the encapsulates a row from the "receipts" table of our SQL database.  The `Receipt` class is `com.codename1.payment.Receipt`.  It is used to interface with the IAP validation library.
+NOTE:  In many of the code snippets for the Server-side code, you'll see references to both a `Receipts` class and a `Receipt` class.  I know this is slightly confusing.  The `Receipts` class is a JPA entity the encapsulates a row from the "receipts" table of our SQL database.  The `Receipt` class is `com.codename1.payment.Receipt`.  It's used to interface with the IAP validation library.
 
 
 ==== Google Play Setup
@@ -1094,7 +1094,7 @@ image::img/developer-guide/iap3-alpha-testing-tab.png[Alpha testing tab in googl
 
 The format of the link is `https://play.google.com/apps/testing/your-app-id` in case you can't find it.  You can email this to your alpha testers.  Make sure that you have added all testers to your tester lists so that their purchases will be made in the sandbox environment.
 
-IMPORTANT:  Make sure that you install the app on your device using the test account that you set up and NOT your Google publisher account.  Test purchases are always carried out by the account that *installed* the app.  To install the app under a specific user, open the play store app on your device, then log out from your normal account, and log in using the test account.  Then follow the install link for your app. If you accidentally install the app using the wrong user, it is a bit of a painful process to reset the clock. You can't just simply uninstall and reinstall
+IMPORTANT:  Make sure that you install the app on your device using the test account that you set up and NOT your Google publisher account.  Test purchases are always carried out by the account that *installed* the app.  To install the app under a specific user, open the play store app on your device, then log out from your normal account, and log in using the test account.  Then follow the install link for your app. If you accidentally install the app using the wrong user, it's a bit of a painful process to reset the clock. You can't just simply uninstall and reinstall
 
 Also, before proceeding with testing in-app purchases, you need to add the in-app products in Google Play.
 
@@ -1220,7 +1220,7 @@ At this point, the service account *should* be active so we can try to validate 
 
 ====== Testing Receipt Validation
 
-The `ReceiptsFacadeREST` class includes a flag to enable/disable play store validation.  By default it is disabled.  Let's enable it:
+The `ReceiptsFacadeREST` class includes a flag to enable/disable play store validation.  By default it's disabled.  Let's enable it:
 
 [source,java]
 ----
@@ -1239,7 +1239,7 @@ Realistically, your first attempt will fail for some reason.  Use the error code
 
 ==== iTunes Connect Setup
 
-The process for setting up and testing your app on iOS is much simpler than on Android (IMHO).  It took me a couple hours to get the iTunes version working, vs a couple days on the Google Play side of things.  One notable difference that makes things simpler is that you don't need to actually upload your app to the store to test in-app purchase.  You can just use your debug build on your device.  It is also *much* easier to roll a bunch of test accounts than on Google Play.  You don't need to set up an alpha program, you just create a few "test accounts" (and this is easy to do) in your iTunes connect account, and then make sure to use one of these accounts when making a purchase.  You can easily switch accounts on your device from the "Settings" app, where you can just log out of the iTunes store - which will cause you to be prompted in your app the next time you make a purchase.
+The process for setting up and testing your app on iOS is much simpler than on Android (IMHO).  It took me a couple hours to get the iTunes version working, vs a couple days on the Google Play side of things.  One notable difference that makes things simpler is that you don't need to actually upload your app to the store to test in-app purchase.  You can just use your debug build on your device.  It's also *much* easier to roll a bunch of test accounts than on Google Play.  You don't need to set up an alpha program, you just create a few "test accounts" (and this is easy to do) in your iTunes connect account, and then make sure to use one of these accounts when making a purchase.  You can easily switch accounts on your device from the "Settings" app, where you can just log out of the iTunes store - which will cause you to be prompted in your app the next time you make a purchase.
 
 ===== Setting up In-App Products
 

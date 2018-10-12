@@ -219,7 +219,7 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |true/false defaults to false. Hides the iOS status bar if set to true.
 
 |ios.newStorageLocation
-|true/false defaults to false but defined on new projects as true by default. This changes the storage directory on iOS from using caches to using the documents directory which is more correct but might break compatibility. This is described in link:https://github.com/codenameone/CodenameOne/issues/1480[this issue]
+|true/false defaults to false but defined on new projects as true by default. This changes the storage directory on iOS from using caches to using the documents directory which is more correct but might break compatibility. This is described in https://github.com/codenameone/CodenameOne/issues/1480[this issue]
 
 |ios.prerendered_icon
 |true/false defaults to false. The iOS build process adapts the submitted icon for iOS conventions (adding an overlay) that might not be appropriate on some icons. Setting this to true leaves the icon unchanged (only scaled).

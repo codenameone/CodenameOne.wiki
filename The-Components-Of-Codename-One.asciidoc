@@ -1,6 +1,6 @@
 == The Components of Codename One
 
-This chapter covers the components of Codename One. Not all components are covered, but it tries to go deeper than the link:https://www.codenameone.com/javadoc/[JavaDocs].
+This chapter covers the components of Codename One. Not all components are covered, but it tries to go deeper than the https://www.codenameone.com/javadoc/[JavaDocs].
 
 === Container
 

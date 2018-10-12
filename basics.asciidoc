@@ -41,7 +41,7 @@ To understand layouts we need to understand a basic concept about `Component`. E
 
 .Understanding Preferred Size
 ****
-The link:https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] class contains many useful methods. One of the most important ones is `calcPreferredSize()` which is invoked to recalculate the size a component "`wants`" when something changes
+The https://www.codenameone.com/javadoc/com/codename1/ui/Component.html[Component] class contains many useful methods. One of the most important ones is `calcPreferredSize()` which is invoked to recalculate the size a component "`wants`" when something changes
 
 NOTE: By default Codename One invokes the `getPreferredSize()` method and not `calcPreferredSize()` directly. +
 `getPreferredSize()` invokes `calcPreferredSize()` and
@@ -270,7 +270,7 @@ TIP: The natural sizing behavior is often used to prevent other layout managers 
 
 ===== Box Layout
 
-link:https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[BoxLayout] places elements in a row (`X_AXIS`) or column (`Y_AXIS`) according to box orientation. Box is a very simple and predictable layout that serves as the "workhorse" of component lists in Codename One.
+https://www.codenameone.com/javadoc/com/codename1/ui/layouts/BoxLayout.html[BoxLayout] places elements in a row (`X_AXIS`) or column (`Y_AXIS`) according to box orientation. Box is a very simple and predictable layout that serves as the "workhorse" of component lists in Codename One.
 
 You can create a box layout Y using something like this:
 

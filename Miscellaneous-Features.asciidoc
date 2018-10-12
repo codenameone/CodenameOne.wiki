@@ -633,7 +633,7 @@ The last value is the type of content picked which can be one of:
 
 === Analytics Integration
 
-One of the features in Codename One is builtin support for analytic instrumentation. Currently Codename One has builtin support for link:https://www.google.com/analytics/[Google Analytics], which provides reasonable enough statistics of application usage.
+One of the features in Codename One is builtin support for analytic instrumentation. Currently Codename One has builtin support for https://www.google.com/analytics/[Google Analytics], which provides reasonable enough statistics of application usage.
 
 Analytics is pretty seamless for the old GUI builder since navigation occurs via the Codename One API and can be logged without developer interaction. However, to begin the instrumentation one needs to add the line:
 

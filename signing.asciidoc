@@ -169,7 +169,7 @@ You need two versions of each file (4 total files) one pair is for development a
 
 IMPORTANT: You need to use a Mac in order to create a certificate file for iOS
 
-The first step you need to accomplish is signing up as a developer to link:http://developer.apple.com/[Apple's iOS development program], even for testing on a device this is required! +
+The first step you need to accomplish is signing up as a developer to http://developer.apple.com/[Apple's iOS development program], even for testing on a device this is required! +
 This step requires that you pay Apple on an annual basis.
 
 The Apple website will guide you through the process of applying for a certificate at the end of this process you should have a distribution and development certificate pair. After that point you can login to the https://developer.apple.com/ios/manage/overview/index.action[iOS provisioning portal] where there are plenty of videos and tutorials to guide you through the process. Within the iOS provisioning portal you need to create an application ID and register your development devices.
