@@ -179,6 +179,9 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |gcm.sender_id
 |The Android/chrome push identifier, see the push section for more details
 
+|ios.associatedDomains
+|Comma-delimited list of domains associated with this app. Since 6.0.  See https://developer.apple.com/documentation/security/password_autofill/setting_up_an_app_s_associated_domains?language=objc[Apple's documentation on Associated domains] for more information.
+
 |ios.bitcode
 |true/false defaults to false. Enables bitcode support for the build.
 
