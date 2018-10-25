@@ -154,7 +154,7 @@ When active this will trigger the push(String) method twice, once with the visua
 
 - `100` - Applicable only to iOS and Windows. Allows setting the numeric badge on the icon to the given number. The body of the message must be a number e.g. unread count.
 
-- `101` - identical to 100 with an added message payload separated with a space. E.g. `30 You have 30 unread messages` will set the badge to "30" and present the push notification text of "You have 30 unread messages".
+- `101` - identical to 100 with an added message payload separated with a space. E.g. `30 You have 30 unread messages` will set the badge to "30" and present the push notification text of "You have 30 unread messages".  Supported on Android, iOS, and Windows.
 
 The following sections will show examples of the various kinds of pushes.  You can try them out yourself by opening the push simulator.
 
@@ -244,7 +244,7 @@ Push type 100 should not trigger the `push()` callback.
 
 Push type 101 combines a badge with an alert message.  The badge number should be the first thing in the payload, followed by a space, and the remainder is the alert message.
 
-On platforms that do not support badges (e.g. Android), Push type 101 will behave exactly as push type 1, except that the badge prefix will be stripped from the message.
+On platforms that do not support badges, Push type 101 will behave exactly as push type 1, except that the badge prefix will be stripped from the message.
 
 The `push()` callback will be called only if the user taps the notification.  `Display.getInstance().getProperty("pushType")` will return "1" for this type.
 
