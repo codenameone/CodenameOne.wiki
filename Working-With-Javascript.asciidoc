@@ -219,15 +219,27 @@ The method you choose will depend on the workflow that you prefer.  Options #1 a
 
 ===== Using Apache as a Proxy
 
-If you are hosting your application on an Apache 2 web server with mod_proxy installed, and you only need to make CORS requests to a single domain, you can use Apache to serve as your proxy.  One sample configuration (which you would place either in your VirtualHost definition or your .htacess file is as follows:
+If you are hosting your application on an Apache 2 web server with mod_proxy installed, and you only need to make CORS requests to a single domain (or a limited set of domains), you can use Apache to serve as your proxy.  One sample configuration (which you would place either in your VirtualHost definition or your .htaccess file is as follows:
 
 ----
 SSLProxyEngine on
-ProxyPass /app https://www.myexternaldomain.com/
-ProxyPassReverse /app https://www.myexternaldomain.com/
+ProxyPass /app https://www.myexternaldomain.com
+ProxyPassReverse /app https://www.myexternaldomain.com
 ----
 
-This tells Apache to proxy all requests for '/app' to the domain https://www.myexternaldomain.com/.  You would then need to set your CORS proxy URL in your CN1 app to "/app/".
+This tells Apache to proxy all requests for '/app' to the domain https://www.myexternaldomain.com.  You would then need to set your CORS proxy URL in your CN1 app to "/app/".
+
+The syntax is the same if you have multiple domains, but keep attention to the order of the lines to make the proxy working correctly. For example:
+
+----
+SSLProxyEngine on
+ProxyPass /app https://www.myexternaldomain1.com
+ProxyPassReverse /app https://www.myexternaldomain1.com
+ProxyPass /storage https://www.myexternaldomain2.com
+ProxyPassReverse /storage https://www.myexternaldomain2.com
+----
+
+This tells Apache to proxy all requests for '/app' to the domain https://www.myexternaldomain1.com and all requests for '/storage' to the domain https://www.myexternaldomain2.com
 
 [id="splash_screen", reftext="Customizing the Splash Screen"]
 === Customizing the Splash Screen
