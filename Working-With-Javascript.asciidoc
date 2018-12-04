@@ -217,6 +217,18 @@ Display.getInstance().setProperty(
 
 The method you choose will depend on the workflow that you prefer.  Options #1 and #3 will almost always result in fewer changes than #2 because you only have to set them up once, and the builds will retain the settings each time you build your project.
 
+===== Using Apache as a Proxy
+
+If you are hosting your application on an Apache 2 web server with mod_proxy installed, and you only need to make CORS requests to a single domain, you can use Apache to serve as your proxy.  One sample configuration (which you would place either in your VirtualHost definition or your .htacess file is as follows:
+
+----
+SSLProxyEngine on
+ProxyPass /app https://www.myexternaldomain.com/
+ProxyPassReverse /app https://www.myexternaldomain.com/
+----
+
+This tells Apache to proxy all requests for '/app' to the domain https://www.myexternaldomain.com/.  You would then need to set your CORS proxy URL in your CN1 app to "/app/".
+
 [id="splash_screen", reftext="Customizing the Splash Screen"]
 === Customizing the Splash Screen
 
