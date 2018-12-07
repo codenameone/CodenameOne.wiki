@@ -218,7 +218,9 @@ As we discussed before, there are two types of subscriptions:
 
 Non-renewable subscriptions are the same as consumable products, except that they are shareable across devices.  Auto-renewable subscriptions will continue as long as the user doesn't cancel the subscription.  They will be re-billed automatically by the appropriate app-store when the chosen period expires, and the app-store handles the management details itself.
 
-NOTE:  The concept of an "Non-renewable" subscription is unique to iTunes. Google Play has no formal similar option.  In order to create a non-renewable subscription SKU that behaves the same in your iOS and Android apps you would create it as a regular product in Google play, and a Non-renewable subscription in the iTunes store.  We'll learn more about that in a later post when we go into the specifics of app store setup.
+NOTE:  The concept of an "Non-renewable" subscription is unique to iTunes. Google Play has no formal similar option.  In order to create a non-renewable subscription SKU that behaves the same in your iOS and Android apps you would create it as a *regular product* in Google play, and a Non-renewable subscription in the iTunes store.  We'll learn more about that in a later post when we go into the specifics of app store setup.
+
+IMPORTANT:  The `Purchase` class includes both a `purchase()` method and a `subscribe()` method.  On some platforms it makes no difference which one you use, but on Android it matters.  If the product is set up as a subscription in Google Play, then you *must* use `subscribe()` to purchase the product.  If it is set up as a regular product, then you *must* use `purchase()`.  Since we enter "Non-renewable" subscriptions as regular products in the play store, we would use the `purchase()` method.
 
 ==== The Server-Side
 
@@ -509,6 +511,10 @@ rentWorld1M.addActionListener(e->{
     }
     if (Dialog.show("Confirm", msg, "Yes", "No")) {
         Purchase.getInAppPurchase().purchase(SKU_WORLD_1_MONTH); // <3>
+        // Note: since this is a non-renewable subscription it is just a regular
+        // product in the play store - therefore we use the purchase() method.
+        // If it were a "subscription" product in the play store, then we
+        // would use subscribe() instead.
     }
 });
 
@@ -524,12 +530,25 @@ rentWorld1Y.addActionListener(e->{
     }
     if (Dialog.show("Confirm", msg, "Yes", "No")) {
         Purchase.getInAppPurchase().purchase(SKU_WORLD_1_YEAR);
+        // Note: since this is a non-renewable subscription it is just a regular
+        // product in the play store - therefore we use the purchase() method.
+        // If it were a "subscription" product in the play store, then we
+        // would use subscribe() instead.
     }
 });
 ----
 <1> In the event handler we check if the user is subscribed by calling `isSubscribed(PRODUCTS)`.  Notice that we check it against the array of both the one month and one year subscription SKUs.
 <2> We are able to tell the user when the current expiry date is so that they can gauge whether to proceed.
-<3> Purchasing the subscription is no different than purchasing a normal product.  Just call the `Purchase.purchase()` method .
+<3> Since this is a non-renewable subscription, we use the `Purchase.purchase()` method.  See following note about `subscribe()` vs `purchase()`
+
+==== subscribe() vs purchase()
+
+The `Purchase` class includes two methods for initiating a purchase:
+
+1. `purchase(sku)`
+2. `subscribe(sku)`
+
+Which one you use depends on the type of product that is being purchased.  If your product is set up as a subscription in the Google Play store, then you should use `subscribe(sku)`.  Otherwise, you should use `purchase(sku)`.
 
 
 ===== Handling Purchase Callbacks
@@ -589,6 +608,8 @@ If there is a down-side, it would be that you are also subject to the rules of e
 When deciding between auto-renewable and non-renewable subscriptions, as always, the answer will depend on your needs and preferences.  Auto-renewables are nice because it takes the process completely out of your hands.  You just get paid.  On the other hand, there are valid reasons to want to use non-renewables.  E.g. You can't cancel an auto-renewable subscription for a user.  They have to do that themselves.  You may also want more control over the subscription and renewal process, in which case a non-renewable might make more sense.
 
 NOTE: There are some developers  https://marco.org/2013/12/02/auto-renewable-subscriptions[that are opposed to auto-renewable subscriptions], we don't have enough information to make a solid recommendation on this matter
+
+On a practical level, if you are using auto-renewable subscriptions (and therefore subscription products in the Google play store) you must use the `Purchase.subscribe(sku)` method for initiating the purchase workflow.  For non-renewable subscriptions (and therefore regular products in the Google play store), you must use the `Purchase.purchase(sku)` method.
 
 ==== Learning By Example
 
@@ -1083,6 +1104,7 @@ For your purposes, you'll need to set up a tester list in Google Play.  Choose "
 
 ====== Alpha Channel Distribution
 
+
 In order to test in-app purchase on Android, you *must* first publish your app.  You can't just build and install your app manually.  The app needs to be published on the Play store, and it must be installed *through* the play store for in-app purchase to work.  Luckily you can publish to an Alpha channel so that your app won't be publicly available.
 
 For more information about setting up alpha testing on Google play see https://support.google.com/googleplay/android-developer/answer/3131213?hl=en[this Google support document on the subject].
@@ -1094,8 +1116,6 @@ image::img/developer-guide/iap3-alpha-testing-tab.png[Alpha testing tab in googl
 
 The format of the link is `https://play.google.com/apps/testing/your-app-id` in case you can't find it.  You can email this to your alpha testers.  Make sure that you have added all testers to your tester lists so that their purchases will be made in the sandbox environment.
 
-IMPORTANT:  Make sure that you install the app on your device using the test account that you set up and NOT your Google publisher account.  Test purchases are always carried out by the account that *installed* the app.  To install the app under a specific user, open the play store app on your device, then log out from your normal account, and log in using the test account.  Then follow the install link for your app. If you accidentally install the app using the wrong user, it's a bit of a painful process to reset the clock. You can't just simply uninstall and reinstall
-
 Also, before proceeding with testing in-app purchases, you need to add the in-app products in Google Play.
 
 ====== Adding In-App Products
@@ -1104,6 +1124,8 @@ After you have published your APK to the alpha channel, you can create the produ
 
 . **iapdemo.noads.month.auto** - The 1 month subscription.
 . **iapdemo.noads.3month.auto** - The 3 month subscription.
+
+IMPORTANT: Since we will be adding products as "Subscriptions" in the pay store, your app *must* use the `Purchase.subscribe(sku)` method for initiating a purchase on these products, and *not* the `Purchase.purchase(sku)` method.   If you accidentally use `purchase()` to purchase a subscription on Android, the payment will go through, but your purchase callback will receive an error.
 
 **Adding 1 month Subscription**
 
