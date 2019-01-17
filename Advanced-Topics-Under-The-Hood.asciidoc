@@ -1608,6 +1608,8 @@ Then when we want to trigger the method just do:
 com_mycompany_NativeCallback_callback__(CN1_THREAD_STATE_PASS_SINGLE_ARG);
 ----
 
+TIP: For most callbacks you should use the macro `CN1_THREAD_GET_STATE_PASS_SINGLE_ARG` instead of `CN1_THREAD_STATE_PASS_SINGLE_ARG` also make sure to add `#include "globals.h" in the file
+
 The VM passes the thread context along method calls to save on API calls (thread context is heavily used in Java for synchronization, gc and more).
 
 We can easily pass arguments like:
