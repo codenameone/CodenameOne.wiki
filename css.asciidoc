@@ -170,11 +170,11 @@ The `Default` selector is special in that it will set properties on the theme's 
 * `background-color`
 * `background-repeat`
 * `background-image`
-* `font`(Usage on link:Fonts[Fonts wiki page])
-* `font-family` (Usage on link:Fonts[Fonts wiki page])
-* `font-style` (Usage on link:Fonts[Fonts wiki page])
-* `font-size` (Usage on link:Fonts[Fonts wiki page])
-* `@font-face` (Usage on link:Fonts[Fonts wiki page])
+* `font` (Usage is covered in the following font section)
+* `font-family` (Usage is covered in the following font section)
+* `font-style` (Usage is covered in the following font section)
+* `font-size` (Usage is covered in the following font section)
+* `@font-face` (Usage is covered in the following font section)
 * `color`
 * `text-align`
 * `text-decoration`(Usage <<text-decoration, below>>)
