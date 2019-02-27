@@ -519,6 +519,8 @@ You can override this behavior dynamically by setting the `javascript.native.the
 
 ==== Example:  Using Android Theme on Android
 
+NOTE: As of Codename One 6.0, apps will automatically use the Android theme when run on an Android device, so this example is not necessary.  However the technique of changing the native theme at runtime is still applicable.
+
 First, download https://github.com/codenameone/CodenameOne/raw/master/Ports/Android/src/androidTheme.res[androidTheme.res] from the Android port on GitHub, and copy it into your app's `native/javascript` directory.
 
 Then in your app's `init()` method, add the following:
@@ -529,6 +531,35 @@ Display d = Display.getInstance();
 if (d.getProperty("User-Agent", "Unknown").indexOf("Android") != -1) {
     d.setProperty("javascript.native.theme", "/androidTheme.res");
 }
+----
+
+=== Disabling the 'OnBeforeUnload' Handler
+
+By default, apps will display warning/confirm dialog when the user attempts to leave the page.
+
+image::img/developer-guide/js-beforeunload-prompt.png[onbeforeunload prompt dialog,scaledwidth=20%]
+
+
+You can explicitly enable or disable this behaviour by setting the "platformHint.javascript.beforeUnloadMessage" display property.  Setting the property to `null` will disable this behaviour, so that users will not be harassed by this dialog when they navigate away from the app.  Setting it to a string value, like "leaving so soon?", will re-enable this behaviour.
+
+NOTE: Some browsers don't allow you to specify the message that is displayed in this dialog.  In those browsers, this property can be viewed as boolean:   A null value will result in no prompt being shown, and a non-null value will result in a prompt being shown.
+
+==== Example: Toggling the BeforeUnload Prompt On/Off
+
+[source,java]
+----
+Form f = new Form("Test Before Unload", BoxLayout.y());
+CheckBox enableBeforeUnload = new CheckBox("Enable Before Unload");
+enableBeforeUnload.setSelected(true);
+enableBeforeUnload.addActionListener(e->{
+    if (enableBeforeUnload.isSelected()) {
+        CN.setProperty("platformHint.javascript.beforeUnloadMessage", "Are you sure you want to leave this page?  It might be bad");
+    } else {
+        CN.setProperty("platformHint.javascript.beforeUnloadMessage", null);
+    }
+});
+f.add(enableBeforeUnload);
+f.show();
 ----
 
 [id="pwa_deployment", reftext="Deploying as a Progressive Web App"]
