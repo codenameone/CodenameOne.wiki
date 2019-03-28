@@ -190,6 +190,56 @@ The `Default` selector is special in that it will set properties on the theme's 
 * `cn1-9patch` -- Used to explicitly specify the slices used when generating 9-piece borders.
 * `cn1-derive` -- Used to specify that this UIID should derive from an existing UIID.
 
+=== CSS Variables
+
+As of CodenameOne 7.0, you can use variables in your CSS file via the `var()` CSS function.  E.g.
+
+[source,css]
+----
+var(--header-color, blue);
+----
+
+The `var()` function can only be used inside property values.  I.e. You cannot use it in property names or selectors.
+
+**Syntax**:  
+
+[source,css]
+----
+var(<custom-property-name>, <declaration-value>?)
+----
+
+The `<custom-property-name>` must begin with two dashes (`--`).
+
+The `<declaration-value>` is the fallback value that will be used if the variable hasn't been defined in the CSS file.  The fallback value may include commas.
+
+**Examples**
+
+.Example defining and using a CSS variable
+[source,css]
+----
+#Constants {
+    --main-bg-color: red;
+}
+
+MyContainer {
+    background-color: var(--main-bg-color);
+}
+----
+
+.Example using a fallback value
+[source,css]
+----
+#Constants {
+    --main-bg-color: red;
+}
+
+MyContainer {
+    background-color: var(--main-bg-color, blue);
+}
+----
+
+See the https://developer.mozilla.org/en-US/docs/Web/CSS/var[MDN docs] for more details about the CSS variable spec.
+
 === CSS Properties
 
 This section isn't as comprehensive as it should be due to the breadth of CSS.
