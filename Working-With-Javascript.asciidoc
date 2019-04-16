@@ -217,6 +217,19 @@ Display.getInstance().setProperty(
 
 The method you choose will depend on the workflow that you prefer.  Options #1 and #3 will almost always result in fewer changes than #2 because you only have to set them up once, and the builds will retain the settings each time you build your project.
 
+=== Using the CORS Proxy for Same Origin Requests
+
+By default, the CORS proxy is only used for HTTP requests to URLS at a different domain than the one that the app is running in.  There are some circumstances where you may want to *even* use the proxy for same domain requests.  You can do this by setting the `javascript.useProxyForSameDomain` display property to `true`.  E.g.
+
+[source,java]
+----
+Display.getInstance().setProperty("javascript.useProxyForSameDomain", "true");
+----
+
+*Why would you want to do this?* 
+
+The browser shields some HTTP headers (e.g. "Set-Cookie") from Javascript so that your app cannot access them. Going through the proxy works around this limitation by copying and encoding such headers in a format that the browser will allow, and then decoding them client-side to make them available to your app seamlessly.
+
 ===== Using Apache as a Proxy
 
 If you are hosting your application on an Apache 2 web server with mod_proxy installed, and you only need to make CORS requests to a single domain (or a limited set of domains), you can use Apache to serve as your proxy.  One sample configuration (which you would place either in your VirtualHost definition or your .htaccess file is as follows:
