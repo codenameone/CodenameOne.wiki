@@ -1031,6 +1031,11 @@ image::img/developer-guide/google-sign-in-google-cloud-platform-credentials.png[
 +
 image::img/developer-guide/google-sign-in-oauth-setup-redirect-url.png[Redirect URL,scaledwidth=30%]
 
+[[javascript-setup]]
+==== Javascript Setup Instructions
+
+The Javascript port can use the same OAuth2.0 credentials as the simulator does.  It doesn't require your Client Secret or redirect URL.  It only requires your Client ID, which you can specify using the `GoogleConnect.setClientID()` method.
+
 [[the-code]]
 ==== The Code
 
