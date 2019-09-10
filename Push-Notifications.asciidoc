@@ -83,6 +83,8 @@ Some push message types include hidden content that will not be displayed in you
 
 NOTE: On iOS, hidden push messages (push type 2) will not be delivered when the app is in the background.
 
+TIP: You can set the `android.background_push_handling` build hint to "true" to deliver push messages on Android when the app is minimized (running in the background).  There is no equivalent setting on other platforms currently.
+
 
 === Testing Push Support
 
