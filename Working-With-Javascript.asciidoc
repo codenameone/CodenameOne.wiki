@@ -641,3 +641,32 @@ The app will also appear in their "Shelf" which you can always access at `chrome
 image::img/developer-guide/javascript-pwa-chrome-app-launcher.png[Chrome App Launcher,scaledwidth=20%]
 
 NOTE: The Chrome App Launcher lists apps installed both via the Chrome Web Store and via the "Add to Shelf" feature that we discuss here.  The features we describe in this article are orthogonal to the Chrome Web Store and will not be affected by its closure.
+
+=== Playing Media and Opening Links
+
+People don't like it when the browser automatically starts playing sounds, or opening links without their permission.  For this reason, modern browsers generally restrict your ability to programmatically do these things, unless they are in response to a user action, like a mouse click.
+
+If your app needs to play media (e.g. `Media.play()`), or open a link (e.g. `Display.execute("...")`) without the user actually interacting physically (e.g. key press or pointer press), then it will display a popup dialog confirming that the user actually wants to perform this action.
+
+In some cases this dialog may affect the utility of the app.  For example, suppose you want to play a video in response to a voice command.  Having to press an "OK" button after the command, may be annoying. For such cases, you can use the `platformHint.javascript.backsideHooksInterval` property to *poll* for media play requests on an authorized event.
+
+For example:
+
+[source,java]
+----
+CN.setProperty("platformHint.javascript.backsideHooksInterval", "1000");
+
+// Now your app will process media.play() and Display.execute(...) calls
+// once per second (1000ms).  If play() or execute() has been called anytime
+// in that second (since the last poll), it will seamlessly process the 
+// request.
+
+
+// To disable polling, just set it to an interval 0 or lower.
+// e.g.
+CN.setProperty("platformHint.javascript.backsideHooksInterval", "0");
+----
+
+WARNING: Do not abuse this feature.  You should enable this polling only when necessary.  E.g. If your app enables the user to listen for voice commands, only enable polling for the period of time that it is listening.  When the user wants to stop listening, you should also stop the polling by setting the interval to "0".
+
+
