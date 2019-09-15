@@ -258,6 +258,20 @@ The popup dialog accepts a https://www.codenameone.com/javadoc/com/codename1/ui/
 
 ===== Styling The Arrow Of The Popup Dialog
 
+When Codename One was young we needed a popup arrow implementation but our low level graphics API was pretty basic. As a workaround we created a version of the 9-piece image border that supported pointing arrows at a component.
+
+Today Codename One supports pointing an arrow from the `RoundRectBorder` class. This is implicit for the `PopupDialog` UI. This allows for better customization of the border (color etc.) and it looks better on newer displays. It also works on all OSs. Right now only the iOS theme has the old image border approach.
+
+NOTE: This will change with a future update where all OS's will align and iOS will use the lightweight popup too
+
+TIP: You can make all OS's act the same way by overriding the `PopupDialog` UIID and defining its style to `RoundRectBorder`
+
+The new `RoundRectBorder` support works by setting the track component property on border. When that’s done the border implicitly points to the right location.
+
+If you still need deeper customization of the arrow you can still use the old 9-piece border functionality illustrated below.
+
+====== Legacy 9-Piece Border Arrow
+
 One of the harder aspects of a popup dialog is the construction of the theme elements required for arrow styling. To get that sort of behavior you will need a custom image border and 4 arrows pointing in each direction that will be overlaid with the border.
 
 NOTE: The sizes of the arrow images should be similarly proportioned and fit within the image borders whitespace.
