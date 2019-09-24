@@ -206,6 +206,9 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |ios.urlScheme
 |Allows intercepting a URL call using the syntax `<string>urlPrefix<string>`
 
+|ios.useAVKit
+|Use AVKit for video components on iOS rather than `MPMoviePlayerController` on iOS versions 8 through 12.  iOS 13 will always use AVKit, and iOS 7 and lower will always use `MPMoviePlayerController`.  Default value `false`
+
 |ios.teamId
 |Specifies the team ID associated with the iOS provisioning profile and certificate.  Use `ios.debug.teamId` and `ios.release.teamId` to specify different team IDs for debug and release builds respectively.
 
