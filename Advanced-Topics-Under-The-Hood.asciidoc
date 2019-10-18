@@ -2303,7 +2303,7 @@ Strings, as are return values.
 are written in the native language of the platform (e.g. Java for Android, and Objective-C for iOS).
 4. *Native dependencies*.  Any 3rd party libraries required for the native code to work, need to be included for
 each platform.  On android, this may mean bundling .jar files, .aar files, or .andlib files.  On iOS, this may mean
-bundling .h files, .a files, and .bundle files.
+bundling .h files, .a files, .framework, and .bundle files.
 5. *Build hints*.  Some libraries will require you to add some extra build hints to your project.  E.g. On Android you
 may need to add permissions to the manifest, or define services in the `<Application>` section of the manifest.
 On iOS, this may mean specifying additional core frameworks for inclusion, or adding build flags for compilation.
@@ -3194,11 +3194,7 @@ Now that we have implemented our iOS native interface, we need to bundle the Mob
 . The SDK includes `.bundle` resource files.  In this case, just copy the `.bundle` file(s) into your `native/ios` directory.
 . The SDK includes `.h` header files.  In this case, just copy the `.h` file(s) into your `native/ios` directory.
 . The SDK includes `.a` files.  In this case, just copy the `.a` file(s) into your `native/ios` directory.
-. The SDK includes `.framework` files.  This is a bit tricker as Codename One doesn't support simply copying the `.framework` files inside your project.  In this case you need to perform the following:
-   . Right click on the `.framework` file (if you are using OS X) and select "Show Package Contents".
-   . Find the "binary" file within the framework, and copy it into your `native/ios` directory - but rename it `libXXX.a` (where XXX is the name of the binary).
-   . Copy all `.h` files from the framework into your `native/ios` directory.
-   . Update all `#import` statements in the headers from `#import <FrameworkName/FileName.h>` format to simply `#import "FileName.h"`
+. The SDK includes `.framework` files. In this case, you'll need to zip up the framework, and copy it into your `native/ios` directory.  E.g. If the framework is named, MyFramework.framework, then the zip file should be named MyFramework.framework.zip, and should be located at `native/ios/MyFramework.framework.zip`.
 
 The FreshDesk SDK doesn't include any `.framework` files, so we don't need to worry about that last scenario.  We simply https://s3.amazonaws.com/assets.mobihelp.freshpo.com/sdk/mobihelp_sdk_ios.zip[download the iOS SDK], copy the `libFDMobihelpSDK.a`, `Mobihelp.h`. `MHModel.bundle`, `MHResources.bundle`, and `MHLocalization/en.proj/MHLocalizable.strings` into `native/ios`.
 

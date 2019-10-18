@@ -340,3 +340,11 @@ ios.pods=GoogleMaps
 ----
 
 (Note that the `ios.pods.sources` directive is optional).
+
+=== Including Dynamic Frameworks
+
+If you need to use a dynamic framework (e.g. SomeThirdPartySDK.framework), and it isn't available via cocoapods, then you can add it to your project by simply zipping up the framework and copying it to your native/ios directory.
+
+e.g. native/ios/SomeThirdPartySDK.framework.zip
+
+There are no build hints necessary for this approach.  The build server will automatically detect the framework and link it into your app.
