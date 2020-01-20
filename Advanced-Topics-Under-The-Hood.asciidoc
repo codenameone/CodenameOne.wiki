@@ -155,6 +155,9 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |android.proguardKeep
 |Arguments for the keep option in proguard allowing us to keep a pattern of files e.g. `-keep class com.mypackage.ProblemClass { *; }`
 
+|android.shrinkResources
+|Boolean true/false defaults to false. Used only in conjunction with android.enableProguard.  Strips out unused resources to reduce apk size.  Since 7.0
+
 |android.sharedUserId
 |Allows adding a manifest attribute for the sharedUserId option
 
