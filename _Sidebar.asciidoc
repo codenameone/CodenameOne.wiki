@@ -15,7 +15,7 @@ link:io[File-System,-Storage,-Network-&-Parsing] +
 link:Miscellaneous-Features[Miscellaneous Features] +
 link:performance[Performance, Size & Debugging] +
 link:Advanced-Topics-Under-The-Hood[Advanced Topics/Under The Hood] +
-link:Signing,-Certificates-&-Provisioning[Signing, Certificates & Provisioning] +
+link:signing[Signing, Certificates & Provisioning] +
 link:Working-With-iOS[Appendix: Working With iOS] +
 link:Working-with-Mac-OS-X[Appendix: Working with Mac OS X] +
 link:Working-With-Javascript[Appendix: Working With Javascript] +
