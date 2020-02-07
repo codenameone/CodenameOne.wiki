@@ -46,7 +46,7 @@ class. It is a flat filesystem like interface and contains the ability to list/d
 The `Storage` API also provides convenient methods to write objects to `Storage` and read them from `Storage`
 specifically `readObject` & `writeObject`.
 
-TIP: The object in `Storage` are deleted when an app is uninstalled but are retained between application updates.
+TIP: The objects in Storage are usually deleted when an app is uninstalled but are retained between application updates. A notable exception is Android which, on some devices, keeps by default objects in Storage after app uninstalling. To force Android to remove them on app uninstalling, use the build hint `android.allowBackup=false`
 
 The sample code below demonstrates listing the content of the storage, adding/viewing and deleting entries within the storage:
 
