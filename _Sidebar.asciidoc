@@ -9,7 +9,7 @@ link:component-selector[Using ComponentSelector] +
 link:Animations[Animations & Transitions] +
 link:The-EDT---Event-Dispatch-Thread[The EDT - Event Dispatch Thread] +
 link:Monetization[Monetization] +
-link:Graphics,-Drawing,-Images-&-Fonts[Graphics, Drawing, Images & Fonts] +
+link:graphics[Graphics, Drawing, Images & Fonts] +
 link:Events[Events] +
 link:io[File-System,-Storage,-Network-&-Parsing] +
 link:Miscellaneous-Features[Miscellaneous Features] +
