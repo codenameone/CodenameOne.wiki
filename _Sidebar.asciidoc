@@ -10,7 +10,7 @@ link:The-EDT---Event-Dispatch-Thread[The EDT - Event Dispatch Thread] +
 link:Monetization[Monetization] +
 link:Graphics,-Drawing,-Images-&-Fonts[Graphics, Drawing, Images & Fonts] +
 link:Events[Events] +
-link:File-System,-Storage,-Network-&-Parsing[io] +
+link:io[File-System,-Storage,-Network-&-Parsing] +
 link:Miscellaneous-Features[Miscellaneous Features] +
 link:Performance,-Size-&-Debugging[Performance, Size & Debugging] +
 link:Advanced-Topics-Under-The-Hood[Advanced Topics/Under The Hood] +
