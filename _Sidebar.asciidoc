@@ -5,6 +5,7 @@ link:Theme-Basics[Theme Basics] +
 link:Advanced-Theming[Advanced Theming] +
 link:Working-With-The-GUI-Builder[Working With The GUI Builder] +
 link:The-Components-Of-Codename-One[The Components Of Codename One] +
+link:component-selector[Using ComponentSelector] +
 link:Animations[Animations & Transitions] +
 link:The-EDT---Event-Dispatch-Thread[The EDT - Event Dispatch Thread] +
 link:Monetization[Monetization] +
