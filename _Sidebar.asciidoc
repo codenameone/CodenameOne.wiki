@@ -1,6 +1,6 @@
 link:About-This-Guide[About This Guide] +
 link:Index[Introduction] +
-link:Basics---Themes,-Styles,-Components-&-Layouts[Basics: Themes, Styles, Components & Layouts] +
+link:basics[Basics: Themes, Styles, Components & Layouts] +
 link:Theme-Basics[Theme Basics] +
 link:Advanced-Theming[Advanced Theming] +
 link:Working-With-The-GUI-Builder[Working With The GUI Builder] +
