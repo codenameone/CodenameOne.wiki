@@ -170,6 +170,8 @@ The `Default` selector is special in that it will set properties on the theme's 
 * `background-color`
 * `background-repeat`
 * `background-image`
+* `border-image`
+* `border-image-slice`
 * `font` (Usage is covered in the following font section)
 * `font-family` (Usage is covered in the following font section)
 * `font-style` (Usage is covered in the following font section)
@@ -187,7 +189,7 @@ The `Default` selector is special in that it will set properties on the theme's 
 
 * `cn1-source-dpi` -- Used to specify source DPI for multi-image generation of background images.  Accepted values: `0` (Not multi-image),  `120` (Low res), `160` (Medium Res), `320` (Very High Res), `480` (HD), Higher than `480` (2HD)
 * `cn1-background-type` -- Used to explicitly specify the background-type that should be used for the class.
-* `cn1-9patch` -- Used to explicitly specify the slices used when generating 9-piece borders.
+* `cn1-9patch` -- Used to explicitly specify the slices used when generating 9-piece borders. **Deprecated - Use `border-image` and `border-image-slice` for 9-piece borders.**
 * `cn1-derive` -- Used to specify that this UIID should derive from an existing UIID.
 
 === CSS Variables
@@ -690,19 +692,47 @@ Images {
 
 ==== Generating 9-Piece Image Borders
 
-If you intend to use an input image as the basis of a 9-piece image border, you'll need to specify the "slice" points - where the image should be sliced to produce the 9 images.  These are specified with the `cn1-9patch` directive, which takes 4 pixel values to indicate the top, right, bottom, and left slice offsets.
+image::img/Image-270320-112406.063.png[]
 
-E.g. Suppose you want the image to be sliced in such a way that the left slices are 10 pixels wide, the top slices are 5 pixels high, the right slices are 8 pixels wide, and the bottom slices are 4 pixels high, you would have:
+9-Piece image borders can be created using the `image-border` and `image-border-slice` properties. 
+
+E.g.
 
 [source,css]
 ----
-MyStyle {
-    background-image: url(myimage.png);
-    cn1-9patch: 5px 8px 4px 10px;
+NinePiece {
+	border-image:url('dashbg_landscape.png');
 }
 ----
 
-TIP: The order (top, right, bottom, left) is the same as the standard order for CSS padding, borders, and margins.
+
+In the above example we omitted the `border-image-slice` property, so it defaults to "40%", which means that the image is sliced 40% from the top, 40% from the bottom, 40% from the left, and 40% from the right.
+
+If you want more specific "slice" points, you can add the `border-image-slice` property. E.g.
+
+[source,css]
+----
+NinePiece {
+	border-image:url('dashbg_landscape.png');
+	border-image-slice:10% 49%;  /*vertical horizontal*/
+}
+
+NinePiece2 {
+	border-image:url('dashbg_landscape.png');
+	border-image-slice:10% 49% 20%;  /*top horizontal bottom*/
+}
+
+NinePiece3 {
+	border-image:url('dashbg_landscape.png');
+	border-image-slice:10% 30% 40% 20%;  /*top right bottom left*/
+}
+
+NinePiece4 {
+	border-image:url('dashbg_landscape.png');
+	border-image-slice:10%;  /*all*/
+}
+
+----
 
 ==== Image Backgrounds
 
