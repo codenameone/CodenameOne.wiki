@@ -167,6 +167,9 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |android.targetSDKVersion
 |Indicates the Android SDK used to compile the Android build currently defaults to 21. Notice that not all targets will work since the source might have some limitations and not all SDK targets are installed on the build servers.
 
+|android.useAndroidX
+|Use Android X instead of support libraries.  This will also run a find/replace on all source files to replace support libraries and artifacts with AndroidX equivalents.
+
 |android.theme
 |Light or Dark defaults to Light. On Android 4+ the default Holo theme is used to render the native widgets in some cases and this indicates whether holo light or holo dark is used. Currently this doesn’t affect the Codename One theme but that might change in the future.
 
