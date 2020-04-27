@@ -248,6 +248,9 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |ios.application_exits
 |true/false (defaults to false). Indicates whether the application should exit immediately on home button press. The default is to exit, leaving the application running is only partially tested at the moment.
 
+|ios.blockScreenshotsOnEnterBackground
+|true/false (defaults to false).  Indicates that app should prevent iOS from taking screenshots when app enters background.  Described https://shannah.github.io/cn1-recipes/#_hiding_sensitive_data_when_entering_background[here].
+
 |ios.applicationQueriesSchemes
 |Comma separated list of url schemes that `canExecute` will respect on iOS. If the url scheme isn't mentioned here `canExecute` will return false starting with iOS 9. Notice that this collides with `ios.plistInject` when used with the `<key>LSApplicationQueriesSchemes</key>...` value so you should use one or the other. E.g. to enable `canExecute` for a url like `myurl://xys` you can use: `myurl,myotherurl`
 
