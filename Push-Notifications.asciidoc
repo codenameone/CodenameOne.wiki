@@ -5,6 +5,8 @@ This chapter discusses push support in Codename One applications. It covers how 
 
 NOTE: Push notifications require a Codename One Pro account or higher. You must register your app to receive push notification using `Display.getInstance().registerPush();`
 
+TIP: For a quick reference on setting up Push notifications, check out the https://www.codenameone.com/files/push-cheatsheet.pdf[Push Cheatsheet].
+
 === Understanding Push Notifications
 
 Push notifications provide a way to inform users that something of interest has taken place.  It is one of the few mechanisms available to interact with the user *even when the app isn't running*.  If your app is registered to receive push notifications, then you can send messages to the user's device via REST API either from another device, or, as is usually the case, from a web server.
