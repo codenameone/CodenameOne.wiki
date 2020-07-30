@@ -674,7 +674,7 @@ Then in Java, I might do something like:
 
 [source,java]
 ----
-Resources theme = Resources.openLayered("/theme.css.res");
+Resources theme = Resources.openLayered("/theme");
 
 Label bookmark = new Label(theme.getImage("Bookmark-icon.png"));
 ----
