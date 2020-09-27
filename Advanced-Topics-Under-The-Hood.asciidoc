@@ -398,7 +398,7 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 |Indicates the sizes in pixels for the system fonts as a comma delimited string containing 3 numbers for small,medium,large fonts.
 
 |desktop.theme
-|Name of the theme res file to use as the "native" theme. By default this is native indicating iOS theme on Mac and Windows Metro on Windows. If its something else then the app will try to load the file /themeName.res.
+|Name of the theme res file (without the ".res" extension) to use as the "native" theme. By default this is native indicating iOS theme on Mac and Windows Metro on Windows. If its something else then the app will try to load the file /themeName.res (placed in native/javase directory).
 
 |desktop.themeMac
 |Same as `desktop.theme` but specific to Mac OS
