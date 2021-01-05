@@ -188,6 +188,16 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 | android.background_push_handling
 | Deliver push messages on Android when the app is minimized by setting this to "true".  Default behaviour is to deliver the message only if the app is in the foreground when received, or after the user taps on the notification to open the app, if the app was in the background when the message was received.
 
+| desktop.mac.plist.PLISTKEY
+| Set the key `PLISTKEY` in the Info.plist file for desktop mac build.  E.g. `desktop.mac.plist.LSApplicationCategoryType=public.app-category.business`.  See https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Introduction/Introduction.html[Apple Documentation of Info.plist keys and values for a full list of supported keys].
++
+Currently only supported for App Store builds. See https://www.codenameone.com/developer-guide.html#_mac_os_desktop_build_options[Mac OS Desktop Build Options] for more information.
+
+| desktop.mac.plistInject
+| Injects raw XML into the Info.plist file for desktop builds. E.g. `desktop.mac.plistInject=<key>LSApplicationCategoryType</key><string>public.app-category.business</string>`
++
+Currently only supported for App Store builds.  See https://www.codenameone.com/developer-guide.html#_mac_os_desktop_build_options[Mac OS Desktop Build Options] for more information.
+
 |ios.associatedDomains
 |Comma-delimited list of domains associated with this app. Since 6.0.  Note that each domain should be prefixed by a supported prefix.  E.g. "applinks:" or "webcredentials:". See https://developer.apple.com/documentation/security/password_autofill/setting_up_an_app_s_associated_domains?language=objc[Apple's documentation on Associated domains] for more information.
 
