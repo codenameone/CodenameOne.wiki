@@ -97,6 +97,8 @@ image::img/developer-guide/mac-desktop-entitlements.png[App sandbox entitlements
 
 For more information about the app sandbox, and a full list of entitlements, see https://developer.apple.com/library/content/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/EnablingAppSandbox.html[Apple's documentation on the subject].
 
+TIP: You can specify entitlements using the build hint `desktop.mac.entitlement.XXXX` where XXX is the entitlement you wish to set.  E.g. `desktop.mac.entitlement.com.apple.security.network.client=true`
+
 ==== Custom Info.plist Entries
 
 You can add custom entries to the https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Introduction/Introduction.html[Info.plist file] using the following build hints:
@@ -104,7 +106,4 @@ You can add custom entries to the https://developer.apple.com/library/archive/do
 desktop.mac.plist.KEYNAME::
 Injects the entry with key `KEYNAME` into the Info.plist file.  E.g. `desktop.mac.plist.LSApplicationCategoryType=public.app-category.business`
 
-desktop.mac.plistInject::
-Injects raw XML into your Info.plist file.  E.g. `desktop.mac.plistInject=<key>LSApplicationCategoryType</key><string>public.app-category.business</string>`
 
-IMPORTANT: Currently (as of Jan. 5, 2020) these custom Info.plist options are only available when you build your application with a certificate. 
