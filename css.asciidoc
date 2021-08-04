@@ -144,6 +144,9 @@ e.g.
     settingsIconImage: "Settings-icon.png";
     SubmitIconImage: "Submit-icon.png";
     SubmitIconDarkImage: "SubmitButtonLight-icon.png";
+    defaultFontSizeInt: 18;
+    defaultDesktopFontSizeInt: 14;
+    defaultSourceDPIInt: "0";
 
 }
 ----
@@ -187,10 +190,14 @@ The `Default` selector is special in that it will set properties on the theme's 
 
 === Custom Properties
 
-* `cn1-source-dpi` -- Used to specify source DPI for multi-image generation of background images.  Accepted values: `0` (Not multi-image),  `120` (Low res), `160` (Medium Res), `320` (Very High Res), `480` (HD), Higher than `480` (2HD)
-* `cn1-background-type` -- Used to explicitly specify the background-type that should be used for the class.
-* `cn1-9patch` -- Used to explicitly specify the slices used when generating 9-piece borders. **Deprecated - Use `border-image` and `border-image-slice` for 9-piece borders.**
-* `cn1-derive` -- Used to specify that this UIID should derive from an existing UIID.
+`cn1-source-dpi`::
+Used to specify source DPI for multi-image generation of background images.  Accepted values: `0` (Not multi-image),  `120` (Low res), `160` (Medium Res), `320` (Very High Res), `480` (HD), Higher than `480` (2HD).  If not specified, the default value will be the value of the `defaultSourceDPIInt` theme constant, if specified, or `480`, if not specified.
+`cn1-background-type`::
+Used to explicitly specify the background-type that should be used for the class.
+`cn1-9patch`::
+Used to explicitly specify the slices used when generating 9-piece borders. **Deprecated - Use `border-image` and `border-image-slice` for 9-piece borders.**
+`cn1-derive`::
+Used to specify that this UIID should derive from an existing UIID.
 
 === CSS Variables
 
@@ -562,7 +569,7 @@ NOTE: `cn1-source-dpi` values are meant to fall into threshold ranges. Values le
 
 ==== Multi-Images vs Regular Images
 
-By default all images are imported as multi-images.  If you want to import an image as a "regular" image, you can simply set `cn1-source-dpi` to `0`.  E.g.
+By default all images are imported as multi-images (unless you define the `defaultSourceDPIInt` theme constant).  If you want to import an image as a "regular" image, you can simply set `cn1-source-dpi` to `0`.  E.g.
 
 [source,css]
 ----
@@ -571,6 +578,21 @@ SomeStyle {
     cn1-source-dpi: 0;
 }
 ----
+
+[NOTE]
+====
+You can change the default source DPI for the whole stylesheet by adding `defaultSourceDPIInt: 0` to the theme constants.  E.g.
+
+[source,css]
+----
+#Constants {
+  defaultSourceDPIInt: 0;
+}
+----
+
+Most application templates in https://start.codenameone.com[Codename One Initializr] include this constant by default.
+
+====
 
 ==== Multi-Images as Inputs
 
@@ -861,11 +883,43 @@ NOTE: Apparently FontAwesome has removed its public repositories from Github so 
 
 ==== `font-size`
 
-It is best practice to size your fonts using millimetres (`mm`) (or another "real-world" measurement unit such as inches (`in`), centimetres (`cm`).  This will allow the font to be sized appropriate for all display densities.  If you specify size in pixels (`px`), it will treat it the same as if you sized it in points (`pt`), where 1pt == 1/72 inches (one seventy-second of an inch).
+It is best practice to size your fonts using millimetres (`rem`) (or another "real-world" measurement unit such as inches (`in`), centimetres (`cm`), millimetres (`mm`).  This will allow the font to be sized appropriate for all display densities.  If you specify size in pixels (`px`), it will treat it the same as if you sized it in points (`pt`), where 1pt == 1/72 inches (one seventy-second of an inch).
 
 If you size your font in percentage units (e.g. `150%`) it will set the font size relative to the medium font size of the platform.  This is different than the standard behaviour of a web browser, which would size it relative to the parent element's font size.
 
+NOTE: `font-size: 150%` is the same as `font-size: 1.5rem`.
+
 You can use system fonts, true type fonts, and native fonts in your CSS stylesheet.  True Type fonts need to be defined in a `@font-face` directive before they can be referenced.  True-type fonts and native fonts have the advantage that you can specify their sizes in generic terms (e.g. `small`, `medium`, `large`) and in more specific units such as millimeters (`mm`) or pixels (`px`).
+
+.Normalizing Default Font Size
+****
+When trying to make a design look “good” across multiple platforms it can be difficult to deal with the differing default font sizes on different platforms. You may spend hours tweaking your UI to look perfect on iPhone X, only to find out that the fonts are too small when viewed on an android device. We have now added theme constants to explicitly set the the default font size in “screen-independent-pixels”.
+
+Note
+In this case, 1 screen-independent-pixel is defined as 1/160th of an inch on a device, and 1/96th of an inch on desktop. These values correspond to Android’s definition on device, and Windows' definition on the desktop.
+
+If you add the following to your stylesheet, it will set the default font size to 18 screen-independent pixels (or 18/160th of an inch), which corresponds to the Android native default “medium” font size.
+
+[source,css]
+----
+#Constants {
+    defaultFontSizeInt: 18;
+}
+----
+
+TIP: I have found that a value of 18 here gives optimum results across devices.
+
+On the desktop, you may find that 18 is too big. You can additionally define a default font size for for tablet and desktop using `defaultDesktopFontSizeInt` and `defaultTabletFontSizeInt` respectively. I have found that a `defaultDesktopFontSizeInt` gives results that closely match the Mac OS default font size.
+
+[source,css]
+----
+#Constants {
+    defaultFontSizeInt: 18;
+    defaultDesktopFontSizeInt: 14;
+}
+----
+
+****
 
 ==== `text-decoration`
 
