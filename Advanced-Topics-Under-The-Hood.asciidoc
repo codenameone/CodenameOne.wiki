@@ -131,6 +131,9 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |android.min_sdk_version
 |The minimum SDK required to run this app, the default value changes based on functionality but can be as low as 7. This corresponds to the XML attribute `android:minSdkVersion`.
 
+|android.manifest.queries
+|Embeds XML content into the <queries> section of the Android manifest file.  This is https://developer.android.com/training/package-visibility[required in Android 11 for package visibility].  See https://developer.android.com/guide/topics/manifest/queries-element[queries element Android documentation].
+
 |android.mockLocation
 |Boolean true/false defaults to true. Toggles the mock location permission which is on by default, this allows easier debugging of Android device location based services
 
