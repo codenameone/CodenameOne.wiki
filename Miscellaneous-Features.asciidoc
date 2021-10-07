@@ -326,6 +326,74 @@ Once RTL is activated all positions in Codename One become reversed and the UI b
 
 This applies to the layout managers (except for group layout) and most components. Bidi is mostly seamless in Codename One but a developer still needs to be aware that his UI might be mirrored for these cases.
 
+
+==== Localizing Native iOS Strings
+
+Some strings in iOS need to be localized using iOS's native mechanisms - namely providing _*.lproj_ directories with _.strings_ files.  For example, if you want the app to have a different bundle display name for each language, or you want to translate the "UsageDescription" strings of your Info.plist into multiple languages, you would need to use iOS' https://developer.apple.com/localization/[native localization facilities].
+
+===== Example: Localizing the App Name
+
+The app name, as it is displayed to the user, is defined in using the _CFBundleDisplayName_ key of the app's Info.plist file.  Normally, this will be automatically set to your app's display name, as defined in your _codenameone_settings.properties_ file.  This works fine if your app will have the same name in every locale, but suppose you want your app to take on a different name in French than in English.  E.g. You want your app to be called "Hello App" for English-speaking users, and "Bonjour App" for French-speaking users.
+
+In this case, you need to add iOS localization bundles "en.lproj" and "fr.lproj", each with a file named "InfoPlist.strings".  If you are using Maven, then you can add these directly inside the _ios/src/main/strings_ directory of your project.
+
+TIP: You will need to create the _strings_ directory manually, if it doesn't exist yet.
+
+
+
+.Maven project with English, French, and Spanish localizations for Info.plist.  English and French language bundles are contained in the _ios/src/main/strings_ directory.  The Spanish bundle is included as a zip file in _ios/src/main/resources_.  Both methods are supported (zipped in _resources_ and unzipped in _strings_).
+image::img/developer-guide/ios_strings_directory_screenshot.png[]
+
+.ios/src/main/strings/en.lproj/InfoPlist.strings
+[source,strings]
+----
+"CFBundleDisplayName"="Hello App";
+----
+
+.ios/src/main/strings/en.lproj/InfoPlist.strings
+[source,strings]
+----
+"CFBundleDisplayName"="Bonjour App";
+----
+
+[NOTE]
+====
+The _strings_ format is similar to the _properties_ file format, except that both the "key" and the "value" must be wrapped in quotes.  And if there are multiple strings, then they must be delimited by a semi-colon `;`.
+====
+
+.Ant Projects
+****
+Ant projects have a different directory structure.  They have no equivalent location to the maven _ios/src/main/strings_ directory, but its equivalent of `ios/src/main/resources` can be found at _native/ios_.  To include native iOS localizations in Ant projects, you should place zipped versions of your .lproj directories inside the `native/ios` directory of your project.  E.g. _en.lproj.zip_, _fr.lproj.zip_, etc.
+****
+
+===== Example: Localization App Usage Description Strings
+
+iOS requires you to supply usage descriptions for many features that will be displayed to the user when the app requests permission to use the feature.  For example, the https://developer.apple.com/documentation/bundleresources/information_property_list/nscamerausagedescription?language=objc[NSCameraUsageDescription] string must be provided if your app needs to use the camera.  You can specify these values as build hints using the pattern `ios.NSXXXUsageDescription=This feature is needed blah blah blah`.  In the `NSCameraUsageDescription` case, you might include the build hint:
+
+[source,properties]
+----
+ios.NSCameraUsageDescription=This app needs to use your camera to scan bar codes
+----
+
+Ultimately these descriptions are embedded in your app's Info.plist file, so they can be localized the same way you localize other Info.plist values - in the localized _InfoPlist.strings_ file.
+
+See <<_example_localizing_the_app_name, the above example>> for instructions on localizing values in the Info.plist file.  Then simply add translations to the _InfoPlist.strings_ file for your usage descriptions.
+
+.ios/src/main/strings/en.lproj/InfoPlist.strings
+[source,strings]
+----
+"CFBundleDisplayName"="Hello App";
+"NSCameraUsageDescription"="This app needs to use your camera to scan bar codes";
+----
+
+.ios/src/main/strings/en.lproj/InfoPlist.strings
+[source,strings]
+----
+"CFBundleDisplayName"="Bonjour App";
+"NSCameraUsageDescription"="Cette application doit utiliser votre appareil photo pour scanner les codes à barres";
+----
+
+
 === Location - GPS
 
 The https://www.codenameone.com/javadoc/com/codename1/location/Location.html[Location] API allows us to track changes in device location or the current user position.
