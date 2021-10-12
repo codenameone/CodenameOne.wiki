@@ -320,6 +320,9 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 |rim.obfuscation
 |true/false defaults to false. Obfuscate the JAR before invoking the rimc compiler.
 
+|ios.entitlementsInject
+|Content to inject into the iOS entitlements file.  This should be in the Plist XML format.  See https://developer.apple.com/documentation/bundleresources/entitlements?language=objc[Apple Entitlements Documentation].
+
 |ios.plistInject
 |entries to inject into the iOS plist file during build.
 
