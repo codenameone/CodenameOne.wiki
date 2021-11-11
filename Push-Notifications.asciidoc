@@ -147,7 +147,7 @@ The example above sends a simple message to be displayed to the user.  Push noti
 -  `2` - hidden, non-visual push. This won't show any visual indicator on any OS! +
 In Android this will trigger the push(String) call with the message body. In iOS this will only happen if the application is in the foreground otherwise the push will be lost
 
-- `3` - `1 + 2 = 3` allows combining a visual push with a non-visual portion. Expects a message in the form: `This is what the user won't see;This is something he will see`. E.g. you can bundle a special ID or even a JSON string in the hidden part while including a friendly message in the visual part. +
+- `3` - `1 + 2 = 3` allows combining a visual push with a non-visual portion. Expects a message in the form: `This is what the user will see;This is something he won't see`. E.g. you can bundle a special ID or even a JSON string in the hidden part while including a friendly message in the visual part. +
 When active this will trigger the push(String) method twice, once with the visual and once with the hidden data.
 
 - `4` - Allows splitting a visual push request based on the format `title;body` to provide better visual representation in some OS's.
