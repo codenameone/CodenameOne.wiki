@@ -208,7 +208,10 @@ Currently only supported for App Store builds.  See https://www.codenameone.com/
 |true/false defaults to false. Enables bitcode support for the build.
 
 |ios.debug.archs
-|Can be set to "arm64" to force iOS debug builds to be 64 bit.  By default, debug builds are 32 bit in order to shorten build-times and maintain compatibility with older devices.
+|Can be set to "armv7" to force iOS debug builds to be 32 bit.  By default, debug builds are 64 bit only.
+
+ios.release.archs
+|Can be set to "arm64" to only build iOS release builds for 64 bit.  By default, release builds are both 32 and 64 bit.
 
 |ios.distributionMethod
 |Specifies distribution type for debug iOS builds.  This is generally used for enterprise or ad-hoc builds (using values "enterprise" and "ad-hoc" respectively).
