@@ -145,7 +145,7 @@ The example above sends a simple message to be displayed to the user.  Push noti
 - `0`, `1` - The default push types, they work everywhere and present the string as the push alert to the user
 
 -  `2` - hidden, non-visual push. This won't show any visual indicator on any OS! +
-In Android this will trigger the push(String) call with the message body. In iOS this will only happen if the application is in the foreground otherwise the push will be lost
+In Android (before API 27) this will trigger the push(String) call with the message body. After API 27, it will trigger the message body the moment the app is put in the foreground. In iOS this will only happen if the application is in the foreground otherwise the push will be lost.
 
 - `3` - `1 + 2 = 3` allows combining a visual push with a non-visual portion. Expects a message in the form: `This is what the user will see;This is something he won't see`. E.g. you can bundle a special ID or even a JSON string in the hidden part while including a friendly message in the visual part. +
 When active this will trigger the push(String) method twice, once with the visual and once with the hidden data.
@@ -184,7 +184,7 @@ In all cases, if the user taps/clicks the notification, it will bring the app to
 
 **Push Type 2; Message Body: "Hello World"**
 
-Push type 2 is a hidden push so it will behave differently on different platforms.  On Android, the `push()` callback will be fired even if the app is in the background.  On iOS, it will simply be ignored if the app is in the background.
+Push type 2 is a hidden push so it will behave differently on different platforms.  On Android (before API 27), the `push()` callback will be fired even if the app is in the background.  After API 27, it will be fired the moment the app is put in the foreground. On iOS, it will simply be ignored if the app is in the background.
 
 If the app is in the foreground, this will trigger the `push()` callback with "Hello World" as the argument.
 
