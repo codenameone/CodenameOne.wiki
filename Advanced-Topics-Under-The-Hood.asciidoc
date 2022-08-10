@@ -437,7 +437,7 @@ rim.nativeBrowser	true/false defaults to false. Enables the native blackberry br
 |mac.desktop-vm
 |The JVM the should be bundled with Mac desktop build. Mac desktop builds only.  Supported values: zuluFx8, zulu11, zuluFx11
 
-|windows.desktop-vm
+|win.desktop-vm
 |The JVM that should be bundled in the Windows desktop build.  Windows desktop builds only. Supported values: zulu8, zuluFx8, zulu8-32bit, zuluFx8-32bit, zulu11, zuluFx11, zulu11-32bit, zuluFx11-32bit
 
 |windows.extensions
