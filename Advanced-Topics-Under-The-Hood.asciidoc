@@ -185,6 +185,9 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |facebook.appId
 |The application ID for an app that requires native Facebook login integration, this defaults to null which means native Facebook support shouldn't be in the app
 
+|facebook.clientToken
+|The client token for an app that requires native Facebook login integration, this is required if the facebook.appId is set.
+
 |gcm.sender_id
 |The Android/chrome push identifier, see the push section for more details
 
@@ -1945,6 +1948,7 @@ android.enableProguard
 android.targetSDKVersion
 android.web_loading_hidden
 facebook.appId
+facebook.clientToken
 ios.keyboardOpen
 ios.project_type
 ios.newStorageLocation
