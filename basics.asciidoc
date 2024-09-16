@@ -1299,6 +1299,8 @@ image::img/developer-guide/gui-builder-in-place-edit.png[Use the long click to e
 
 ===== Events
 
+IMPORTANT: As of now, the events tab was completely disabled. https://github.com/codenameone/CodenameOne/issues/3593#issuecomment-1133647486[See issue 3593 for more info.]
+
 When a component supports broadcasting events you can bind such events by selecting it, then selecting
 the events tab and clicking the button matching the event type
 
