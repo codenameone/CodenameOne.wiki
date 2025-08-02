@@ -57,6 +57,18 @@ Here is the current list of supported arguments, notice that build hints are add
 |android.licenseKey
 |The license key for the Android app, this is required if you use in-app-purchase on Android
 
+|android.signingV1
+|true/false Default true.  See https://source.android.com/docs/security/features/apksigning
+
+|android.signingV2
+|true/false Default true. See https://source.android.com/docs/security/features/apksigning
+
+|android.signingV3
+|true/false Default true. See https://source.android.com/docs/security/features/apksigning
+
+|android.signingV4
+|true/false Default true. See https://source.android.com/docs/security/features/apksigning
+
 |android.stack_size
 |Size in bytes for the Android stack thread
 
