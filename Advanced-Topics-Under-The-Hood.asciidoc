@@ -189,7 +189,13 @@ If none of the services are defined to true then plus, auth, base, analytics, gc
 |Boolean true/false defaults to false.  Indicates whether the app should check for root access on the device.  If root access is detected, the app will exit.
 
 |android.fridaDetection
-|Boolean true/false defaults to false.  Indicates whether the app should check for the presence of the https://www.frida.re/[Frida] dynamic instrumentation toolkit on the device.  If Frida is detected, the app will exit.
+|Boolean true/false defaults to false.  Indicates whether the app should check for the presence of the https://www.frida.re/[Frida] dynamic instrumentation toolkit on the device.  If Frida is detected, the app will exit.  This uses the [frida-blocker](https://github.com/shannah/frida-blocker) library to perform the frida detection.
+
+|android.fridaVersion
+|x.y.z  The version of [frida-blocker](https://github.com/shannah/frida-blocker) to use to perform frida detection.  This is only relevant if `android.fridaDetection=true`.  If omitted, it will use the latest tested version in the build server.
+
+|android.fridaDebugLogging
+|Boolean true/false defaults to false.  If true, it will add verbose debug logs during frida detection to show which check if fails on.
 
 |android.theme
 |Light or Dark defaults to Light. On Android 4+ the default Holo theme is used to render the native widgets in some cases and this indicates whether holo light or holo dark is used. Currently this doesn’t affect the Codename One theme but that might change in the future.
